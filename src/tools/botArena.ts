@@ -5,7 +5,11 @@
  *
  * Options: --games N (default 10), --players N (default as many as --seats), --seats LIST (comma separated difficulties,
  * default easy,medium; the list repeats to fill the table), --seed N (default 1), --max-gen N (default 14),
- * --board NAME (default Tharsis).
+ * --board NAME (default Tharsis), --expansions LIST (comma separated expansion keys to tick on top of the defaults,
+ * e.g. prelude,venus,colonies,turmoil).
+ *
+ * Besides the difficulties, a seat can be `medium-v1`: the medium bot with the first value model (StateValueV1), to
+ * check that a change to the value model is an improvement.
  *
  * The seats rotate between games so that no difficulty always has the first move. A game that reaches --max-gen is
  * scored as it stands.
@@ -41,12 +45,15 @@ async function main() {
     get: (_, name: string) => () => Promise.resolve(lists.has(name) ? [] : undefined),
   });
 
+  const StateValueV1 = await import('../server/bots/StateValueV1');
+  const VARIANTS: Record<string, BotDifficulty> = {'medium-v1': 'medium'};
   const seats = arg('seats', 'easy,medium').split(',').map((s) => s.trim());
   for (const seat of seats) {
-    if (!(BOT_DIFFICULTIES as ReadonlyArray<string>).includes(seat)) {
-      throw new Error(`Unknown difficulty '${seat}'. Choose from ${BOT_DIFFICULTIES.join(', ')}.`);
+    if (!(BOT_DIFFICULTIES as ReadonlyArray<string>).includes(seat) && VARIANTS[seat] === undefined) {
+      throw new Error(`Unknown seat '${seat}'. Choose from ${[...BOT_DIFFICULTIES, ...Object.keys(VARIANTS)].join(', ')}.`);
     }
   }
+  const expansions = arg('expansions', '').split(',').map((s) => s.trim()).filter((s) => s.length > 0);
   const playerCount = Number(arg('players', String(seats.length)));
   const games = Number(arg('games', '10'));
   const seed = Number(arg('seed', '1'));
@@ -65,19 +72,30 @@ async function main() {
     Math.random = () => engineRandom.next();
 
     // Seat i plays difficulty seats[(i + g) % seats.length]: the table rotates.
-    const levels: Array<BotDifficulty> = [];
+    const levels: Array<string> = [];
     for (let i = 0; i < playerCount; i++) {
-      levels.push(seats[(i + g) % seats.length] as BotDifficulty);
+      levels.push(seats[(i + g) % seats.length]);
     }
     const config = baseConfig(playerCount);
+    for (const expansion of expansions) {
+      if (!(expansion in config.expansions)) {
+        throw new Error(`Unknown expansion '${expansion}'.`);
+      }
+      (config.expansions as Record<string, boolean>)[expansion] = true;
+    }
     const players = config.players.map((p, i) => {
       const player = new Player(p.name, p.color, p.beginner, p.handicap, safeCast(generateRandomId('p'), isPlayerId));
-      player.botDifficulty = levels[i];
+      player.botDifficulty = VARIANTS[levels[i]] ?? levels[i] as BotDifficulty;
       return player;
     });
     const options = gameOptionsFromConfig(config, board);
     const game = Game.newInstance(safeCast(generateRandomId('g'), isGameId), players, players[0], safeCast(generateRandomId('s'), isSpectatorId), options, rng.next());
-    const driver = new BotDriver({easy: new RandomBot(rng), medium: new HeuristicBot(rng, Infinity)});
+    const bots: Record<string, InstanceType<typeof RandomBot> | InstanceType<typeof HeuristicBot>> = {
+      'easy': new RandomBot(rng),
+      'medium': new HeuristicBot(rng, Infinity),
+      'medium-v1': new HeuristicBot(rng, Infinity, StateValueV1),
+    };
+    const driver = new BotDriver((player) => bots[levels[players.indexOf(player as typeof players[number])]]);
     const isOver = () => game.phase === Phase.END;
     while (!isOver() && game.generation <= maxGen && driver.step(game) !== undefined) {
       // Keep playing.

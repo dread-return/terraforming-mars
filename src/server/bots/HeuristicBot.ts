@@ -7,6 +7,7 @@ import {Random, UnseededRandom} from '../../common/utils/Random';
 import {Game} from '../Game';
 import {SerializedDeck} from '../cards/SerializedDeck';
 import {SerializedGame} from '../SerializedGame';
+import {IGame} from '../IGame';
 import {IPlayer} from '../IPlayer';
 import {PlayerInput} from '../PlayerInput';
 import {ICard} from '../cards/ICard';
@@ -26,7 +27,13 @@ import {UndoActionOption} from '../inputs/UndoActionOption';
 import {autoPayment} from './AutoPayment';
 import {IBot} from './IBot';
 import {RandomBot} from './RandomBot';
-import {generationsLeft, relativeValue} from './StateValue';
+import * as StateValue from './StateValue';
+
+/** How the bot values a position. StateValue is the current model; StateValueV1 is kept to compare against. */
+export type ValueModel = {
+  generationsLeft(game: IGame): number;
+  relativeValue(game: IGame, player: IPlayer): number;
+};
 
 const PASS = 'Pass for this generation';
 
@@ -97,8 +104,12 @@ export class HeuristicBot implements IBot {
   /**
    * @param thinkMs how long to spend trying options per decision. Pass Infinity for repeatable play (only the cap on the
    * number of options applies), as the simulator does.
+   * @param values how positions are valued (the arena passes the old model to compare).
    */
-  constructor(private readonly rng: Random = UnseededRandom.INSTANCE, private readonly thinkMs: number = DEFAULT_THINK_MS) {
+  constructor(
+    private readonly rng: Random = UnseededRandom.INSTANCE,
+    private readonly thinkMs: number = DEFAULT_THINK_MS,
+    private readonly values: ValueModel = StateValue) {
     this.random = new RandomBot(rng);
   }
 
@@ -138,7 +149,7 @@ export class HeuristicBot implements IBot {
 
     // One copy of the game's state, parsed afresh for every trial.
     const saved = JSON.stringify(trimDecks(game.serialize()));
-    const baseline = relativeValue(game, player);
+    const baseline = this.values.relativeValue(game, player);
     const started = Date.now();
     // Cheap options first, so that a time limit cuts the expensive ones.
     const ordered = trials.sort((a, b) => a.cost - b.cost).slice(0, MAX_TRIALS);
@@ -168,7 +179,7 @@ export class HeuristicBot implements IBot {
 
   /** Everything worth trying from the action menu. */
   private trials(menu: OrOptions, player: IPlayer): Array<Trial> {
-    const left = generationsLeft(player.game);
+    const left = this.values.generationsLeft(player.game);
     const result: Array<Trial> = [];
     menu.options.forEach((option, index) => {
       if (option instanceof UndoActionOption) {
@@ -290,7 +301,7 @@ export class HeuristicBot implements IBot {
         // The engine refused this option on the copy (or it broke on it). Either way, don't take it.
         return undefined;
       }
-      return {value: relativeValue(copy, me), trail};
+      return {value: this.values.relativeValue(copy, me), trail};
     });
   }
 
@@ -403,7 +414,7 @@ export class HeuristicBot implements IBot {
     }
     const ranked = [...enabled].sort((a, b) => this.cardScore(b) - this.cardScore(a));
     if (title.includes('to buy')) {
-      const left = generationsLeft(player.game);
+      const left = this.values.generationsLeft(player.game);
       const affordable = Math.floor(Math.max(0, player.megaCredits - 8) / 3);
       const count = Math.max(input.config.min, Math.min(input.config.max, affordable, left > 3 ? 4 : 1));
       return ranked.slice(0, count).map((c) => c.name);

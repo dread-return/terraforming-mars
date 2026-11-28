@@ -42,7 +42,15 @@ export class BotDriver {
   /** Where the first rejection with each message came from: the top of its stack, for finding the cause. */
   public readonly rejectionOrigins = new Map<string, string>();
 
-  constructor(private readonly bots: Record<BotDifficulty, IBot> = {easy: new RandomBot(), medium: new HeuristicBot()}) {}
+  /**
+   * @param bots the bot for each difficulty, or a function that picks the bot for a seat (the arena uses this to seat two
+   * versions of the same difficulty).
+   */
+  constructor(private readonly bots: Record<BotDifficulty, IBot> | ((player: IPlayer) => IBot) = {easy: new RandomBot(), medium: new HeuristicBot()}) {}
+
+  private botFor(player: IPlayer): IBot {
+    return typeof this.bots === 'function' ? this.bots(player) : this.bots[player.botDifficulty ?? 'easy'];
+  }
 
   /**
    * The bot seat that has a question to answer, if any.
@@ -94,7 +102,7 @@ export class BotDriver {
     let lastError: unknown;
     for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
       try {
-        const response = this.bots[player.botDifficulty ?? 'easy'].decide(input, player, attempt);
+        const response = this.botFor(player).decide(input, player, attempt);
         // Player.process puts the input back when it throws, so the next attempt answers the same question.
         player.process(response);
         const name = input.constructor.name;

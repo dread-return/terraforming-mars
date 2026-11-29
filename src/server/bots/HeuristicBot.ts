@@ -48,6 +48,26 @@ const MIN_TRIALS = 6;
 /** How long, in ms, the bot spends trying options per decision unless told otherwise. It blocks the server while it thinks. */
 const DEFAULT_THINK_MS = Number(process.env.BOT_THINK_MS ?? 1500);
 
+/**
+ * How hard the bot tries. Medium tries up to 24 options for 1.5 s and takes the best. Easy is the same player on a bad
+ * day: it looks at a handful of options, misjudges each by a few M€, and sometimes settles for less.
+ */
+export type BotStyle = {
+  /** The most options tried per decision. */
+  maxTrials: number;
+  /** At least this many are tried however long they take. */
+  minTrials: number;
+  /** Each option's value is off by up to this many M€, either way. */
+  noise: number;
+  /** An option has to beat doing nothing by this much (M€) to be worth taking. */
+  minGain: number;
+  /** Time limit per decision, in ms. Overrides the constructor's when it is shorter. */
+  thinkMs: number;
+};
+
+export const MEDIUM_STYLE: BotStyle = {maxTrials: MAX_TRIALS, minTrials: MIN_TRIALS, noise: 0, minGain: MIN_GAIN, thinkMs: Infinity};
+export const EASY_STYLE: BotStyle = {maxTrials: 8, minTrials: 3, noise: 4, minGain: 1, thinkMs: 400};
+
 type Step = {signature: string, response: InputResponse};
 
 type Trial = {response: InputResponse, label: string, /** M€ it costs, to try the cheap ones first. */ cost: number};
@@ -105,11 +125,13 @@ export class HeuristicBot implements IBot {
    * @param thinkMs how long to spend trying options per decision. Pass Infinity for repeatable play (only the cap on the
    * number of options applies), as the simulator does.
    * @param values how positions are valued (the arena passes the old model to compare).
+   * @param style how hard it tries: MEDIUM_STYLE or EASY_STYLE.
    */
   constructor(
     private readonly rng: Random = UnseededRandom.INSTANCE,
     private readonly thinkMs: number = DEFAULT_THINK_MS,
-    private readonly values: ValueModel = StateValue) {
+    private readonly values: ValueModel = StateValue,
+    private readonly style: BotStyle = MEDIUM_STYLE) {
     this.random = new RandomBot(rng);
   }
 
@@ -152,24 +174,44 @@ export class HeuristicBot implements IBot {
     const baseline = this.values.relativeValue(game, player);
     const started = Date.now();
     // Cheap options first, so that a time limit cuts the expensive ones.
-    const ordered = trials.sort((a, b) => a.cost - b.cost).slice(0, MAX_TRIALS);
+    const style = this.style;
+    const thinkMs = Math.min(this.thinkMs, style.thinkMs);
+    let ordered = trials.sort((a, b) => a.cost - b.cost);
+    if (ordered.length > style.maxTrials) {
+      // Medium keeps the cheapest; easy picks a random handful, so it overlooks good options now and then.
+      ordered = style.noise > 0 ? this.sample(ordered, style.maxTrials) : ordered.slice(0, style.maxTrials);
+    }
     let best: {trial: Trial, outcome: Outcome} | undefined;
     for (let i = 0; i < ordered.length; i++) {
-      if (i >= MIN_TRIALS && Date.now() - started > this.thinkMs) {
+      if (i >= style.minTrials && Date.now() - started > thinkMs) {
         break;
       }
       const trial = ordered[i];
       const outcome = this.tryOut(saved, player, trial.response);
-      if (outcome !== undefined && (best === undefined || outcome.value > best.outcome.value)) {
-        best = {trial, outcome};
+      if (outcome === undefined) {
+        continue;
+      }
+      const value = outcome.value + (this.rng.next() * 2 - 1) * style.noise;
+      if (best === undefined || value > best.outcome.value) {
+        best = {trial, outcome: {...outcome, value}};
       }
     }
-    if (best === undefined || best.outcome.value < baseline + MIN_GAIN) {
+    if (best === undefined || best.outcome.value < baseline + style.minGain) {
       this.plans.delete(player.id);
       return pass;
     }
     this.plans.set(player.id, [...best.outcome.trail]);
     return best.trial.response;
+  }
+
+  /** `count` of `items` picked at random, kept in their order. */
+  private sample<T>(items: ReadonlyArray<T>, count: number): Array<T> {
+    const indices = items.map((_, i) => i);
+    for (let i = indices.length - 1; i > 0; i--) {
+      const j = Math.floor(this.rng.next() * (i + 1));
+      [indices[i], indices[j]] = [indices[j], indices[i]];
+    }
+    return indices.slice(0, count).sort((a, b) => a - b).map((i) => items[i]);
   }
 
   private passResponse(menu: OrOptions): InputResponse {

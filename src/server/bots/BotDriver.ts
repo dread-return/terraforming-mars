@@ -3,8 +3,8 @@ import {IPlayer} from '../IPlayer';
 import {PlayerInput} from '../PlayerInput';
 import {InputError} from '../inputs/InputError';
 import {IBot} from './IBot';
-import {HeuristicBot} from './HeuristicBot';
-import {RandomBot} from './RandomBot';
+import {EASY_STYLE, HeuristicBot} from './HeuristicBot';
+import * as StateValue from './StateValue';
 import {BotDifficulty} from '../../common/game/NewGameConfig';
 
 /** The most times one input is answered before the bot gives up on it. */
@@ -46,7 +46,12 @@ export class BotDriver {
    * @param bots the bot for each difficulty, or a function that picks the bot for a seat (the arena uses this to seat two
    * versions of the same difficulty).
    */
-  constructor(private readonly bots: Record<BotDifficulty, IBot> | ((player: IPlayer) => IBot) = {easy: new RandomBot(), medium: new HeuristicBot()}) {}
+  constructor(private readonly bots: Record<BotDifficulty, IBot> | ((player: IPlayer) => IBot) = BotDriver.defaultBots()) {}
+
+  /** The bots players meet: easy is the medium bot trying less hard. RandomBot is for the fuzzer (botSim). */
+  public static defaultBots(): Record<BotDifficulty, IBot> {
+    return {easy: new HeuristicBot(undefined, undefined, StateValue, EASY_STYLE), medium: new HeuristicBot()};
+  }
 
   private botFor(player: IPlayer): IBot {
     return typeof this.bots === 'function' ? this.bots(player) : this.bots[player.botDifficulty ?? 'easy'];

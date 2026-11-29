@@ -8,7 +8,7 @@ import {GameId} from '../Types';
 import {Expansion} from '../cards/GameModule';
 import {CustomMA} from '../ma/CustomMA';
 
-/** How a bot seat plays. Easy plays random legal moves; medium weighs its options. */
+/** How a bot seat plays. Both weigh their options; easy looks at fewer of them and misjudges them more. */
 export const BOT_DIFFICULTIES = ['easy', 'medium'] as const;
 export type BotDifficulty = typeof BOT_DIFFICULTIES[number];
 

@@ -5,7 +5,8 @@ import {PLAYER_COLORS} from '../../src/common/Color';
 import {SeededRandom} from '../../src/common/utils/Random';
 import {isGameId, isPlayerId, isSpectatorId, safeCast} from '../../src/common/Types';
 import {BotDriver} from '../../src/server/bots/BotDriver';
-import {HeuristicBot} from '../../src/server/bots/HeuristicBot';
+import {EASY_STYLE, HeuristicBot} from '../../src/server/bots/HeuristicBot';
+import * as StateValue from '../../src/server/bots/StateValue';
 import {RandomBot} from '../../src/server/bots/RandomBot';
 import {Database} from '../../src/server/database/Database';
 import {Game} from '../../src/server/Game';
@@ -120,5 +121,27 @@ describe('HeuristicBot', () => {
     } while (answered < 40 && BotDriver.waitingBot(game) === player && !isActionMenu(player) && game.generation === generation);
     expect(answered).gt(0);
     expect(driver.rejections.size).eq(0);
+  });
+});
+
+describe('easy bot', () => {
+  it('plays a few generations against the medium bot without the engine rejecting anything', () => {
+    const game = newBotGame(['easy', 'medium']);
+    const driver = new BotDriver({
+      easy: new HeuristicBot(new SeededRandom(0.2), Infinity, StateValue, EASY_STYLE),
+      medium: new HeuristicBot(new SeededRandom(0.4), Infinity),
+    });
+    let steps = 0;
+    while (game.phase !== Phase.END && game.generation < 3 && driver.step(game) !== undefined) {
+      steps++;
+      expect(steps).lt(5000);
+      // Keep playing.
+    }
+    expect(game.generation).gte(3);
+    expect([...driver.rejections.keys()]).deep.eq([]);
+  });
+
+  it('is what easy seats get by default', () => {
+    expect(BotDriver.defaultBots().easy).instanceOf(HeuristicBot);
   });
 });

@@ -8,8 +8,8 @@
  * --board NAME (default Tharsis), --expansions LIST (comma separated expansion keys to tick on top of the defaults,
  * e.g. prelude,venus,colonies,turmoil).
  *
- * Besides the difficulties, a seat can be `medium-v1`: the medium bot with the first value model (StateValueV1), to
- * check that a change to the value model is an improvement.
+ * Besides the difficulties, a seat can be `medium-v1` (the medium bot with the first value model, StateValueV1, to
+ * check that a change to the value model is an improvement) or `random` (the random bot easy used to be).
  *
  * The seats rotate between games so that no difficulty always has the first move. A game that reaches --max-gen is
  * scored as it stands.
@@ -36,7 +36,8 @@ async function main() {
   const {calculateVictoryPoints} = await import('../server/game/calculateVictoryPoints');
   const {BotDriver} = await import('../server/bots/BotDriver');
   const {RandomBot} = await import('../server/bots/RandomBot');
-  const {HeuristicBot} = await import('../server/bots/HeuristicBot');
+  const {HeuristicBot, EASY_STYLE} = await import('../server/bots/HeuristicBot');
+  const StateValue = await import('../server/bots/StateValue');
 
   globalInitialize();
   // Nothing here should reach a database. Games are not saved.
@@ -46,7 +47,7 @@ async function main() {
   });
 
   const StateValueV1 = await import('../server/bots/StateValueV1');
-  const VARIANTS: Record<string, BotDifficulty> = {'medium-v1': 'medium'};
+  const VARIANTS: Record<string, BotDifficulty> = {'medium-v1': 'medium', 'random': 'easy'};
   const seats = arg('seats', 'easy,medium').split(',').map((s) => s.trim());
   for (const seat of seats) {
     if (!(BOT_DIFFICULTIES as ReadonlyArray<string>).includes(seat) && VARIANTS[seat] === undefined) {
@@ -91,7 +92,8 @@ async function main() {
     const options = gameOptionsFromConfig(config, board);
     const game = Game.newInstance(safeCast(generateRandomId('g'), isGameId), players, players[0], safeCast(generateRandomId('s'), isSpectatorId), options, rng.next());
     const bots: Record<string, InstanceType<typeof RandomBot> | InstanceType<typeof HeuristicBot>> = {
-      'easy': new RandomBot(rng),
+      'easy': new HeuristicBot(rng, Infinity, StateValue, EASY_STYLE),
+      'random': new RandomBot(rng),
       'medium': new HeuristicBot(rng, Infinity),
       'medium-v1': new HeuristicBot(rng, Infinity, StateValueV1),
     };

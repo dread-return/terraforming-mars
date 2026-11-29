@@ -45,19 +45,17 @@ export class PanaceaBiologics extends ActiveCorporationCard implements ICorporat
 
       metadata: {
         cardNumber: 'EP-PAN',
-        description: 'You start with 40 M€. First action: 1 disease on each opponent.',
+        description: 'You start with 40 M€. First action: infect each opponent.',
         renderData: CardRenderer.builder((b) => {
           b.megacredits(40).nbsp.resource(CardResource.DISEASE).asterix().br;
-          b.effect('Any microbe tag: you may put a disease on an opponent\'s corporation (max 3 each).', (eb) => {
+          b.effect('Any microbe tag: infect an opponent (max 3 each).', (eb) => {
             eb.tag(Tag.MICROBE, {all}).startEffect.resource(CardResource.DISEASE).asterix();
-          }).br;
-          b.effect(undefined, (eb) => {
+          }).nbsp.effect('Their cards cost 1 M€ more per disease.', (eb) => {
             eb.resource(CardResource.DISEASE, {all}).startEffect.cards(1, {all}).megacredits(1, {text: '+1'});
           }).br;
-          b.effect('Each disease on a player\'s corporation: their cards cost 1 M€ more. *They may pay you 3 M€ (+1 per 2 of your science tags, max 6) to cure one: add a patent here.', (eb) => {
+          b.effect('*Cure: they pay you 3 M€ (+1 per 2 science tags, max 6).', (eb) => {
             eb.megacredits(3, {all}).asterix().startEffect.megacredits(3).resource(CardResource.PATENT);
-          }).br;
-          b.action('Remove 1 microbe from any of your cards: spread a disease.', (eb) => {
+          }).nbsp.action('Spend a microbe from any card: infect.', (eb) => {
             eb.resource(CardResource.MICROBE).startAction.resource(CardResource.DISEASE).asterix();
           });
         }),

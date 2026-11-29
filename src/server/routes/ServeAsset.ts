@@ -194,6 +194,16 @@ export class ServeAsset extends Handler {
         }
       }
 
+      // Fan expansion rules pages (shown by the /rules page) live in assets/rules.
+      if (urlPath.startsWith('assets/rules/') && urlPath.endsWith('.md')) {
+        const rulesRoot = path.resolve('./assets/rules');
+        const resolvedFile = path.resolve(path.normalize(urlPath));
+        if (resolvedFile.startsWith(rulesRoot + path.sep) && this.fileApi.existsSync(resolvedFile)) {
+          return {file: resolvedFile};
+        }
+        return {};
+      }
+
       if (urlPath.endsWith('.png') || urlPath.endsWith('.jpg') || urlPath.endsWith('.json') || urlPath.endsWith('.svg')) {
         const assetsRoot = path.resolve('./assets');
         const resolvedFile = path.resolve(path.normalize(urlPath));

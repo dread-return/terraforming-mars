@@ -29,6 +29,7 @@ export const paths = {
   PLAYER: 'player',
   PLAYER_INPUT: 'player/input',
   RESET: 'reset',
+  RULES: 'rules',
   SPECTATOR: 'spectator',
   THE_END: 'the-end',
 } as const;

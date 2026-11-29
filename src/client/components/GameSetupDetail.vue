@@ -43,7 +43,7 @@
       </li>
       <li v-if="gameOptions.expansions.turmoil && (gameOptions.gigaTurmoil || isPoliticalAgendasOn)">
         <div class="setup-item" v-i18n>Turmoil:</div>
-        <div v-if="gameOptions.gigaTurmoil" class="game-config generic" v-i18n>Giga Turmoil</div>
+        <a v-if="gameOptions.gigaTurmoil" :href="gigaTurmoilRules" class="game-config generic tooltip" data-tooltip="Giga Turmoil rules" target="_blank" v-i18n>Giga Turmoil</a>
         <div v-if="gameOptions.politicalAgendasExtension === 'Chairman'" class="game-config generic" v-i18n>Agendas: Chairman</div>
         <div v-else-if="gameOptions.politicalAgendasExtension === 'Random'" class="game-config generic" v-i18n>Agendas: Random</div>
       </li>
@@ -111,7 +111,7 @@ import {GameOptionsModel} from '@/common/models/GameOptionsModel';
 import {BoardName} from '@/common/boards/BoardName';
 import {RandomMAOptionType} from '@/common/ma/RandomMAOptionType';
 import {translateTextWithParams} from '@/client/directives/i18n';
-import {RULEBOOK_URLS} from '@/client/utils/WikiLinks';
+import {RULEBOOK_URLS, WIKI_URLS} from '@/client/utils/WikiLinks';
 
 const boardColorClass: Record<BoardName, string> = {
   [BoardName.THARSIS]: 'game-config board-tharsis map',
@@ -148,6 +148,9 @@ export default defineComponent({
   computed: {
     rulebookUrls(): typeof RULEBOOK_URLS {
       return RULEBOOK_URLS;
+    },
+    gigaTurmoilRules(): string {
+      return WIKI_URLS.gigaTurmoil;
     },
     isPoliticalAgendasOn(): boolean {
       return (this.gameOptions.politicalAgendasExtension !== 'Standard');

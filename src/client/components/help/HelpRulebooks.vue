@@ -23,7 +23,7 @@
 
 <script lang="ts">
 import {defineComponent} from 'vue';
-import {RULEBOOK_URLS} from '@/client/utils/WikiLinks';
+import {RULEBOOK_URLS, WIKI_URLS} from '@/client/utils/WikiLinks';
 
 interface RulebookEntry {
   module: string;
@@ -58,6 +58,7 @@ const fanExpansions: ReadonlyArray<RulebookEntry> = [
   {module: 'nuclear', name: 'Nuclear', iconClass: 'nuclear', url: RULEBOOK_URLS.nuclear},
   {module: 'venusphase2', name: 'Venus Phase 2', iconClass: 'venusphase2', url: RULEBOOK_URLS.venusphase2},
   {module: 'eternity', name: 'Eternity', iconClass: 'eternity', url: RULEBOOK_URLS.eternity},
+  {module: 'gigaTurmoil', name: 'Giga Turmoil', iconClass: 'turmoil', url: WIKI_URLS.gigaTurmoil},
   {module: 'industries', name: 'Industries', iconClass: 'industries', url: RULEBOOK_URLS.industries},
   {module: 'postludes', name: 'Postludes', iconClass: 'postludes', url: RULEBOOK_URLS.postludes},
   {module: 'highorbit', name: 'High Orbit', iconClass: 'highorbit', url: RULEBOOK_URLS.highorbit},

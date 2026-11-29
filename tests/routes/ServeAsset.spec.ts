@@ -209,6 +209,29 @@ describe('ServeAsset', () => {
     expect(res.statusCode).eq(statusCode.notFound);
   });
 
+  it('serves fan expansion rules pages', async () => {
+    instance = new ServeAsset(undefined, false, fileApi);
+    scaffolding.url = '/assets/rules/giga-turmoil.md';
+    scaffolding.req.headers['accept-encoding'] = '';
+    await scaffolding.get(instance, res);
+    expect(res.content).match(/assets\/rules\/giga-turmoil\.md$/);
+  });
+
+  it('rejects markdown files outside the rules folder', async () => {
+    instance = new ServeAsset(undefined, false, fileApi);
+    scaffolding.url = '/assets/rules/../../README.md';
+    scaffolding.req.headers['accept-encoding'] = '';
+    await scaffolding.get(instance, res);
+    expect(res.statusCode).eq(statusCode.notFound);
+  });
+
+  it('missing rules page is not found', async () => {
+    scaffolding.url = '/assets/rules/no-such-page.md';
+    scaffolding.req.headers['accept-encoding'] = '';
+    await scaffolding.get(instance, res);
+    expect(res.statusCode).eq(statusCode.notFound);
+  });
+
   it('serves all script sources referenced in index.html', async () => {
     const html = fs.readFileSync('assets/index.html', 'utf8');
     const srcs = [...html.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);

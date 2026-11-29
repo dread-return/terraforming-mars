@@ -40,6 +40,7 @@
       <AdminHome v-else-if="screen === 'admin'" />
       <LoginHome v-else-if="screen === 'login-home'" />
       <Help v-else-if="screen === 'help'" />
+      <RulesPage v-else-if="screen === 'rules'" />
     </div>
     <div class="notice" v-i18n>
       Not affiliated with FryxGames, Asmodee Digital or Steam in any way.
@@ -58,6 +59,7 @@ const GameEnd = defineAsyncComponent(() => import(/* webpackChunkName: "game-end
 const GameHome = defineAsyncComponent(() => import(/* webpackChunkName: "game-home" */ '@/client/components/GameHome.vue'));
 const GamesOverview = defineAsyncComponent(() => import(/* webpackChunkName: "games-overview" */ '@/client/components/GamesOverview.vue'));
 const Help = defineAsyncComponent(() => import(/* webpackChunkName: "help" */ '@/client/components/help/Help.vue'));
+const RulesPage = defineAsyncComponent(() => import(/* webpackChunkName: "rules" */ '@/client/components/rules/RulesPage.vue'));
 const LoginHome = defineAsyncComponent(() => import(/* webpackChunkName: "login" */ '@/client/components/auth/LoginHome.vue'));
 const LoadGameForm = defineAsyncComponent(() => import(/* webpackChunkName: "load-game" */ '@/client/components/LoadGameForm.vue'));
 const PlayerHome = defineAsyncComponent(() => import(/* webpackChunkName: "player-home" */ '@/client/components/PlayerHome.vue'));
@@ -84,6 +86,7 @@ type Screen = 'admin' |
             'load' |
             'login-home' |
             'player-home' |
+            'rules' |
             'spectator-home' |
             'start-screen' |
             'the-end';
@@ -146,6 +149,7 @@ export default defineComponent({
     Help,
     AdminHome,
     LoginHome,
+    RulesPage,
   },
   computed: {
     participant(): ViewModel | undefined {
@@ -298,6 +302,8 @@ export default defineComponent({
       app.screen = 'cards';
     } else if (currentPathname === paths.HELP) {
       app.screen = 'help';
+    } else if (currentPathname === paths.RULES) {
+      app.screen = 'rules';
     } else if (currentPathname === paths.SPECTATOR) {
       app.updateSpectator();
     } else if (currentPathname === paths.ADMIN) {

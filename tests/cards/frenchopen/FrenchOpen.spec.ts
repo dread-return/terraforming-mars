@@ -17,7 +17,6 @@ import {ConvertHeat} from '../../../src/server/cards/base/standardActions/Conver
 import {ChooseCards} from '../../../src/server/deferredActions/ChooseCards';
 import {Burners} from '../../../src/server/cards/frenchopen/Burners';
 import {ProjectIncubator} from '../../../src/server/cards/frenchopen/ProjectIncubator';
-import {Landscaper} from '../../../src/server/cards/frenchopen/Landscaper';
 import {PlanningRestriction} from '../../../src/server/cards/frenchopen/PlanningRestriction';
 import {BathsOfOlympus} from '../../../src/server/cards/frenchopen/BathsOfOlympus';
 import {HydraulicCity} from '../../../src/server/cards/frenchopen/HydraulicCity';
@@ -32,7 +31,6 @@ import {ShootingStarRain} from '../../../src/server/cards/frenchopen/ShootingSta
 import {Retroforming} from '../../../src/server/cards/frenchopen/Retroforming';
 import {ResidenceTax} from '../../../src/server/cards/frenchopen/ResidenceTax';
 import {Compromise} from '../../../src/server/cards/frenchopen/Compromise';
-import {IndustrialEspionage} from '../../../src/server/cards/frenchopen/IndustrialEspionage';
 import {IndustrialGenerators} from '../../../src/server/cards/frenchopen/IndustrialGenerators';
 import {EbonyProject} from '../../../src/server/cards/frenchopen/EbonyProject';
 import {CommercialProspecting} from '../../../src/server/cards/frenchopen/CommercialProspecting';
@@ -52,7 +50,6 @@ import {Helion} from '../../../src/server/cards/corporation/Helion';
 import {Research} from '../../../src/server/cards/base/Research';
 import {Payment} from '../../../src/common/inputs/Payment';
 import {SpaceType} from '../../../src/common/boards/SpaceType';
-import {newPrelude} from '../../../src/server/createCard';
 import {GameCards} from '../../../src/server/GameCards';
 import {SelectResources} from '../../../src/server/inputs/SelectResources';
 
@@ -60,15 +57,15 @@ describe('French Open', () => {
   describe('manifest', () => {
     const projectNames = new Set<string>(Object.keys(FRENCH_OPEN_CARD_MANIFEST.projectCards));
 
-    it('has 16 project cards, 7 preludes and 7 corporations', () => {
-      expect(projectNames.size).eq(16);
-      expect(Object.keys(FRENCH_OPEN_CARD_MANIFEST.preludeCards)).has.length(7);
+    it('has 15 project cards, 6 preludes and 7 corporations', () => {
+      expect(projectNames.size).eq(15);
+      expect(Object.keys(FRENCH_OPEN_CARD_MANIFEST.preludeCards)).has.length(6);
       expect(Object.keys(FRENCH_OPEN_CARD_MANIFEST.corporationCards)).has.length(7);
     });
 
-    it('has 5 blue, 5 green and 6 red cards', () => {
+    it('has 4 blue, 5 green and 6 red cards', () => {
       const types = [...projectNames].map((name) => new (FRENCH_OPEN_CARD_MANIFEST.projectCards[name as CardName]!.Factory)().type);
-      expect(types.filter((t) => t === CardType.ACTIVE)).has.length(5);
+      expect(types.filter((t) => t === CardType.ACTIVE)).has.length(4);
       expect(types.filter((t) => t === CardType.AUTOMATED)).has.length(5);
       expect(types.filter((t) => t === CardType.EVENT)).has.length(6);
     });
@@ -77,7 +74,7 @@ describe('French Open', () => {
       const inDeck = (game: ReturnType<typeof testGame>[0]) =>
         [...game.projectDeck.drawPile, ...game.players.flatMap((p) => p.dealtProjectCards)].filter((c) => projectNames.has(c.name));
       expect(inDeck(testGame(2)[0])).has.length(0);
-      expect(inDeck(testGame(2, {frenchOpenExpansion: true})[0])).has.length(16);
+      expect(inDeck(testGame(2, {frenchOpenExpansion: true})[0])).has.length(15);
     });
 
     it('First Colony needs Colonies; the preludes need Prelude', () => {
@@ -131,19 +128,6 @@ describe('French Open', () => {
       expect(player.cardsInHand).has.length(1);
       const drawn = player.cardsInHand[0];
       expect(drawn.tags.some((t) => t === Tag.SCIENCE)).is.true;
-    });
-
-    it('Landscaper: 2 plants whenever any city is placed', () => {
-      const [game, player, opponent] = testGame(2);
-      const card = new Landscaper();
-      expect(card.canPlay(player)).is.false;
-      addCity(opponent);
-      addCity(player);
-      expect(card.canPlay(player)).is.true;
-      player.playedCards.push(card);
-      addCity(opponent);
-      runAllActions(game);
-      expect(player.plants).eq(2);
     });
 
     it('Planning Restriction: +5 M€ for keeping no cards, -5 M€ for keeping more than one', () => {
@@ -271,23 +255,46 @@ describe('French Open', () => {
       expect(player.megaCredits).eq(5);
     });
 
-    it('Public Contract Distribution: you pick first, then each other player', () => {
-      const [game, player, opponent] = testGame(2);
+    it('Public Contract Distribution: you take a card, then each other player may pay you 2 M€ for one', () => {
+      const [game, player, opponent, third] = testGame(3);
       const card = new PublicContractDistribution();
       const tr = player.terraformRating;
+      player.megaCredits = 0;
+      opponent.megaCredits = 5;
+      third.megaCredits = 1;
       player.playCard(card);
       runAllActions(game);
       const mine = cast(player.popWaitingFor(), SelectCard);
       expect(mine.cards).has.length(5);
       mine.cb([mine.cards[0]]);
       runAllActions(game);
-      const theirs = cast(opponent.popWaitingFor(), SelectCard);
-      expect(theirs.cards).has.length(4);
-      theirs.cb([theirs.cards[0]]);
+      const options = cast(opponent.popWaitingFor(), OrOptions);
+      const buy = cast(options.options[0], SelectCard);
+      expect(buy.cards).has.length(4);
+      buy.cb([buy.cards[0]]);
       runAllActions(game);
+      // The third player can't afford a card, so isn't asked.
+      expect(third.popWaitingFor()).is.undefined;
       expect(player.cardsInHand).has.length(1);
       expect(opponent.cardsInHand).has.length(1);
+      expect(third.cardsInHand).has.length(0);
+      expect(opponent.megaCredits).eq(3);
+      expect(player.megaCredits).eq(2);
       expect(player.terraformRating).eq(tr + 1);
+    });
+
+    it('Public Contract Distribution: an opponent may decline', () => {
+      const [game, player, opponent] = testGame(2);
+      opponent.megaCredits = 10;
+      player.playCard(new PublicContractDistribution());
+      runAllActions(game);
+      const mine = cast(player.popWaitingFor(), SelectCard);
+      mine.cb([mine.cards[0]]);
+      runAllActions(game);
+      cast(opponent.popWaitingFor(), OrOptions).options[1].cb();
+      runAllActions(game);
+      expect(opponent.cardsInHand).has.length(0);
+      expect(opponent.megaCredits).eq(10);
     });
 
     it('Joule Effect', () => {
@@ -403,7 +410,7 @@ describe('French Open', () => {
 
     it('Second Chance', () => {
       const [game, player] = testGame(2);
-      player.cardsInHand.push(new Research(), new Burners(), new Landscaper());
+      player.cardsInHand.push(new Research(), new Burners(), new HeatNetwork());
       player.playCard(new SecondChance());
       runAllActions(game);
       const select = cast(player.popWaitingFor(), SelectCard);
@@ -412,22 +419,6 @@ describe('French Open', () => {
       expect(player.cardsInHand).has.length(3);
       expect(player.cardsInHand.map((c) => c.name)).does.not.include(CardName.RESEARCH);
       expect(player.production.megacredits).eq(3);
-    });
-
-    it('Industrial Espionage plays a prelude another player discarded', () => {
-      const [game, player, opponent] = testGame(2, {preludeExtension: true});
-      const discarded = newPrelude(CardName.DONATION)!;
-      opponent.dealtPreludeCards = [discarded];
-      game.preludeDeck.discard(discarded);
-      expect(IndustrialEspionage.candidates(player).map((c) => c.name)).deep.eq([CardName.DONATION]);
-      const mc = player.megaCredits;
-      player.playCard(new IndustrialEspionage());
-      runAllActions(game);
-      const options = cast(player.popWaitingFor(), OrOptions);
-      cast(options.options[0], SelectCard).cb([discarded]);
-      runAllActions(game);
-      expect(player.megaCredits).eq(mc + 21);
-      expect(game.preludeDeck.discardPile.map((c) => c.name)).does.not.include(CardName.DONATION);
     });
   });
 

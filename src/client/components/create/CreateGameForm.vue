@@ -262,7 +262,7 @@
               <input type="checkbox" name="frenchopen" id="frenchopen-checkbox" v-model="expansions.frenchopen">
               <label for="frenchopen-checkbox" class="expansion-button">
                 <div class="create-game-expansion-icon expansion-icon-frenchopen"></div>
-                <span v-i18n>French Open</span><span></span>&nbsp;<a :href="wikiUrls.frenchOpen" class="tooltip" v-i18n data-tooltip="Fan cards from the French championship: 16 project cards, 7 corporations and 7 preludes. Link opens the rules page in a new tab/window" target="_blank">&#9432;</a>
+                <span v-i18n>French Open</span><span></span>&nbsp;<a :href="wikiUrls.frenchOpen" class="tooltip" v-i18n data-tooltip="Fan cards from the French championship: 15 project cards, 7 corporations and 6 preludes. Link opens the rules page in a new tab/window" target="_blank">&#9432;</a>
               </label>
             </div>
           </div>

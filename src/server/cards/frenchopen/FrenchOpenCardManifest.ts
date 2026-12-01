@@ -2,7 +2,6 @@ import {CardName} from '../../../common/cards/CardName';
 import {ModuleManifest} from '../ModuleManifest';
 import {Burners} from './Burners';
 import {ProjectIncubator} from './ProjectIncubator';
-import {Landscaper} from './Landscaper';
 import {PlanningRestriction} from './PlanningRestriction';
 import {BathsOfOlympus} from './BathsOfOlympus';
 import {HydraulicCity} from './HydraulicCity';
@@ -17,7 +16,6 @@ import {ShootingStarRain} from './ShootingStarRain';
 import {Retroforming} from './Retroforming';
 import {ResidenceTax} from './ResidenceTax';
 import {Compromise} from './Compromise';
-import {IndustrialEspionage} from './IndustrialEspionage';
 import {IndustrialGenerators} from './IndustrialGenerators';
 import {FirstColony} from './FirstColony';
 import {EbonyProject} from './EbonyProject';
@@ -41,7 +39,6 @@ export const FRENCH_OPEN_CARD_MANIFEST = new ModuleManifest({
   projectCards: {
     [CardName.BURNERS]: {Factory: Burners},
     [CardName.PROJECT_INCUBATOR]: {Factory: ProjectIncubator},
-    [CardName.LANDSCAPER]: {Factory: Landscaper},
     [CardName.PLANNING_RESTRICTION]: {Factory: PlanningRestriction},
     [CardName.BATHS_OF_OLYMPUS]: {Factory: BathsOfOlympus},
     [CardName.HYDRAULIC_CITY]: {Factory: HydraulicCity},
@@ -58,8 +55,6 @@ export const FRENCH_OPEN_CARD_MANIFEST = new ModuleManifest({
   },
   preludeCards: {
     [CardName.COMPROMISE]: {Factory: Compromise},
-    // Plays a prelude other players discarded.
-    [CardName.INDUSTRIAL_ESPIONAGE]: {Factory: IndustrialEspionage, compatibility: 'prelude'},
     [CardName.INDUSTRIAL_GENERATORS]: {Factory: IndustrialGenerators},
     // Places a colony and gives a trade fleet.
     [CardName.FIRST_COLONY]: {Factory: FirstColony, compatibility: 'colonies'},

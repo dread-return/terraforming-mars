@@ -2256,7 +2256,6 @@ export enum CardName {
   WORLD_SERIES_OF_MARS = 'World Series of Mars',
   // Preludes
   COMPROMISE = 'Compromise',
-  INDUSTRIAL_ESPIONAGE = 'Industrial Espionage',
   INDUSTRIAL_GENERATORS = 'Industrial Generators',
   FIRST_COLONY = 'First Colony',
   EBONY_PROJECT = 'Ebony Project',
@@ -2265,7 +2264,6 @@ export enum CardName {
   // Project cards
   BURNERS = 'Burners',
   PROJECT_INCUBATOR = 'Project Incubator',
-  LANDSCAPER = 'Landscaper',
   PLANNING_RESTRICTION = 'Planning Restriction',
   BATHS_OF_OLYMPUS = 'Baths of Olympus',
   HYDRAULIC_CITY = 'Hydraulic City',

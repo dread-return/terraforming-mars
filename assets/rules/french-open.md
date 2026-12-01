@@ -8,9 +8,9 @@ A small cards-only fan expansion. Over the years, winners of the French champion
 
 ## What's New
 
-- 16 project cards: 5 active (blue), 5 automated (green) and 6 events (red)
+- 15 project cards: 4 active (blue), 5 automated (green) and 6 events (red)
 - 7 corporations
-- 7 preludes
+- 6 preludes
 
 ## Setting up
 
@@ -28,7 +28,6 @@ The corporations appear under "French Open" in the custom corporation list. None
 |---|---|---|---|---|---|
 | Burners | active | 14 | plant | – | Action: spend 1 plant to gain 4 heat. +2 heat production |
 | Project Incubator | active | 12 | science | – | Action: reveal and discard a card from hand, then reveal cards until one shares a tag with it, and take it. +1 TR |
-| Landscaper | active | 16 | plant | 2 cities in play | Effect: when any city tile is placed, gain 2 plants |
 | Planning Restriction | active | 3 | – | – | Effect: in the research phase, keep no cards to gain 5 M€; keep more than 1 and pay 5 M€ extra |
 | Baths of Olympus | active | 17 | city, building | 2 oceans | Effect: raising the temperature with heat costs 6 heat. −1 energy production, +3 heat production, a city next to an ocean |
 | Hydraulic City | automated | 34 | city, building | 5 oceans | City on top of an ocean (still an ocean). −1 energy production, +2 TR, draw 1 card per 2 oceans in play |
@@ -36,7 +35,7 @@ The corporations appear under "French Open" in the custom corporation list. None
 | Optimized Irrigation | automated | 16 | plant | −10 °C | +1 M€ production per greenery in play next to an ocean |
 | Heat Network | automated | 10 | power, building | – | +2 heat production, or +6 with 3 power tags |
 | Shareholders' Meeting | automated | 13 | earth | – | Gain 1 M€ per card in every player's hand |
-| Public Contract Distribution | event | 5 | earth | – | Reveal 5 cards; you take one, then each other player in turn order. Discard the rest. +1 TR |
+| Public Contract Distribution | event | 5 | earth | – | Reveal 5 cards and take one; then each other player in turn order may pay you 2 M€ to take one. Discard the rest. +1 TR |
 | Joule Effect | event | 10 | power | – | Gain heat equal to your energy plus heat production |
 | Investment in Research | event | 8 | science | – | Your cards cost 2 M€ less for the rest of this generation |
 | Shooting Star Rain | event | 12 | space | – | Raise a global parameter of your choice; gain 2 standard resources |
@@ -46,7 +45,6 @@ The corporations appear under "French Open" in the custom corporation list. None
 | Prelude | Tags | Text |
 |---|---|---|
 | Compromise | – | −2 TR, +8 M€ production |
-| Industrial Espionage | – | You may play a prelude another player discarded |
 | Industrial Generators | power | +2 energy production; reveal until 2 building cards and take them |
 | First Colony | space | Place a colony; gain a trade fleet (needs Colonies) |
 | Ebony Project | plant | Effect: gain 1 standard resource when you place a greenery, this one included. Place a greenery |
@@ -70,6 +68,8 @@ The source gives names, costs, text and the card colour only. These were filled 
 - **Tags** were chosen to fit each card's theme (see the tables above). The source has none.
 - **Shooting Star Rain** has no cost in the source; it costs 12 M€ here.
 - No card scores victory points: the source mentions none.
+- Two cards were left out because the game already has them: **Landscaper** (same as Rooftop Gardens from Corporate Betterments) and the prelude **Industrial Espionage** (same as Eternity's Rummaging Through the Trash).
+- **Public Contract Distribution** was changed so it doesn't repeat Pathfinders' Charity Donation: the other players now pay you 2 M€ for each card they take, and may decline.
 - Corporation logos were designed for this fork, since the source cards are text only.
 
 ## Rulings
@@ -81,7 +81,6 @@ The source gives names, costs, text and the card colour only. These were filled 
 - **Green Sun**: it reacts to every step, so a +2 temperature card gives two choices. With no science resource on the card, one is added without asking.
 - **World Series of Mars**: for each tag on the card you play, you count the tags of that kind you already had (the card itself doesn't count). The event tag doesn't count.
 - **Planning Restriction**: "more than 1" means 2 or more; the extra 5 M€ is paid once per research phase, not per card.
-- **Public Contract Distribution**: with 6 players, the last player gets nothing once the 5 cards are gone.
-- **Industrial Espionage**: you choose among preludes other players were dealt and didn't keep. You may also decline.
+- **Public Contract Distribution**: a player with less than 2 M€ isn't offered a card. Once the 5 cards are gone, later players get nothing.
 - **Retroforming**: lowering the parameters doesn't cost anyone TR. A maxed-out oxygen can't be lowered (the engine's usual rule).
 - **Residence Tax**: every player counts all the cities they own, on Mars and off it. You pay too.

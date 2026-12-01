@@ -11,20 +11,6 @@
     :tileView="tileView"
     @toggleTileView="$emit('toggleTileView')"
   />
-  <LegacyBoard
-    v-else-if="isLegacyBoard"
-    :boardName="boardName"
-    :spaces="spaces"
-    :venusScaleLevel="venusScaleLevel"
-    :venusPhase2Track="venusPhase2Track"
-    :oceans_count="oceans_count"
-    :oxygen_level="oxygen_level"
-    :temperature="temperature"
-    :expansions="expansions"
-    :hideVenusTrack="hideVenusTrack"
-    :tileView="tileView"
-    @toggleTileView="$emit('toggleTileView')"
-  />
   <div v-else :class="gameBoardClassName">
     <div class="hide-tile-button-container">
       <div class="hide-tile-button" @click="$emit('toggleTileView')" data-test="hide-tiles-button" v-i18n>
@@ -112,6 +98,7 @@
         v-for="curSpace in allSpacesOnMars"
         :key="curSpace.id"
         :space="curSpace"
+        :class="spaceClass(curSpace)"
         :aresExtension="expansions.ares"
         :nuclearExpansion="expansions.nuclear"
         :tileView="tileView"
@@ -392,17 +379,22 @@ import * as constants from '@/common/constants';
 import {getGlobalParameterMaximums} from '@/common/boards/GlobalParameterMaximums';
 import BoardSpace from '@/client/components/BoardSpace.vue';
 import GigaMarsBoard from '@/client/components/GigaMarsBoard.vue';
-import LegacyBoard from '@/client/components/board/LegacyBoard.vue';
 import {AresData} from '@/common/ares/AresData';
 import {SpaceModel} from '@/common/models/SpaceModel';
 import {SpaceType} from '@/common/boards/SpaceType';
 import {SpaceId} from '@/common/Types';
 import {spacesById} from '@/client/utils/spacesById';
 import {TileView} from '@/client/components/board/TileView';
-import {BoardName, LEGACY_BOARDS} from '@/common/boards/BoardName';
+import {BoardName} from '@/common/boards/BoardName';
+import {LEGACY_MARS_OCEAN_BONUS_COSTS} from '@/common/boards/legacyMaps';
+import {SpaceBonus} from '@/common/boards/SpaceBonus';
 import {LEGENDS} from '@/client/components/Legends';
 import {Expansion} from '@/common/cards/GameModule';
 import {SpaceName} from '@/common/boards/SpaceName';
+
+const LEGACY_SLUGS: Partial<Record<BoardName, string>> = {
+  [BoardName.LEGACY_MARS]: 'mars',
+};
 
 class GlobalParamLevel {
   constructor(public value: number, public isActive: boolean, public strValue: string) {
@@ -466,7 +458,6 @@ export default defineComponent({
   components: {
     BoardSpace,
     GigaMarsBoard,
-    LegacyBoard,
   },
   methods: {
     hasSpace(spaceId: SpaceId): boolean {
@@ -482,6 +473,14 @@ export default defineComponent({
       }
       return space;
     },
+    // Legacy of Mars, Mission 1: the two north pole spaces show what their ocean costs.
+    spaceClass(space: SpaceModel): string {
+      if (this.boardName !== BoardName.LEGACY_MARS || !space.bonus.includes(SpaceBonus.OCEAN)) {
+        return '';
+      }
+      const cost = LEGACY_MARS_OCEAN_BONUS_COSTS[space.id];
+      return cost === undefined ? '' : `legacy-ocean-cost-${cost}`;
+    },
     getValuesForParameter(targetParameter: string): Array<GlobalParamLevel> {
       const values = [];
       let startValue: number;
@@ -492,13 +491,14 @@ export default defineComponent({
 
       switch (targetParameter) {
       case 'oxygen':
-        startValue = constants.MIN_OXYGEN_LEVEL;
+        // Some Legacy of Mars tracks start higher.
+        startValue = this.globalParameterMaximums.oxygenMin;
         endValue = this.globalParameterMaximums.oxygen;
         step = 1;
         curValue = this.oxygen_level;
         break;
       case 'temperature':
-        startValue = constants.MIN_TEMPERATURE;
+        startValue = this.globalParameterMaximums.temperatureMin;
         endValue = this.globalParameterMaximums.temperature;
         step = 2;
         curValue = this.temperature;
@@ -553,8 +553,9 @@ export default defineComponent({
     globalParameterMaximums() {
       return getGlobalParameterMaximums(this.boardName, this.venusPhase2Track);
     },
-    isLegacyBoard(): boolean {
-      return LEGACY_BOARDS.includes(this.boardName);
+    // The Legacy of Mars boards draw their own planet under a copy of the dial (see legacy.less).
+    legacySlug(): string | undefined {
+      return LEGACY_SLUGS[this.boardName];
     },
     // The larger map needs a bigger board container.
     isLargeBoard(): boolean {
@@ -596,6 +597,9 @@ export default defineComponent({
       }
       if (this.drawVenusPhase2Track) {
         css += ' board-cont--venus2';
+      }
+      if (this.legacySlug !== undefined) {
+        css += ' board-cont--legacy board-cont--legacy-' + this.legacySlug;
       }
       return css;
     },

@@ -1,51 +1,26 @@
-// The Legacy of Mars boards (src/client/components/board/LegacyBoard.vue). The layout constants live
-// in legacyLayout.ts.
-@legacy-board-width: 800px;
-@legacy-board-height: 660px;
+// The Legacy of Mars boards. They use the standard board layout and dial (Board.vue). Each board's
+// planet is drawn under a copy of the dial with the planet cut out and the temperature track changed
+// for glaciers (built by scripts/legacy_dials.py): a light blue haze and a MELT arrow from 0 °C, and
+// no ocean bonus. The planet sits where Mars is on the standard images.
+@legacy-planet: 93px 86px / 448px 448px no-repeat;
 
-.board-cont--legacy {
-  width: @legacy-board-width + 20px;
-  background: none;
-
-  .hide-tile-button-container .hide-tile-button {
-    bottom: auto;
-    top: 620px;
-    left: 14px;
+.board-cont--legacy-mars {
+  &.board-with-venus {
+    background: url(./assets/board/legacy-dial-mars-venus.png) no-repeat, url(./assets/board/legacy-mars.png) @legacy-planet;
+  }
+  &.board-without-venus {
+    background: url(./assets/board/legacy-dial-mars-no-venus.png) no-repeat, url(./assets/board/legacy-mars.png) @legacy-planet;
+  }
+  &.board-cont--no-venus-track {
+    background: url(./assets/board/legacy-dial-mars-no-venus-track.png) no-repeat, url(./assets/board/legacy-mars.png) @legacy-planet;
+  }
+  &.board-cont--venus2 {
+    background: url(./assets/board/legacy-dial-mars-venus2.png) no-repeat, url(./assets/board/legacy-mars.png) @legacy-planet;
   }
 }
 
-.board--legacy {
-  position: relative;
-  margin: 0 0 0 10px;
-
-  .legacy-planet {
-    position: absolute;
-    border-radius: 50%;
-    background-size: cover;
-    box-shadow: 0 0 24px 4px rgba(120, 170, 255, 0.25);
-    pointer-events: none;
-  }
-
-  // Spaces draw their own land and ocean hexes over the planet, as on the other maps, so the layout
-  // can be shuffled.
-  > .board-space {
-    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-  }
-
-  .legacy-board-name {
-    position: absolute;
-    left: 14px;
-    top: 8px;
-    color: #fff;
-    font-family: Prototype, sans-serif;
-    font-size: 22px;
-    letter-spacing: 1px;
-    text-shadow: 0 0 4px #000;
-    text-transform: uppercase;
-    pointer-events: none;
-  }
-
-  // Mission 1's two north pole spaces: pay 10 M€ or 8 M€ for an ocean.
+// Mission 1's two north pole spaces: pay 10 M€ or 8 M€ for an ocean.
+.board-cont--legacy {
   .legacy-ocean-cost-10 .board-space-bonus--bonusocean {
     background-image: url(./assets/tiles/ocean.png), url(./assets/misc/legacy-ocean-cost-10.png);
   }
@@ -54,130 +29,7 @@
   }
 }
 
-// The Ganymede board's icy look.
-.board-cont--legacy-ganymede .board--legacy > .board-space .board-space-type-land {
-  background-color: rgba(170, 210, 255, 0.18);
-}
-
-.legacy-track-bands {
-  position: absolute;
-  left: 0;
-  top: 0;
-  pointer-events: none;
-
-  .legacy-track-band {
-    fill: none;
-    stroke-width: 30;
-    stroke-linecap: round;
-    stroke-opacity: 0.85;
-  }
-  .legacy-track-band--oxygen {
-    stroke: #2f7fb8;
-  }
-  .legacy-track-band--temperature {
-    stroke: #2a6ea8;
-  }
-  .legacy-track-band--venus {
-    stroke: #b06a2c;
-  }
-}
-
-.global-numbers.legacy-tracks {
-  position: absolute;
-  inset: 0;
-  margin: 0;
-  pointer-events: none;
-
-  > div > .legacy-track-value,
-  > .legacy-track-bonus,
-  > .legacy-track-label {
-    position: absolute;
-  }
-
-  > div:not(.legacy-oceans) {
-    position: absolute;
-    left: 0;
-    top: 0;
-  }
-
-  .legacy-track-value {
-    width: 24px;
-    height: 24px;
-    line-height: 24px;
-    font-size: 12px;
-    color: #f2f6ff;
-    text-shadow: 0 0 2px #000;
-  }
-
-  .val-is-active {
-    background: @grey_900;
-    text-shadow: none;
-  }
-
-  .legacy-track-bonus {
-    width: 22px;
-    height: 22px;
-  }
-
-  .legacy-track-label {
-    color: #6cc0f2;
-    font-family: Prototype, sans-serif;
-    font-size: 20px;
-    font-weight: bold;
-    white-space: nowrap;
-    text-shadow: 0 0 3px #000;
-
-    sub {
-      font-size: 12px;
-    }
-  }
-
-  .legacy-track-label--melt {
-    font-size: 12px;
-    color: #cfeaff;
-    text-transform: uppercase;
-  }
-
-  .legacy-oceans {
-    position: absolute;
-    left: 22px;
-    top: 44px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    color: #6cc0f2;
-    font-size: 26px;
-    text-shadow: 0 0 3px #000;
-
-    .legacy-oceans-icon {
-      width: 30px;
-      height: 34px;
-      background: url(./assets/tiles/ocean.png) center / contain no-repeat;
-    }
-  }
-}
-
-// Off-Mars spaces on the space areas, their names above them.
-.board--legacy > .board-space.legacy-off-planet {
-  clip-path: none;
-
-  .board-space-text {
-    margin: -26px 0 0 -21px;
-    color: #fff;
-    text-shadow: 0 0 3px #000;
-  }
-}
-
-// A space area with no off-Mars space on it: its outline and printed bonus.
-.board--legacy > .legacy-empty-slot {
-  position: absolute;
-  width: 46px;
-  height: 51px;
-  background: url(./assets/hex_white.png) no-repeat;
-  opacity: 0.75;
-  pointer-events: none;
-}
-
-.legacy-outer-spaces {
-  width: @legacy-board-width;
+// Stratopolis normally sits by the ocean bonus at 0 °C, where the MELT arrow is now.
+.board-cont--legacy .board-outer-spaces .board-space-c72 {
+  margin: 128px 0 0 624px;
 }

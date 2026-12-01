@@ -21,7 +21,7 @@ export class DeimosDown extends DeimosDownPromo {
           b.temperature(3).nbsp.tile(TileType.DEIMOS_DOWN, false, true).asterix().br;
           b.steel(4, {digit}).nbsp.plants(-6, {all});
         }),
-        description: 'Raise temperature 3 steps and gain 4 steel. Place this tile ADJACENT TO no city tile. It provides adjacency bonus of 1 asteroid and 1 steel. Remove up to 6 plants from any player.',
+        description: 'Place this tile ADJACENT TO no city tile. It provides adjacency bonus of 1 asteroid and 1 steel. Raise temperature 3 steps and gain 4 steel. Remove up to 6 plants from any player.',
       });
   }
 }

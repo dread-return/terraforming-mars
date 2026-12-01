@@ -16,4 +16,10 @@ export enum BoardName {
 
   // The fan GIGA expansion's board.
   GIGA = 'GIGA',
+
+  // The Legacy of Mars boards (FryxGames). Mission 1.
+  LEGACY_MARS = 'Legacy Mars',
 }
+
+/** The Legacy of Mars boards. They play differently enough that they are never picked at random. */
+export const LEGACY_BOARDS: ReadonlyArray<BoardName> = [BoardName.LEGACY_MARS];

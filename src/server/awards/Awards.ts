@@ -149,6 +149,8 @@ export const awardManifest: MAManifest<AwardName, IAward> = {
     [BoardName.AMAZONIS_PLANITIA]: ['Collector', 'Innovator', 'Constructor', 'Manufacturer', 'Physicist'],
     // The GIGA board draws its awards at random.
     [BoardName.GIGA]: [],
+    // The Legacy of Mars boards draw theirs at random for now (Leo, 2026-12-01).
+    [BoardName.LEGACY_MARS]: [],
   },
   expansions: {
     venus: ['Venuphile'],

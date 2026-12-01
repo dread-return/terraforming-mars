@@ -27,4 +27,5 @@ export const LEGENDS = {
   [BoardName.HOLLANDIA]: [],
   [BoardName.AMAZONIS_PLANITIA]: [],
   [BoardName.GIGA]: [],
+  [BoardName.LEGACY_MARS]: [],
 } satisfies Record<BoardName, Array<Key>>;

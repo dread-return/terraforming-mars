@@ -77,6 +77,8 @@ export type SerializedGame = {
     tradeEmbargo?: boolean;
     // Nuclear (GIGA) contamination track
     contamination?: number;
+    // Legacy of Mars glaciers
+    meltCount?: number;
     turmoil?: SerializedTurmoil;
     undoCount: number;
     underworldData: UnderworldData;

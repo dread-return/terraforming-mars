@@ -94,8 +94,17 @@ export class MarsBoard extends Board {
     this.max = max;
   }
 
-  /** What the player pays for the extra ocean of the OCEAN space bonus (the bottom of Hellas). */
-  public oceanBonusCost(): number {
+  /**
+   * The temperature at which this board's glaciers melt (the Legacy of Mars boards), or undefined when
+   * the board has no glaciers. See Glaciers.ts.
+   */
+  public readonly meltTemperature: number | undefined = undefined;
+
+  /**
+   * What the player pays for the extra ocean of the OCEAN space bonus (the bottom of Hellas). `space`
+   * is the space with the bonus, for boards where it differs from space to space.
+   */
+  public oceanBonusCost(_space?: Space): number {
     return constants.HELLAS_BONUS_OCEAN_COST;
   }
 
@@ -374,7 +383,7 @@ export class MarsBoard extends Board {
   public static canAffordPlacementBonuses(player: IPlayer, space: Space): boolean {
     const game = player.game;
     if (space.bonus.includes(SpaceBonus.OCEAN) && game.canAddOcean()) {
-      if (!player.canAfford({cost: game.board.oceanBonusCost(), tr: {oceans: 1}})) {
+      if (!player.canAfford({cost: game.board.oceanBonusCost(space), tr: {oceans: 1}})) {
         return false;
       }
     }

@@ -138,6 +138,8 @@ export interface IGame extends Logger {
   tradeEmbargo: boolean;
   /** Nuclear (GIGA) contamination track, 0 to 19. */
   contamination: number;
+  /** Legacy of Mars: how many temperature raises have counted towards melting glaciers. */
+  meltCount: number;
   /** True when Behold The Emperor is in effect this coming Turmoil phase */
   beholdTheEmperor: boolean;
   /** Double Down: tracking when an action is due to double down. Does not need to be serialized. */
@@ -276,7 +278,7 @@ export interface IGame extends Logger {
    *
    * `onStandardResource` is called with the resource chosen for a STANDARD_RESOURCE bonus.
    */
-  grantSpaceBonus(player: IPlayer, spaceBonus: SpaceBonus, count?: number, onStandardResource?: (resource: Resource) => void): void;
+  grantSpaceBonus(player: IPlayer, spaceBonus: SpaceBonus, count?: number, onStandardResource?: (resource: Resource) => void, space?: Space): void;
   addGreenery(player: IPlayer, space: Space, shouldRaiseOxygen?: boolean): void;
   addCity(player: IPlayer, space: Space, cardName?: CardName | undefined): void;
   canAddOcean(): boolean;

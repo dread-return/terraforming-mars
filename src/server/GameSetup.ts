@@ -24,6 +24,7 @@ import {Board} from './boards/Board';
 import {Space} from './boards/Space';
 import {HollandiaBoard} from './boards/HollandiaBoard';
 import {GigaBoard} from './boards/GigaBoard';
+import {LegacyMarsBoard} from './boards/LegacyMarsBoard';
 import {AmazonisPlanitiaBoard} from './boards/AmazonisPlanitiaBoard';
 
 type BoardFactory = (new (spaces: ReadonlyArray<Space>) => MarsBoard) & {newInstance: (gameOptions: GameOptions, rng: Random) => MarsBoard};
@@ -52,6 +53,7 @@ const boards: Record<BoardName, BoardFactory> = {
   [BoardName.HOLLANDIA]: HollandiaBoard,
   [BoardName.AMAZONIS_PLANITIA]: AmazonisPlanitiaBoard,
   [BoardName.GIGA]: GigaBoard,
+  [BoardName.LEGACY_MARS]: LegacyMarsBoard,
 } satisfies Record<BoardName, BoardFactory>;
 
 export class GameSetup {

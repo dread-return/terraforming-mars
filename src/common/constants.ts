@@ -42,6 +42,9 @@ export const VENUS_LEVEL_FOR_AMAZONIS_TR_BONUS = 22;
 export const MAX_OCEAN_TILES_GIGA = 21;
 export const MAX_TEMPERATURE_GIGA = 10;
 export const MAX_OXYGEN_LEVEL_GIGA = 15;
+// The Legacy of Mars, Mission 1 (Mars): oxygen starts at 2%, and 15 oceans.
+export const MIN_OXYGEN_LEVEL_LEGACY_MARS = 2;
+export const MAX_OCEAN_TILES_LEGACY_MARS = 15;
 export const MAX_VENUS_SCALE_GIGA = 30;
 export const VENUS_LEVEL_FOR_GIGA_COLONY_BONUS = 24;
 // Venus Phase 2 lengthens the Venus track to 24 steps, still 2% each.

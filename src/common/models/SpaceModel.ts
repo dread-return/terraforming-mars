@@ -24,6 +24,8 @@ export type SpaceModel = {
   cube?: SpaceCube;
   highlight?: SpaceHighlight;
   rotated?: true; // Absent or true
+  /** Legacy of Mars: an ocean on its glacier side. Absent or true. */
+  frozen?: true;
   gagarin?: number; // 0 means current
   cathedral?: true; // Absent or true
   nomads?: true; // Absent or true

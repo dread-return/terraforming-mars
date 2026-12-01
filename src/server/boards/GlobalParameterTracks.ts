@@ -79,6 +79,21 @@ const GIGA: GlobalParameterTracks = {
   venus: GIGA_VENUS_THRESHOLDS,
 };
 
+/**
+ * The Legacy of Mars, Mission 1 (Mars): heat production at -24 and -20 °C (glaciers melt from 0 °C
+ * instead of an ocean bonus), and a temperature step at 8% oxygen.
+ */
+const LEGACY_MARS: GlobalParameterTracks = {
+  temperature: [
+    {value: constants.TEMPERATURE_BONUS_FOR_HEAT_1, bonus: 'heatproduction'},
+    {value: constants.TEMPERATURE_BONUS_FOR_HEAT_2, bonus: 'heatproduction'},
+  ],
+  oxygen: [
+    {value: constants.OXYGEN_LEVEL_FOR_TEMPERATURE_BONUS, bonus: 'temperature'},
+  ],
+  venus: STANDARD_VENUS_THRESHOLDS,
+};
+
 /** Venus Phase 2's 24-step Venus track (to 48%); see VENUS_PHASE_2_VENUS_THRESHOLDS. */
 const VENUS_PHASE_2_VENUS: ReadonlyArray<GlobalParameterThreshold> = VENUS_PHASE_2_VENUS_THRESHOLDS;
 
@@ -90,7 +105,7 @@ export function getGlobalParameterTracks(boardName: BoardName, venusPhase2Track:
   if (boardName === BoardName.GIGA) {
     return GIGA;
   }
-  const tracks = boardName === BoardName.AMAZONIS_PLANITIA ? AMAZONIS_PLANITIA : STANDARD;
+  const tracks = boardName === BoardName.AMAZONIS_PLANITIA ? AMAZONIS_PLANITIA : boardName === BoardName.LEGACY_MARS ? LEGACY_MARS : STANDARD;
   return venusPhase2Track ? {...tracks, venus: VENUS_PHASE_2_VENUS} : tracks;
 }
 

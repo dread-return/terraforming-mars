@@ -11,6 +11,20 @@
     :tileView="tileView"
     @toggleTileView="$emit('toggleTileView')"
   />
+  <LegacyBoard
+    v-else-if="isLegacyBoard"
+    :boardName="boardName"
+    :spaces="spaces"
+    :venusScaleLevel="venusScaleLevel"
+    :venusPhase2Track="venusPhase2Track"
+    :oceans_count="oceans_count"
+    :oxygen_level="oxygen_level"
+    :temperature="temperature"
+    :expansions="expansions"
+    :hideVenusTrack="hideVenusTrack"
+    :tileView="tileView"
+    @toggleTileView="$emit('toggleTileView')"
+  />
   <div v-else :class="gameBoardClassName">
     <div class="hide-tile-button-container">
       <div class="hide-tile-button" @click="$emit('toggleTileView')" data-test="hide-tiles-button" v-i18n>
@@ -378,13 +392,14 @@ import * as constants from '@/common/constants';
 import {getGlobalParameterMaximums} from '@/common/boards/GlobalParameterMaximums';
 import BoardSpace from '@/client/components/BoardSpace.vue';
 import GigaMarsBoard from '@/client/components/GigaMarsBoard.vue';
+import LegacyBoard from '@/client/components/board/LegacyBoard.vue';
 import {AresData} from '@/common/ares/AresData';
 import {SpaceModel} from '@/common/models/SpaceModel';
 import {SpaceType} from '@/common/boards/SpaceType';
 import {SpaceId} from '@/common/Types';
 import {spacesById} from '@/client/utils/spacesById';
 import {TileView} from '@/client/components/board/TileView';
-import {BoardName} from '@/common/boards/BoardName';
+import {BoardName, LEGACY_BOARDS} from '@/common/boards/BoardName';
 import {LEGENDS} from '@/client/components/Legends';
 import {Expansion} from '@/common/cards/GameModule';
 import {SpaceName} from '@/common/boards/SpaceName';
@@ -451,6 +466,7 @@ export default defineComponent({
   components: {
     BoardSpace,
     GigaMarsBoard,
+    LegacyBoard,
   },
   methods: {
     hasSpace(spaceId: SpaceId): boolean {
@@ -536,6 +552,9 @@ export default defineComponent({
     // The per-map maximum values of the global parameters (the larger maps raise them).
     globalParameterMaximums() {
       return getGlobalParameterMaximums(this.boardName, this.venusPhase2Track);
+    },
+    isLegacyBoard(): boolean {
+      return LEGACY_BOARDS.includes(this.boardName);
     },
     // The larger map needs a bigger board container.
     isLargeBoard(): boolean {

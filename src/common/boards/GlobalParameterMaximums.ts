@@ -19,6 +19,15 @@ export type GlobalParameterMaximums = {
    * see venusScale.ts.
    */
   venusStep: number;
+  /** Where the oxygen track starts: 0%, or higher on some Legacy of Mars boards. */
+  oxygenMin: number;
+  /** Where the temperature track starts: -30 °C, or another value on some Legacy of Mars boards. */
+  temperatureMin: number;
+  /**
+   * True when card requirements are read as a position along the track rather than a printed value
+   * (the Legacy of Mars boards, whose tracks differ from Tharsis). See requirementScale.ts.
+   */
+  scaledRequirements: boolean;
 };
 
 const STANDARD_MAXIMUMS: GlobalParameterMaximums = {
@@ -29,6 +38,9 @@ const STANDARD_MAXIMUMS: GlobalParameterMaximums = {
   temperatureStep: 2,
   oxygenStep: 1,
   venusStep: 2,
+  oxygenMin: constants.MIN_OXYGEN_LEVEL,
+  temperatureMin: constants.MIN_TEMPERATURE,
+  scaledRequirements: false,
 };
 
 const AMAZONIS_PLANITIA_MAXIMUMS: GlobalParameterMaximums = {
@@ -49,6 +61,17 @@ const GIGA_MAXIMUMS: GlobalParameterMaximums = {
   temperatureStep: 1,
   oxygenStep: 0.5,
   venusStep: 1,
+  oxygenMin: constants.MIN_OXYGEN_LEVEL,
+  temperatureMin: constants.MIN_TEMPERATURE,
+  scaledRequirements: false,
+};
+
+// The Legacy of Mars, Mission 1: oxygen 2% to 14%, temperature -30 to +8 °C, 15 oceans.
+const LEGACY_MARS_MAXIMUMS: GlobalParameterMaximums = {
+  ...STANDARD_MAXIMUMS,
+  oceans: constants.MAX_OCEAN_TILES_LEGACY_MARS,
+  oxygenMin: constants.MIN_OXYGEN_LEVEL_LEGACY_MARS,
+  scaledRequirements: true,
 };
 
 /**
@@ -61,6 +84,8 @@ export function getGlobalParameterMaximums(boardName: BoardName, venusPhase2Trac
   switch (boardName) {
   case BoardName.GIGA:
     return GIGA_MAXIMUMS;
+  case BoardName.LEGACY_MARS:
+    return withVenusPhase2Track(LEGACY_MARS_MAXIMUMS, venusPhase2Track);
   case BoardName.AMAZONIS_PLANITIA:
     return withVenusPhase2Track(AMAZONIS_PLANITIA_MAXIMUMS, venusPhase2Track);
   default:

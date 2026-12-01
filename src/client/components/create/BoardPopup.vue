@@ -41,7 +41,7 @@
 <script setup lang="ts">
 import {ref} from 'vue';
 import PopupPanel from '@/client/components/common/PopupPanel.vue';
-import {BoardName} from '@/common/boards/BoardName';
+import {BoardName, LEGACY_BOARDS} from '@/common/boards/BoardName';
 import {boardColorClass} from '@/client/components/create/boardOptions';
 import {WIKI, WIKI_URLS} from '@/client/utils/WikiLinks';
 import {inplaceRemove} from '@/common/utils/utils';
@@ -72,6 +72,7 @@ const WIKI_ANCHORS: Record<BoardName, string> = {
   [BoardName.HOLLANDIA]: 'hollandia',
   [BoardName.AMAZONIS_PLANITIA]: 'amazonis-planitia',
   [BoardName.GIGA]: 'giga',
+  [BoardName.LEGACY_MARS]: 'legacy-mars',
 };
 
 const props = defineProps<{
@@ -135,6 +136,13 @@ const groups: ReadonlyArray<BoardGroup> = [
     // The GIGA board is a different game, so it is never picked at random.
     label: 'GIGA',
     boards: [BoardName.GIGA],
+    randomTitle: '',
+    randomBoards: [],
+  },
+  {
+    // The Legacy of Mars boards play differently, so they are never picked at random either.
+    label: 'Legacy of Mars',
+    boards: LEGACY_BOARDS,
     randomTitle: '',
     randomBoards: [],
   },

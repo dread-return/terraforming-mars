@@ -490,6 +490,9 @@ export class Server {
       if (space.tile?.rotated === true) {
         model.rotated = true;
       }
+      if (space.tile?.frozen === true) {
+        model.frozen = true;
+      }
       const gagarinIndex = gagarin.indexOf(space.id);
       if (gagarinIndex > -1) {
         model.gagarin = gagarinIndex;

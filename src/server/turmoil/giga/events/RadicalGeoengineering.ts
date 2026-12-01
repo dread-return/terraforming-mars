@@ -10,7 +10,6 @@ import {Size} from '../../../../common/cards/render/Size';
 import {digit} from '../../../cards/Options';
 import {PlaceOceanTile} from '../../../deferredActions/PlaceOceanTile';
 import {RemoveOceanTile} from '../../../deferredActions/RemoveOceanTile';
-import * as constants from '../../../../common/constants';
 import {influenceOf, setsOfTrOverFifteen, lose, deferLast, chooseOne} from './GigaEventHelpers';
 
 type Parameter = 'oxygen' | 'temperature' | 'ocean';
@@ -39,8 +38,8 @@ function canRaise(game: IGame, parameter: Parameter): boolean {
 // A parameter that has reached its maximum cannot be lowered.
 function canLower(game: IGame, parameter: Parameter): boolean {
   switch (parameter) {
-  case 'oxygen': return game.getOxygenLevel() > constants.MIN_OXYGEN_LEVEL && game.getOxygenLevel() < game.max.oxygen;
-  case 'temperature': return game.getTemperature() > constants.MIN_TEMPERATURE && game.getTemperature() < game.max.temperature;
+  case 'oxygen': return game.getOxygenLevel() > game.max.oxygenMin && game.getOxygenLevel() < game.max.oxygen;
+  case 'temperature': return game.getTemperature() > game.max.temperatureMin && game.getTemperature() < game.max.temperature;
   case 'ocean': return game.canRemoveOcean();
   }
 }

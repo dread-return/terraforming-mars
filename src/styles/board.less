@@ -217,6 +217,19 @@
   width: 46px;
 }
 
+// Legacy of Mars: an ocean on its glacier side, frosted over.
+.board-space-tile--glacier {
+  filter: saturate(0.35) brightness(1.45);
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.55) 0%, rgba(210, 235, 255, 0.15) 45%, rgba(255, 255, 255, 0.45) 60%, rgba(190, 225, 255, 0.2) 100%);
+    pointer-events: none;
+  }
+}
+
 .board-space-tile--city {
   background: url(./assets/board_icons.png) -29px -29px no-repeat;
 }

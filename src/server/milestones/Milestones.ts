@@ -175,6 +175,8 @@ export const milestoneManifest: MAManifest<MilestoneName, IMilestone> = {
     [BoardName.AMAZONIS_PLANITIA]: ['Terran', 'Landshaper', 'Merchant3', 'Sponsor', 'Lobbyist'],
     // The GIGA board draws its milestones at random.
     [BoardName.GIGA]: [],
+    // The Legacy of Mars boards draw theirs at random for now (Leo, 2026-12-01).
+    [BoardName.LEGACY_MARS]: [],
   },
   expansions: {
     venus: ['Hoverlord'],

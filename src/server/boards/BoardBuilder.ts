@@ -10,6 +10,7 @@ import {expansionSpaceColonies} from '../../common/boards/expansionSpaceColonies
 import {CardName} from '../../common/cards/CardName';
 import {numeric} from '../../common/utils/Ordering';
 import {VENUS_MAP_CITY_SPACES} from '../../common/venus2/NamedVenusSpaces';
+import {STANDARD_TILES_PER_ROW} from '../../common/boards/standardTiles';
 
 export function colonySpace(id: SpaceId): Space {
   return {id, spaceType: SpaceType.COLONY, x: -1, y: -1, bonus: [], edge: false};
@@ -49,8 +50,7 @@ export function expansionColonySpaces(gameOptions: GameOptions): Array<Space> {
   return spaces;
 }
 
-// The standard hexagonal map: nine rows, of tile counts [5,6,7,8,9,8,7,6,5] (61 spaces).
-export const STANDARD_TILES_PER_ROW: ReadonlyArray<number> = [5, 6, 7, 8, 9, 8, 7, 6, 5];
+export {STANDARD_TILES_PER_ROW};
 
 export class BoardBuilder {
   // This builder lays out a symmetric hexagonal map. The shape is described by `tilesPerRow`,

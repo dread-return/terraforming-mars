@@ -7,6 +7,7 @@ import {Birds} from '../../../src/server/cards/base/Birds';
 import {MonsInsurance} from '../../../src/server/cards/promo/MonsInsurance';
 import {DeimosDown} from '../../../src/server/cards/base/DeimosDown';
 import {Predators} from '../../../src/server/cards/base/Predators';
+import {SelectSpace} from '../../../src/server/inputs/SelectSpace';
 import {OrOptions} from '../../../src/server/inputs/OrOptions';
 import {Resource} from '../../../src/common/Resource';
 import {GlobalEventName} from '../../../src/common/turmoil/globalEvents/GlobalEventName';
@@ -173,10 +174,13 @@ describe('MonsInsurance - Solo', () => {
   it('Triggers on RemoveAnyPlants', () => {
     player.megaCredits = 10;
 
-    // DeimosDown removes 8 plants from any player
+    // DeimosDown removes 6 plants from any player (fork: it also places its tile first)
     const comet = new DeimosDown();
 
     comet.play(player);
+    runAllActions(game);
+    const selectSpace = cast(player.popWaitingFor(), SelectSpace);
+    selectSpace.cb(selectSpace.spaces[0]);
     runAllActions(game);
     const orOptions = cast(player.getWaitingFor(), OrOptions);
     orOptions.options[0].cb();

@@ -35,7 +35,8 @@ export const ARES_CARD_MANIFEST = new ModuleManifest({
     [CardName.BUTTERFLY_EFFECT]: {Factory: ButterflyEffect},
     [CardName.CAPITAL_ARES]: {Factory: CapitalAres},
     [CardName.COMMERCIAL_DISTRICT_ARES]: {Factory: CommercialDistrictAres},
-    [CardName.DEIMOS_DOWN_ARES]: {Factory: DeimosDownAres},
+    // Fork: the base Deimos Down now is this card (see base/DeimosDown).
+    [CardName.DEIMOS_DOWN_ARES]: {Factory: DeimosDownAres, retired: true},
     [CardName.DESPERATE_MEASURES]: {Factory: DesperateMeasures},
     [CardName.ECOLOGICAL_SURVEY]: {Factory: EcologicalSurvey},
     [CardName.ECOLOGICAL_ZONE_ARES]: {Factory: EcologicalZoneAres},
@@ -60,8 +61,6 @@ export const ARES_CARD_MANIFEST = new ModuleManifest({
   cardsToRemove: [
     CardName.CAPITAL,
     CardName.COMMERCIAL_DISTRICT,
-    CardName.DEIMOS_DOWN,
-    CardName.DEIMOS_DOWN_PROMO,
     CardName.ECOLOGICAL_ZONE,
     CardName.GREAT_DAM,
     CardName.GREAT_DAM_PROMO,

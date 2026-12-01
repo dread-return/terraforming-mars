@@ -1,34 +1,27 @@
-import {IProjectCard} from '../IProjectCard';
-import {Tag} from '../../../common/cards/Tag';
-import {Card} from '../Card';
-import {CardType} from '../../../common/cards/CardType';
 import {CardName} from '../../../common/cards/CardName';
+import {SpaceBonus} from '../../../common/boards/SpaceBonus';
+import {TileType} from '../../../common/TileType';
 import {CardRenderer} from '../render/CardRenderer';
-import {all} from '../Options';
+import {all, digit} from '../Options';
+import {DeimosDownPromo} from '../promo/DeimosDownPromo';
 
-export class DeimosDown extends Card implements IProjectCard {
+/**
+ * Fork: Deimos Down is the Ares version in every game (Leo, 2026-12-01): it places the
+ * Deimos Down tile away from cities, with an adjacency bonus of 1 asteroid and 1 steel.
+ * The base, promo and Ares versions used to be three cards; the promo and Ares ones are retired.
+ */
+export class DeimosDown extends DeimosDownPromo {
   constructor() {
-    super({
-      type: CardType.EVENT,
-      name: CardName.DEIMOS_DOWN,
-      tags: [Tag.SPACE],
-      cost: 31,
-
-      behavior: {
-        stock: {steel: 4},
-        global: {temperature: 3},
-        removeAnyPlants: 8,
-      },
-
-      metadata: {
+    super(
+      CardName.DEIMOS_DOWN,
+      {bonus: [SpaceBonus.ASTEROID, SpaceBonus.STEEL]},
+      {
         cardNumber: '039',
-        description: 'Raise temperature 3 steps and gain 4 steel. Remove up to 8 plants from any player.',
         renderData: CardRenderer.builder((b) => {
-          b.temperature(3).br;
-          b.steel(4).br;
-          b.plants(-8, {all});
+          b.temperature(3).nbsp.tile(TileType.DEIMOS_DOWN, false, true).asterix().br;
+          b.steel(4, {digit}).nbsp.plants(-6, {all});
         }),
-      },
-    });
+        description: 'Raise temperature 3 steps and gain 4 steel. Place this tile ADJACENT TO no city tile. It provides adjacency bonus of 1 asteroid and 1 steel. Remove up to 6 plants from any player.',
+      });
   }
 }

@@ -217,6 +217,9 @@ export const GREENERY_TILES = new Set([TileType.GREENERY, TileType.WETLANDS, Til
 /** Rob Antilles special tiles. */
 export const ROB_ANTILLES_TILES = new Set([TileType.SUBURBS, TileType.HARBOR, TileType.METROPOLIS, TileType.PARADISE_CITY, TileType.ANIMAL_DOME, TileType.BIOLOGICAL_DOME, TileType.PUMPING_HUB, TileType.SEDIMENT, TileType.INVAK_CITY, TileType.ESOTERIC_COMMUNITY, TileType.MENAGERIE]);
 
+/** Tiles whose adjacency bonuses count without Ares: the Rob Antilles tiles and Deimos Down (fork: the Ares Deimos Down is used in every game). */
+export const ADJACENCY_TILES_WITHOUT_ARES: ReadonlySet<TileType> = new Set([...ROB_ANTILLES_TILES, TileType.DEIMOS_DOWN]);
+
 /** Venus Phase 2 tiles, placed on the Venus map. */
 export const VENUS_TILES = new Set([TileType.VENUS_FLOATING_ARRAY, TileType.VENUS_GAS_MINE, TileType.VENUS_HABITAT]);
 

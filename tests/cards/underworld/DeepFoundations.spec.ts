@@ -85,7 +85,12 @@ describe('DeepFoundations', () => {
     runAllActions(game);
     const selectSpace = cast(player.popWaitingFor(), SelectSpace);
     const spaces = selectSpace.spaces;
-    const hazardSpace = spaces.find((s) => s.tile?.tileType === TileType.DUST_STORM_MILD)!;
+    // The random hazard spots depend on the deck's shuffle, so put a mild dust storm on a selectable space if none is there.
+    let hazardSpace = spaces.find((s) => s.tile?.tileType === TileType.DUST_STORM_MILD);
+    if (hazardSpace === undefined) {
+      hazardSpace = spaces.find((s) => s.tile === undefined)!;
+      hazardSpace.tile = {tileType: TileType.DUST_STORM_MILD, protectedHazard: false};
+    }
 
     selectSpace.cb(hazardSpace);
 

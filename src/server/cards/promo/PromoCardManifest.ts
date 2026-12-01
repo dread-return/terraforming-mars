@@ -135,7 +135,8 @@ export const PROMO_CARD_MANIFEST = new ModuleManifest({
     [CardName.POTATOES]: {Factory: Potatoes},
     [CardName.MEAT_INDUSTRY]: {Factory: MeatIndustry},
     [CardName.ADVERTISING]: {Factory: Advertising},
-    [CardName.DEIMOS_DOWN_PROMO]: {Factory: DeimosDownPromo},
+    // Fork: Deimos Down is the Ares version in every game (see base/DeimosDown).
+    [CardName.DEIMOS_DOWN_PROMO]: {Factory: DeimosDownPromo, retired: true},
     [CardName.GREAT_DAM_PROMO]: {Factory: GreatDamPromo},
     [CardName.MAGNETIC_FIELD_GENERATORS_PROMO]: {Factory: MagneticFieldGeneratorsPromo},
     [CardName.SATURN_SURFING]: {Factory: SaturnSurfing},
@@ -197,7 +198,6 @@ export const PROMO_CARD_MANIFEST = new ModuleManifest({
   },
 
   cardsToRemove: [
-    CardName.DEIMOS_DOWN,
     CardName.GREAT_DAM,
     CardName.MAGNETIC_FIELD_GENERATORS],
 

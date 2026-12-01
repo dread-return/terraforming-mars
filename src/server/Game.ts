@@ -44,7 +44,7 @@ import {RemoveColonyFromGame} from './deferredActions/RemoveColonyFromGame';
 import {GainResourcesDeferred} from './deferredActions/GainResourcesDeferred';
 import {SerializedGame} from './SerializedGame';
 import {SpaceBonus} from '../common/boards/SpaceBonus';
-import {CITY_TILES, ROB_ANTILLES_TILES, TileType} from '../common/TileType';
+import {ADJACENCY_TILES_WITHOUT_ARES, CITY_TILES, TileType} from '../common/TileType';
 import {Turmoil} from './turmoil/Turmoil';
 import {AutomaGameSetup} from './automa/AutomaGameSetup';
 import {RandomMAOptionType} from '../common/ma/RandomMAOptionType';
@@ -1684,8 +1684,8 @@ export class Game implements IGame, Logger {
     if (this.gameOptions.aresExtension) {
       AresHandler.earnAdjacencyBonuses(player, space);
     } else {
-      // Rob Antilles special tiles carry adjacency bonuses even without Ares.
-      AresHandler.earnAdjacencyBonuses(player, space, {onlyTiles: ROB_ANTILLES_TILES});
+      // Rob Antilles special tiles and Deimos Down carry adjacency bonuses even without Ares.
+      AresHandler.earnAdjacencyBonuses(player, space, {onlyTiles: ADJACENCY_TILES_WITHOUT_ARES});
     }
 
     TurmoilHandler.resolveTilePlacementBonuses(player, space.spaceType);

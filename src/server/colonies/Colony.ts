@@ -36,6 +36,7 @@ import {CardName} from '../../common/cards/CardName';
 import {GlobalParameter} from '@/common/GlobalParameter';
 import {NEUTRAL_COLONY_ID} from './NeutralColony';
 import {EpicHooks} from '../cards/epic/EpicHooks';
+import {FrenchOpen} from '../cards/frenchopen/FrenchOpen';
 
 export abstract class Colony implements IColony {
   // Players can't build colonies on Miranda until someone has played an Animal card.
@@ -121,7 +122,10 @@ export abstract class Colony implements IColony {
 
     for (const cardOwner of player.game.players) {
       for (const card of cardOwner.tableau) {
-        card.onColonyAddedByAnyPlayer?.(cardOwner, player);
+        // French Open: Thieves' Guild doubles the effect of the card it holds.
+        for (let i = 0; i < FrenchOpen.effectMultiplier(cardOwner, card); i++) {
+          card.onColonyAddedByAnyPlayer?.(cardOwner, player);
+        }
       }
     }
 

@@ -70,6 +70,8 @@ export type GameOptions = {
   mercuryExpansion: boolean;
   /** Epic Corporations (fan set; was part of Corporate Era in this fork until 2026-11-27). */
   epicCorporations: boolean;
+  /** French Open (fan set): cards designed by winners of the French Terraforming Mars championship. */
+  frenchOpenExpansion: boolean;
 
   expansions: Record<Expansion, boolean>,
 
@@ -167,6 +169,7 @@ export const DEFAULT_GAME_OPTIONS: GameOptions = {
     highorbit: false,
     mercury: false,
     epic: false,
+    frenchopen: false,
   },
   fastModeOption: false,
   includeFanMA: false,
@@ -215,6 +218,7 @@ export const DEFAULT_GAME_OPTIONS: GameOptions = {
   highOrbitExpansion: false,
   mercuryExpansion: false,
   epicCorporations: false,
+  frenchOpenExpansion: false,
   automa: false,
   undoOption: false,
   venusNextExtension: false,

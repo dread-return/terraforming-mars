@@ -258,6 +258,12 @@
                 <div class="create-game-expansion-icon expansion-icon-mercury"></div>
                 <span v-i18n>Mercury vs Mars</span><span></span>&nbsp;<span class="tooltip" v-i18n data-tooltip="Fan expansion: the Mercury board (Market Colonies, Mercury track), Act cards (Treaties and Rivalries) developed with assets, 40 project cards, 4 corporations and 4 preludes. Needs Colonies and Turmoil, which are ticked with it.">&#9432;</span>
               </label>
+
+              <input type="checkbox" name="frenchopen" id="frenchopen-checkbox" v-model="expansions.frenchopen">
+              <label for="frenchopen-checkbox" class="expansion-button">
+                <div class="create-game-expansion-icon expansion-icon-frenchopen"></div>
+                <span v-i18n>French Open</span><span></span>&nbsp;<a :href="wikiUrls.frenchOpen" class="tooltip" v-i18n data-tooltip="Fan cards from the French championship: 16 project cards, 7 corporations and 7 preludes. Link opens the rules page in a new tab/window" target="_blank">&#9432;</a>
+              </label>
             </div>
           </div>
 
@@ -755,7 +761,7 @@ const MIN_EXPANSION_ROWS = 6;
 // (Industries, Postludes and High Orbit live in the Options column.)
 const FAN_EXPANSIONS: ReadonlyArray<Expansion> = [
   'epic', 'ares', 'community', 'moon', 'pathfinders', 'ceo', 'starwars', 'underworld', 'deltaProject', 'betterments',
-  'robantilles', 'solaris', 'idesofmars', 'nuclear', 'venusphase2', 'eternity', 'mercury',
+  'robantilles', 'solaris', 'idesofmars', 'nuclear', 'venusphase2', 'eternity', 'mercury', 'frenchopen',
 ];
 /** Enough rows for every expansion, so the list is one column. */
 const SINGLE_COLUMN = 100;

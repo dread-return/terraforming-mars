@@ -38,6 +38,7 @@ import {POSTLUDES_CARD_MANIFEST} from './cards/postludes/PostludesCardManifest';
 import {HIGH_ORBIT_CARD_MANIFEST} from './cards/highorbit/HighOrbitCardManifest';
 import {MERCURY_CARD_MANIFEST} from './cards/mercury/MercuryCardManifest';
 import {EPIC_CARD_MANIFEST} from './cards/epic/EpicCardManifest';
+import {FRENCH_OPEN_CARD_MANIFEST} from './cards/frenchopen/FrenchOpenCardManifest';
 import {IActCard, isActCard} from './mercury/ActCard';
 import {HELD_OUT_ACTS} from '../common/mercury/MercuryCards';
 import {HELD_OUT_POSTLUDES, HIGH_ORBIT_POSTLUDES, isPostludeName} from '../common/postludes/Postludes';
@@ -98,6 +99,8 @@ export class GameCards {
       [gameOptions.mercuryExpansion, MERCURY_CARD_MANIFEST],
       // Epic Corporations (fan set). Corporations that need another expansion say so in their compatibility.
       [gameOptions.epicCorporations, EPIC_CARD_MANIFEST],
+      // French Open (fan set). Cards that need another expansion say so in their compatibility.
+      [gameOptions.frenchOpenExpansion, FRENCH_OPEN_CARD_MANIFEST],
     ];
 
     this.moduleManifests = manifests

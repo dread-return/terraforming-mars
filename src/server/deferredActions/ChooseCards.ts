@@ -1,4 +1,5 @@
 import {IPlayer} from '../IPlayer';
+import {CardName} from '../../common/cards/CardName';
 import {IProjectCard} from '../cards/IProjectCard';
 import {DeferredAction} from './DeferredAction';
 import {Priority} from './Priority';
@@ -10,6 +11,8 @@ import {message} from '../logs/MessageBuilder';
 import {Message} from '../../common/logs/Message';
 import {Aerotech} from '../cards/community/Aerotech';
 import {EpicHooks} from '../cards/epic/EpicHooks';
+import {FrenchOpen} from '../cards/frenchopen/FrenchOpen';
+import {Resource} from '../../common/Resource';
 import {SimpleDeferredAction} from './DeferredAction';
 
 export const LogType = {
@@ -30,6 +33,8 @@ export type ChooseOptions = {
   freeCards?: number,
   /** Epic Corporations (Lazarus Laboratories): afterwards, keep one of the unselected cards for free. */
   keepOneDiscardFree?: boolean,
+  /** True for the research phase's purchase (French Open: Planning Restriction). */
+  researchPhase?: boolean,
 }
 
 export class ChooseCards extends DeferredAction {
@@ -52,6 +57,12 @@ export class ChooseCards extends DeferredAction {
       const freeToBuy = cards.filter((c) => EpicHooks.cardBuyCost(player, c) === 0).length;
       const affordableCards = Math.floor(spendableMegacredits / this.player.cardCost) + (options.freeCards ?? 0) + freeToBuy;
       max = Math.min(max, affordableCards);
+      // French Open: Planning Restriction charges 5 M€ more for keeping more than one card.
+      if (options.researchPhase === true) {
+        while (max > 1 && EpicHooks.cardBuyTotal(player, cards.slice(0, max), options.freeCards ?? 0) + FrenchOpen.researchAdjustment(player, max) > spendableMegacredits) {
+          max--;
+        }
+      }
       if (max === 0) {
         msg = 'You cannot afford any cards';
       } else if (max < this.cards.length) {
@@ -89,7 +100,16 @@ export class ChooseCards extends DeferredAction {
             keep(player, selected, unselected, logType);
           }
         };
-        const cost = options.paying ? EpicHooks.cardBuyTotal(player, selected, options.freeCards ?? 0) : 0;
+        let cost = options.paying ? EpicHooks.cardBuyTotal(player, selected, options.freeCards ?? 0) : 0;
+        if (options.paying && options.researchPhase === true) {
+          const adjustment = FrenchOpen.researchAdjustment(player, selected.length);
+          if (adjustment < 0) {
+            player.stock.add(Resource.MEGACREDITS, -adjustment, {log: true, from: {card: CardName.PLANNING_RESTRICTION}});
+          } else if (adjustment > 0) {
+            cost += adjustment;
+            player.game.log('${0} pays ${1} M€ more for keeping more than one card', (b) => b.player(player).number(adjustment));
+          }
+        }
         if (cost > player.spendableMegacredits()) {
           throw new Error('You cannot afford these cards');
         }

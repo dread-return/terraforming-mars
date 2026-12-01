@@ -84,6 +84,7 @@ describe('ApiGame', () => {
             'highorbit': false,
             'mercury': false,
             'epic': false,
+            'frenchopen': false,
             'prelude': false,
             'prelude2': false,
             'promo': false,

@@ -14,6 +14,7 @@ export type RulesPage = {
 
 export const RULES_PAGES: ReadonlyArray<RulesPage> = [
   {slug: 'giga-turmoil', title: 'Giga Turmoil', icon: 'turmoil'},
+  {slug: 'french-open', title: 'French Open', icon: 'frenchopen'},
 ];
 
 export function rulesUrl(slug: string): string {

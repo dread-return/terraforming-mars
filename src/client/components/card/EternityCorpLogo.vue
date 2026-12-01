@@ -8,6 +8,7 @@
 import {defineComponent} from 'vue';
 import {CardName} from '@/common/cards/CardName';
 import {EPIC_LOGOS} from '@/client/components/card/epicLogos';
+import {FRENCH_OPEN_LOGOS} from '@/client/components/card/frenchOpenLogos';
 
 type EternityLogo = {slug: string, lines: ReadonlyArray<string>};
 
@@ -18,6 +19,8 @@ type EternityLogo = {slug: string, lines: ReadonlyArray<string>};
 export const ETERNITY_LOGOS: Partial<Record<CardName, EternityLogo>> = {
   // Epic Corporations use the same mechanism (styles in src/styles/epic.less).
   ...EPIC_LOGOS,
+  // French Open corporations use the same mechanism (styles in src/styles/frenchopen.less).
+  ...FRENCH_OPEN_LOGOS,
   // Mercury vs Mars: Hephaestus Works' default title ran up into its tags (style in src/styles/epic.less).
   [CardName.HEPHAESTUS_WORKS]: {slug: 'mm-hephaestus', lines: ['HEPHAESTUS', 'WORKS']},
   // High Orbit corporations use the same mechanism (styles in src/styles/highorbit.less).

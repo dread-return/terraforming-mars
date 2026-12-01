@@ -33,3 +33,4 @@ export const POSTLUDES_EXPANSION = 'postludesExpansion';
 export const HIGH_ORBIT_EXPANSION = 'highOrbitExpansion';
 export const MERCURY_EXPANSION = 'mercuryExpansion';
 export const EPIC_CORPORATIONS = 'epicCorporations';
+export const FRENCH_OPEN_EXPANSION = 'frenchOpenExpansion';

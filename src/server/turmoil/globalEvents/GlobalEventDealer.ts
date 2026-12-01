@@ -91,6 +91,7 @@ export class GlobalEventDealer {
       highorbit: gameOptions.highOrbitExpansion,
       mercury: gameOptions.mercuryExpansion,
       epic: gameOptions.epicCorporations,
+      frenchopen: gameOptions.frenchOpenExpansion,
     };
 
     for (const manifest of ALL_MODULE_MANIFESTS) {

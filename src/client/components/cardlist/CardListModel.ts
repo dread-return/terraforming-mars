@@ -52,6 +52,7 @@ const MODULE_ABBREVIATIONS = {
   highorbit: 'Ho',
   mercury: 'M',
   epic: 'Ep',
+  frenchopen: 'Fr',
 } satisfies Record<GameModule, string>;
 
 const TYPE_ABBREVIATIONS = {
@@ -130,6 +131,7 @@ export function hashToModel(windowLocationHash: string): CardListModel {
       highorbit: true,
       mercury: true,
       epic: true,
+      frenchopen: true,
     },
     types: {
       event: true,

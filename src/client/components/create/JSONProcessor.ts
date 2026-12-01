@@ -105,6 +105,7 @@ export class JSONProcessor {
       highorbit: json_constants.HIGH_ORBIT_EXPANSION,
       mercury: json_constants.MERCURY_EXPANSION,
       epic: json_constants.EPIC_CORPORATIONS,
+      frenchopen: json_constants.FRENCH_OPEN_EXPANSION,
     } as const;
     for (const expansion of Object.keys(oldExpansionFields)) {
       const x = oldExpansionFields[expansion as Expansion];

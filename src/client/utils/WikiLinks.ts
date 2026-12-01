@@ -32,6 +32,8 @@ export const RULEBOOK_URLS: Record<GameModule, string> = {
   mercury: 'https://boardgamegeek.com/thread/2293920/terraforming-mars-giga-expansion',
   epic: 'https://boardgamegeek.com/thread/2293920/terraforming-mars-giga-expansion-ares-pathfinder-b',
   postludes: 'https://boardgamegeek.com/thread/2297598/postlude-new-standard-projects-or-special-projects',
+  // French Open: this fork's rules page (assets/rules/french-open.md).
+  frenchopen: rulesUrl('french-open'),
 };
 
 export const WIKI_URLS = {
@@ -57,4 +59,5 @@ export const WIKI_URLS = {
   customPreludes: `${WIKI}/FAQ#custom-prelude-lists`,
   // Fan expansion rules pages of this fork (assets/rules).
   gigaTurmoil: rulesUrl('giga-turmoil'),
+  frenchOpen: rulesUrl('french-open'),
 } as const;

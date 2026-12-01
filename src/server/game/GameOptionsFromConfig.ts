@@ -88,6 +88,7 @@ export function gameOptionsFromConfig(gameReq: NewGameConfig, boardName: BoardNa
     highOrbitExpansion: gameReq.expansions.highorbit ?? false,
     mercuryExpansion: gameReq.expansions.mercury ?? false,
     epicCorporations: gameReq.expansions.epic ?? false,
+    frenchOpenExpansion: gameReq.expansions.frenchopen ?? false,
     undoOption: gameReq.undoOption,
     venusNextExtension: gameReq.expansions.venus,
   };

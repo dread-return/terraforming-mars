@@ -86,6 +86,8 @@ export function isCompatibleWith(cf: CardFactorySpec<any>, gameOptions: GameOpti
       return gameOptions.mercuryExpansion;
     case 'epic':
       return gameOptions.epicCorporations;
+    case 'frenchopen':
+      return gameOptions.frenchOpenExpansion;
     }
     throw new Error(`Unhandled expansion type ${expansion}`);
   });

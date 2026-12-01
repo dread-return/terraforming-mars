@@ -46,6 +46,7 @@ function newGameConfigForTest(): NewGameConfig {
       highorbit: false,
       mercury: false,
       epic: false,
+      frenchopen: false,
       industries: false,
       eternity: false,
     },

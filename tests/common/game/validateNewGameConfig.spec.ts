@@ -48,6 +48,7 @@ function newGameConfig(overrides: Partial<NewGameConfig> = {}): NewGameConfig {
       highorbit: false,
       mercury: false,
       epic: false,
+      frenchopen: false,
       industries: false,
       eternity: false,
     },

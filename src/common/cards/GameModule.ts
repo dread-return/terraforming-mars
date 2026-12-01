@@ -26,6 +26,7 @@ export const EXPANSIONS = [
   'highorbit',
   'mercury',
   'epic',
+  'frenchopen',
 ] as const;
 
 export const GAME_MODULES = [
@@ -65,6 +66,7 @@ export const MODULE_NAMES = {
   highorbit: 'High Orbit',
   mercury: 'Mercury vs Mars',
   epic: 'Epic Corporations',
+  frenchopen: 'French Open',
 } satisfies Record<GameModule, string>;
 
 export const DEFAULT_EXPANSIONS = {
@@ -95,6 +97,7 @@ export const DEFAULT_EXPANSIONS = {
   highorbit: false,
   mercury: false,
   epic: false,
+  frenchopen: false,
 } satisfies Record<Expansion, boolean>;
 
 /**

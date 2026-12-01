@@ -68,6 +68,7 @@ export default defineComponent({
       ...this.expansions.underworld ? corpCardNames('underworld') : [],
       // Epic Corporations (fan set; part of Corporate Era until 2026-11-27).
       ...this.expansions.epic ? corpCardNames('epic') : [],
+      ...this.expansions.frenchopen ? corpCardNames('frenchopen') : [],
     ].filter(compatible);
     return {initialSelected};
   },

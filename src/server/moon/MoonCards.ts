@@ -22,5 +22,7 @@ export class MoonCards {
     CardName.G_AI_A,
     CardName.DARWIN_EVOLUTION,
     CardName.PEGASUS_GROUP,
+    // French Open
+    CardName.GREEN_SUN,
   ]);
 }

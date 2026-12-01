@@ -571,6 +571,7 @@ export class Server {
         highorbit: options.highOrbitExpansion,
         mercury: options.mercuryExpansion,
         epic: options.epicCorporations,
+        frenchopen: options.frenchOpenExpansion,
       },
       fastModeOption: options.fastModeOption,
       includedCards: options.includedCards,

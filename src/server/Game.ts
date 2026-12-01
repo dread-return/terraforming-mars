@@ -110,6 +110,7 @@ import {IndividualTracks} from './individualTracks/IndividualTracks';
 import {Eternity} from './cards/eternity/Eternity';
 import {Scavenger} from './cards/epic/Scavenger';
 import {EpicHooks} from './cards/epic/EpicHooks';
+import {FrenchOpen} from './cards/frenchopen/FrenchOpen';
 
 // Can be overridden by tests
 let createGameLog: () => Array<LogMessage> = () => [];
@@ -330,6 +331,7 @@ export class Game implements IGame, Logger {
         highorbit: partialOptions.highOrbitExpansion ?? false,
         mercury: partialOptions.mercuryExpansion ?? false,
         epic: partialOptions.epicCorporations ?? false,
+        frenchopen: partialOptions.frenchOpenExpansion ?? false,
       };
     }
     const gameOptions = {...DEFAULT_GAME_OPTIONS, ...partialOptions};
@@ -1432,7 +1434,9 @@ export class Game implements IGame, Logger {
         }
       }
       for (const card of player.playedCards) {
-        card.onGlobalParameterIncrease?.(player, GlobalParameter.VENUS, steps);
+        for (let i = 0; i < FrenchOpen.effectMultiplier(player, card); i++) {
+          card.onGlobalParameterIncrease?.(player, GlobalParameter.VENUS, steps);
+        }
       }
       if (this.exploitationOfVenusInEffect) {
         player.stock.add(Resource.MEGACREDITS, steps * 2, {log: true, from: {card: CardName.EXPLOITATION_OF_VENUS}});
@@ -1478,7 +1482,9 @@ export class Game implements IGame, Logger {
 
     if (this.phase !== Phase.SOLAR) {
       for (const card of player.playedCards) {
-        card.onGlobalParameterIncrease?.(player, GlobalParameter.TEMPERATURE, steps);
+        for (let i = 0; i < FrenchOpen.effectMultiplier(player, card); i++) {
+          card.onGlobalParameterIncrease?.(player, GlobalParameter.TEMPERATURE, steps);
+        }
       }
       player.onGlobalParameterIncrease(GlobalParameter.TEMPERATURE, steps);
       Eternity.onGlobalParameterIncrease(player, GlobalParameter.TEMPERATURE, steps);
@@ -1598,7 +1604,12 @@ export class Game implements IGame, Logger {
     // Clear out underworld components.
     UnderworldExpansion.onTilePlaced(this, space);
 
-    this.triggerForAllCards((p, c) => c.onTilePlaced?.(p, player, space, BoardType.MARS));
+    this.triggerForAllCards((p, c) => {
+      // French Open: Thieves' Guild doubles the effect of the card it holds.
+      for (let i = 0; i < FrenchOpen.effectMultiplier(p, c); i++) {
+        c.onTilePlaced?.(p, player, space, BoardType.MARS);
+      }
+    });
 
     // Sedimentary Rocks (Rob Antilles): 3 M€ for placing a city on a Sediment tile.
     if (initialTileType === TileType.SEDIMENT && CITY_TILES.has(tile.tileType)) {

@@ -94,6 +94,7 @@ import {Mercury} from './mercury/Mercury';
 import {mercuryCanUseSteel} from './mercury/MercuryCards';
 import {IActCard, isActCard} from './mercury/ActCard';
 import {EpicHooks} from './cards/epic/EpicHooks';
+import {FrenchOpen} from './cards/frenchopen/FrenchOpen';
 import {BotDifficulty} from '../common/game/NewGameConfig';
 
 const THROW_STATE_ERRORS = Boolean(process.env.THROW_STATE_ERRORS);
@@ -395,7 +396,9 @@ export class Player implements IPlayer {
       }
       for (const cardOwner of this.game.playersInGenerationOrder) {
         for (const card of cardOwner.tableau) {
-          card.onIncreaseTerraformRatingByAnyPlayer?.(cardOwner, this, steps);
+          for (let i = 0; i < FrenchOpen.effectMultiplier(cardOwner, card); i++) {
+            card.onIncreaseTerraformRatingByAnyPlayer?.(cardOwner, this, steps);
+          }
         }
       }
     };
@@ -577,6 +580,8 @@ export class Player implements IPlayer {
     IndividualTracks.onGlobalParameterIncrease(this, parameter, steps);
     HighOrbit.onGlobalParameterIncrease(this, parameter, steps);
     EpicHooks.onGlobalParameterIncrease(this, parameter, steps);
+    // French Open: Green Sun.
+    FrenchOpen.onGlobalParameterIncrease(this, steps);
   }
 
   public removeResourceFrom(card: ICard, count: number = 1, options?: {removingPlayer? : IPlayer, log?: boolean}): void {
@@ -638,7 +643,9 @@ export class Player implements IPlayer {
 
     if (count > 0) {
       for (const playedCard of this.tableau) {
-        playedCard.onResourceAdded?.(this, card, count);
+        for (let i = 0; i < FrenchOpen.effectMultiplier(this, playedCard); i++) {
+          playedCard.onResourceAdded?.(this, card, count);
+        }
       }
     }
 
@@ -823,6 +830,7 @@ export class Player implements IPlayer {
         // Epic Corporations: Logos Research & Development, Lazarus Laboratories.
         freeCards: EpicHooks.freeResearchCards(this),
         keepOneDiscardFree: EpicHooks.keepsDiscardedResearchCard(this),
+        researchPhase: true,
       }).execute();
 
       // ChooseCards.execute returns an action with an andThen set. That means
@@ -868,7 +876,8 @@ export class Player implements IPlayer {
     cost -= this.colonies.cardDiscount;
 
     for (const playedCard of this.tableau) {
-      cost -= playedCard.getCardDiscount?.(this, card) ?? 0;
+      // French Open: Thieves' Guild doubles the discount of the card it holds.
+      cost -= (playedCard.getCardDiscount?.(this, card) ?? 0) * FrenchOpen.effectMultiplier(this, playedCard);
     }
 
     // Playwrights hook
@@ -896,7 +905,7 @@ export class Player implements IPlayer {
     const milkyEnergy = EpicHooks.energyValueFor(this, card);
     const epic = EpicHooks.epicPayment(this, card);
     const martianLumber = card.tags.includes(Tag.BUILDING) && this.playedCards.has(CardName.MARTIAN_LUMBER_CORP);
-    const steel = this.lastCardPlayed === CardName.LAST_RESORT_INGENUITY || card.tags.includes(Tag.BUILDING) || Nuclear.canUseSteel(this, card) || mercuryCanUseSteel(this, card) || EpicHooks.canUseSteel(this, card);
+    const steel = this.lastCardPlayed === CardName.LAST_RESORT_INGENUITY || card.tags.includes(Tag.BUILDING) || Nuclear.canUseSteel(this, card) || mercuryCanUseSteel(this, card) || EpicHooks.canUseSteel(this, card) || FrenchOpen.canUseSteel(this, card);
     const steelValue = EpicHooks.steelValueForCard(this, card);
     // Epic Corporations (Martian Lumber): plants pay as if they were steel.
     const lumberPlants = steel && this.tableau.has(CardName.MARTIAN_LUMBER) ? steelValue ?? this.getSteelValue() : undefined;
@@ -1174,7 +1183,10 @@ export class Player implements IPlayer {
 
     /* A player responding to their own cards played. */
     for (const effectCard of this.playedCards) {
-      this.defer(effectCard.onCardPlayed?.(this, card));
+      // French Open: Thieves' Guild doubles the effect of the card it holds.
+      for (let i = 0; i < FrenchOpen.effectMultiplier(this, effectCard); i++) {
+        this.defer(effectCard.onCardPlayed?.(this, card));
+      }
     }
 
     TurmoilHandler.applyOnCardPlayedEffect(this, card);
@@ -1182,8 +1194,10 @@ export class Player implements IPlayer {
     /* A player responding to any other player's card played. */
     for (const somePlayer of this.game.playersInGenerationOrder) {
       for (const effectCard of somePlayer.playedCards) {
-        const actionFromPlayedCard = effectCard.onCardPlayedByAnyPlayer?.(somePlayer, card, this);
-        this.defer(actionFromPlayedCard);
+        for (let i = 0; i < FrenchOpen.effectMultiplier(somePlayer, effectCard); i++) {
+          const actionFromPlayedCard = effectCard.onCardPlayedByAnyPlayer?.(somePlayer, card, this);
+          this.defer(actionFromPlayedCard);
+        }
       }
     }
 

@@ -22,6 +22,9 @@ const DISPLAYED: ReadonlyArray<CardName> = [
 
 // Cards with a custom getCardDiscount that the player overview intentionally does not show.
 const NOT_DISPLAYED: ReadonlyArray<CardName> = [
+  // French Open: one discount for science or plant cards (not per tag), or only this generation.
+  CardName.GREENPOWER,
+  CardName.INVESTMENT_IN_RESEARCH,
   // Only discounts the card played right after it.
   CardName.INDENTURED_WORKERS,
   CardName.CONSCRIPTION,

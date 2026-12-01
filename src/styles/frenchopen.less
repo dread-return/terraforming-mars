@@ -1,0 +1,61 @@
+// French Open corporations: playful logos for corporations that only exist as text.
+// Uses the Eternity and Epic fonts (assets/eternity/fonts, assets/epic/fonts); names in src/client/components/card/frenchOpenLogos.ts.
+
+.card-corporation-logo .et-logo {
+  .fo-sub() { font-family: 'EtUbuntu', sans-serif; font-weight: 500; font-size: 9px; letter-spacing: 0.5px; text-shadow: none; }
+
+  // Sand-coloured letters on a dune; the tagline sits like footprints underneath.
+  &.et-logo-fo-desertron {
+    font-family: 'EpAudiowide', sans-serif; font-size: 21px; letter-spacing: 2px; color: #e3a04a;
+    text-shadow: -1px 0 #6b3a12, 0 1px #6b3a12, 1px 0 #6b3a12, 0 -1px #6b3a12, 2px 3px 3px #b8742e;
+    padding-bottom: 2px; border-bottom: 3px solid transparent;
+    border-image: linear-gradient(to right, transparent, #d89a4a 20%, #f1c27d 50%, #d89a4a 80%, transparent) 1;
+    .et-line-1 { .fo-sub(); font-style: italic; color: #8a4f1d; padding-left: 40px; }
+  }
+
+  // A leaf-green "Green" with a lightning-yellow "Power" leaning into it.
+  &.et-logo-fo-greenpower {
+    font-family: 'EtBaloo', sans-serif; font-weight: 800; font-size: 25px; line-height: 0.85; color: #1f8a3a;
+    text-shadow: 1px 1px 0 #0d4a1c, 2px 2px 3px #9fd99f;
+    .et-line-1 { color: #f2c014; padding-left: 26px; font-style: italic; text-shadow: -1px 0 #5c4300, 0 1px #5c4300, 1px 0 #5c4300, 0 -1px #5c4300; }
+  }
+
+  // Gold engraved capitals on a black velvet ribbon.
+  &.et-logo-fo-thieves {
+    font-family: 'EpCinzel', serif; font-weight: 700; font-size: 15px; letter-spacing: 1px; color: #e2bb4f;
+    background: linear-gradient(to bottom, #2a2230, #120d16); padding: 4px 8px 3px; border-radius: 3px;
+    border: 1px solid #8c6d1f; box-shadow: 1px 1px 3px #333; text-shadow: 1px 1px 1px #000; text-align: center;
+    .et-line-1 { font-family: 'EtPlayfair', serif; font-style: italic; font-weight: 900; font-size: 9px; color: #b9a26a; letter-spacing: 0.5px; }
+  }
+
+  // Stencilled steel letters over hazard stripes.
+  &.et-logo-fo-workers {
+    font-family: 'EpBlackOps', sans-serif; font-size: 20px; line-height: 1; color: #e9ecef; letter-spacing: 1px;
+    text-shadow: -1px 0 #222, 0 1px #222, 1px 0 #222, 0 -1px #222, 2px 2px 0 #222;
+    background: repeating-linear-gradient(135deg, #f2c200 0 8px, #2b2b2b 8px 16px);
+    padding: 3px 7px; border-radius: 3px; box-shadow: 1px 1px 3px #333;
+    .et-line-1 { padding-left: 22px; }
+  }
+
+  // A cheerful game-night script with a dice-dotted underline.
+  &.et-logo-fo-ludophiles {
+    font-family: 'EpPacifico', cursive; font-size: 22px; line-height: 1.1; color: #7b2fa6;
+    text-shadow: 1px 1px 0 #fff, 2px 2px 0 #f2a541;
+    .et-line-1 { .fo-sub(); font-size: 8px; color: #5a2a78; padding-left: 8px; border-top: 2px dotted #f2a541; padding-top: 1px; }
+  }
+
+  // Green letters glowing in front of a yellow sun.
+  &.et-logo-fo-greensun {
+    font-family: 'EpComfortaa', sans-serif; font-weight: 700; font-size: 21px; letter-spacing: 1px; color: #1d6b2e;
+    text-shadow: 0 0 4px #ffe066, 0 0 8px #ffb703, 1px 1px 0 #fff;
+    padding-left: 4px;
+    .et-line-1 { font-family: 'EtPlayfair', serif; font-style: italic; font-weight: 900; font-size: 11px; color: #c77d00; padding-left: 30px; text-shadow: none; }
+  }
+
+  // Casino capitals: red and black with card suits.
+  &.et-logo-fo-wsom {
+    font-family: 'EpBebas', sans-serif; font-size: 23px; line-height: 0.95; letter-spacing: 1.5px; color: #c1121f;
+    text-shadow: -1px 0 #fff, 0 1px #fff, 1px 0 #fff, 0 -1px #fff, 2px 2px 2px #333;
+    .et-line-1 { color: #111; font-size: 17px; padding-left: 14px; }
+  }
+}

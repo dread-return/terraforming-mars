@@ -17,6 +17,7 @@ import {StandardProjectCanPayWith} from '../../common/cards/Types';
 import {Space} from '../boards/Space';
 import {Eternity} from './eternity/Eternity';
 import {EpicHooks} from './epic/EpicHooks';
+import {FrenchOpen} from './frenchopen/FrenchOpen';
 
 type StaticStandardProjectCardProperties = {
   name: CardName,
@@ -46,7 +47,7 @@ export abstract class StandardProjectCard extends Card implements IStandardProje
   public getAdjustedCost(player: IPlayer) {
     const discountFromCards =
       sum(player.tableau.asArray()
-        .map((card) => card.getStandardProjectDiscount?.(player, this) ?? 0));
+        .map((card) => (card.getStandardProjectDiscount?.(player, this) ?? 0) * FrenchOpen.effectMultiplier(player, card)));
     const discount = discountFromCards + this.discount(player);
     const adjusted = Math.max(0, this.cost - discount + Eternity.standardProjectCostAdjustment(player, this));
     return adjusted;
@@ -56,12 +57,17 @@ export abstract class StandardProjectCard extends Card implements IStandardProje
 
   public onStandardProject(player: IPlayer): void {
     for (const playedCard of player.tableau) {
-      playedCard.onStandardProject?.(player, this);
+      // French Open: Thieves' Guild doubles the effect of the card it holds.
+      for (let i = 0; i < FrenchOpen.effectMultiplier(player, playedCard); i++) {
+        playedCard.onStandardProject?.(player, this);
+      }
     }
     GigaHooks.onStandardProject(player);
     for (const p of player.game.players) {
       for (const playedCard of p.tableau) {
-        playedCard.onStandardProjectByAnyPlayer?.(p, player, this);
+        for (let i = 0; i < FrenchOpen.effectMultiplier(p, playedCard); i++) {
+          playedCard.onStandardProjectByAnyPlayer?.(p, player, this);
+        }
       }
     }
   }

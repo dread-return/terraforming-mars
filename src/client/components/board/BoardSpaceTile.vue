@@ -146,7 +146,7 @@ const descriptions: Record<TileType, string> = {
   [TileType.PUMPING_HUB]: 'Pumping Hub. Adjacency bonus: 2 energy.',
   [TileType.INVAK_CITY]: 'Invak City: counts as a city and as a greenery. Adjacency bonus: 2 M€.',
   [TileType.EVACUATION_ZONE]: 'Evacuation Zone. Placing a tile next to it costs 1 plant and 1 microbe.',
-  [TileType.RADIOACTIVE_DEFLUX]: 'Radioactive Deflux. Placing a tile next to it costs 1 animal.',
+  [TileType.RADIOACTIVE_DEFLUX]: 'Tailings Pond. Placing a tile next to it costs 1 animal.',
   [TileType.ESOTERIC_COMMUNITY]: 'Esoteric Community: counts as a city. 1 VP per adjacent special tile. Adjacency bonus: 2 M€.',
   [TileType.VENUS_FLOATING_ARRAY]: 'Floating Array: 1 VP for each adjacent Venus Habitat, Gas Mine or city.',
   [TileType.VENUS_GAS_MINE]: 'Gas Mine: 1 VP per adjacent Floating Array',

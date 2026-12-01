@@ -54,7 +54,7 @@ export const EPIC_LOGOS: Partial<Record<CardName, {slug: string, lines: Readonly
   [CardName.PSI_CORPS]: {slug: 'ep-psi', lines: ['Psi Corps', 'The Corps is Mother, The Corps is Father']},
   [CardName.PUR_N_KLEEN]: {slug: 'ep-purnkleen', lines: ['PŪR &', 'KLEEN']},
   [CardName.RED_LIFE_PROJECT]: {slug: 'ep-red-life', lines: ['Red', 'Life', 'Project']},
-  [CardName.RED_SHIP]: {slug: 'ep-red-ship', lines: ['RED SHIP']},
+  [CardName.RED_SHIP]: {slug: 'ep-red-ship', lines: ['RED SHIPS']},
   [CardName.SCOLEX_INDUSTRIES]: {slug: 'ep-scolex', lines: ['SCOLEX', 'INDUSTRIES']},
   [CardName.SHINRA_TECHNOLOGIES]: {slug: 'ep-shinra', lines: ['SHINRA', 'TECHNOLOGIES']},
   [CardName.SIRENIA]: {slug: 'ep-sirenia', lines: ['SIRENIA']},

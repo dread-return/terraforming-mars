@@ -202,7 +202,7 @@ export abstract class Colony implements IColony {
     }
     // High Orbit: Comsat.
     HighOrbit.onTrade(player);
-    // Mercury vs Mars: Interplanetary Trade Center.
+    // Mercury vs Mars: Earth Trade Center.
     Mercury.onTrade(player);
     // Epic Corporations: Solar Enterprises, Ether Enterprise.
     EpicHooks.onTrade(player, this);

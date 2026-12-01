@@ -5,6 +5,7 @@ import {CardName} from '../../../common/cards/CardName';
 import {Tag} from '../../../common/cards/Tag';
 import {CardRenderer} from '../render/CardRenderer';
 import {PartyName} from '../../../common/turmoil/PartyName';
+import {digit} from '../Options';
 
 /** S24. */
 export class ColdFusionTechnology extends Card implements IProjectCard {
@@ -23,7 +24,7 @@ export class ColdFusionTechnology extends Card implements IProjectCard {
       metadata: {
         cardNumber: 'S24',
         renderData: CardRenderer.builder((b) => {
-          b.production((pb) => pb.minus().heat(2).nbsp.plus().energy(5));
+          b.production((pb) => pb.minus().heat(2).nbsp.plus().energy(5, {digit}));
         }),
         description: 'Requires that Empower are ruling or that you have 2 delegates there. Decrease your heat production 2 steps and increase your energy production 5 steps.',
       },

@@ -929,7 +929,7 @@ export class Game implements IGame, Logger {
     this.phase = Phase.PRODUCTION;
     this.passedPlayers.clear();
     this.someoneHasRemovedOtherPlayersPlants = false;
-    // Mercury vs Mars: Seed Sharing.
+    // Mercury vs Mars: Crop Exchange.
     Mercury.onProductionPhase(this);
     this.players.forEach((player) => {
       player.colonies.cardDiscount = 0; // Iapetus reset hook

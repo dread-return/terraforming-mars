@@ -25,7 +25,7 @@ export class IdesOfMars {
   /** Plants needed to place a greenery from plants on `space`. */
   public static plantsForGreeneryOn(player: IPlayer, space: Space): number {
     let cost = player.plantsNeededForGreenery;
-    // Postludes: Soil Enrichment Lab makes a greenery next to it cost one plant less.
+    // Postludes: Soil Lab makes a greenery next to it cost one plant less.
     if (Postludes.hasSoilLabNextTo(player, space)) {
       cost -= 1;
     }

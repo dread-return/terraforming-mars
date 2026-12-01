@@ -13,7 +13,7 @@ import {SpaceType} from '../../../common/boards/SpaceType';
 import {questionmark} from '../render/DynamicVictoryPoints';
 
 /**
- * Oxygen Gardens (Mercury vs Mars).
+ * Off-World Gardens (Mercury vs Mars; printed as Oxygen Gardens).
  *
  * A greenery next to a city off Mars has no space to go on, so it is kept on this card: 1 VP, like a greenery.
  * A greenery on a colony tile is placed as a colony (it counts as a colony).
@@ -56,7 +56,7 @@ export class OxygenGardensMvM extends Card implements IProjectCard {
     const game = player.game;
     const anyOffMarsCity = game.board.getCities().some((space) => space.spaceType === SpaceType.COLONY);
     player.defer(() => {
-      const options = new OrOptions().setTitle('Oxygen Gardens');
+      const options = new OrOptions().setTitle('Off-World Gardens');
       if (anyOffMarsCity) {
         options.options.push(new SelectOption('Place a greenery next to a city off Mars (1 VP on this card)').andThen(() => {
           this.data = {greenery: true};

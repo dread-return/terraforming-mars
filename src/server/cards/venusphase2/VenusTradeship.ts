@@ -9,7 +9,7 @@ import {IPlayer} from '../../IPlayer';
 import {SelectCard} from '../../inputs/SelectCard';
 import {SelectPaymentDeferred} from '../../deferredActions/SelectPaymentDeferred';
 
-/** Venus Tradeship costs 2X M€: X is chosen when it is played. */
+/** Floater Convoy (was Venus Tradeship) costs 2X M€: X is chosen when it is played. */
 export class VenusTradeship extends Card implements IProjectCard {
   constructor() {
     super({
@@ -45,7 +45,7 @@ export class VenusTradeship extends Card implements IProjectCard {
     }
     return new SelectCard('Select cards to add 1 floater each (2 M€ per card)', 'Add floaters', cards, {min: 1, max})
       .andThen((selected) => {
-        player.game.defer(new SelectPaymentDeferred(player, 2 * selected.length, {title: 'Pay for Venus Tradeship'}))
+        player.game.defer(new SelectPaymentDeferred(player, 2 * selected.length, {title: 'Pay for Floater Convoy'}))
           .andThen(() => {
             for (const card of selected) {
               player.addResourceTo(card, {qty: 1, log: true});

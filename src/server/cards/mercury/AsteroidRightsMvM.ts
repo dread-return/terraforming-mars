@@ -32,7 +32,7 @@ export class AsteroidRightsMvM extends ActCard {
       return;
     }
     victor.defer(() => {
-      const options = new OrOptions().setTitle('Asteroid Rights');
+      const options = new OrOptions().setTitle('Claim Jumping');
       if (defeated.getResourceCount(CardResource.ASTEROID) > 0) {
         options.options.push(new SelectOption('Steal 1 asteroid').andThen(() => {
           ActHelpers.stealCardResources(victor, defeated, CardResource.ASTEROID, 1);

@@ -177,7 +177,7 @@ export const tileTypeToString: Record<TileType, string> = {
   [TileType.SEDIMENT]: 'Sediment',
   [TileType.INVAK_CITY]: 'Invak City',
   [TileType.EVACUATION_ZONE]: 'Evacuation Zone',
-  [TileType.RADIOACTIVE_DEFLUX]: 'Radioactive Deflux',
+  [TileType.RADIOACTIVE_DEFLUX]: 'Tailings Pond',
   [TileType.ESOTERIC_COMMUNITY]: 'Esoteric Community',
   [TileType.VENUS_FLOATING_ARRAY]: 'Floating Array',
   [TileType.VENUS_GAS_MINE]: 'Gas Mine',

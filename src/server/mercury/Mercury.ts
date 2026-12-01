@@ -64,7 +64,7 @@ export type MercuryState = {
   market: Record<Exclude<MarketResource, 'other'>, number> & {other: Array<CardResource>};
   /** Players who already had their Negotiations phase this generation. */
   negotiated: Array<PlayerId>;
-  /** Seed Sharing: at the next production phase, `to` also produces `from`'s plant production. */
+  /** Crop Exchange: at the next production phase, `to` also produces `from`'s plant production. */
   plantShares: Array<{to: PlayerId, from: PlayerId}>;
   /** Tradeship Takeover: `to` controls one of `from`'s trade fleets until generation `until` begins. */
   fleetLoans: Array<{from: PlayerId, to: PlayerId, until: number}>;
@@ -154,7 +154,7 @@ export class Mercury {
     }
   }
 
-  /** Seed Sharing: at the next production phase, `player` also produces `other`'s plant production. */
+  /** Crop Exchange: at the next production phase, `player` also produces `other`'s plant production. */
   public static sharePlantProduction(player: IPlayer, other: IPlayer): void {
     player.game.mercury?.plantShares.push({to: player.id, from: other.id});
   }
@@ -534,7 +534,7 @@ export class Mercury {
     owner.playCard(card, undefined, 'add');
   }
 
-  /** Executive Order: resolves any Act now. A Rivalry goes to the player closer to their handshake (the initiator on a tie). */
+  /** Chairman's Decree: resolves any Act now. A Rivalry goes to the player closer to their handshake (the initiator on a tie). */
   public static resolveNow(game: IGame, dev: ActDevelopment): void {
     const initiator = game.getPlayerById(dev.initiator);
     const partner = game.getPlayerById(dev.partner);
@@ -782,7 +782,7 @@ export class Mercury {
 
   // ---- Trades ---------------------------------------------------------------------------------------------------
 
-  /** Interplanetary Trade Center: 1 asset when you trade. */
+  /** Earth Trade Center: 1 asset when you trade. */
   public static onTrade(player: IPlayer): void {
     if (player.tableau.has(CardName.INTERPLANETARY_TRADE_CENTER)) {
       this.gainAssets(player, 1);

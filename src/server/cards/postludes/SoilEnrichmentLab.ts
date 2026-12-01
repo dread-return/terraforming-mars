@@ -21,9 +21,9 @@ export class SoilEnrichmentLab extends PostludeCard {
       metadata: {
         cardNumber: 'L25',
         renderData: CardRenderer.builder((b) => {
-          b.effect('Greenery placement adjacent to the Soil Enrichment Lab costs 1 plant less.', (eb) => eb.greenery({size: Size.SMALL}).asterix().startEffect.minus().plants(1));
+          b.effect('Greenery placement adjacent to the Soil Lab costs 1 plant less.', (eb) => eb.greenery({size: Size.SMALL}).asterix().startEffect.minus().plants(1));
         }),
-        description: 'Place the Soil Lab tile on top of one of your greeneries. Effect: placing a greenery adjacent to the Soil Enrichment Lab costs 1 plant less. 1 VP for every adjacent greenery of yours.',
+        description: 'Place the Soil Lab tile on top of one of your greeneries. Effect: placing a greenery adjacent to the Soil Lab costs 1 plant less. 1 VP for every adjacent greenery of yours.',
         victoryPoints: postludeVp(CardRenderItemType.GREENERY, 1, 1, {asterisk: true}),
       },
     });

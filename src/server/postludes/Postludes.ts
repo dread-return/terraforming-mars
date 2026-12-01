@@ -410,7 +410,7 @@ export class Postludes {
     return spaces;
   }
 
-  /** Soil Enrichment Lab: a greenery placed on `space` costs `player` one plant less if the Lab is next to it. */
+  /** Soil Lab: a greenery placed on `space` costs `player` one plant less if the Lab is next to it. */
   public static hasSoilLabNextTo(player: IPlayer, space: Space): boolean {
     if (!this.enabled(player.game) || !player.tableau.has(CardName.SOIL_ENRICHMENT_LAB)) {
       return false;

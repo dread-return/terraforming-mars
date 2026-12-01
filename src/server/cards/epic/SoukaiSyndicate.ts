@@ -17,7 +17,7 @@ export class SoukaiSyndicate extends CorporationCard implements ICorporationCard
 
       metadata: {
         cardNumber: 'EP-SOU',
-        description: 'You start with 80 M€. Decrease your TR 10 steps.',
+        description: 'You start with 80 M€. Lower your TR 10 steps.',
         renderData: CardRenderer.builder((b) => {
           b.br.br;
           b.megacredits(80).minus().tr(10, {digit});

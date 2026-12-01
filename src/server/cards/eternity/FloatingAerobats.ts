@@ -25,7 +25,7 @@ export class FloatingAerobats extends ActionCard implements IProjectCard {
         cardNumber: 'E12',
         renderData: CardRenderer.builder((b) => {
           b.effect('When you add floaters to a card, add 1 animal here.', (eb) => eb.resource(CardResource.FLOATER).startEffect.resource(CardResource.ANIMAL)).br;
-          b.action('Add 1 floater to any card.', (eb) => eb.empty().startAction.resource(CardResource.FLOATER).asterix());
+          b.action('Add 1 floater to ANY card.', (eb) => eb.empty().startAction.resource(CardResource.FLOATER).asterix());
         }),
         description: 'Requires a Jovian card with at least 4 floaters and a different Venus card with at least 4 floaters. 1 VP per 4 animals here.',
       },

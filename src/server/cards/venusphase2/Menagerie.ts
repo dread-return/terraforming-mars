@@ -30,7 +30,7 @@ export class Menagerie extends Card implements IProjectCard {
           b.tile(TileType.MENAGERIE, false).asterix().br;
           b.production((pb) => pb.megacredits(1)).resource(CardResource.ANIMAL).asterix().slash().greenery({withO2: false}).asterix();
         }),
-        description: 'Requires -10 °C. Place Menagerie on one of your greeneries. Per greenery next to it: +1 M€ production and 1 animal to any card. Adjacency bonus: 1 animal.',
+        description: 'Requires -10 C. Place Menagerie on one of your greeneries. Per greenery next to it: +1 M€ production and 1 animal to ANY card. Adjacency bonus: 1 animal.',
       },
     });
   }

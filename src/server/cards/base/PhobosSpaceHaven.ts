@@ -25,7 +25,7 @@ export class PhobosSpaceHaven extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => pb.titanium(1)).nbsp.city().asterix();
         }),
-        description: 'Increase your titanium production 1 step and place a city tile ON THE RESERVED AREA.',
+        description: 'Place a city tile ON THE RESERVED AREA. Increase your titanium production 1 step.',
       },
     });
   }

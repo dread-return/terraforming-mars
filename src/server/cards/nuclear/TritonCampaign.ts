@@ -32,7 +32,7 @@ export class TritonCampaign extends Card implements IProjectCard {
           b.production((pb) => pb.steel(1).heat(1)).or().production((pb) => pb.titanium(1)).br;
           b.titanium(3, {digit}).steel(1).nbsp.resource(CardResource.RADIATION, {amount: 3, digit}).asterix();
         }),
-        description: 'Increase your steel and heat production 1 step OR your titanium production 1 step. Gain 3 titanium and 1 steel and add 3 radiation to ANY card.',
+        description: 'Increase your steel and heat production 1 step OR your titanium production 1 step. Gain 1 steel and 3 titanium and add 3 radiation to ANY card.',
       },
     });
   }

@@ -26,7 +26,7 @@ export class StemCellResearchCenter extends Card implements IProjectCard {
       metadata: {
         cardNumber: 'H23',
         renderData: CardRenderer.builder((b) => {
-          b.effect('Whenever any city tile is placed, add a microbe to any card.', (eb) => {
+          b.effect('When any city tile is placed, add a microbe to ANY card.', (eb) => {
             eb.city({all}).startEffect.resource(CardResource.MICROBE).asterix();
           }).br;
           b.production((pb) => pb.megacredits(2));

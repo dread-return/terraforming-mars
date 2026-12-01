@@ -26,7 +26,7 @@ export class SpacePrivateers extends Card implements IProjectCard, IActionCard {
       metadata: {
         cardNumber: 'U050',
         renderData: CardRenderer.builder((b) => {
-          b.effect('Whenever you play a crime tag, including this, put 1 fighter on this card.', (ab) => {
+          b.effect('When you play a crime tag, including this, add 1 fighter to this card.', (ab) => {
             ab.tag(Tag.CRIME).startAction.resource(CardResource.FIGHTER);
           }).br;
           b.action(

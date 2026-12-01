@@ -24,7 +24,7 @@ export class CometForVenus extends Card implements IProjectCard {
       },
 
       metadata: {
-        description: 'Raise Venus 1 step. Remove up to 4M€ from any player WITH A VENUS TAG IN PLAY.',
+        description: 'Raise Venus 1 step. Remove up to 4 M€ from any player WITH A VENUS TAG IN PLAY.',
         cardNumber: '218',
         renderData: CardRenderer.builder((b) => {
           b.venus(1).nbsp.nbsp.minus().megacredits(4, {all, secondaryTag: Tag.VENUS});

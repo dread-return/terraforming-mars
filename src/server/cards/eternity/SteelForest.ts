@@ -23,7 +23,7 @@ export class SteelForest extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.greenery().production((pb) => pb.plants(1).steel(1)).plants(1).steel(1);
         }),
-        description: 'Requires 6 building tags. Place a greenery. Increase your plant and steel production 1 step each. Gain a plant and a steel.',
+        description: 'Requires 6 building tags. Place a greenery tile. Increase your steel and plant production 1 step each. Gain a plant and a steel.',
       },
     });
   }

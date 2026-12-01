@@ -27,7 +27,7 @@ export class SolarFlare extends Card implements IProjectCard {
           b.temperature(1).br;
           b.minus().plants(2, {all}).nbsp.resource(CardResource.ANIMAL, {all}).nbsp.resource(CardResource.RADIATION, {amount: 2, all, digit});
         }),
-        description: 'Raise the temperature 1 step. Remove 2 plants, 1 animal and 2 radiation from any player or players.',
+        description: 'Raise temperature 1 step. Remove 2 plants, 1 animal and 2 radiation from any player or players.',
       },
     });
   }

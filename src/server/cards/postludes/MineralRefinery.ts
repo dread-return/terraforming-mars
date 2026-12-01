@@ -20,9 +20,9 @@ export class MineralRefinery extends PostludeCard implements IActionCard {
       metadata: {
         cardNumber: 'L11',
         renderData: CardRenderer.builder((b) => {
-          b.action('Get 1 titanium for each empty tile adjacent to the Mineral Refinery.', (ab) => ab.empty().startAction.titanium(1).slash().emptyTile('normal', {size: Size.SMALL}).asterix());
+          b.action('Gain 1 titanium for each empty tile adjacent to the Mineral Refinery.', (ab) => ab.empty().startAction.titanium(1).slash().emptyTile('normal', {size: Size.SMALL}).asterix());
         }),
-        description: 'Place the Mineral Refinery tile on top of one of your cities. Action: get 1 titanium for each empty tile adjacent to the Mineral Refinery.',
+        description: 'Place the Mineral Refinery tile on top of one of your cities. Action: gain 1 titanium for each empty tile adjacent to the Mineral Refinery.',
       },
     });
   }

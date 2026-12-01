@@ -34,7 +34,7 @@ export class MicroGeodesics extends Card implements IProjectCard, IActionCard {
           }).br;
           b.excavate().resource(CardResource.MICROBE);
         }),
-        description: 'Excavate an underground resource. Put 1 microbe on this card.',
+        description: 'Excavate an underground resource. Add 1 microbe to this card.',
       },
     });
   }

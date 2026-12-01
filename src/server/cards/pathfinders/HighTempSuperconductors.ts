@@ -26,7 +26,7 @@ export class HighTempSuperconductors extends Card implements IProjectCard {
       metadata: {
         cardNumber: 'PfTMP',
         renderData: CardRenderer.builder((b) => {
-          b.effect('When playing a power card, THE STANDARD PROJECT POWER PLANT, OR THE KELVINIST RULING POLICY ACTION, pay 3M€ less.', (eb) => {
+          b.effect('When playing a power card, THE STANDARD PROJECT POWER PLANT, OR THE KELVINIST RULING POLICY ACTION, pay 3 M€ less.', (eb) => {
             eb.tag(Tag.POWER).asterix().slash().text('Kelvinists').startEffect.megacredits(-3);
           }).br;
           b.production((pb) => pb.energy(2));

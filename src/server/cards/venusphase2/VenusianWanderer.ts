@@ -23,12 +23,12 @@ export class VenusianWanderer extends Card implements IProjectCard {
       metadata: {
         cardNumber: 'V93',
         renderData: CardRenderer.builder((b) => {
-          b.effect('When you play a Venus tag, add a floater to any card.', (eb) => {
+          b.effect('When you play a Venus tag, add a floater to ANY card.', (eb) => {
             eb.tag(Tag.VENUS).startEffect.resource(CardResource.FLOATER).asterix();
           }).br;
           b.vpText('1 VP for every 3 floaters on this card.');
         }),
-        description: 'Requires 4% Venus.',
+        description: 'Requires Venus 4%.',
       },
     });
   }

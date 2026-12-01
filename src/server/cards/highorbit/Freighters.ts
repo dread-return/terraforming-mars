@@ -20,7 +20,7 @@ export class Freighters extends InfrastructureCard implements IActionCard {
       metadata: {
         cardNumber: 'INF10',
         renderData: CardRenderer.builder((b) => {
-          b.action('Spend X ore from any of your cards to add X+1 ore to another card.', (eb) => {
+          b.action('Spend X ore from any of your cards to add X+1 ore to ANOTHER card.', (eb) => {
             eb.text('X').resource(CardResource.ORE).startAction.text('X+1').resource(CardResource.ORE).asterix();
           }).br;
           b.effect('When you trade, you may spend 1 ore here to raise that colony\'s track 1 step.', (eb) => {

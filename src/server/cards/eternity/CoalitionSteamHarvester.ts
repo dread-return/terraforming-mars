@@ -28,7 +28,7 @@ export class CoalitionSteamHarvester extends Card implements IProjectCard {
           }).br;
           b.resource(CardResource.FLOATER);
         }),
-        description: 'Requires 18% Venus. Add 1 floater here.',
+        description: 'Requires Venus 18%. Add 1 floater here.',
       },
     });
   }

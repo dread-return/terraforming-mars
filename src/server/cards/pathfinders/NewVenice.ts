@@ -32,8 +32,7 @@ export class NewVenice extends Card implements IProjectCard {
             pb.energy(1).megacredits(2);
           }).nbsp.tile(TileType.OCEAN_CITY, false, true);
         }),
-        description: 'Requires 3 ocean tiles. Lose 2 plants. Increase your energy production 1 step and your M€ production 2 steps. ' +
-            'Place this tile on top of an existing ocean tile, IGNORING NORMAL PLACEMENT RESTRICTIONS FOR CITIES. The tile counts as a city as well as an ocean.',
+        description: 'Requires 3 ocean tiles. Lose 2 plants. Place this tile on top of an existing ocean tile, IGNORING NORMAL PLACEMENT RESTRICTIONS FOR CITIES. The tile counts as a city as well as an ocean. Increase your energy production 1 step and your M€ production 2 steps.',
       },
     });
   }

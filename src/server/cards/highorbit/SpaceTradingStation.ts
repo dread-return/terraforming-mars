@@ -20,7 +20,7 @@ export class SpaceTradingStation extends InfrastructureActionCard implements IOr
       metadata: {
         cardNumber: 'INF14',
         renderData: CardRenderer.builder((b) => {
-          b.action('Spend 1 M€ to add 2 ore to any card.', (eb) => eb.megacredits(1).startAction.resource(CardResource.ORE, {amount: 2, digit}).asterix()).br;
+          b.action('Spend 1 M€ to add 2 ore to ANY card.', (eb) => eb.megacredits(1).startAction.resource(CardResource.ORE, {amount: 2, digit}).asterix()).br;
           b.effect('Free action, any number of times: turn 3 ore here into 5 M€.', (eb) => {
             eb.resource(CardResource.ORE, {amount: 3, digit}).startEffect.megacredits(5);
           });

@@ -25,10 +25,10 @@ export class ScienceVessel extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.action(undefined, (eb) => eb.energy(1).startAction.resource(CardResource.FLOATER).asterix().cards(1)).br;
           b.action(undefined, (eb) => eb.steel(1).startAction.resource(CardResource.DATA).asterix().titanium(1)).br;
-          b.action('1 energy: a floater to any card, draw a card. OR 1 steel: a data to any card, gain 1 titanium. OR 1 titanium: a science resource to any card, gain 1 M€.', (eb) => eb.titanium(1).startAction.resource(CardResource.SCIENCE).asterix().megacredits(1)).br;
+          b.action('1 energy: a floater to ANY card, draw a card. OR 1 steel: a data to ANY card, gain 1 titanium. OR 1 titanium: a science resource to ANY card, gain 1 M€.', (eb) => eb.titanium(1).startAction.resource(CardResource.SCIENCE).asterix().megacredits(1)).br;
           b.temperature(1).slash().oxygen(1).slash().oceans(1).asterix();
         }),
-        description: 'Raise ANY parameter 1 step or place an ocean.',
+        description: 'Raise ANY parameter 1 step or place an ocean tile.',
       },
     });
   }
@@ -68,13 +68,13 @@ export class ScienceVessel extends Card implements IProjectCard {
   public override bespokePlay(player: IPlayer) {
     const game = player.game;
     const opts = [
-      new SelectOption('Raise the temperature 1 step').andThen(() => {
+      new SelectOption('Raise temperature 1 step').andThen(() => {
         game.increaseTemperature(player, 1); return undefined;
       }),
       new SelectOption('Raise oxygen 1 step').andThen(() => {
         game.increaseOxygenLevel(player, 1); return undefined;
       }),
-      new SelectOption('Place an ocean').andThen(() => {
+      new SelectOption('Place an ocean tile').andThen(() => {
         game.defer(new PlaceOceanTile(player)); return undefined;
       }),
     ];

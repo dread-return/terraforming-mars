@@ -27,7 +27,7 @@ export class EbonyProject extends PreludeCard {
           }).br;
           b.greenery();
         }),
-        description: 'Place a greenery tile and raise the oxygen 1 step.',
+        description: 'Place a greenery tile and raise oxygen 1 step.',
       },
     });
   }

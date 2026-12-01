@@ -26,8 +26,7 @@ export class Slum extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => pb.minus().energy(1).br.megacredits(1)).nbsp.city();
         }),
-        description: 'Requires that there are at most 3 cities on Mars. ' +
-          'Decrease your energy production 1 step and increase your M€ production 1 step. Place a city tile.',
+        description: 'Requires that there are at most 3 cities on Mars. Place a city tile. Decrease your energy production 1 step and increase your M€ production 1 step.',
       },
     });
   }

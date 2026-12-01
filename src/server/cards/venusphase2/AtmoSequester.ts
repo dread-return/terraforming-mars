@@ -24,7 +24,7 @@ export class AtmoSequester extends ActionCard implements IProjectCard {
       metadata: {
         cardNumber: 'V51',
         renderData: CardRenderer.builder((b) => {
-          b.action('Spend 4 energy to raise Venus 1 step and add a floater to any card.', (eb) => {
+          b.action('Spend 4 energy to raise Venus 1 step and add a floater to ANY card.', (eb) => {
             eb.energy(4, {digit}).startAction.venus(1).resource(CardResource.FLOATER).asterix();
           });
         }),

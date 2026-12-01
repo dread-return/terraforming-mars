@@ -31,7 +31,7 @@ export class Anthozoa extends ActionCard implements IProjectCard, IActionCard {
           });
           b.br.vpText('1 VP per 2 animals on this card.');
         }),
-        description: 'Requires 3 oceans on Mars.',
+        description: 'Requires 3 ocean tiles on Mars.',
       },
     });
   }

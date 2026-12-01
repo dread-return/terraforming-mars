@@ -22,7 +22,7 @@ export class Racketeering extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => pb.megacredits(1).slash().tag(Tag.CRIME).asterix());
         }),
-        description: 'Requires 1 corruption. Increase your M€ production one step for each crime tag you have INCLUDING EVENTS and this card.',
+        description: 'Requires 1 corruption. Increase your M€ production 1 step for each crime tag you have INCLUDING EVENTS and this card.',
       },
     });
   }

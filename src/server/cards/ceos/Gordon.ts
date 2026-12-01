@@ -20,7 +20,7 @@ export class Gordon extends CeoCard {
           b.effect('Ignore placement restrictions for greenery and city tiles on Mars.',
             (eb) => eb.greenery().city().startEffect.asterix());
           b.br;
-          b.effect('Gain 2 M€ when you place a greenery or city tile on Mars.',
+          b.effect('Gain 2 M€ when you place a greenery tile or city tile on Mars.',
             (eb) => eb.greenery().city().startEffect.megacredits(2));
         }),
       },

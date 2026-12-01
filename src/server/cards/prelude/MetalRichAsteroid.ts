@@ -18,7 +18,7 @@ export class MetalRichAsteroid extends PreludeCard implements IProjectCard {
           b.temperature(1).titanium(4).br;
           b.steel(4);
         }),
-        description: 'Increase temperature 1 step. Gain 4 titanium and 4 steel.',
+        description: 'Raise temperature 1 step. Gain 4 steel and 4 titanium.',
       },
     });
   }

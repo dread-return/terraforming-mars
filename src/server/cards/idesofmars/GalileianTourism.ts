@@ -24,7 +24,7 @@ export class GalileianTourism extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => pb.megacredits(1));
         }),
-        description: 'Requires 2 Jovian tags. Increase your M€ production 1 step. 1 VP for every Jovian tag you own.',
+        description: 'Requires 2 Jovian tags. Increase your M€ production 1 step. 1 VP per Jovian tag you own.',
       },
     });
   }

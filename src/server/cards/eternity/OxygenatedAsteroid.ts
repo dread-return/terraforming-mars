@@ -17,7 +17,7 @@ export class OxygenatedAsteroid extends PreludeCard {
         renderData: CardRenderer.builder((b) => {
           b.temperature(1).oxygen(1).steel(1).titanium(1);
         }),
-        description: 'Raise the temperature 1 step and oxygen 1 step. Gain 1 steel and 1 titanium.',
+        description: 'Raise temperature 1 step and oxygen 1 step. Gain 1 steel and 1 titanium.',
       },
     });
   }

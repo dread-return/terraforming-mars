@@ -21,7 +21,7 @@ export class RareEarthElements extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.production(((pb) => pb.megacredits(1))).slash().specialTile();
         }),
-        description: 'Increase your M€ production by 1 for every special tile you own on Mars.',
+        description: 'Increase your M€ production 1 step for every special tile you own on Mars.',
       },
     });
   }

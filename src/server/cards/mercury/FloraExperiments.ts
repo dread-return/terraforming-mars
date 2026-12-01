@@ -23,7 +23,7 @@ export class FloraExperiments extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => pb.plants(2)).greenery().asterix();
         }),
-        description: 'Increase your plant production 2 steps. Place a greenery tile on the Shadow Forest reserved area on Mercury (do not increase the oxygen on Mars for this greenery).',
+        description: 'Place a greenery tile on the Shadow Forest reserved area on Mercury (do not raise oxygen on Mars for this greenery). Increase your plant production 2 steps.',
       },
     });
   }

@@ -24,7 +24,7 @@ export class ProtectedValley extends Card implements IProjectCard {
           b.production((pb) => pb.megacredits(2)).nbsp;
           b.greenery().asterix();
         }),
-        description: 'Increase your M€ production 2 steps. Place a greenery tile ON AN AREA RESERVED FOR OCEAN, disregarding normal placement restrictions, and increase oxygen 1 step.',
+        description: 'Place a greenery tile ON AN AREA RESERVED FOR OCEAN, disregarding normal placement restrictions, and raise oxygen 1 step. Increase your M€ production 2 steps.',
       },
     });
   }

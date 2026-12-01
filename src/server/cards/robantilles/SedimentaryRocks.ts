@@ -26,7 +26,7 @@ export class SedimentaryRocks extends Card implements IProjectCard {
           b.tile(TileType.SEDIMENT, false).asterix().br;
           b.city().asterix().colon().megacredits(3);
         }),
-        description: 'Requires 3 or fewer cities in play. Place the Sediment tile. Any player may later place a city on it, ' +
+        description: 'Requires 3 or fewer cities in play. Place the Sediment tile. Any player may later place a city tile on it, ' +
           'ignoring placement rules, and gains 3 M€ when they do. Adjacency bonus: 1 titanium.',
       },
     });

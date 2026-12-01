@@ -19,7 +19,7 @@ export class SmallSpaceElevator extends ActCard {
         renderData: CardRenderer.builder((b) => {
           b.text('victory:', {size: Size.SMALL}).steel(5, {digit}).br.text('defeat:', {size: Size.SMALL}).minus().tr(1);
         }),
-        description: 'Victory: receive 5 steel. Defeat: -1 TR.',
+        description: 'Victory: gain 5 steel. Defeat: -1 TR.',
       },
     });
   }

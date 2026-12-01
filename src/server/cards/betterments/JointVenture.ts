@@ -25,8 +25,7 @@ export class JointVenture extends Card implements IProjectCard {
           b.production((pb) => pb.minus().energy(1, {all})).br;
           b.city().asterix();
         }),
-        description: 'Decrease any opponent\'s energy production 1 step. Place a city tile owned by both you and that opponent. ' +
-          'It counts as theirs and yours for effects and scoring.',
+        description: 'Place a city tile owned by both you and that opponent. It counts as theirs and yours for effects and scoring. Decrease any opponent\'s energy production 1 step.',
       },
     });
   }

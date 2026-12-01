@@ -33,10 +33,10 @@ export class Cupola extends ActiveCorporationCard {
           b.megacredits(52).titanium(2, {digit});
           b.corpBox('effect-action', (ce) => {
             ce.vSpace(Size.LARGE);
-            ce.effect('When any player places a dome, raise your M€ production 2 steps.', (eb) => {
+            ce.effect('When any player places a dome, increase your M€ production 2 steps.', (eb) => {
               eb.tile(TileType.DOME, false).asterix().startEffect.production((pb) => pb.megacredits(2));
             });
-            ce.action('Lower your energy production 2 steps, or pay 5 titanium, for the dome standard project.', (eb) => {
+            ce.action('Decrease your energy production 2 steps, or pay 5 titanium, for the dome standard project.', (eb) => {
               eb.production((pb) => pb.minus().energy(2, {digit})).slash().titanium(5, {digit}).startAction.tile(TileType.DOME, false);
             });
           });
@@ -65,7 +65,7 @@ export class Cupola extends ActiveCorporationCard {
       player.game.defer(new UpgradeTile(player, 'dome'));
       return undefined;
     };
-    const energy = new SelectOption('Lower your energy production 2 steps', 'Pay').andThen(() => {
+    const energy = new SelectOption('Decrease your energy production 2 steps', 'Pay').andThen(() => {
       player.production.add(Resource.ENERGY, -2, {log: true});
       return dome();
     });

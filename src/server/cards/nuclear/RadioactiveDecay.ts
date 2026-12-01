@@ -38,7 +38,7 @@ export class RadioactiveDecay extends ActionCard implements IProjectCard {
           }).br;
           b.production((pb) => pb.megacredits(1));
         }),
-        description: 'Increase your M€ production 1 step. 1 VP for every 4 radiation on this card.',
+        description: 'Increase your M€ production 1 step. 1 VP per 4 radiation on this card.',
       },
     });
   }

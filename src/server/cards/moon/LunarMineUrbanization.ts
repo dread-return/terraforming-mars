@@ -25,10 +25,7 @@ export class LunarMineUrbanization extends Card implements IProjectCard {
 
       metadata: {
         cardNumber: 'M55',
-        description: 'Requires you have 1 mine tile. Increase your M€ production 1 step. Raise the habitat rate 1 step. ' +
-        'Remove 1 of your mine tiles (does not affect the mining rate.) ' +
-        'Place this special tile there, regardless of placement rules. ' +
-        'Gain placement bonuses as usual. This tile counts both as a habitat and a mine tile.',
+        description: 'Requires you have 1 mine tile. Remove 1 of your mine tiles (does not affect the mining rate) and place this special tile there, regardless of placement rules; it counts as both a habitat and a mine tile. Gain placement bonuses as usual. Raise the habitat rate 1 step. Increase your M€ production 1 step.',
 
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => pb.megacredits(1));

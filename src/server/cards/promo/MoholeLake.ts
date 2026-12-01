@@ -32,7 +32,7 @@ export class MoholeLake extends Card implements IActionCard, IProjectCard {
           }).br;
           b.plants(3).temperature(1).oceans(1);
         }),
-        description: 'Gain 3 plants. Raise temperature 1 step, and place 1 ocean tile.',
+        description: 'Raise temperature 1 step, and place an ocean tile. Gain 3 plants.',
       },
     });
   }

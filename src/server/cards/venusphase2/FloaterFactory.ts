@@ -27,7 +27,7 @@ export class FloaterFactory extends ActionCard implements IProjectCard {
       metadata: {
         cardNumber: 'V79',
         renderData: CardRenderer.builder((b) => {
-          b.action('Spend 1 heat to add a floater to any card.', (eb) => {
+          b.action('Spend 1 heat to add a floater to ANY card.', (eb) => {
             eb.heat(1).startAction.resource(CardResource.FLOATER).asterix();
           }).br;
           b.production((pb) => pb.heat(1));

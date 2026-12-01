@@ -31,7 +31,7 @@ export class DarksideIncubationPlant extends ActionCard implements IActionCard, 
 
       metadata: {
         description: {
-          text: 'Spend 1 titanium. 1 VP for every 2 microbes here.',
+          text: 'Spend 1 titanium. 1 VP per 2 microbes here.',
           align: 'left',
         },
         cardNumber: 'M45',

@@ -21,7 +21,7 @@ export class CoreAndMagnetosphereStudy extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => pb.steel(2)).temperature(1);
         }),
-        description: 'Increase your steel production 2 steps. Raise temperature 1 step.',
+        description: 'Raise temperature 1 step. Increase your steel production 2 steps.',
       },
     });
   }

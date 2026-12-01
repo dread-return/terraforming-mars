@@ -24,7 +24,7 @@ export class EosChasmaNationalPark extends Card implements IProjectCard {
       requirements: {temperature: -12},
       metadata: {
         cardNumber: '026',
-        description: 'Requires -12 C or warmer. Add 1 animal TO ANY ANIMAL CARD. Gain 3 plants. Increase your M€ production 2 steps.',
+        description: 'Requires -12 C or warmer. Increase your M€ production 2 steps. Add 1 animal TO ANY ANIMAL CARD. Gain 3 plants.',
         renderData: CardRenderer.builder((b) => {
           b.resource(CardResource.ANIMAL).asterix().plants(3).br;
           b.production((pb) => pb.megacredits(2));

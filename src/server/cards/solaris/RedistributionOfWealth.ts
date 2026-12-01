@@ -27,7 +27,7 @@ export class RedistributionOfWealth extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => pb.minus().titanium(1).megacredits(1)).nbsp.prelude().asterix();
         }),
-        description: 'Requires that Populists are ruling or that you have 2 delegates there. Decrease your titanium and M€ production 1 step each. Draw a prelude card and play it.',
+        description: 'Requires that Populists are ruling or that you have 2 delegates there. Decrease your M€ and titanium production 1 step each. Draw a prelude card and play it.',
       },
     });
   }

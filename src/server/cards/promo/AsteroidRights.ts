@@ -63,7 +63,7 @@ export class AsteroidRights extends Card implements IActionCard, IProjectCard {
     const increaseMcProdOption = new SelectOption('Remove 1 asteroid on this card to increase M€ production 1 step', 'Remove asteroid').andThen(() => {
       this.resourceCount--;
       player.production.add(Resource.MEGACREDITS, 1);
-      LogHelper.logRemoveResource(player, this, 1, 'increase M€ production 1 step');
+      LogHelper.logRemoveResource(player, this, 1, 'increase your M€ production 1 step');
       return undefined;
     });
 

@@ -26,7 +26,7 @@ export class NewPompeii extends Card implements IProjectCard {
           b.production((pb) => pb.megacredits(5)).actCard(3).asterix().br;
           b.city().asterix();
         }),
-        description: 'Requires 3 colonies on Mercury. Increase your M€ production 5 steps. Draw 3 Act cards, then immediately resolve 2 Acts from your hand in your favour. Place a city tile on the New Pompeii reserved area.',
+        description: 'Requires 3 colonies on Mercury. Place a city tile on the New Pompeii reserved area. Increase your M€ production 5 steps. Draw 3 Act cards, then immediately resolve 2 Acts from your hand in your favour.',
       },
     });
   }

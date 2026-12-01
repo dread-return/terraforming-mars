@@ -23,7 +23,7 @@ export class Omnicourt extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.tr(2);
         }),
-        description: 'Requires Venus, Earth and Jovian tags. Increase your TR 2 steps.',
+        description: 'Requires Venus, Earth and Jovian tags. Raise your TR 2 steps.',
       },
     });
   }

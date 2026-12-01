@@ -32,7 +32,7 @@ export class ImmigrantCity extends Card implements IProjectCard {
           }).br;
           b.production((pb) => pb.energy(-1).megacredits(-2)).city();
         }),
-        description: 'Decrease your energy production 1 step and decrease your M€ production 2 steps. Place a city tile.',
+        description: 'Place a city tile. Decrease your energy production 1 step and decrease your M€ production 2 steps.',
       },
     });
   }

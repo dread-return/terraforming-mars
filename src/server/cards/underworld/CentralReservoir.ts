@@ -19,7 +19,7 @@ export class CentralReservoir extends PreludeCard {
         renderData: CardRenderer.builder((b) => {
           b.oceans(1).asterix().geoscan().asterix().br.claim(2);
         }),
-        description: 'Place an ocean ON AN AREA NOT RESERVED FOR OCEAN. ' +
+        description: 'Place an ocean tile ON AN AREA NOT RESERVED FOR OCEAN. ' +
           'Then identify the underground resources in all adjacent spaces. Claim 2 of them.',
       },
     });

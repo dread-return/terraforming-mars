@@ -22,7 +22,7 @@ export class ThoriumReactor extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => pb.energy(1).heat(1));
         }),
-        description: 'Requires -8 °C or colder. Increase your energy and heat production 1 step. 1 VP for every 2 radioactive tags you own.',
+        description: 'Requires -8 C or colder. Increase your energy and heat production 1 step. 1 VP per 2 radioactive tags you own.',
       },
     });
   }

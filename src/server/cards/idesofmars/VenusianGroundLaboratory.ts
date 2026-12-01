@@ -31,7 +31,7 @@ export class VenusianGroundLaboratory extends Card implements IProjectCard, IAct
           }).br;
           b.production((pb) => pb.megacredits(1));
         }),
-        description: 'Requires 8% Venus.',
+        description: 'Requires Venus 8%.',
       },
     });
   }

@@ -21,7 +21,7 @@ export class FieldCappedCity extends Card implements IProjectCard {
 
       metadata: {
         cardNumber: 'X21',
-        description: 'Increase your M€ production 2 steps, increase your energy production 1 step, gain 3 plants, and place a city tile.',
+        description: 'Place a city tile. Increase your M€ production 2 steps and your energy production 1 step. Gain 3 plants.',
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => {
             pb.megacredits(2).br;

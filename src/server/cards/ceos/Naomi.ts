@@ -18,7 +18,7 @@ export class Naomi extends CeoCard implements ICeoCard {
         cardNumber: 'L14',
         renderData: CardRenderer.builder((b) => {
           b.br;
-          b.effect('When you build a colony, gain 2 energy and 3 M€.', (eb) => {
+          b.effect('When you build a colony, gain 3 M€ and 2 energy.', (eb) => {
             eb.colonies(1).startEffect.energy(2).megacredits(3);
           });
           b.br.br.br;

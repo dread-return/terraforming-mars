@@ -29,7 +29,7 @@ export class TempestConsultancy extends CorporationCard implements ICorporationC
           b.action('Place 1 delegate in any party for every 5 Moon tags you have [max 3.]', (eb) => {
             eb.empty().startAction.delegates(1).text('(max 3)', {size: Size.SMALL}).slash().tag(Tag.MOON, {amount: 5, digit});
           }).br;
-          b.effect('When your delegate becomes the chairman, increase your TR 1 step.', (eb) => {
+          b.effect('When your delegate becomes the chairman, raise your TR 1 step.', (eb) => {
             eb.chairman().startEffect.tr(1);
           });
         }),

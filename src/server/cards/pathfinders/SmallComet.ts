@@ -33,8 +33,7 @@ export class SmallComet extends Card implements IProjectCard {
           b.br;
           b.titanium(1);
         }),
-        description: 'Every player loses 2 plants. Raise the temperature 1 step. Raise the oxygen 1 step. ' +
-          'Place an ocean ON AN AREA NOT RESERVED FOR OCEAN. Gain 1 titanium.',
+        description: 'Every player loses 2 plants. Place an ocean tile ON AN AREA NOT RESERVED FOR OCEAN. Raise temperature 1 step. Raise oxygen 1 step. Gain 1 titanium.',
       },
     });
   }

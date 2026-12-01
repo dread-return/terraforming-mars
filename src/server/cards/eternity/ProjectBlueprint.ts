@@ -14,7 +14,7 @@ export class ProjectBlueprint extends PreludeCard {
         production: {energy: 1},
         or: {
           behaviors: [
-            {title: 'Gain 1 steel and 1 M€', stock: {steel: 1, megacredits: 1}},
+            {title: 'Gain 1 M€ and 1 steel', stock: {steel: 1, megacredits: 1}},
             {title: 'Gain 1 titanium', stock: {titanium: 1}},
           ],
         },
@@ -24,7 +24,7 @@ export class ProjectBlueprint extends PreludeCard {
         renderData: CardRenderer.builder((b) => {
           b.cards(1).asterix().production((pb) => pb.energy(1)).br.steel(1).megacredits(1).or().titanium(1);
         }),
-        description: 'Search the deck for Io Mining Industries, Earth Elevator, Deimos Down, Large Convoy, Space Elevator or Electro Catapult and add it to your hand. Increase your energy production 1 step. Gain 1 steel and 1 M\u20ac OR gain 1 titanium.',
+        description: 'Search the deck for Io Mining Industries, Earth Elevator, Deimos Down, Large Convoy, Space Elevator or Electro Catapult and add it to your hand. Increase your energy production 1 step. Gain 1 M€ and 1 steel OR gain 1 titanium.',
       },
     });
   }

@@ -33,7 +33,7 @@ export class NanotechIndustries extends CorporationCard implements ICorporationC
           });
         }),
         description: 'You start with 42 M€. As your first action, draw 3 cards. Take 2 of them into hand, and discard the rest. ' +
-          '1 VP for every 2 science resources here.',
+          '1 VP per 2 science resources here.',
       },
     });
   }

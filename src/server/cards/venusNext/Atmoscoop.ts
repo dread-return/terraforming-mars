@@ -30,7 +30,7 @@ export class Atmoscoop extends Card implements IProjectCard {
 
       metadata: {
         cardNumber: '217',
-        description: 'Requires 3 science tags. Either raise the temperature 2 steps, or raise Venus 2 steps. Add 2 floaters to ANY card.',
+        description: 'Requires 3 science tags. Either raise temperature 2 steps, or raise Venus 2 steps. Add 2 floaters to ANY card.',
         renderData: CardRenderer.builder((b) => {
           b.temperature(2).or(Size.SMALL).venus(2).br;
           b.resource(CardResource.FLOATER, 2).asterix();

@@ -23,7 +23,7 @@ export class MassiveEvaporation extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.temperature(2).tr(1);
         }),
-        description: 'Requires 8 ocean tiles. Raise the temperature 2 steps and your TR 1 step.',
+        description: 'Requires 8 ocean tiles. Raise temperature 2 steps and your TR 1 step.',
       },
     });
   }

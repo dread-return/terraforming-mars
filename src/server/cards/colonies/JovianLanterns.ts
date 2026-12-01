@@ -38,7 +38,7 @@ export class JovianLanterns extends ActionCard implements IProjectCard {
           b.vpText('1 VP per 2 floaters here.');
         }),
         description: {
-          text: 'Requires 1 Jovian tag. Increase your TR 1 step. Add 2 floaters to ANY card.',
+          text: 'Requires 1 Jovian tag. Raise your TR 1 step. Add 2 floaters to ANY card.',
           align: 'left',
         },
       },

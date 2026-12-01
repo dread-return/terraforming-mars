@@ -23,7 +23,7 @@ export class Psyche extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => pb.titanium(2)).br.titanium(3);
         }),
-        description: 'Increase titanium production 2 steps. Gain 3 titanium.',
+        description: 'Increase your titanium production 2 steps. Gain 3 titanium.',
       },
     });
   }

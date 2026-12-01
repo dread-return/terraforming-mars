@@ -25,7 +25,7 @@ export class MartianSurvey extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.cards(2);
         }),
-        description: 'Oxygen must be 4% or lower. Draw two cards.',
+        description: 'Oxygen must be 4% or lower. Draw 2 cards.',
       },
     });
   }

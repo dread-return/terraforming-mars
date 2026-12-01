@@ -20,7 +20,7 @@ export class RadiotrophicFungi extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => pb.energy(1).megacredits(1)).slash().city();
         }),
-        description: 'Requires 3 microbe tags. Increase your energy and M€ production 1 step for each city you own.',
+        description: 'Requires 3 microbe tags. Increase your M€ and energy production 1 step for each city you own.',
       },
     });
   }

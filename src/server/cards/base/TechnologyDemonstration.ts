@@ -22,7 +22,7 @@ export class TechnologyDemonstration extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.cards(2);
         }),
-        description: 'Draw two cards.',
+        description: 'Draw 2 cards.',
       },
     });
   }

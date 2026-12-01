@@ -21,7 +21,7 @@ export class RadioactiveEnhancement extends Card implements IProjectCard {
       metadata: {
         cardNumber: 'N01',
         renderData: CardRenderer.builder((b) => {
-          b.effect('When you raise the temperature, add a radiation to ANY card.', (eb) => {
+          b.effect('When you raise temperature, add a radiation to ANY card.', (eb) => {
             eb.temperature(1).startEffect.resource(CardResource.RADIATION).asterix();
           }).br;
           b.production((pb) => pb.energy(1));

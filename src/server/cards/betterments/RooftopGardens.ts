@@ -22,7 +22,7 @@ export class RooftopGardens extends Card implements IProjectCard {
       metadata: {
         cardNumber: 'B19',
         renderData: CardRenderer.builder((b) => {
-          b.effect('Whenever any city tile is placed, gain 2 plants.', (eb) => {
+          b.effect('When any city tile is placed, gain 2 plants.', (eb) => {
             eb.city({all}).startEffect.plants(2);
           });
         }),

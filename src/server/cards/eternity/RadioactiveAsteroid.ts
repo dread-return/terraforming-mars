@@ -27,7 +27,7 @@ export class RadioactiveAsteroid extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.temperature(1).production((pb) => pb.energy(1)).cards(2).br.resource(CardResource.RADIATION, 3).asterix().minus().resource(CardResource.ANIMAL, {all});
         }),
-        description: 'Raise the temperature 1 step. Increase your energy production 1 step. Draw 2 cards. Add 3 radiation to another card. Remove up to 1 animal from any player.',
+        description: 'Raise temperature 1 step. Increase your energy production 1 step. Draw 2 cards. Add 3 radiation to ANOTHER card. Remove up to 1 animal from any player.',
       },
     });
   }

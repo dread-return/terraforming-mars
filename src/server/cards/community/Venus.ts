@@ -8,7 +8,7 @@ export class Venus extends Colony {
     super({
       name: ColonyName.VENUS,
       build: {
-        description: 'Increase Venus 1 step',
+        description: 'Raise Venus 1 step',
         type: ColonyBenefit.INCREASE_VENUS_SCALE,
       },
       trade: {

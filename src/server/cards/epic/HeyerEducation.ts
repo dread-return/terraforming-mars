@@ -22,7 +22,7 @@ export class HeyerEducation extends ActiveCorporationCard implements ICorporatio
 
       metadata: {
         cardNumber: 'EP-HEY',
-        description: 'You start with 48 M€. 1 VP for every 2 science resources on this card.',
+        description: 'You start with 48 M€. 1 VP per 2 science resources on this card.',
         renderData: CardRenderer.builder((b) => {
           b.br.br;
           b.megacredits(48);

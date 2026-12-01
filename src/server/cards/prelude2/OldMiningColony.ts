@@ -22,7 +22,7 @@ export class OldMiningColony extends PreludeCard {
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => pb.titanium(1)).colonies(1).cards(-1);
         }),
-        description: 'Increase your titanium production 1 step. Place 1 colony. Discard 1 card.',
+        description: 'Discard 1 card. Increase your titanium production 1 step. Place 1 colony.',
       },
     });
   }

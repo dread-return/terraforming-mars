@@ -24,7 +24,7 @@ export class Poseidon extends CorporationCard implements ICorporationCard {
           b.br.br;
           b.megacredits(45).nbsp.colonies(1);
           b.corpBox('effect', (ce) => {
-            ce.effect('When any colony is placed, including this, raise your M€ production 1 step.', (eb) => {
+            ce.effect('When any colony is placed, including this, increase your M€ production 1 step.', (eb) => {
               eb.colonies(1, {all}).startEffect.production((pb) => pb.megacredits(1));
             });
           });

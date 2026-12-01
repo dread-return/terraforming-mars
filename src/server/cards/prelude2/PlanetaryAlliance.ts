@@ -19,7 +19,7 @@ export class PlanetaryAlliance extends PreludeCard {
         renderData: CardRenderer.builder((b) => {
           b.tr(2).cards(1, {secondaryTag: Tag.JOVIAN}).cards(1, {secondaryTag: Tag.VENUS});
         }),
-        description: 'Raise your TR 2 steps. Draw 1 Jovian card and 1 Venus card.',
+        description: 'Raise your TR 2 steps. Draw 1 card with a Jovian tag and 1 card with a Venus tag.',
       },
     });
   }

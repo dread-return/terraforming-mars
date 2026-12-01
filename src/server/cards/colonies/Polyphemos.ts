@@ -23,7 +23,7 @@ export class Polyphemos extends CorporationCard implements ICorporationCard {
           b.br;
           b.megacredits(50).nbsp.production((pb) => pb.megacredits(5)).nbsp.titanium(5, {digit});
           b.corpBox('effect', (ce) => {
-            ce.effect('When you buy a card to hand, pay 5M€ instead of 3, including the starting hand.', (eb) => {
+            ce.effect('When you buy a card to hand, pay 5 M€ instead of 3, including the starting hand.', (eb) => {
               eb.cards(1).asterix().startEffect.megacredits(5);
             });
           });

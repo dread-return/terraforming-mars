@@ -50,7 +50,7 @@ describe('ProjectEden', () => {
     let orOptions = cast(player.popWaitingFor(), OrOptions);
 
     expect(orOptions.options.map((option) => option.title)).deep.eq([
-      'Place an ocean', 'Place a city', 'Place a greenery', 'Discard 3 cards',
+      'Place an ocean tile', 'Place a city tile', 'Place a greenery tile', 'Discard 3 cards',
     ]);
 
     orOptions.options[0].cb();
@@ -63,7 +63,7 @@ describe('ProjectEden', () => {
     orOptions = cast(player.popWaitingFor(), OrOptions);
 
     expect(orOptions.options.map((option) => option.title)).deep.eq([
-      'Place a city', 'Place a greenery', 'Discard 3 cards',
+      'Place a city tile', 'Place a greenery tile', 'Discard 3 cards',
     ]);
 
     orOptions.options[1].cb();
@@ -76,7 +76,7 @@ describe('ProjectEden', () => {
     orOptions = cast(player.popWaitingFor(), OrOptions);
 
     expect(orOptions.options.map((option) => option.title)).deep.eq([
-      'Place a city', 'Discard 3 cards',
+      'Place a city tile', 'Discard 3 cards',
     ]);
 
     orOptions.options[0].cb();
@@ -117,7 +117,7 @@ describe('ProjectEden', () => {
     const orOptions = cast(player.popWaitingFor(), OrOptions);
 
     expect(orOptions.options.map((option) => option.title)).deep.eq([
-      'Place a city', 'Place a greenery', 'Discard 3 cards',
+      'Place a city tile', 'Place a greenery tile', 'Discard 3 cards',
     ]);
   });
 
@@ -166,7 +166,7 @@ describe('ProjectEden', () => {
     let orOptions = cast(player.popWaitingFor(), OrOptions);
 
     expect(orOptions.options.map((option) => option.title)).deep.eq([
-      'Place an ocean', 'Place a city', 'Place a greenery', 'Discard 3 cards',
+      'Place an ocean tile', 'Place a city tile', 'Place a greenery tile', 'Discard 3 cards',
     ]);
 
     orOptions.options[0].cb();
@@ -177,7 +177,7 @@ describe('ProjectEden', () => {
     expect(player.terraformRating).eq(20);
     expect(whales.resourceCount).eq(1);
     expect(orOptions.options.map((option) => option.title)).deep.eq([
-      'Place a city', 'Place a greenery', 'Discard 3 cards',
+      'Place a city tile', 'Place a greenery tile', 'Discard 3 cards',
     ]);
   });
 
@@ -186,7 +186,7 @@ describe('ProjectEden', () => {
     let orOptions = cast(player.popWaitingFor(), OrOptions);
 
     expect(orOptions.options.map((option) => option.title)).deep.eq([
-      'Place an ocean', 'Place a city', 'Place a greenery', 'Discard 3 cards',
+      'Place an ocean tile', 'Place a city tile', 'Place a greenery tile', 'Discard 3 cards',
     ]);
 
     orOptions.options[0].cb();
@@ -199,7 +199,7 @@ describe('ProjectEden', () => {
     orOptions = cast(player.popWaitingFor(), OrOptions);
 
     expect(orOptions.options.map((option) => option.title)).deep.eq([
-      'Place a city', 'Place a greenery', 'Discard 3 cards',
+      'Place a city tile', 'Place a greenery tile', 'Discard 3 cards',
     ]);
 
     orOptions.options[1].cb();
@@ -212,7 +212,7 @@ describe('ProjectEden', () => {
     orOptions = cast(player.popWaitingFor(), OrOptions);
 
     expect(orOptions.options.map((option) => option.title)).deep.eq([
-      'Place a city', 'Discard 3 cards',
+      'Place a city tile', 'Discard 3 cards',
     ]);
 
     orOptions.options[0].cb();

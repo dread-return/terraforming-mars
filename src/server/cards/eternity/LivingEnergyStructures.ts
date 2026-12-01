@@ -29,7 +29,7 @@ export class LivingEnergyStructures extends Card implements IProjectCard {
         cardNumber: 'E84',
         victoryPoints: productionOf(CardRenderItemType.ENERGY, 1, 3),
         renderData: CardRenderer.builder((b) => {
-          b.action('Spend 5 energy: raise a global parameter 1 step or place an ocean.', (eb) => eb.energy(5, {digit}).startAction.wrap.temperature(1).slash().oxygen(1).slash().oceans(1).asterix()).br;
+          b.action('Spend 5 energy: raise a global parameter 1 step or place an ocean tile.', (eb) => eb.energy(5, {digit}).startAction.wrap.temperature(1).slash().oxygen(1).slash().oceans(1).asterix()).br;
           b.production((pb) => pb.energy(1));
         }),
         description: 'Requires 3 building tags. Increase your energy production 1 step. 1 VP per 3 energy production you have.',
@@ -47,13 +47,13 @@ export class LivingEnergyStructures extends Card implements IProjectCard {
     const game = player.game;
     const pay = () => player.stock.deduct(Resource.ENERGY, 5);
     const options = [
-      new SelectOption('Raise the temperature 1 step').andThen(() => {
+      new SelectOption('Raise temperature 1 step').andThen(() => {
         pay(); game.increaseTemperature(player, 1); return undefined;
       }),
       new SelectOption('Raise oxygen 1 step').andThen(() => {
         pay(); game.increaseOxygenLevel(player, 1); return undefined;
       }),
-      new SelectOption('Place an ocean').andThen(() => {
+      new SelectOption('Place an ocean tile').andThen(() => {
         pay(); game.defer(new PlaceOceanTile(player)); return undefined;
       }),
     ];

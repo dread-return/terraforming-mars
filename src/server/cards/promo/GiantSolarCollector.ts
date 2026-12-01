@@ -16,7 +16,7 @@ export class GiantSolarCollector extends PreludeCard {
 
       metadata: {
         cardNumber: 'X55',
-        description: 'Increase your energy production 2 steps. Raise Venus 1 step.',
+        description: 'Raise Venus 1 step. Increase your energy production 2 steps.',
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => pb.energy(2)).venus(1);
         }),

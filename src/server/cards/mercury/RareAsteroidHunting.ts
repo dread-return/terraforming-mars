@@ -28,7 +28,7 @@ export class RareAsteroidHunting extends Card implements IProjectCard {
           b.production((pb) => pb.titanium(1)).or().resource(CardResource.ASTEROID).asterix().titanium(1).br;
           b.resource(CardResource.FLOATER, 2).asterix();
         }),
-        description: 'Increase your titanium production 1 step OR add 1 asteroid to any card and gain 1 titanium. Add 2 floaters to any card.',
+        description: 'Increase your titanium production 1 step OR add 1 asteroid to ANY card and gain 1 titanium. Add 2 floaters to ANY card.',
       },
     });
   }

@@ -23,7 +23,7 @@ export class AmusementPark extends PostludeCard {
         renderData: CardRenderer.builder((b) => {
           b.effect('You get double placement bonus from areas adjacent to the Amusement Park.', (eb) => eb.emptyTile('normal', {size: Size.SMALL}).asterix().startEffect.text('2X'));
         }),
-        description: 'Place the Amusement Park tile on top of one of your greeneries. Effect: you get the placement bonus twice for tiles you place on areas adjacent to the Amusement Park. 1 VP for every adjacent city.',
+        description: 'Place the Amusement Park tile on top of one of your greeneries. Effect: you get the placement bonus twice for tiles you place on areas adjacent to the Amusement Park. 1 VP per adjacent city.',
         victoryPoints: postludeVp(CardRenderItemType.CITY, 1, 1, {asterisk: true}),
       },
     });

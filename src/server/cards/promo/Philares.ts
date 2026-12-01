@@ -24,13 +24,13 @@ export class Philares extends CorporationCard implements ICorporationCard {
       startingMegaCredits: 47,
 
       firstAction: {
-        text: 'Place a greenery tile and raise the oxygen 1 step',
+        text: 'Place a greenery tile and raise oxygen 1 step',
         greenery: {},
       },
 
       metadata: {
         cardNumber: 'R25',
-        description: 'You start with 47 M€. As your first action, place a greenery tile and raise the oxygen 1 step.',
+        description: 'You start with 47 M€. As your first action, place a greenery tile and raise oxygen 1 step.',
         renderData: CardRenderer.builder((b) => {
           b.megacredits(47).nbsp.greenery();
           b.corpBox('effect', (ce) => {

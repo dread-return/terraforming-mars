@@ -36,8 +36,7 @@ export class NuclearWinter extends Card implements IProjectCard {
           b.minus().plants(2, {all, digit}).or().resource(CardResource.MICROBE, {amount: 2, all, digit}).br;
           b.resource(CardResource.RADIATION, 2).asterix();
         }),
-        description: 'Requires at most 5 other cards in your hand. Decrease your plant production and any heat production 1 step. ' +
-          'Increase your steel production 2 steps. Remove 2 plants OR 2 microbes from any player. Add 2 radiation to ANY card.',
+        description: 'Requires at most 5 other cards in your hand. Decrease your plant production and any heat production 1 step. Increase your steel production 2 steps. Add 2 radiation to ANY card. Remove 2 plants OR 2 microbes from any player.',
       },
     });
   }

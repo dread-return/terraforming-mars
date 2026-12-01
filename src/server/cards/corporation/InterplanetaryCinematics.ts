@@ -27,7 +27,7 @@ export class InterplanetaryCinematics extends CorporationCard implements ICorpor
           b.br.br.br;
           b.megacredits(30).nbsp.steel(20, {digit});
           b.corpBox('effect', (ce) => {
-            ce.effect('Each time you play an event, you gain 2 M€.', (eb) => {
+            ce.effect('When you play an event, you gain 2 M€.', (eb) => {
               eb.tag(Tag.EVENT).startEffect.megacredits(2);
             });
           });

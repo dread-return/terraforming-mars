@@ -19,7 +19,7 @@ export class OutterPlanetsUnion extends ActCard {
         renderData: CardRenderer.builder((b) => {
           b.resource(CardResource.FLOATER, 2).asterix().text('all your colony bonuses', {size: Size.SMALL});
         }),
-        description: 'Resolve (both): add 2 floaters to any card. Gain all your colony bonuses.',
+        description: 'Resolve (both): add 2 floaters to ANY card. Gain all your colony bonuses.',
       },
     });
   }

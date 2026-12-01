@@ -22,7 +22,7 @@ export class RedHotAsteroid extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.temperature(2).production((pb) => pb.heat(2)).heat(2);
         }),
-        description: 'Raise the temperature 2 steps. Increase your heat production 2 steps. Gain 2 heat.',
+        description: 'Raise temperature 2 steps. Increase your heat production 2 steps. Gain 2 heat.',
       },
     });
   }

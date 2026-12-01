@@ -22,7 +22,7 @@ export class PoweredSteel extends Card implements IProjectCard {
           b.effect('You may use energy as M€.', (eb) => eb.energy(1, {text: 'x'}).startEffect.megacredits(0, {text: 'x'})).br;
           b.production((pb) => pb.energy(2).steel(2));
         }),
-        description: 'Increase your energy and steel production 2 steps each.',
+        description: 'Increase your steel and energy production 2 steps each.',
       },
     });
   }

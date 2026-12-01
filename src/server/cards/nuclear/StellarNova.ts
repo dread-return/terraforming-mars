@@ -30,7 +30,7 @@ export class StellarNova extends Card implements IProjectCard {
           b.steel(1).titanium(2).br;
           b.energy(1).heat(2).nbsp.resource(CardResource.RADIATION).asterix();
         }),
-        description: 'Requires at most 7 oceans in play. Remove an ocean tile. Raise the temperature 1 step. ' +
+        description: 'Requires at most 7 oceans in play. Remove an ocean tile. Raise temperature 1 step. ' +
           'Gain 1 steel, 2 titanium, 1 energy and 2 heat. Add a radiation to ANY card.',
       },
     });

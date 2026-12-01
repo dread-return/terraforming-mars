@@ -26,6 +26,8 @@ import {OneOrArray} from '../../common/utils/types';
 import {globalInitialize} from '../globalInitialize';
 import {GIGA_GLOBAL_EVENTS} from '../turmoil/giga/GigaGlobalEvents';
 import {isActCard} from '../mercury/ActCard';
+import {normalizeRenderData, ProductionHint} from '../cards/render/normalizeRenderData';
+import {ICardRenderRoot} from '../../common/cards/render/Types';
 
 type Mutable<T> = {
   -readonly [P in keyof T]: T[P];
@@ -92,6 +94,15 @@ class CardProcessor {
     if (isICorporationCard(card)) {
       startingMegaCredits = card.startingMegaCredits;
       cardCost = card.cardCost;
+    }
+
+    if (card.metadata.renderData !== undefined) {
+      // House style (production order, repeated icons, icon order); see normalizeRenderData.ts.
+      const played = card.behavior?.production;
+      normalizeRenderData(card.metadata.renderData as ICardRenderRoot, {
+        isCorporation: isICorporationCard(card),
+        production: played !== undefined && typeof played === 'object' ? played as ProductionHint : undefined,
+      });
     }
 
     const production = card.behavior?.production;

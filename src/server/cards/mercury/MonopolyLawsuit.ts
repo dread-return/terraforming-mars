@@ -20,7 +20,7 @@ export class MonopolyLawsuit extends ActCard {
         renderData: CardRenderer.builder((b) => {
           b.text('victory:', {size: Size.SMALL}).production((pb) => pb.energy(1).megacredits(1)).br.text('defeat:', {size: Size.SMALL}).production((pb) => pb.minus().energy(1));
         }),
-        description: 'Your energy production has to be lower than that of the targeted player. Victory: increase your energy and M€ production 1 step. Defeat: decrease your energy production 1 step.',
+        description: 'Your energy production has to be lower than that of the targeted player. Victory: increase your M€ and energy production 1 step. Defeat: decrease your energy production 1 step.',
       },
     });
   }

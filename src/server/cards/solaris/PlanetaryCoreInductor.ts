@@ -21,10 +21,10 @@ export class PlanetaryCoreInductor extends ActionCard implements IActionCard, IP
       metadata: {
         cardNumber: 'S06',
         renderData: CardRenderer.builder((b) => {
-          b.action('Raise the temperature 1 step.', (eb) => {
+          b.action('Raise temperature 1 step.', (eb) => {
             eb.empty().startAction.temperature(1);
           }).br;
-          b.vpText('3 VP for each Galactic tag you have, including this.');
+          b.vpText('3 VP per Galactic tag you have, including this.');
         }),
         description: 'Requires 7 science tags.',
       },

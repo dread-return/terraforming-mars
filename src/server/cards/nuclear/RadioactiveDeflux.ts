@@ -26,8 +26,7 @@ export class RadioactiveDeflux extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => pb.heat(2)).nbsp.resource(CardResource.RADIATION, 2).asterix().nbsp.tile(TileType.RADIOACTIVE_DEFLUX, false);
         }),
-        description: 'Requires 4 oceans in play. Increase your heat production 2 steps and add 2 radiation to ANY card. ' +
-          'Place the Tailings Pond tile on a non-reserved area. Placing a tile next to it costs 1 animal.',
+        description: 'Requires 4 ocean tiles in play. Place the Tailings Pond tile on a non-reserved area. Placing a tile next to it costs 1 animal. Increase your heat production 2 steps and add 2 radiation to ANY card.',
       },
     });
   }

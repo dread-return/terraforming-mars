@@ -30,7 +30,7 @@ export class StratosphericBirds extends ActionCard implements IActionCard {
             eb.empty().startAction.resource(CardResource.ANIMAL);
           }).br;
           b.minus().resource(CardResource.FLOATER).br;
-          b.vpText('1 VP for each animal on this card.');
+          b.vpText('1 VP per animal on this card.');
         }),
         description: {
           text: 'Requires Venus 12% and that you spend 1 floater from any card.',

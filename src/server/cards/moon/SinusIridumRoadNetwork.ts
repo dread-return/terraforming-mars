@@ -22,9 +22,7 @@ export class SinusIridumRoadNetwork extends Card {
       reserveUnits: {steel: 1},
 
       metadata: {
-        description: 'Decrease your energy production 1 step and increase your M€ production 3 steps. ' +
-          'Spend 1 steel. ' +
-          'Place a road tile on The Moon and raise the logistic rate 1 step.',
+        description: 'Spend 1 steel. Place a road tile on The Moon and raise the logistic rate 1 step. Decrease your energy production 1 step and increase your M€ production 3 steps.',
         cardNumber: 'M11',
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => {

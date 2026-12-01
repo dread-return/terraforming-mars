@@ -37,7 +37,7 @@ export class PleistoceneMegafauna extends ActionCard implements IProjectCard {
           }).br;
           b.production((pb) => pb.minus().plants(1, {all}).nbsp.minus().plants(1));
         }),
-        description: 'Requires 5 science tags. -1 plant production for you and one opponent.',
+        description: 'Requires 5 science tags. Decrease your plant production 1 step and one opponent\'s plant production 1 step.',
       },
     });
   }

@@ -29,7 +29,7 @@ export class EnvironmentContamination extends ActionCard implements IProjectCard
           b.action('Spend 1 plant to add 2 radiation to ANY card.', (eb) => {
             eb.plants(1).startAction.resource(CardResource.RADIATION, 2).asterix();
           }).br;
-          b.vpText('1 VP for every 4 radiation on this card.');
+          b.vpText('1 VP per 4 radiation on this card.');
         }),
       },
     });

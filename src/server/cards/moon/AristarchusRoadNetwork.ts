@@ -22,8 +22,7 @@ export class AristarchusRoadNetwork extends Card {
       },
 
       metadata: {
-        description: 'Spend 2 steel. Increase your M€ production 2 steps. ' +
-        'Place a road tile on The Moon and raise the logistic rate 1 step.',
+        description: 'Spend 2 steel. Place a road tile on The Moon and raise the logistic rate 1 step. Increase your M€ production 2 steps.',
         cardNumber: 'M10',
         renderData: CardRenderer.builder((b) => {
           b.steel(-2).nbsp.production((eb) => eb.megacredits(2)).br;

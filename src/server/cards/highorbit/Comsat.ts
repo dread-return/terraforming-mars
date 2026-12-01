@@ -9,7 +9,7 @@ export class Comsat extends InfrastructureCard {
       metadata: {
         cardNumber: 'INF01',
         renderData: CardRenderer.builder((b) => {
-          b.effect('Every time you perform a trade action, gain 1 M€.', (eb) => eb.trade().startEffect.megacredits(1));
+          b.effect('When you perform a trade action, gain 1 M€.', (eb) => eb.trade().startEffect.megacredits(1));
         }),
       },
     });

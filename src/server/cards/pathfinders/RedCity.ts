@@ -32,12 +32,9 @@ export class RedCity extends Card implements IProjectCard {
       metadata: {
         cardNumber: 'PFT2',
         renderData: CardRenderer.builder((b) => {
-          b.production((pb) => pb.energy(-1).megacredits(2));
+          b.production((pb) => pb.minus().energy(1).br.plus().megacredits(2));
         }),
-        description: 'Requires that Reds are ruling or that you have 2 delegates there. ' +
-          '-1 energy prod, +2 M€ prod. ' +
-          'Place the special tile on Mars ADJACENT TO NO GREENERY. ' +
-          'NO GREENERY MAY BE PLACED NEXT TO THIS TILE. 1 VP for every empty space (or hazard) next to this tile.',
+        description: 'Requires that Reds are ruling or that you have 2 delegates there. Place the special tile on Mars ADJACENT TO NO GREENERY. NO GREENERY MAY BE PLACED NEXT TO THIS TILE. Decrease your energy production 1 step and increase your M€ production 2 steps. 1 VP per empty space (or hazard) next to this tile.',
         victoryPoints: questionmark(),
       },
     });

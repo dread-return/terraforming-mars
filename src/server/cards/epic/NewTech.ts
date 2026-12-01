@@ -31,7 +31,7 @@ export class NewTech extends ActiveCorporationCard implements ICorporationCard {
               eb.cards(1).startEffect.megacredits(2);
             });
             ce.vSpace(Size.SMALL);
-            ce.action('Only as your 1st action of a generation: pay 1 M€, draw a science card.', (eb) => {
+            ce.action('Only as your 1st action of a generation: pay 1 M€, draw a card with a science tag.', (eb) => {
               eb.text('1st').megacredits(1).startAction.cards(1, {secondaryTag: Tag.SCIENCE});
             });
           });

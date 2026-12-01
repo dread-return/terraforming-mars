@@ -23,7 +23,7 @@ export class SupernovaAsteroid extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.oceans(1).oceans(1).asterix().br.greenery().greenery().asterix().cards(1);
         }),
-        description: 'Place 1 ocean, then 1 ocean adjacent to it if possible. Then place 2 greeneries adjacent to each other and adjacent to at least one of those oceans. Draw a card.',
+        description: 'Place 1 ocean tile, then 1 ocean adjacent to it if possible. Then place 2 greeneries adjacent to each other and adjacent to at least one of those oceans. Draw a card.',
       },
     });
   }

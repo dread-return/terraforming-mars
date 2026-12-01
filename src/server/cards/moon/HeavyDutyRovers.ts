@@ -21,7 +21,7 @@ export class HeavyDutyRovers extends Card implements IProjectCard {
       },
 
       metadata: {
-        description: 'Gain 4 M€ for each mining tile adjacent to a road tile. Raise the logistic rate 1 step.',
+        description: 'Raise the logistic rate 1 step. Gain 4 M€ for each mining tile adjacent to a road tile.',
         cardNumber: 'M39',
         renderData: CardRenderer.builder((b) => {
           b.megacredits(4).slash().moonRoad({all}).moonMine({all});

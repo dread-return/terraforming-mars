@@ -21,7 +21,7 @@ export class CommunicationContracts extends ActCard {
           b.text('victory:', {size: Size.SMALL}).resource(CardResource.DATA, 2).asterix().cards(2).br;
           b.minus().resource(CardResource.DATA, 3).asterix();
         }),
-        description: 'Victory: add 2 data to any card. Draw 2 cards. Remove up to 3 data from any card of the defeated player.',
+        description: 'Victory: add 2 data to ANY card. Draw 2 cards. Remove up to 3 data from any card of the defeated player.',
       },
     });
   }

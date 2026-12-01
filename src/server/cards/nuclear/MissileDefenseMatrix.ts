@@ -23,7 +23,7 @@ export class MissileDefenseMatrix extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.temperature(1).nbsp.cards(1).slash().tag(Tag.RADIOACTIVE, 2);
         }),
-        description: 'Raise the temperature 1 step. Draw a card for every 2 radioactive tags you own, including this. 1 VP for every 2 radioactive tags you own.',
+        description: 'Raise temperature 1 step. Draw a card for every 2 radioactive tags you own, including this. 1 VP per 2 radioactive tags you own.',
       },
     });
   }

@@ -30,7 +30,7 @@ export class EnergizingLava extends ActionCard implements IProjectCard {
             eb.heat(1).startAction.resource(CardResource.RADIATION).asterix();
           });
         }),
-        description: 'Requires that you have at most 4 radioactive tags. 1 VP for every 4 radiation on this card.',
+        description: 'Requires that you have at most 4 radioactive tags. 1 VP per 4 radiation on this card.',
       },
     });
   }

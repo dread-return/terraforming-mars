@@ -21,7 +21,7 @@ export class StrategicBaseBombardment extends PreludeCard {
         renderData: CardRenderer.builder((b) => {
           b.temperature(1).production((pb) => pb.megacredits(-2, {all})).br.text('2x:').megacredits(-2, {all}).slash().wild(1).asterix();
         }),
-        description: 'Raise the temperature 1 step. ALL OTHER players decrease their M\u20ac production 2 steps and, twice, lose 1 standard resource or 2 M\u20ac.',
+        description: 'Raise temperature 1 step. ALL OTHER players decrease their M€ production 2 steps and, twice, lose 1 standard resource or 2 M€.',
       },
     });
   }

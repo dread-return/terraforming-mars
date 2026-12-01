@@ -21,7 +21,7 @@ export class DeepSpaceOperations extends PreludeCard {
           b.titanium(4).br;
           b.cards(2, {secondaryTag: Tag.EVENT}).super((sb) => sb.tag(Tag.SPACE));
         }),
-        description: 'Gain 4 titanium. Draw 2 event cards with a space tag.',
+        description: 'Gain 4 titanium. Draw 2 cards with an event tag with a space tag.',
       },
     });
   }

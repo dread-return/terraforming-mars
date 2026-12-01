@@ -22,7 +22,7 @@ export class WeatherControlTower extends Card implements IProjectCard {
       metadata: {
         cardNumber: 'H18',
         renderData: CardRenderer.builder((b) => {
-          b.effect('Whenever any greenery tile is placed, gain 2 M€.', (eb) => {
+          b.effect('When any greenery tile is placed, gain 2 M€.', (eb) => {
             eb.greenery({any: true}).startEffect.megacredits(2);
           });
         }),

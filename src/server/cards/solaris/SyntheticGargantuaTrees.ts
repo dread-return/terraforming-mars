@@ -21,10 +21,10 @@ export class SyntheticGargantuaTrees extends ActionCard implements IActionCard, 
       metadata: {
         cardNumber: 'S07',
         renderData: CardRenderer.builder((b) => {
-          b.action('Place a greenery tile and raise the oxygen 1 step.', (eb) => {
+          b.action('Place a greenery tile and raise oxygen 1 step.', (eb) => {
             eb.empty().startAction.greenery();
           }).br;
-          b.vpText('3 VP for each Galactic tag you have, including this.');
+          b.vpText('3 VP per Galactic tag you have, including this.');
         }),
         description: 'Requires 5 plant tags.',
       },

@@ -25,7 +25,7 @@ export class SupernovaExplosion extends Card implements IProjectCard {
           b.temperature(3).br;
           b.minus().plants(4, {all, digit});
         }),
-        description: 'Raise the temperature 3 steps. Remove up to 4 plants from any player.',
+        description: 'Raise temperature 3 steps. Remove up to 4 plants from any player.',
       },
     });
   }

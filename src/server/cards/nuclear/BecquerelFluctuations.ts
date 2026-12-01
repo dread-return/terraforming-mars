@@ -26,7 +26,7 @@ export class BecquerelFluctuations extends Card implements IProjectCard {
             eb.production((pb) => pb.plus().titanium(1)).slash().production((pb) => pb.minus().titanium(1))
               .startEffect.titanium(1).resource(CardResource.RADIATION).asterix();
           }).br;
-          b.vpText('1 VP for every 4 radiation on this card.');
+          b.vpText('1 VP per 4 radiation on this card.');
         }),
       },
     });

@@ -23,7 +23,7 @@ export class ResearchWatchtower extends PostludeCard {
         renderData: CardRenderer.builder((b) => {
           b.cards(2);
         }),
-        description: 'Place the Research Watchtower tile on top of an ocean. Draw 2 cards. Adjacency bonus: 1 card. 1 VP for every 10 cards you played.',
+        description: 'Place the Research Watchtower tile on top of an ocean. Draw 2 cards. Adjacency bonus: 1 card. 1 VP per 10 cards you played.',
         victoryPoints: postludeVp(CardRenderItemType.CARDS, 1, 10),
       },
     });

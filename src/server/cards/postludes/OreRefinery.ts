@@ -32,7 +32,7 @@ export class OreRefinery extends PostludeCard {
           b.resource(CardResource.ORE).asterix().slash().tag(Tag.INFRASTRUCTURE).br;
           b.text('adjacency bonus:', {size: Size.SMALL}).resource(CardResource.ORE).asterix();
         }),
-        description: 'Place the Ore Refinery tile on top of an ocean. Get 1 ore (on any card) for every infrastructure tag you own, including this. Adjacency bonus: 1 ore. 1 VP for every 4 ore resources you have.',
+        description: 'Place the Ore Refinery tile on top of an ocean. Get 1 ore (on ANY card) for every infrastructure tag you own, including this. Adjacency bonus: 1 ore. 1 VP per 4 ore resources you have.',
         victoryPoints: postludeVp(CardRenderItemType.RESOURCE, 1, 4, {resource: CardResource.ORE, asterisk: true}),
       },
     });

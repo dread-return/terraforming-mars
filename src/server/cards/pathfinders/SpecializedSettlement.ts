@@ -24,8 +24,7 @@ export class SpecializedSettlement extends Card implements IProjectCard {
 
       metadata: {
         cardNumber: 'PF57',
-        description: 'Decrease your energy production 1 step and increase your M€ production 3 steps. ' +
-          'Place a city tile on Mars. Increase your production by 1 of a resource on the map gained by placement bonus.',
+        description: 'Place a city tile on Mars. Decrease your energy production 1 step and increase your M€ production 3 steps. Increase your production 1 step for one resource the placement bonus gave you.',
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => {
             pb.energy(-1).br;

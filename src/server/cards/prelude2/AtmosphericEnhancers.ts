@@ -19,7 +19,7 @@ export class AtmosphericEnhancers extends PreludeCard {
       behavior: {
         or: {
           behaviors: [
-            {global: {temperature: 2}, title: 'Raise the temperature 2 steps'},
+            {global: {temperature: 2}, title: 'Raise temperature 2 steps'},
             {global: {oxygen: 2}, title: 'Raise the oxygen level 2 steps'},
             {global: {venus: 2}, title: 'Raise the Venus scale level 2 steps'},
           ],

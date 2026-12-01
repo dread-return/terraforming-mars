@@ -23,9 +23,9 @@ export class WasteProcessingCentre extends PostludeCard implements IActionCard {
       metadata: {
         cardNumber: 'L26',
         renderData: CardRenderer.builder((b) => {
-          b.action('Get 3 heat for every city adjacent to the Waste Processing Centre.', (ab) => ab.empty().startAction.heat(3).slash().city({size: Size.SMALL}).asterix());
+          b.action('Gain 3 heat for every city adjacent to the Waste Processing Centre.', (ab) => ab.empty().startAction.heat(3).slash().city({size: Size.SMALL}).asterix());
         }),
-        description: 'Place the Waste Processing Centre on top of one of your greeneries. Action: get 3 heat for every city adjacent to the Waste Processing Centre. 1 VP for every adjacent city.',
+        description: 'Place the Waste Processing Centre on top of one of your greeneries. Action: gain 3 heat for every city adjacent to the Waste Processing Centre. 1 VP per adjacent city.',
         victoryPoints: postludeVp(CardRenderItemType.CITY, 1, 1, {asterisk: true}),
       },
     });

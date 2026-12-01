@@ -26,7 +26,7 @@ export class MiningOutpost extends Card implements IProjectCard {
             pb.plus().titanium(1);
           }).nbsp.city();
         }),
-        description: 'Decrease your energy production 1 step and increase your titanium production 1 step. Place a city tile.',
+        description: 'Place a city tile. Decrease your energy production 1 step and increase your titanium production 1 step.',
       },
     });
   }

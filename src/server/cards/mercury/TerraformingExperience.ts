@@ -27,7 +27,7 @@ export class TerraformingExperience extends Card implements IProjectCard {
       metadata: {
         cardNumber: 'MM16',
         renderData: CardRenderer.builder((b) => {
-          b.effect('When you place an ocean or a greenery, add 1 data here OR remove 1 data here to add 1 asset to an Act.', (eb) => {
+          b.effect('When you place an ocean tile or a greenery, add 1 data here OR remove 1 data here to add 1 asset to an Act.', (eb) => {
             eb.greenery().slash().oceans(1).startEffect.resource(CardResource.DATA).or().minus().resource(CardResource.DATA).asset(1);
           }).br;
           b.cards(1).actCard(1);

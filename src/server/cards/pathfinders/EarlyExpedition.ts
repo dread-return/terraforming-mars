@@ -31,8 +31,7 @@ export class EarlyExpedition extends Card implements IProjectCard {
           });
           b.resource(CardResource.DATA).asterix().city().asterix();
         }),
-        description: 'Temperature must be -18 C or lower. Decrease your energy production 1 step and ' +
-          'Raise your M€ production 3 steps. Add 1 data to ANY card. Place a city tile on Mars NEXT TO NO OTHER TILE.',
+        description: 'Temperature must be -18 C or lower. Place a city tile on Mars NEXT TO NO OTHER TILE. Decrease your energy production 1 step and increase your M€ production 3 steps. Add 1 data to ANY card.',
       },
     });
   }

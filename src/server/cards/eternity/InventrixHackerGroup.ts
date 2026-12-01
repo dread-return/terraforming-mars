@@ -19,7 +19,7 @@ export class InventrixHackerGroup extends PreludeCard {
         renderData: CardRenderer.builder((b) => {
           b.cards(3).asterix().production((pb) => pb.energy(1)).megacredits(1);
         }),
-        description: 'Reveal cards until you reveal 3 cards that hold data; take them and shuffle the rest back. Increase your energy production 1 step. Gain 1 M\u20ac.',
+        description: 'Increase your energy production 1 step. Reveal cards until you reveal 3 cards that hold data; take them and shuffle the rest back. Gain 1 M€.',
       },
     });
   }

@@ -25,7 +25,7 @@ export class PrefabUHaus extends CorporationCard implements ICorporationCard {
           b.megacredits(52).production((pb) => pb.steel(1));
           b.corpBox('effect', (ce) => {
             ce.vSpace(Size.MEDIUM);
-            ce.effect('At any time (no action needed), you may pay 8 steel to place a city.', (eb) => {
+            ce.effect('At any time (no action needed), you may pay 8 steel to place a city tile.', (eb) => {
               eb.steel(8, {digit}).text('∞').startEffect.city();
             });
           });

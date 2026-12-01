@@ -20,13 +20,13 @@ export class KingdomofTauraro extends CorporationCard implements ICorporationCar
       },
 
       firstAction: {
-        text: 'Place a city',
+        text: 'Place a city tile',
         city: {},
       },
 
       metadata: {
         cardNumber: 'UC06',
-        description: 'You start with 50 M€ and 6 M€ production. All opponents gain 2 M€ production. As your first action, place a city.',
+        description: 'You start with 50 M€ and 6 M€ production. All opponents gain 2 M€ production. As your first action, place a city tile.',
         renderData: CardRenderer.builder((b) => {
           // TODO(kberg): Iconograpy to match the official card?
           b.megacredits(50).production((pb) => pb.megacredits(6)).production((pb) => pb.megacredits(2, {all})).city().br;

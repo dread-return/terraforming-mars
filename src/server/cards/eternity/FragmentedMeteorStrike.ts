@@ -26,7 +26,7 @@ export class FragmentedMeteorStrike extends Card implements IProjectCard {
           b.temperature(1).tile(TileType.GROUND_ZERO, false).asterix().br;
           b.text('Each adjacent tile: its owner', {size: Size.SMALL, isBold: false}).minus().plants(1).plus().titanium(1);
         }),
-        description: 'Raise the temperature 1 step. Place the Ground Zero tile on any non-reserved area. For each tile adjacent to it, its owner loses 1 plant and gains 1 titanium.',
+        description: 'Place the Ground Zero tile on any non-reserved area. For each tile adjacent to it, its owner loses 1 plant and gains 1 titanium. Raise temperature 1 step.',
       },
     });
   }

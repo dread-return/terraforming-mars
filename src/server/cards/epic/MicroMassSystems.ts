@@ -31,7 +31,7 @@ export class MicroMassSystems extends ActiveCorporationCard implements ICorporat
           b.production((pb) => pb.megacredits(1).steel(1)).nbsp.megacredits(30);
           b.corpBox('action', (ce) => {
             ce.vSpace(Size.MEDIUM);
-            ce.action('Gain 1 titanium, or add 1 radiation to another card.', (eb) => {
+            ce.action('Gain 1 titanium, or add 1 radiation to ANOTHER card.', (eb) => {
               eb.empty().startAction.titanium(1).or().resource(CardResource.RADIATION).asterix();
             });
           });

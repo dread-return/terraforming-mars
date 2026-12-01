@@ -33,7 +33,7 @@ export class SecretLabs extends Card implements IProjectCard {
         description: 'Requires 1 science tag and 1 Jovian tag. ' +
           'Place an ocean tile. Add 2 microbes to ANY card. ' +
           'OR Raise temperature 1 step. Gain 3 plants. ' +
-          'OR Raise oxygen level 1 step. Add 2 floaters to ANY card.',
+          'OR Raise oxygen 1 step. Add 2 floaters to ANY card.',
       },
     });
   }
@@ -77,7 +77,7 @@ export class SecretLabs extends Card implements IProjectCard {
       }));
     }
     if (player.canAfford({cost: 0, tr: {oxygen: 1}})) {
-      options.options.push(new SelectOption('Raise oxygen level 1 step. Add 2 floaters to ANY card.').andThen(() => {
+      options.options.push(new SelectOption('Raise oxygen 1 step. Add 2 floaters to ANY card.').andThen(() => {
         player.game.increaseOxygenLevel(player, 1);
         player.game.defer(new AddResourcesToCard(player, CardResource.FLOATER, {count: 2}));
         return undefined;

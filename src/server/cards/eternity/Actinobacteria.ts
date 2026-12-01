@@ -26,7 +26,7 @@ export class Actinobacteria extends ActionCard implements IProjectCard {
             eb.empty().startAction.resource(CardResource.MICROBE).slash().greenery({withO2: false}).asterix();
           });
         }),
-        description: 'Requires -2 \u00b0C or warmer and 2 microbe tags. 1 VP per 8 microbes here.',
+        description: 'Requires -2 C or warmer and 2 microbe tags. 1 VP per 8 microbes here.',
       },
     });
   }

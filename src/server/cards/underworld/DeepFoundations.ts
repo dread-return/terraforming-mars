@@ -22,7 +22,7 @@ export class DeepFoundations extends Card implements IActionCard {
         cardNumber: 'U100',
         renderData: CardRenderer.builder((b) => {
           b.action('Pay 20 M€ (STEEL MAY BE USED). Pick a valid space for a city on Mars. ' +
-            'Excavate the underground resource in that space, if possible. Then place a city there.',
+            'Excavate the underground resource in that space, if possible. Then place a city tile there.',
           (ab) => ab.megacredits(20).super((sb) => sb.steel(1)).startAction.excavate(1).asterix().city());
         }),
       },

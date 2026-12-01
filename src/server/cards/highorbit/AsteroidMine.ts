@@ -26,7 +26,7 @@ export class AsteroidMine extends InfrastructureActionCard implements IOreConver
       metadata: {
         cardNumber: 'INF08',
         renderData: CardRenderer.builder((b) => {
-          b.action('Add 2 ore to any card.', (eb) => eb.empty().startAction.resource(CardResource.ORE, {amount: 2, digit}).asterix()).br;
+          b.action('Add 2 ore to ANY card.', (eb) => eb.empty().startAction.resource(CardResource.ORE, {amount: 2, digit}).asterix()).br;
           b.effect('Free action, any number of times: turn 2 ore here into 1 energy and 1 heat.', (eb) => {
             eb.resource(CardResource.ORE, {amount: 2, digit}).startEffect.energy(1).heat(1);
           });

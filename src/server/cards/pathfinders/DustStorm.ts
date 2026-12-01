@@ -27,7 +27,7 @@ export class DustStorm extends Card implements IProjectCard {
           b.br;
           b.temperature(2);
         }),
-        description: 'Every player loses all energy. Raise the temperature 2 steps.',
+        description: 'Every player loses all energy. Raise temperature 2 steps.',
       },
     });
   }

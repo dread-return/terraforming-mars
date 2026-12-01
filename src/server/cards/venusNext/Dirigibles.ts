@@ -25,7 +25,7 @@ export class Dirigibles extends ActionCard implements IActionCard {
           b.action('Add 1 floater to ANY card', (eb) => {
             eb.empty().startAction.resource(CardResource.FLOATER).asterix();
           }).br;
-          b.effect('When playing a Venus tag, Floaters here may be used as payment, and are worth 3M€ each.', (eb) => {
+          b.effect('When playing a Venus tag, Floaters here may be used as payment, and are worth 3 M€ each.', (eb) => {
             eb.tag(Tag.VENUS).startEffect.resource(CardResource.FLOATER).equals().megacredits(3);
           });
         }),

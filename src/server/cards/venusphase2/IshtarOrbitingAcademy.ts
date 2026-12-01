@@ -20,7 +20,7 @@ export class IshtarOrbitingAcademy extends Card implements IProjectCard {
       metadata: {
         cardNumber: 'V72',
         renderData: CardRenderer.builder((b) => {
-          b.effect('Whenever you play a science tag, gain 2 M€.', (eb) => {
+          b.effect('When you play a science tag, gain 2 M€.', (eb) => {
             eb.tag(Tag.SCIENCE).startEffect.megacredits(2);
           });
         }),

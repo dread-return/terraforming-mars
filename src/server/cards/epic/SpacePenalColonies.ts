@@ -27,7 +27,7 @@ export class SpacePenalColonies extends CorporationCard implements ICorporationC
 
       metadata: {
         cardNumber: 'EP-SPC',
-        description: 'You start with 42 M€ and 1 steel production. First action: place a city.',
+        description: 'You start with 42 M€ and 1 steel production. First action: place a city tile.',
         renderData: CardRenderer.builder((b) => {
           b.br;
           b.megacredits(42).production((pb) => pb.steel(1)).city();

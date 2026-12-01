@@ -25,7 +25,7 @@ export class BamBooBuildings extends CorporationCard implements ICorporationCard
         renderData: CardRenderer.builder((b) => {
           b.megacredits(32).production((pb) => pb.steel(1).plants(1)).cards(1, {secondaryTag: Tag.PLANT}).br;
           b.plainText('You start with 32 M€, 1 plant production and 1 steel production. As your first action, draw a card with a plant tag.').br;
-          b.action('All players gain one plant.', (eb) => eb.empty().startAction.plants(1, {all})).br;
+          b.action('All players gain 1 plant.', (eb) => eb.empty().startAction.plants(1, {all})).br;
           b.effect('You may use plants to pay for cards with a plant tag, at 3 M€ each.', (eb) => eb.tag(Tag.PLANT).startEffect.plants(1).equals().megacredits(3));
         }),
       },

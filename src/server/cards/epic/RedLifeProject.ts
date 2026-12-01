@@ -37,7 +37,7 @@ export class RedLifeProject extends ActiveCorporationCard implements ICorporatio
               eb.tag(Tag.ANIMAL).slash().tag(Tag.PLANT).startEffect.resource(CardResource.ANIMAL);
             });
             ce.vSpace(Size.TINY);
-            ce.action('Move up to 3 animals here to another card, OR remove up to 3 for 4 M€ each.', (eb) => {
+            ce.action('Move up to 3 animals here to ANOTHER card, OR remove up to 3 for 4 M€ each.', (eb) => {
               eb.resource(CardResource.ANIMAL, {text: 'x'}).startAction.resource(CardResource.ANIMAL, {text: 'x'}).asterix().or().megacredits(1, {text: '4x'});
             });
           });

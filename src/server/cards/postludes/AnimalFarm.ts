@@ -27,7 +27,7 @@ export class AnimalFarm extends PostludeCard implements IActionCard {
         renderData: CardRenderer.builder((b) => {
           b.action('Add an animal to this card for every greenery adjacent to the Animal Farm.', (ab) => ab.empty().startAction.resource(CardResource.ANIMAL).slash().greenery({size: Size.SMALL}).asterix());
         }),
-        description: 'Place the Animal Farm tile on top of one of your greeneries adjacent to at least 2 cities. Action: add an animal to this card for every greenery adjacent to the Animal Farm. 1 VP for every 2 animals here.',
+        description: 'Place the Animal Farm tile on top of one of your greeneries adjacent to at least 2 cities. Action: add an animal to this card for every greenery adjacent to the Animal Farm. 1 VP per 2 animals here.',
       },
     });
   }

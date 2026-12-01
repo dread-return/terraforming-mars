@@ -24,7 +24,7 @@ export class Retroforming extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.minus().temperature(1).oxygen(1).nbsp.minus().oceans(1, {all}).asterix();
         }),
-        description: 'Lower the temperature and the oxygen 1 step each, and remove an ocean tile from Mars. No one loses TR.',
+        description: 'Lower temperature and the oxygen 1 step each, and remove an ocean tile from Mars. No one loses TR.',
       },
     });
   }

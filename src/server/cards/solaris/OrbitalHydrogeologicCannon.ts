@@ -26,7 +26,7 @@ export class OrbitalHydrogeologicCannon extends ActionCard implements IActionCar
           }).br;
           b.production((pb) => pb.minus().energy(3));
         }),
-        description: 'Decrease your energy production 3 steps. 3 VP for each Galactic tag you have, including this.',
+        description: 'Decrease your energy production 3 steps. 3 VP per Galactic tag you have, including this.',
       },
     });
   }

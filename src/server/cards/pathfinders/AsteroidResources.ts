@@ -42,8 +42,8 @@ export class AsteroidResources extends Card implements IProjectCard {
           b.energy(-3, {digit}).production((pb) => pb.steel(1).titanium(1)).or(Size.SMALL).br;
           b.energy(-3, {digit}).oceans(1, {size: Size.SMALL}).steel(2, {digit}).titanium(1);
         }),
-        description: 'Spend 3 energy. Either increase your steel and titanium production one step, OR ' +
-          'place an ocean, and gain 2 steel and one titanium.',
+        description: 'Spend 3 energy. Either increase your steel and titanium production 1 step, OR ' +
+          'place an ocean tile, and gain 2 steel and one titanium.',
       },
     });
   }

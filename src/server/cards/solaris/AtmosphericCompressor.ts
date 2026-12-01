@@ -21,10 +21,10 @@ export class AtmosphericCompressor extends ActionCard implements IActionCard, IP
       metadata: {
         cardNumber: 'S02',
         renderData: CardRenderer.builder((b) => {
-          b.action('Raise the oxygen 1 step.', (eb) => {
+          b.action('Raise oxygen 1 step.', (eb) => {
             eb.empty().startAction.oxygen(1);
           }).br;
-          b.vpText('3 VP for each Galactic tag you have, including this.');
+          b.vpText('3 VP per Galactic tag you have, including this.');
         }),
         description: 'Requires 7 space tags.',
       },

@@ -30,7 +30,7 @@ export class MuseumofEarlyColonisation extends Card implements IProjectCard {
           b.br.tr(1);
         }),
         description: 'Requires 1 ocean, 1 city and one greenery on Mars. ' +
-         'Decrease your energy production 1 step. Raise your steel, titanium, and plant production 1 step. ' +
+         'Decrease your energy production 1 step. Increase your steel, titanium, and plant production 1 step. ' +
          'Gain 1 TR.',
       },
     });

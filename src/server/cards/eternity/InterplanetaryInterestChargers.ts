@@ -27,7 +27,7 @@ export class InterplanetaryInterestChargers extends CorporationCard implements I
             ce.action('Increase your M€ production X steps, where X is the current generation.', (eb) => eb.empty().startAction.production((pb) => pb.text('GEN')));
           });
         }),
-        description: 'You start with 40 M\u20ac and -3 M\u20ac production. First action: draw an Earth card.',
+        description: 'You start with 40 M€ and -3 M€ production. First action: draw a card with an Earth tag.',
       },
     });
   }

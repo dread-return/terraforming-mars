@@ -28,7 +28,7 @@ export class ForestMoon extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => pb.energy(-2, {all})).resource(CardResource.ANIMAL).asterix();
         }),
-        description: 'Requires any 4 greeneries on Mars. Decrease any energy production 2 steps. Add an animal to any card.',
+        description: 'Requires any 4 greeneries on Mars. Decrease any energy production 2 steps. Add an animal to ANY card.',
       },
     });
   }

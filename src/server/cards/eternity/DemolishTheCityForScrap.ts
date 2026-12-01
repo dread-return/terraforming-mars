@@ -22,7 +22,7 @@ export class DemolishTheCityForScrap extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.minus().city().asterix().minus().tr(1).br.titanium(10, {digit}).steel(10, {digit});
         }),
-        description: 'Requires that you have a city tile. Remove one of your cities from the board. Lower your TR 1 step. Gain 10 titanium and 10 steel.',
+        description: 'Requires that you have a city tile. Remove one of your cities from the board. Lower your TR 1 step. Gain 10 steel and 10 titanium.',
       },
     });
   }

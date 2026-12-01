@@ -23,9 +23,9 @@ export class CloudGenerator extends PostludeCard {
       metadata: {
         cardNumber: 'L29',
         renderData: CardRenderer.builder((b) => {
-          b.effect('Add a floater to any card for every Venus tag you own. Adjacency bonus: 1 floater.', (eb) => eb.empty().startEffect.resource(CardResource.FLOATER).slash().tag(Tag.VENUS));
+          b.effect('Add a floater to ANY card for every Venus tag you own. Adjacency bonus: 1 floater.', (eb) => eb.empty().startEffect.resource(CardResource.FLOATER).slash().tag(Tag.VENUS));
         }),
-        description: 'Place the Cloud Generator tile on top of an ocean. Add a floater to any card for every Venus tag you own. Adjacency bonus: 1 floater. 1 VP for every 4 floaters you have.',
+        description: 'Place the Cloud Generator tile on top of an ocean. Add a floater to ANY card for every Venus tag you own. Adjacency bonus: 1 floater. 1 VP per 4 floaters you have.',
         victoryPoints: postludeVp(CardRenderItemType.RESOURCE, 1, 4, {resource: CardResource.FLOATER}),
       },
     });

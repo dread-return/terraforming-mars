@@ -35,7 +35,7 @@ export class DemetronLabs extends ActiveCorporationCard implements ICorporationC
         renderData: CardRenderer.builder((b) => {
           b.megacredits(45).resource(CardResource.DATA, 2);
           b.br;
-          b.effect('After you play a science tag, including this, put 2 data on this card.',
+          b.effect('After you play a science tag, including this, add 2 data to this card.',
             (eb) => eb.tag(Tag.SCIENCE).startEffect.resource(CardResource.DATA, 2));
           b.br;
           b.action('Spend 3 data here to identify 3 underground resources. Claim 1 of them.',

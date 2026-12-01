@@ -28,7 +28,7 @@ export class SpiresOfVenus extends ActionCard implements IProjectCard {
       metadata: {
         cardNumber: 'MM37',
         renderData: CardRenderer.builder((b) => {
-          b.effect('Whenever any player raises Venus, add 1 data to any card for each step.', (eb) => {
+          b.effect('When any player raises Venus, add 1 data to ANY card for each step.', (eb) => {
             eb.venus(1, {all}).startEffect.resource(CardResource.DATA).asterix();
           }).br;
           b.action('Spend 2 data here and 1 steel to raise Venus 1 step.', (ab) => {

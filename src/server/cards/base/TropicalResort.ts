@@ -26,7 +26,7 @@ export class TropicalResort extends Card implements IProjectCard {
             pb.plus().megacredits(3);
           });
         }),
-        description: 'Reduce your heat production 2 steps and increase your M€ production 3 steps.',
+        description: 'Decrease your heat production 2 steps and increase your M€ production 3 steps.',
       },
     });
   }

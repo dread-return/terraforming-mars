@@ -23,7 +23,7 @@ export class Cacti extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => pb.plants(1));
         }),
-        description: 'Requires +8 °C or warmer. Increase your plant production 1 step.',
+        description: 'Requires +8 C or warmer. Increase your plant production 1 step.',
       },
     });
   }

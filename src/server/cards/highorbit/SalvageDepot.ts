@@ -21,10 +21,10 @@ export class SalvageDepot extends InfrastructureCard implements IActionCard {
       metadata: {
         cardNumber: 'INF13',
         renderData: CardRenderer.builder((b) => {
-          b.action('Discard X cards to add X ore to any card.', (eb) => {
+          b.action('Discard X cards to add X ore to ANY card.', (eb) => {
             eb.text('-X').cards(1).startAction.text('X').resource(CardResource.ORE).asterix();
           }).br;
-          b.effect('When anyone discards cards, you may spend 1 ore here to draw 1 at random.', (eb) => {
+          b.effect('When any player discards cards, you may spend 1 ore here to draw 1 at random.', (eb) => {
             eb.text('discard').startEffect.minus().resource(CardResource.ORE).colon().cards(1).asterix();
           });
         }),

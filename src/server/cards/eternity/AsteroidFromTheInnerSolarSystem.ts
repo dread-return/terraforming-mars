@@ -24,7 +24,7 @@ export class AsteroidFromTheInnerSolarSystem extends Card implements IProjectCar
         renderData: CardRenderer.builder((b) => {
           b.venus(4, {digit}).br.production((pb) => pb.heat(2)).resource(CardResource.FLOATER, 2).asterix();
         }),
-        description: 'Raise Venus 4 steps. Increase your heat production 2 steps. Add 2 floaters to any card.',
+        description: 'Raise Venus 4 steps. Increase your heat production 2 steps. Add 2 floaters to ANY card.',
       },
     });
   }

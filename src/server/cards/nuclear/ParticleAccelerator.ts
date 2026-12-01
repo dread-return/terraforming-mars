@@ -41,7 +41,7 @@ export class ParticleAccelerator extends ActionCard implements IProjectCard {
             eb.resource(CardResource.RADIATION).startAction.titanium(1).slash().energy(1).slash().heat(2, {digit});
           }).br;
         }),
-        description: 'Requires 2 science tags. 1 VP for every 4 radiation on this card.',
+        description: 'Requires 2 science tags. 1 VP per 4 radiation on this card.',
       },
     });
   }

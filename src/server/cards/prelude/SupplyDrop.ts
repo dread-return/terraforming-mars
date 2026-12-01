@@ -17,7 +17,7 @@ export class SupplyDrop extends PreludeCard {
         renderData: CardRenderer.builder((b) => {
           b.titanium(3, {digit}).steel(8, {digit}).plants(3, {digit});
         }),
-        description: 'Gain 3 titanium, 8 steel and 3 plants.',
+        description: 'Gain 8 steel, 3 titanium and 3 plants.',
       },
     });
   }

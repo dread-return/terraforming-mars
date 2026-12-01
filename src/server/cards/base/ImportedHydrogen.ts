@@ -35,7 +35,7 @@ export class ImportedHydrogen extends Card implements IProjectCard {
           b.resource(CardResource.ANIMAL, {amount: 2, digit}).asterix().br;
           b.oceans(1);
         }),
-        description: 'Gain 3 plants, or add 3 microbes or 2 animals to ANOTHER card. Place an ocean tile.',
+        description: 'Place an ocean tile. Gain 3 plants, or add 3 microbes or 2 animals to ANOTHER card.',
       },
     });
   }

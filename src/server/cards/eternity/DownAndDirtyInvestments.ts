@@ -18,7 +18,7 @@ export class DownAndDirtyInvestments extends PreludeCard {
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => pb.megacredits(10)).minus().tr(3, {digit});
         }),
-        description: 'Increase your M\u20ac production 10 steps. Lower your TR 3 steps.',
+        description: 'Lower your TR 3 steps. Increase your M€ production 10 steps.',
       },
     });
   }

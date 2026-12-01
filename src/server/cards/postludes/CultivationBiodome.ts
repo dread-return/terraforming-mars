@@ -25,7 +25,7 @@ export class CultivationBiodome extends PostludeCard implements IActionCard {
         renderData: CardRenderer.builder((b) => {
           b.action('Get a plant for every ocean adjacent to the Cultivation Biodome.', (ab) => ab.empty().startAction.plants(1).slash().oceans(1, {size: Size.SMALL}).asterix());
         }),
-        description: 'Place the Cultivation Biodome tile on top of one of your greeneries. Action: get a plant for every ocean adjacent to the Cultivation Biodome. 1 VP for every adjacent ocean.',
+        description: 'Place the Cultivation Biodome tile on top of one of your greeneries. Action: get a plant for every ocean adjacent to the Cultivation Biodome. 1 VP per adjacent ocean.',
         victoryPoints: postludeVp(CardRenderItemType.OCEANS, 1, 1, {asterisk: true}),
       },
     });

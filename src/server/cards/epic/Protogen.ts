@@ -31,7 +31,7 @@ export class Protogen extends ActiveCorporationCard implements ICorporationCard 
               eb.empty().startAction.resource(CardResource.MICROBE, 2);
             });
             ce.vSpace(Size.SMALL);
-            ce.action('Add 2 microbes here, OR move all microbes here to another card.', (eb) => {
+            ce.action('Add 2 microbes here, OR move all microbes here to ANOTHER card.', (eb) => {
               eb.resource(CardResource.MICROBE, {text: 'x'}).startAction.resource(CardResource.MICROBE, {text: 'x'}).asterix();
             });
           });

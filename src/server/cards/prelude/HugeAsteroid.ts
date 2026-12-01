@@ -21,7 +21,7 @@ export class HugeAsteroid extends PreludeCard {
           b.temperature(3).br;
           b.megacredits(-5);
         }),
-        description: 'Increase temperature 3 steps. Pay 5 M€.',
+        description: 'Pay 5 M€. Raise temperature 3 steps.',
       },
     });
   }

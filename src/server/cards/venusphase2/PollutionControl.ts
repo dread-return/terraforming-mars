@@ -23,7 +23,7 @@ export class PollutionControl extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => pb.minus().megacredits(2)).nbsp.tr(2);
         }),
-        description: 'Decrease your M€ production 2 steps. Raise your TR 2 steps.',
+        description: 'Raise your TR 2 steps. Decrease your M€ production 2 steps.',
       },
     });
   }

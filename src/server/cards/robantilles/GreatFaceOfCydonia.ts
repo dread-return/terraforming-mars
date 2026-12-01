@@ -17,7 +17,7 @@ export class GreatFaceOfCydonia extends Card implements IProjectCard {
       metadata: {
         cardNumber: 'H27',
         renderData: CardRenderer.builder((b) => {
-          b.effect('During the research phase, draw one card more than usual. In the first draft round, keep up to 2 cards.', (eb) => {
+          b.effect('During the research phase, draw 1 card more than usual. In the first draft round, keep up to 2 cards.', (eb) => {
             eb.empty().startEffect.plus().cards(1).asterix();
           });
         }),

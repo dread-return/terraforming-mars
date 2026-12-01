@@ -23,7 +23,7 @@ export class OreProcessor extends ActionCard implements IProjectCard {
       metadata: {
         cardNumber: '104',
         renderData: CardRenderer.builder((b) => {
-          b.action('Spend 4 energy to gain 1 titanium and increase oxygen 1 step.', (eb) => {
+          b.action('Spend 4 energy to gain 1 titanium and raise oxygen 1 step.', (eb) => {
             eb.energy(4, {digit}).startAction.titanium(1).oxygen(1);
           });
         }),

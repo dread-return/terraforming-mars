@@ -21,7 +21,7 @@ export class VenusianFluctuatingPlants extends ActionCard implements IProjectCar
         or: {
           behaviors: [
             {
-              title: 'Add 1 floater to any card',
+              title: 'Add 1 floater to ANY card',
               addResourcesToAnyCard: {type: CardResource.FLOATER, count: 1},
             },
             {
@@ -45,7 +45,7 @@ export class VenusianFluctuatingPlants extends ActionCard implements IProjectCar
           }).br;
           b.vpText('1 VP per 2 floaters on this card.');
         }),
-        description: 'Requires 6% Venus.',
+        description: 'Requires Venus 6%.',
       },
     });
   }

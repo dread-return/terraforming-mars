@@ -39,7 +39,7 @@ export class MaxwellBase extends ActionCard implements IActionCard {
           b.production((pb) => pb.energy(-1)).nbsp.city().asterix();
         }),
         description: {
-          text: 'Requires Venus 12%. Decrease your energy production 1 step. Place a city tile ON THE RESERVED AREA.',
+          text: 'Requires Venus 12%. Place a city tile ON THE RESERVED AREA. Decrease your energy production 1 step.',
           align: 'left',
         },
       },

@@ -22,9 +22,9 @@ export class MobileLaunchStation extends PostludeCard {
       metadata: {
         cardNumber: 'L34',
         renderData: CardRenderer.builder((b) => {
-          b.effect('Get 1 titanium for every space tag you own, including this. Adjacency bonus: 1 titanium.', (eb) => eb.empty().startEffect.titanium(1).slash().tag(Tag.SPACE));
+          b.effect('Gain 1 titanium for every space tag you own, including this. Adjacency bonus: 1 titanium.', (eb) => eb.empty().startEffect.titanium(1).slash().tag(Tag.SPACE));
         }),
-        description: 'Place the Mobile Launch Station tile on top of an ocean. Get 1 titanium for every space tag you own, including this. Adjacency bonus: 1 titanium. 1 VP for every 3 titanium production you have. (The printed text says energy for the adjacency bonus, but the icon shows titanium.)',
+        description: 'Place the Mobile Launch Station tile on top of an ocean. Gain 1 titanium for every space tag you own, including this. Adjacency bonus: 1 titanium. 1 VP per 3 titanium production you have. (The printed text says energy for the adjacency bonus, but the icon shows titanium.)',
         victoryPoints: postludeVp(CardRenderItemType.TITANIUM, 1, 3, {production: true}),
       },
     });

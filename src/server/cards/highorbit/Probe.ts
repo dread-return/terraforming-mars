@@ -22,7 +22,7 @@ export class Probe extends InfrastructureCard {
           b.effect('When you play a science or space tag, discard the top card of the deck. If it has a science tag, add a science resource to ANY card.', (eb) => {
             eb.tag(Tag.SCIENCE).slash().tag(Tag.SPACE).startEffect.cards(1, {secondaryTag: Tag.SCIENCE}).colon().resource(CardResource.SCIENCE).asterix();
           }).br;
-          b.vpText('1 VP for every 2 science resources on this card.');
+          b.vpText('1 VP per 2 science resources on this card.');
         }),
       },
     });

@@ -27,8 +27,8 @@ export class LunaEcumenopolis extends Card {
       metadata: {
         cardNumber: 'M84',
         description: 'Spend 2 titanium. ' +
-        'Place 2 habitat tiles adjacent to at least 2 other habitat tiles and raise habitat rate 2 steps. ' +
-        'Increase your TR 1 step for each 2 steps of the habitat rate.',
+        'Place 2 habitat tiles adjacent to at least 2 other habitat tiles and raise the habitat rate 2 steps. ' +
+        'Raise your TR 1 step for each 2 steps of the habitat rate.',
         renderData: CardRenderer.builder((b) => {
           b.titanium(-2).nbsp;
           b.text('2').moonHabitat({secondaryTag: AltSecondaryTag.MOON_HABITAT_RATE}).asterix().br;

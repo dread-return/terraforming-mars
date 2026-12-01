@@ -31,7 +31,7 @@ export class BathsOfOlympus extends Card implements IProjectCard {
           }).br;
           b.production((pb) => pb.minus().energy(1).br.plus().heat(3)).nbsp.city().asterix();
         }),
-        description: 'Requires 2 ocean tiles. Decrease your energy production 1 step and increase your heat production 3 steps. Place a city tile next to at least one ocean tile.',
+        description: 'Requires 2 ocean tiles. Place a city tile next to at least one ocean tile. Decrease your energy production 1 step and increase your heat production 3 steps.',
       },
     });
   }

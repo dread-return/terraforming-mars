@@ -26,7 +26,7 @@ export class Atlantis extends CorporationCard {
 
       metadata: {
         cardNumber: 'EP-ATL',
-        description: 'You start with 40 M€. First action: place an ocean. Your cities on oceans score adjacent oceans instead of greeneries.',
+        description: 'You start with 40 M€. First action: place an ocean tile. Your cities on oceans score adjacent oceans instead of greeneries.',
         renderData: CardRenderer.builder((b) => {
           b.megacredits(40).oceans(1);
           b.corpBox('effect', (ce) => {

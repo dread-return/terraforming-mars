@@ -20,7 +20,7 @@ export class DetectiveTVSeries extends Card implements IProjectCard {
       metadata: {
         cardNumber: 'U091',
         renderData: CardRenderer.builder((b) => {
-          b.effect('Whenever ANY player plays a crime tag, you gain 2 MC.', (ab) => {
+          b.effect('When ANY player plays a crime tag, you gain 2 M€.', (ab) => {
             ab.tag(Tag.CRIME, {all}).startEffect.megacredits(2);
           });
         }),

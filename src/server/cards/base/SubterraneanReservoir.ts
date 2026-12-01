@@ -20,7 +20,7 @@ export class SubterraneanReservoir extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.oceans(1);
         }),
-        description: 'Place 1 ocean tile.',
+        description: 'Place an ocean tile.',
       },
     });
   }

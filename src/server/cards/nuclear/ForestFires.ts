@@ -32,7 +32,7 @@ export class ForestFires extends ActionCard implements IProjectCard {
           }).br;
           b.minus().greenery({any: true, withO2: false});
         }),
-        description: 'Requires oxygen at most 10%. Remove a greenery tile (oxygen does not change). 1 VP for every 2 microbes on this card.',
+        description: 'Requires oxygen at most 10%. Remove a greenery tile (oxygen does not change). 1 VP per 2 microbes on this card.',
       },
     });
   }

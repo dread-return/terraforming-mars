@@ -29,7 +29,7 @@ export class ArcticAlgae extends Card implements IProjectCard {
         description: 'It must be -12 C or colder to play. Gain 1 plant.',
         cardNumber: '023',
         renderData: CardRenderer.builder((b) => {
-          b.effect('When anyone places an ocean tile, gain 2 plants.', (be) => be.oceans(1, {all}).startEffect.plants(2)).br;
+          b.effect('When any player places an ocean tile, gain 2 plants.', (be) => be.oceans(1, {all}).startEffect.plants(2)).br;
           b.plants(1);
         }),
       },

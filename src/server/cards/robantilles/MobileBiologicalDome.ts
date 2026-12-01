@@ -33,7 +33,7 @@ export class MobileBiologicalDome extends Card implements IProjectCard {
       metadata: {
         cardNumber: 'H06',
         renderData: CardRenderer.builder((b) => {
-          b.effect('During the production phase, add 1 seed here. When there are 3 seeds here, remove them to place a greenery ' +
+          b.effect('During the production phase, add 1 seed here. When there are 3 seeds here, remove them to place a greenery tile ' +
             'under the Biological Dome tile, then move the dome to an empty area next to it (or remove it if there is none).', (eb) => {
             eb.empty().startEffect.resource(CardResource.SEED).asterix();
           }).br;

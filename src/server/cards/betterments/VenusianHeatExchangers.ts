@@ -43,7 +43,7 @@ export class VenusianHeatExchangers extends ActionCard implements IProjectCard {
             eb.resource(CardResource.FLOATER, 2).asterix().startAction.production((pb) => pb.heat(2));
           });
         }),
-        description: 'Requires 14% Venus.',
+        description: 'Requires Venus 14%.',
       },
     });
   }

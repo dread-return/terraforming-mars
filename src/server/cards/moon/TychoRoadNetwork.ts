@@ -22,8 +22,7 @@ export class TychoRoadNetwork extends Card {
       reserveUnits: {steel: 1},
 
       metadata: {
-        description: 'Spend 1 steel. Increase your M€ production 1 step. ' +
-        'Place a road tile on The Moon and raise the logistic rate 1 step.',
+        description: 'Spend 1 steel. Place a road tile on The Moon and raise the logistic rate 1 step. Increase your M€ production 1 step.',
         cardNumber: 'M09',
         renderData: CardRenderer.builder((b) => {
           b.steel(-1).br;

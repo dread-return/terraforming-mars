@@ -32,7 +32,7 @@ export class Parranda extends ActionCard implements IProjectCard {
           b.action('Draw a card and gain 2 heat.', (eb) => eb.empty().startAction.cards(1).heat(2)).br;
           b.city().asterix();
         }),
-        description: 'Requires a city. Place a city next to another, ignoring placement rules.',
+        description: 'Requires a city. Place a city tile next to another, ignoring placement rules.',
       },
     });
   }

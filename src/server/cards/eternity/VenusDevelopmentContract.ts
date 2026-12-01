@@ -22,7 +22,7 @@ export class VenusDevelopmentContract extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.cards(1).venus(1).slash().tag(Tag.VENUS, 2);
         }),
-        description: 'Requires 12% Venus. Draw a card. Raise Venus 1 step for every 2 Venus tags you have, including these.',
+        description: 'Requires Venus 12%. Raise Venus 1 step for every 2 Venus tags you have, including these. Draw a card.',
       },
     });
   }

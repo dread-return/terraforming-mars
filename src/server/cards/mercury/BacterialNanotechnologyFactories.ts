@@ -34,7 +34,7 @@ export class BacterialNanotechnologyFactories extends Card implements IProjectCa
           }).br;
           b.resource(CardResource.MICROBE, 2).asterix();
         }),
-        description: 'Add 2 microbes to any card.',
+        description: 'Add 2 microbes to ANY card.',
       },
     });
   }

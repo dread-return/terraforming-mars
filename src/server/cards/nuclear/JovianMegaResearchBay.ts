@@ -33,7 +33,7 @@ export class JovianMegaResearchBay extends ActionCard implements IProjectCard {
           }).br;
           b.tr(1);
         }),
-        description: 'Raise your TR 1 step. 1 VP for every Jovian tag you own, including this.',
+        description: 'Raise your TR 1 step. 1 VP per Jovian tag you own, including this.',
       },
     });
   }

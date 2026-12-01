@@ -27,7 +27,7 @@ export class TheCrashOfElara extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.text('Remove a colony tile. Colony owners: 4 titanium per colony there.', {size: Size.SMALL, isBold: false}).br.temperature(2).br.titanium(2).steel(2).heat(4, {digit});
         }),
-        description: 'Remove a colony tile from the game. Each player who had colonies on it gains 4 titanium per colony. Raise the temperature 2 steps. Gain 2 titanium, 2 steel and 4 heat.',
+        description: 'Remove a colony tile from the game. Each player who had colonies on it gains 4 titanium per colony. Raise temperature 2 steps. Gain 2 steel, 2 titanium and 4 heat.',
       },
     });
   }

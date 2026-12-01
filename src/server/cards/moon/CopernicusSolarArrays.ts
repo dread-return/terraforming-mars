@@ -19,7 +19,7 @@ export class CopernicusSolarArrays extends Card {
       },
 
       metadata: {
-        description: 'Spend 1 titanium. Gain 2 heat. Increase your energy production 1 step.',
+        description: 'Spend 1 titanium. Increase your energy production 1 step. Gain 2 heat.',
         cardNumber: 'M44',
         renderData: CardRenderer.builder((b) => {
           b.titanium(-1);

@@ -24,7 +24,7 @@ export class ArtificialMoon extends ActionCard implements IActionCard, IProjectC
           b.action('Draw 4 cards.', (eb) => {
             eb.empty().startAction.cards(4);
           }).br;
-          b.vpText('3 VP for each Galactic tag you have, including this.');
+          b.vpText('3 VP per Galactic tag you have, including this.');
         }),
         description: 'Requires 6 Earth tags.',
       },

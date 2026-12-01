@@ -37,7 +37,7 @@ export class FuelRods extends ActionCard implements IProjectCard {
           }).br;
           b.production((pb) => pb.energy(1));
         }),
-        description: 'Requires -18 °C or warmer. Increase your energy production 1 step.',
+        description: 'Requires -18 C or warmer. Increase your energy production 1 step.',
       },
     });
   }

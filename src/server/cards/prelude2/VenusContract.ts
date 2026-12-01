@@ -20,7 +20,7 @@ export class VenusContract extends PreludeCard {
 
       metadata: {
         cardNumber: 'P65',
-        description: 'Draw 1 Venus card. Raise your TR 1 step.',
+        description: 'Raise your TR 1 step. Draw 1 card with a Venus tag.',
         renderData: CardRenderer.builder((b) => {
           b.effect('Each step you raise Venus, gain 3 M€.', (eb) => {
             eb.venus(1).startEffect.megacredits(3);

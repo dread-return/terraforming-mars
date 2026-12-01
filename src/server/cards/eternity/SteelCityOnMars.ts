@@ -23,7 +23,7 @@ export class SteelCityOnMars extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => pb.minus().energy(1).steel(1).br.plus().megacredits(3)).city();
         }),
-        description: 'You may have no more than one Earth, Venus or Jovian tag. Decrease your energy and steel production 1 step each. Increase your M\u20ac production 3 steps. Place a city.',
+        description: 'You may have no more than one Earth, Venus or Jovian tag. Place a city tile. Decrease your steel and energy production 1 step each. Increase your M€ production 3 steps.',
       },
     });
   }

@@ -24,7 +24,7 @@ export class MoonMineralMetropolis extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => pb.steel(4)).moonHabitat();
         }),
-        description: 'Increase your steel production 4 steps. Place a habitat (city) tile on the Moon and raise the habitat rate 1 step.',
+        description: 'Place a habitat (city) tile on the Moon and raise the habitat rate 1 step. Increase your steel production 4 steps.',
       },
     });
   }

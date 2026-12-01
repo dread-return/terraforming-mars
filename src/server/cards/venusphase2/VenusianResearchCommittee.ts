@@ -23,7 +23,7 @@ export class VenusianResearchCommittee extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.cards(1).slash().tag(Tag.VENUS, 2).nbsp.venus(1);
         }),
-        description: 'Draw a card for every 2 Venus tags you have, including this. Raise Venus 1 step.',
+        description: 'Raise Venus 1 step. Draw a card for every 2 Venus tags you have, including this.',
       },
     });
   }

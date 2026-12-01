@@ -20,8 +20,8 @@ export class Cultured extends ActiveCorporationCard implements ICorporationCard 
         spend: {resourcesHere: 3},
         or: {
           behaviors: [
-            {title: 'Raise the oxygen 1 step', global: {oxygen: 1}},
-            {title: 'Raise the temperature 1 step', global: {temperature: 1}},
+            {title: 'Raise oxygen 1 step', global: {oxygen: 1}},
+            {title: 'Raise temperature 1 step', global: {temperature: 1}},
           ],
         },
       },
@@ -38,7 +38,7 @@ export class Cultured extends ActiveCorporationCard implements ICorporationCard 
               eb.tag(Tag.SCIENCE).startEffect.resource(CardResource.MICROBE);
             });
             ce.vSpace(Size.SMALL);
-            ce.action('Spend 3 microbes here to raise the oxygen or temperature 1 step.', (eb) => {
+            ce.action('Spend 3 microbes here to raise oxygen or temperature 1 step.', (eb) => {
               eb.resource(CardResource.MICROBE, 3).startAction.oxygen(1).or().temperature(1);
             });
           });

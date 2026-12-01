@@ -29,8 +29,8 @@ export class InvakCity extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => pb.minus().energy(1).br.megacredits(3)).nbsp.tile(TileType.INVAK_CITY, false).asterix();
         }),
-        description: 'Requires a greenery. Energy prod -1, M€ prod +3. ' +
-          'Replace one of your greeneries with Invak City: it counts as a city and a greenery. Adjacency bonus: 2 M€.',
+        description: 'Requires a greenery. Replace one of your greeneries with Invak City: it counts as a city and a greenery. Adjacency bonus: 2 M€. ' +
+          'Decrease your energy production 1 step and increase your M€ production 3 steps.',
       },
     });
   }

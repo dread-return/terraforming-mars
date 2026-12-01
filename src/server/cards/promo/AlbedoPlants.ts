@@ -25,7 +25,7 @@ export class AlbedoPlants extends PreludeCard {
           b.br;
           b.production((pb) => pb.plants(1)).plants(1);
         }),
-        description: 'Increase plant production 1 step. Gain 1 plant.',
+        description: 'Increase your plant production 1 step. Gain 1 plant.',
       },
     });
   }

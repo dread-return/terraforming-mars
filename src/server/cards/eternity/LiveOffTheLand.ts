@@ -19,7 +19,7 @@ export class LiveOffTheLand extends PreludeCard {
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => pb.plants(3)).megacredits(-12);
         }),
-        description: 'Increase your plant production 3 steps. Lose 12 M\u20ac.',
+        description: 'Lose 12 M€. Increase your plant production 3 steps.',
       },
     });
   }

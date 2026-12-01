@@ -28,11 +28,11 @@ export class Pollinators extends ActionCard implements IProjectCard {
       metadata: {
         cardNumber: 'PfT9',
         renderData: CardRenderer.builder((b) => {
-          b.action('Add 1 animal on this card', (ab) => ab.empty().startAction.resource(CardResource.ANIMAL)).br;
+          b.action('Add 1 animal to this card', (ab) => ab.empty().startAction.resource(CardResource.ANIMAL)).br;
           b.production((pb) => pb.plants(1).megacredits(2));
           b.vpText('1 VP per animal on this card.');
         }),
-        description: 'Requires 3 plant tags. Raise your plant production 1 step and your M€ production 2 steps.',
+        description: 'Requires 3 plant tags. Increase your plant production 1 step and your M€ production 2 steps.',
       },
     });
   }

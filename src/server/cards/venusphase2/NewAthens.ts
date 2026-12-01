@@ -31,7 +31,7 @@ export class NewAthens extends Card implements IProjectCard {
           b.tile(TileType.VENUS_HABITAT).venus(1).br;
           b.resource(CardResource.SCIENCE).asterix().resource(CardResource.FLOATER, 2).asterix();
         }),
-        description: 'Requires 8% Venus. Add a science resource to any card and 2 floaters to any card. ' +
+        description: 'Requires Venus 8%. Add a science resource to ANY card and 2 floaters to ANY card. ' +
           'Place a Venus Habitat and raise Venus 1 step.',
       },
     });

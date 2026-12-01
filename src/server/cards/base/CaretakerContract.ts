@@ -20,7 +20,7 @@ export class CaretakerContract extends ActionCard {
         cardNumber: '154',
         description: 'Requires 0° C or warmer.',
         renderData: CardRenderer.builder((b) => {
-          b.action('Spend 8 heat to increase your terraform rating 1 step.', (eb) => {
+          b.action('Spend 8 heat to raise your TR 1 step.', (eb) => {
             eb.heat(8).startAction.tr(1);
           });
         }),

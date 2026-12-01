@@ -28,7 +28,7 @@ export class AlienReactorActivation extends Card implements IProjectCard {
           b.temperature(1).or().oxygen(1).br;
           b.tr(1);
         }),
-        description: 'Raise the temperature OR oxygen 1 step. Raise your TR 1 step.',
+        description: 'Raise temperature OR oxygen 1 step. Raise your TR 1 step.',
       },
     });
   }

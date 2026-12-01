@@ -25,7 +25,7 @@ export class NirgalEnterprises extends CorporationCard implements ICorporationCa
             eb.plate('Awards and Milestones').startEffect.megacredits(1, {text: '0'});
           });
         }),
-        description: 'You start with 30 M€. Increase your energy, plant, and steel production 1 step each.',
+        description: 'You start with 30 M€. Increase your steel, plant and energy production 1 step each.',
       },
     });
   }

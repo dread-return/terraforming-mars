@@ -17,7 +17,7 @@ export class ShinyGoldenAsteroid extends PreludeCard {
         renderData: CardRenderer.builder((b) => {
           b.temperature(1).megacredits(15);
         }),
-        description: 'Raise the temperature 1 step. Gain 15 M\u20ac.',
+        description: 'Raise temperature 1 step. Gain 15 M€.',
       },
     });
   }

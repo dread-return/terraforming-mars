@@ -27,7 +27,7 @@ export class IonBeamMedicalFacility extends Card implements IProjectCard {
           b.effect('When you play a science, animal or radioactive tag, including these, add a microbe to this card.', (eb) => {
             eb.tag(Tag.SCIENCE).slash().tag(Tag.ANIMAL).slash().tag(Tag.RADIOACTIVE).startEffect.resource(CardResource.MICROBE);
           }).br;
-          b.effect('Whenever there are 4 microbes here, remove them to increase your heat production 1 step.', (eb) => {
+          b.effect('When there are 4 microbes here, remove them to increase your heat production 1 step.', (eb) => {
             eb.resource(CardResource.MICROBE, {amount: 4, digit}).startEffect.production((pb) => pb.heat(1));
           }).br;
           b.resource(CardResource.MICROBE);

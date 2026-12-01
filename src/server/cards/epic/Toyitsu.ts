@@ -27,7 +27,7 @@ export class Toyitsu extends CorporationCard implements ICorporationCard {
           b.megacredits(30);
           b.corpBox('effect', (ce) => {
             ce.vSpace(Size.MEDIUM);
-            ce.effect('Whenever you raise a basic production, you may pay 5 M€ to raise it 1 step further.', (eb) => {
+            ce.effect('When you raise a basic production, you may pay 5 M€ to raise it 1 step further.', (eb) => {
               eb.production((pb) => pb.wild(1)).startEffect.megacredits(5).colon().production((pb) => pb.wild(1)).asterix();
             });
           });

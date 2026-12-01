@@ -19,7 +19,7 @@ export class ExperiencedMartians extends PreludeCard {
         renderData: CardRenderer.builder((b) => {
           b.delegates(1).cards(1, {secondaryTag: Tag.MARS}).cards(1, {secondaryTag: Tag.MARS}).production((pb) => pb.megacredits(2));
         }),
-        description: 'Place 1 delegate in any party. Draw 2 cards with a Mars tag. Increase your M€ production 2 steps.',
+        description: 'Place 1 delegate in any party. Increase your M€ production 2 steps. Draw 2 cards with a Mars tag.',
       },
     });
   }

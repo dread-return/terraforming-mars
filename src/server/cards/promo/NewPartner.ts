@@ -18,7 +18,7 @@ export class NewPartner extends PreludeCard {
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => pb.megacredits(1)).prelude().asterix();
         }),
-        description: 'Raise your M€ production 1 step. Immediately draw 2 prelude cards. Play 1 of them, and discard the other.',
+        description: 'Increase your M€ production 1 step. Immediately draw 2 prelude cards. Play 1 of them, and discard the other.',
       },
     });
   }

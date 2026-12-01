@@ -19,7 +19,7 @@ export class SterlingVents extends Card implements IProjectCard {
       },
 
       metadata: {
-        description: 'Decrease heat production 2 steps. Increase energy production 2 steps.',
+        description: 'Decrease heat production 2 steps. Increase your energy production 2 steps.',
         cardNumber: 'X79',
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => {

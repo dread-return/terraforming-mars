@@ -25,7 +25,7 @@ export class CastleQueenMary extends ActiveCorporationCard implements ICorporati
           b.megacredits(39);
           b.corpBox('action', (ce) => {
             ce.vSpace(Size.MEDIUM);
-            ce.action('Place a city on Mars that belongs to no one, and collect its placement bonus.', (eb) => {
+            ce.action('Place a city tile on Mars that belongs to no one, and collect its placement bonus.', (eb) => {
               eb.empty().startAction.city({size: Size.SMALL}).asterix().colon().wild(1).asterix();
             });
           });

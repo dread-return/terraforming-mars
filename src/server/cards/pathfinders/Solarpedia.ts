@@ -33,7 +33,7 @@ export class Solarpedia extends ActionCard implements IProjectCard {
           }).br;
           b.resource(CardResource.DATA, 2).asterix();
         }),
-        description: 'Requires 1 Venus, Earth, Mars, and Jovian Tag. Add 2 data to ANY card. 1 VP for every 6 data resources here.',
+        description: 'Requires 1 Venus, Earth, Mars, and Jovian Tag. Add 2 data to ANY card. 1 VP per 6 data resources here.',
       },
     });
   }

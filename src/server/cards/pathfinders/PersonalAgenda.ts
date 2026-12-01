@@ -21,7 +21,7 @@ export class PersonalAgenda extends PreludeCard {
           // TODO(kberg): allow more than one secondary tag.
           b.cards(3, {secondaryTag: Tag.EVENT}).asterix();
         }),
-        description: 'Increase your M€ production 3 steps. Draw 3 event cards that do not have a space tag.',
+        description: 'Increase your M€ production 3 steps. Draw 3 cards with an event tag that do not have a space tag.',
       },
     });
   }

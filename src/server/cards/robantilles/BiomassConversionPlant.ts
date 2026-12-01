@@ -26,7 +26,7 @@ export class BiomassConversionPlant extends ActionCard implements IProjectCard {
       metadata: {
         cardNumber: 'H38',
         renderData: CardRenderer.builder((b) => {
-          b.action('Spend 2 plants to add 3 microbes to any card.', (eb) => {
+          b.action('Spend 2 plants to add 3 microbes to ANY card.', (eb) => {
             eb.plants(2).startAction.resource(CardResource.MICROBE, 3).asterix();
           }).br;
           b.production((pb) => pb.minus().energy(1));

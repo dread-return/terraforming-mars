@@ -26,7 +26,7 @@ export class NewHorizons extends Card implements IProjectCard {
           b.colonyTile().colonies(1).asterix().br;
           b.oceans(1).or().temperature(2);
         }),
-        description: 'Requires that Unity are ruling or that you have 2 delegates there. Draw 3 random colony tiles not in play, put 1 of them into play and place a colony on it. Place an ocean on Mars OR raise temperature 2 steps.',
+        description: 'Requires that Unity are ruling or that you have 2 delegates there. Place an ocean tile on Mars OR raise temperature 2 steps. Draw 3 random colony tiles not in play, put 1 of them into play and place a colony on it.',
       },
     });
   }
@@ -44,7 +44,7 @@ export class NewHorizons extends Card implements IProjectCard {
     player.defer(() => {
       const options = new OrOptions().setTitle('New Horizons');
       if (game.canAddOcean()) {
-        options.options.push(new SelectOption('Place an ocean').andThen(() => {
+        options.options.push(new SelectOption('Place an ocean tile').andThen(() => {
           game.defer(new PlaceOceanTile(player));
           return undefined;
         }));

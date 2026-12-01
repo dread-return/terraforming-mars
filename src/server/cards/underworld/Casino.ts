@@ -26,7 +26,7 @@ export class Casino extends Card implements IProjectCard {
           b.corruption();
           b.production((pb) => pb.megacredits(4));
         }),
-        description: 'Requires that you own 2 city tiles. Gain 1 corruption. Increase your M€ production 4 steps.',
+        description: 'Requires that you own 2 city tiles. Increase your M€ production 4 steps. Gain 1 corruption.',
       },
     });
   }

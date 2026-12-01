@@ -27,7 +27,7 @@ export class SyntheticBrainCells extends ActionCard implements IProjectCard {
       metadata: {
         cardNumber: 'S14',
         renderData: CardRenderer.builder((b) => {
-          b.action('Spend 2 M€ to add 1 microbe to any card.', (eb) => {
+          b.action('Spend 2 M€ to add 1 microbe to ANY card.', (eb) => {
             eb.megacredits(2).startAction.resource(CardResource.MICROBE).asterix();
           });
         }),

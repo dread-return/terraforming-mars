@@ -25,10 +25,10 @@ export class Aurorai extends CorporationCard implements ICorporationCard {
         description: 'You start with 33 M€. and 2 data on this card',
         renderData: CardRenderer.builder((b) => {
           b.megacredits(33).resource(CardResource.DATA, 2).br;
-          b.effect('Whenever you increase your terraform rating, add 1 data per step to ANY card.', (eb) => {
+          b.effect('When you raise your TR, add 1 data per step to ANY card.', (eb) => {
             eb.tr(1).startEffect.resource(CardResource.DATA).asterix();
           }).br;
-          b.effect('You can use data on this card as 3M€ each to pay for standard projects.', (eb) => {
+          b.effect('You can use data on this card as 3 M€ each to pay for standard projects.', (eb) => {
             eb.resource(CardResource.DATA).startEffect.megacredits(3).asterix().text('standard project');
           });
         }),

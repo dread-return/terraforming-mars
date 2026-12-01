@@ -20,7 +20,7 @@ export class MagneticFieldGeneratorsAres extends MagneticFieldGeneratorsPromo {
           b.tr(3, {digit});
           b.tile(TileType.MAGNETIC_FIELD_GENERATORS, false, true).asterix().br;
         }),
-        description: 'Decrease your energy production 4 steps and increase your plant production 2 steps. Raise your TR 3 steps. Place this tile, which provides an ADJACENCY BONUS of 1 plant and 1 microbe.',
+        description: 'Place this tile, which provides an ADJACENCY BONUS of 1 plant and 1 microbe. Raise your TR 3 steps. Decrease your energy production 4 steps and increase your plant production 2 steps.',
       });
   }
 }

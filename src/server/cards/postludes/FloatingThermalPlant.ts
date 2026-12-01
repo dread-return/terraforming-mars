@@ -23,7 +23,7 @@ export class FloatingThermalPlant extends PostludeCard {
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => pb.heat(1));
         }),
-        description: 'Place the Floating Thermal Plant tile on top of an ocean. Increase your heat production 1 step. Adjacency bonus: 1 heat. 1 VP for every 4 heat production you have.',
+        description: 'Place the Floating Thermal Plant tile on top of an ocean. Increase your heat production 1 step. Adjacency bonus: 1 heat. 1 VP per 4 heat production you have.',
         victoryPoints: postludeVp(CardRenderItemType.HEAT, 1, 4, {production: true}),
       },
     });

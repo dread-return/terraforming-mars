@@ -25,7 +25,7 @@ export class ThawingGlacier extends Card implements IProjectCard {
             eb.temperature(1).asterix().startEffect.oceans(1).production((pb) => pb.plants(2)).resource(CardResource.ANIMAL).asterix();
           });
         }),
-        description: 'Requires -8 \u00b0C or colder. Place this tile on an ocean area.',
+        description: 'Requires -8 C or colder. Place this tile on an ocean area.',
       },
     });
   }

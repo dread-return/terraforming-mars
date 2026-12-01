@@ -17,7 +17,7 @@ export class AnimalCompanions extends ActCard {
         renderData: CardRenderer.builder((b) => {
           b.resource(CardResource.ANIMAL, 2).asterix().megacredits(1).slash().tag(Tag.ANIMAL);
         }),
-        description: 'Resolve (both): add 2 animals to any card. Gain 1 M€ for each animal tag you have.',
+        description: 'Resolve (both): add 2 animals to ANY card. Gain 1 M€ for each animal tag you have.',
       },
     });
   }

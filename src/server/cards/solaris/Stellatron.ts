@@ -24,7 +24,7 @@ export class Stellatron extends ActionCard implements IActionCard, IProjectCard 
           b.action('Raise Venus 1 step.', (eb) => {
             eb.empty().startAction.venus(1);
           }).br;
-          b.vpText('3 VP for each Galactic tag you have, including this.');
+          b.vpText('3 VP per Galactic tag you have, including this.');
         }),
         description: 'Requires 5 Venus tags.',
       },

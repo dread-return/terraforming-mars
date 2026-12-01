@@ -23,7 +23,7 @@ export class UnderwaterResort extends PostludeCard {
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => pb.megacredits(2));
         }),
-        description: 'Place the Underwater Resort tile on top of an ocean. Increase your M\u20ac production 2 steps. Adjacency bonus: 2 M\u20ac. 1 VP for every adjacent greenery.',
+        description: 'Place the Underwater Resort tile on top of an ocean. Increase your M€ production 2 steps. Adjacency bonus: 2 M€. 1 VP per adjacent greenery.',
         victoryPoints: postludeVp(CardRenderItemType.GREENERY, 1, 1, {asterisk: true}),
       },
     });

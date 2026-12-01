@@ -23,7 +23,7 @@ export class Chemtrails extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.oxygen(1).nbsp.production((pb) => pb.titanium(1)).nbsp.titanium(1).steel(1);
         }),
-        description: 'Requires oxygen at most 9%. Raise oxygen 1 step. Increase your titanium production 1 step. Gain 1 titanium and 1 steel.',
+        description: 'Requires oxygen at most 9%. Raise oxygen 1 step. Increase your titanium production 1 step. Gain 1 steel and 1 titanium.',
       },
     });
   }

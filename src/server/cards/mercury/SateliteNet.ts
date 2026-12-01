@@ -11,14 +11,14 @@ export class SateliteNet extends ActCard {
       kind: 'treaty',
       steps: 7,
       tags: [Tag.SPACE],
-      bothBehavior: {drawCard: {count: 2, tag: Tag.SPACE}, or: {behaviors: [{title: 'Add 2 data to any card', addResourcesToAnyCard: {type: CardResource.DATA, count: 2}}, {title: 'Add 1 asteroid to any card', addResourcesToAnyCard: {type: CardResource.ASTEROID, count: 1}}]}},
+      bothBehavior: {drawCard: {count: 2, tag: Tag.SPACE}, or: {behaviors: [{title: 'Add 2 data to ANY card', addResourcesToAnyCard: {type: CardResource.DATA, count: 2}}, {title: 'Add 1 asteroid to any card', addResourcesToAnyCard: {type: CardResource.ASTEROID, count: 1}}]}},
       metadata: {
         cardNumber: 'ACT31',
         renderData: CardRenderer.builder((b) => {
           b.cards(2, {secondaryTag: Tag.SPACE}).br;
           b.resource(CardResource.DATA, 2).asterix().or().resource(CardResource.ASTEROID).asterix();
         }),
-        description: 'Resolve (both): draw 2 cards with a space tag. Add 2 data OR 1 asteroid to any card.',
+        description: 'Resolve (both): draw 2 cards with a space tag. Add 2 data OR 1 asteroid to ANY card.',
       },
     });
   }

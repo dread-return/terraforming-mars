@@ -27,7 +27,7 @@ export class DeepwaterDome extends PreludeCard implements IPreludeCard {
           b.effect('When you excavate next to an ocean, gain 2 M€.',
             (eb) => eb.excavate().asterix().startEffect.megacredits(2));
         }),
-        description: 'Increase your plant production 1 step. Place an ocean.',
+        description: 'Place an ocean tile. Increase your plant production 1 step.',
       },
     });
   }

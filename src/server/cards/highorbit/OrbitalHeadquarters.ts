@@ -17,7 +17,7 @@ export class OrbitalHeadquarters extends InfrastructureCard {
       metadata: {
         cardNumber: 'INF18',
         renderData: CardRenderer.builder((b) => {
-          b.effect('Whenever you play a card with a tag matching one of your corporations, gain 1 M€.', (eb) => eb.text('corp tag').startEffect.megacredits(1)).br;
+          b.effect('When you play a card with a tag matching one of your corporations, gain 1 M€.', (eb) => eb.text('corp tag').startEffect.megacredits(1)).br;
           b.megacredits(10);
         }),
         description: 'Gain 10 M€. Max 1 per player.',

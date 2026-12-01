@@ -28,7 +28,7 @@ export class AtmosphericViabilityTesting extends ActionCard implements IProjectC
           b.action('Remove 1 animal from any of your cards to raise Venus 1 step.', (eb) => eb.resource(CardResource.ANIMAL).asterix().startAction.venus(1)).br;
           b.resource(CardResource.ANIMAL);
         }),
-        description: 'Requires 8% Venus. Add 1 animal here.',
+        description: 'Requires Venus 8%. Add 1 animal here.',
       },
     });
   }

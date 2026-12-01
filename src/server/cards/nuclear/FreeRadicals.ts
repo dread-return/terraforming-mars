@@ -34,7 +34,7 @@ export class FreeRadicals extends ActionCard implements IProjectCard {
           }).br;
           b.cards(1);
         }),
-        description: 'Draw a card. 1 VP for every 4 radiation on this card.',
+        description: 'Draw a card. 1 VP per 4 radiation on this card.',
       },
     });
   }

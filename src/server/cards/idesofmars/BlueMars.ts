@@ -18,7 +18,7 @@ export class BlueMars extends Card implements IProjectCard {
       metadata: {
         cardNumber: 'I58',
         renderData: CardRenderer.builder((b) => {
-          b.effect('Whenever you would place an ocean tile, raise your TR 1 step instead.', (eb) => {
+          b.effect('When you would place an ocean tile, raise your TR 1 step instead.', (eb) => {
             eb.oceans(1).asterix().startEffect.tr(1);
           });
         }),

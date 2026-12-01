@@ -25,7 +25,7 @@ export class MeteorTheft extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.minus().tr(1).minus().resource(CardResource.ASTEROID).asterix().br.resource(CardResource.ASTEROID).asterix().cards(1);
         }),
-        description: 'Lower your TR 1 step. Remove up to 1 asteroid from ANY card. Add 1 asteroid to ANY card. Draw a card.',
+        description: 'Lower your TR 1 step. Add 1 asteroid to ANY card. Draw a card. Remove up to 1 asteroid from ANY card.',
       },
     });
   }

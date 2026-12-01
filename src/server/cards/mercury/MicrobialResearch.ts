@@ -18,7 +18,7 @@ export class MicrobialResearch extends ActCard {
         renderData: CardRenderer.builder((b) => {
           b.cards(1, {secondaryTag: Tag.MICROBE}).resource(CardResource.MICROBE, 4).asterix();
         }),
-        description: 'One of the players requires a microbe tag. Resolve (both): draw a card with a microbe tag. Add 4 microbes to any card.',
+        description: 'One of the players requires a microbe tag. Resolve (both): draw a card with a microbe tag. Add 4 microbes to ANY card.',
       },
     });
   }

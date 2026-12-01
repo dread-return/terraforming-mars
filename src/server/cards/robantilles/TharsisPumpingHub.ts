@@ -33,7 +33,7 @@ export class TharsisPumpingHub extends Card implements IProjectCard {
           }).br;
           b.production((pb) => pb.energy(1)).nbsp.tile(TileType.PUMPING_HUB, false).asterix();
         }),
-        description: 'Requires 3 ocean tiles. Increase your energy production 1 step and place the Pumping Hub tile next to an ocean. ' +
+        description: 'Requires 3 ocean tiles. Place the Pumping Hub tile next to an ocean tile. Increase your energy production 1 step. ' +
           'Adjacency bonus: 2 energy.',
       },
     });

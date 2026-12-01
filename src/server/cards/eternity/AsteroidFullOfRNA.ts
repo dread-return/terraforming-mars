@@ -23,7 +23,7 @@ export class AsteroidFullOfRNA extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.temperature(1).oxygen(1).br.resource(CardResource.MICROBE, 2).asterix().plants(2);
         }),
-        description: 'Raise the temperature 1 step and oxygen 1 step. Add 2 microbes to another card. Gain 2 plants.',
+        description: 'Raise temperature 1 step and oxygen 1 step. Add 2 microbes to ANOTHER card. Gain 2 plants.',
       },
     });
   }

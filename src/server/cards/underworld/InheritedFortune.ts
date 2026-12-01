@@ -20,7 +20,7 @@ export class InheritedFortune extends PreludeCard {
         renderData: CardRenderer.builder((b) => {
           b.corruption().megacredits(10).production((pb) => pb.megacredits(1));
         }),
-        description: 'Gain 1 corruption and 10 M€. Increase your M€ production 1 step.',
+        description: 'Increase your M€ production 1 step. Gain 1 corruption and 10 M€.',
       },
     });
   }

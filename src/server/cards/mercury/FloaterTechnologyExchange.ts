@@ -17,7 +17,7 @@ export class FloaterTechnologyExchange extends ActCard {
         renderData: CardRenderer.builder((b) => {
           b.cards(1).asterix().resource(CardResource.FLOATER, 4).asterix();
         }),
-        description: 'One of the players requires a floater. Resolve (both): draw a card with a floater symbol. Add 4 floaters to any card.',
+        description: 'One of the players requires a floater. Resolve (both): draw a card with a floater symbol. Add 4 floaters to ANY card.',
       },
     });
   }

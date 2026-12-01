@@ -22,7 +22,7 @@ export class FreezingColdAsteroid extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.temperature(1).oceans(2).br.plants(4);
         }),
-        description: 'Raise the temperature 1 step. Place 2 oceans. Gain 4 plants.',
+        description: 'Place 2 ocean tiles. Raise temperature 1 step. Gain 4 plants.',
       },
     });
   }

@@ -19,9 +19,9 @@ export class MultifunctionalDome extends Card implements IProjectCard {
       metadata: {
         cardNumber: 'E93',
         renderData: CardRenderer.builder((b) => {
-          b.production((pb) => pb.minus().energy(1).steel(2).br.plants(2)).tr(1);
+          b.production((pb) => pb.minus().energy(1).br.plus().steel(2).plants(2)).tr(1);
         }),
-        description: 'Increase your plant and steel production 2 steps each. Raise your TR 1 step. Decrease your energy production 1 step.',
+        description: 'Raise your TR 1 step. Decrease your energy production 1 step and increase your steel and plant production 2 steps each.',
       },
     });
   }

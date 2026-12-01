@@ -22,7 +22,7 @@ export class OptimizedIrrigation extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => pb.megacredits(1)).slash().greenery({any: true}).asterix();
         }),
-        description: 'Requires -10 °C or warmer. Increase your M€ production 1 step per greenery tile in play (any player\'s) next to at least one ocean tile.',
+        description: 'Requires -10 C or warmer. Increase your M€ production 1 step per greenery tile in play (any player\'s) next to at least one ocean tile.',
       },
     });
   }

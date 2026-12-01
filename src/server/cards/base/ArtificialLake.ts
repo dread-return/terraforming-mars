@@ -21,7 +21,7 @@ export class ArtificialLake extends Card implements IProjectCard {
 
       requirements: {temperature: -6},
       metadata: {
-        description: 'Requires -6 C or warmer. Place 1 ocean tile ON AN AREA NOT RESERVED FOR OCEAN.',
+        description: 'Requires -6 C or warmer. Place an ocean tile ON AN AREA NOT RESERVED FOR OCEAN.',
         cardNumber: '116',
         renderData: CardRenderer.builder((b) => b.oceans(1).asterix()),
       },

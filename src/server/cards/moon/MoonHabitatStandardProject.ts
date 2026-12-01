@@ -20,7 +20,7 @@ export class MoonHabitatStandardProject extends StandardProjectCard {
     metadata: {
       cardNumber: '',
       renderData: CardRenderer.builder((b) =>
-        b.standardProject('Spend 22 M€ and 1 titanium to place a habitat on The Moon and raise your M€ production 1 step.', (eb) => {
+        b.standardProject('Spend 22 M€ and 1 titanium to place a habitat on The Moon and increase your M€ production 1 step.', (eb) => {
           eb.megacredits(22).titanium(1).startAction.moonHabitat({secondaryTag: AltSecondaryTag.MOON_HABITAT_RATE}).production((pb) => pb.megacredits(1));
         }),
       ),

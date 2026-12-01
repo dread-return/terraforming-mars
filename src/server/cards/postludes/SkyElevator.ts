@@ -26,7 +26,7 @@ export class SkyElevator extends PostludeCard {
         renderData: CardRenderer.builder((b) => {
           b.wild(2);
         }),
-        description: 'Place the Sky Elevator tile on top of an ocean. Get 2 standard resources of your choice. Adjacency bonus: 1 standard resource of your choice. 1 VP for every production bigger than 5.',
+        description: 'Place the Sky Elevator tile on top of an ocean. Get 2 standard resources of your choice. Adjacency bonus: 1 standard resource of your choice. 1 VP per production bigger than 5.',
         victoryPoints: postludeVp(CardRenderItemType.EMPTY_TILE, 1, 1, {production: true}),
       },
     });

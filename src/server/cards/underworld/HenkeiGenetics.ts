@@ -29,13 +29,13 @@ export class HenkeiGenetics extends CorporationCard implements ICorporationCard,
       },
 
       firstAction: {
-        text: 'Draw 2 microbe cards',
+        text: 'Draw 2 cards with a microbe tag',
         drawCard: {count: 2, tag: Tag.MICROBE},
       },
 
       metadata: {
         cardNumber: 'UC04',
-        description: 'You start with 47 M€ and 1 corruption. As your first action, draw 2 microbe cards.',
+        description: 'You start with 47 M€ and 1 corruption. As your first action, draw 2 cards with a microbe tag.',
         renderData: CardRenderer.builder((b) => {
           b.megacredits(47).corruption(1).cards(2, {secondaryTag: Tag.MICROBE}).br;
           b.action('Pay 1 corruption to place 3 microbes on each card, up 2 to cards.', (ab) => {

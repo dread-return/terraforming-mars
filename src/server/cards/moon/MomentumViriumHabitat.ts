@@ -23,8 +23,7 @@ export class MomentumViriumHabitat extends Card {
       reserveUnits: {titanium: 1},
 
       metadata: {
-        description: 'Spend 1 titanium. Increase your heat production 2 steps and your M€ production 3 steps. ' +
-        'Place a habitat tile ON THE RESERVED AREA and raise the habitat rate 1 step.',
+        description: 'Spend 1 titanium. Place a habitat tile ON THE RESERVED AREA and raise the habitat rate 1 step. Increase your heat production 2 steps and your M€ production 3 steps.',
         cardNumber: 'M12',
         renderData: CardRenderer.builder((b) => {
           b.titanium(-1).nbsp.moonHabitat({secondaryTag: AltSecondaryTag.MOON_HABITAT_RATE}).asterix().br;

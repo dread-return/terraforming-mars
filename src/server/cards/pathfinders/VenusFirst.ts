@@ -20,7 +20,7 @@ export class VenusFirst extends PreludeCard {
           b.venus(2).br.br;
           b.cards(2, {secondaryTag: Tag.VENUS});
         }),
-        description: 'Raise Venus 2 steps. Draw 2 Venus cards.',
+        description: 'Raise Venus 2 steps. Draw 2 cards with a Venus tag.',
       },
     });
   }

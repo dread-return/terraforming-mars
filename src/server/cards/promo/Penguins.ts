@@ -27,9 +27,9 @@ export class Penguins extends ActionCard implements IProjectCard {
           b.action('Add 1 animal to this card.', (eb) => {
             eb.empty().startAction.resource(CardResource.ANIMAL);
           }).br;
-          b.vpText('1 VP for each animal on this card.');
+          b.vpText('1 VP per animal on this card.');
         }),
-        description: 'Requires 8 oceans.',
+        description: 'Requires 8 ocean tiles.',
       },
     });
   }

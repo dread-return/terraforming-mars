@@ -23,7 +23,7 @@ export class Odyssey extends CorporationCard implements ICorporationCard, IActio
           b.colon().cards(1, {secondaryTag: Tag.EVENT}).asterix().br;
           b.text('(Effect: Your event cards stay face up, and their tags are in use as if those were automated (green) cards.)',
             {size: Size.TINY, isBold: false}).br;
-          b.action('Pay for and play an event card you have already played that has a base cost of 16M€ or less (INCLUDING events that place special tiles,) after which discard that card.', (e) => {
+          b.action('Pay for and play an event card you have already played that has a base cost of 16 M€ or less (INCLUDING events that place special tiles,) after which discard that card.', (e) => {
             e.empty().startAction.tag(Tag.EVENT).asterix().nbsp.text('≤').nbsp.megacredits(16);
           });
         }),

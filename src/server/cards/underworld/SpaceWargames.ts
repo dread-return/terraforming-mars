@@ -49,7 +49,7 @@ export class SpaceWargames extends ActionCard implements IProjectCard {
           b.vpText(' 1 VP for each Jovian tag you have.').br;
           b.resource(CardResource.FIGHTER, {amount: 4, digit});
         }),
-        description: 'Put 4 fighters on this card.',
+        description: 'Add 4 fighters to this card.',
       },
     });
   }

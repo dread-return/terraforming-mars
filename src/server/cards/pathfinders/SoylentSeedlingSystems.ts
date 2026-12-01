@@ -31,7 +31,7 @@ export class SoylentSeedlingSystems extends CorporationCard implements ICorporat
             eb.tag(Tag.PLANT).slash().greenery().startEffect.resource(CardResource.SEED).equals().megacredits(5);
           }).br;
         }),
-        description: 'You start with 38M€ and 2 seeds on this card.',
+        description: 'You start with 38 M€ and 2 seeds on this card.',
       },
     });
   }

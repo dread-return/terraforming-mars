@@ -35,7 +35,7 @@ export class Livestock extends ActionCard implements IProjectCard {
           b.production((pb) => {
             pb.plants(-1).nbsp.plus().megacredits(2);
           }).br;
-          b.vpText('1 VP for each animal on this card.');
+          b.vpText('1 VP per animal on this card.');
         }),
         description: {
           text: 'Requires 9% oxygen. Decrease your plant production 1 step and increase your M€ production 2 steps.',

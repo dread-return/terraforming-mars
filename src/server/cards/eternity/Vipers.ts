@@ -24,7 +24,7 @@ export class Vipers extends ActionCard implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.action('Add an animal here for every 2 plant tags you have.', (eb) => eb.empty().startAction.resource(CardResource.ANIMAL).slash().tag(Tag.PLANT, 2));
         }),
-        description: 'Requires -2 \u00b0C or warmer. 1 VP per 3 animals here.',
+        description: 'Requires -2 C or warmer. 1 VP per 3 animals here.',
       },
     });
   }

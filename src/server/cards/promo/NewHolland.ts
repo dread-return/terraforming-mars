@@ -34,8 +34,7 @@ export class NewHolland extends Card implements IProjectCard {
             pb.megacredits(3);
           }).nbsp.tile(TileType.NEW_HOLLAND);
         }),
-        description: 'Requires 4 city tiles ON MARS. Increase your M€ production 3 steps. ' +
-            'Place a city tile on top of an already placed ocean tile, FOLLOWING NORMAL CITY PLACEMENT RESTRICTIONS. The tile counts as a city and an ocean.',
+        description: 'Requires 4 city tiles ON MARS. Place a city tile on top of an already placed ocean tile, FOLLOWING NORMAL CITY PLACEMENT RESTRICTIONS. The tile counts as a city and an ocean. Increase your M€ production 3 steps.',
       },
     });
   }

@@ -18,7 +18,7 @@ export class SolarBatteries extends PreludeCard {
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => pb.energy(1)).temperature(1).megacredits(8);
         }),
-        description: 'Increase your energy production 1 step. Raise the temperature 1 step. Gain 8 M\u20ac.',
+        description: 'Raise temperature 1 step. Increase your energy production 1 step. Gain 8 M€.',
       },
     });
   }

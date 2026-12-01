@@ -16,7 +16,7 @@ export class LowOrbitFarms extends PreludeCard {
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => pb.megacredits(1).plants(1).titanium(1));
         }),
-        description: 'Increase your M\u20ac, plant and titanium production 1 step.',
+        description: 'Increase your M€, titanium and plant production 1 step.',
       },
     });
   }

@@ -19,7 +19,7 @@ export class UndergroundSettlement extends PreludeCard {
         renderData: CardRenderer.builder((b) => {
           b.city().geoscan().asterix().br.claim(1);
         }),
-        description: 'Place a city. Then identify the underground resources in all adjacent spaces. Claim 1 of them.',
+        description: 'Place a city tile. Then identify the underground resources in all adjacent spaces. Claim 1 of them.',
       },
     });
   }

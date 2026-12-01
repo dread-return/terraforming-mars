@@ -17,7 +17,7 @@ export class CorridorsOfPower extends PreludeCard {
       metadata: {
         cardNumber: 'P47',
         renderData: CardRenderer.builder((b) => {
-          b.effect('Each time you become party leader, draw 1 card.', (ab) => {
+          b.effect('When you become party leader, draw 1 card.', (ab) => {
             ab.partyLeaders(1).startEffect.cards(1);
           }).br;
           b.tr(1).megacredits(4).br;

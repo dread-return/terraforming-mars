@@ -27,7 +27,7 @@ export class ComputationalBiology extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.resource(CardResource.MICROBE, 2).asterix().resource(CardResource.DATA, 2).asterix();
         }),
-        description: 'Add 2 microbes to any card and 2 data to any card.',
+        description: 'Add 2 microbes to ANY card and 2 data to ANY card.',
       },
     });
   }

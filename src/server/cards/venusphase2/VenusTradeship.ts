@@ -5,6 +5,7 @@ import {CardName} from '../../../common/cards/CardName';
 import {Tag} from '../../../common/cards/Tag';
 import {CardResource} from '../../../common/CardResource';
 import {CardRenderer} from '../render/CardRenderer';
+import {AltSecondaryTag} from '../../../common/cards/render/AltSecondaryTag';
 import {IPlayer} from '../../IPlayer';
 import {SelectCard} from '../../inputs/SelectCard';
 import {SelectPaymentDeferred} from '../../deferredActions/SelectPaymentDeferred';
@@ -21,7 +22,7 @@ export class VenusTradeship extends Card implements IProjectCard {
       metadata: {
         cardNumber: 'V92',
         renderData: CardRenderer.builder((b) => {
-          b.text('X').cards(1, {secondaryTag: Tag.VENUS}).colon().resource(CardResource.FLOATER).asterix();
+          b.text('X').cards(1, {secondaryTag: AltSecondaryTag.FLOATER}).colon().resource(CardResource.FLOATER).asterix();
         }),
         description: 'Costs 2X M€. Choose X of your cards that collect floaters and add 1 floater to each of them.',
       },

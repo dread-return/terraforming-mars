@@ -17,7 +17,7 @@ export class UnknownTerritory extends PreludeCard {
         renderData: CardRenderer.builder((b) => {
           b.cards(2).production((pb) => pb.megacredits(1).energy(1));
         }),
-        description: 'Draw 2 cards. Increase your M\u20ac and energy production 1 step each.',
+        description: 'Increase your M€ and energy production 1 step each. Draw 2 cards.',
       },
     });
   }

@@ -21,7 +21,7 @@ export class MarsoniumMineralMine extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => pb.steel(1).plants(1).heat(1).energy(1).titanium(1));
         }),
-        description: 'Requires 2 building tags. Increase your steel, plant, heat, energy and titanium production 1 step each.',
+        description: 'Requires 2 building tags. Increase your steel, titanium, plant, energy and heat production 1 step each.',
       },
     });
   }

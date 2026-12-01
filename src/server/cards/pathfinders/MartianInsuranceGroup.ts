@@ -26,7 +26,7 @@ export class MartianInsuranceGroup extends CorporationCard implements ICorporati
           b.br;
           b.megacredits(42).production((pb) => pb.megacredits(1));
           b.corpBox('effect', (ce) => {
-            ce.effect('Whenever you play an event card, raise your M€ production 1 step.', (eb) => {
+            ce.effect('When you play an event card, increase your M€ production 1 step.', (eb) => {
               eb.tag(Tag.EVENT).startEffect.production((pb) => pb.megacredits(1));
             });
           });

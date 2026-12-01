@@ -8,7 +8,6 @@ import {Tag} from '../../../common/cards/Tag';
 import {ICardRenderItem} from '../../../common/cards/render/Types';
 import {AltSecondaryTag} from '../../../common/cards/render/AltSecondaryTag';
 import {CardResource} from '../../../common/CardResource';
-import {liteBoolean} from '../../../common/LiteBoolean';
 
 export type ItemOptions = Partial<{
   size: Size;
@@ -28,6 +27,13 @@ export type ItemOptions = Partial<{
   resource: CardResource;
   tag: Tag;
 }>
+
+/** The most times the same icon is drawn; from one more it is a number and one icon (Leo's house style). */
+export const MAX_REPEATED_ICONS = 3;
+
+export function showDigitFor(amount: number | undefined): true | undefined {
+  return Math.abs(amount ?? 0) > MAX_REPEATED_ICONS ? true : undefined;
+}
 
 export class CardRenderItem implements ICardRenderItem {
   public readonly is = 'item';
@@ -50,6 +56,9 @@ export class CardRenderItem implements ICardRenderItem {
   public tag?: Tag | undefined;
 
   constructor(public type: CardRenderItemType, public amount?: number, options?: ItemOptions) {
+    if (options?.amount !== undefined) {
+      this.amount = options.amount;
+    }
     switch (options?.digit) {
     case true:
       this.showDigit = true;
@@ -57,16 +66,14 @@ export class CardRenderItem implements ICardRenderItem {
     case false:
       break; // it's undefined
     default:
-      this.showDigit = liteBoolean(Math.abs(this.amount ?? 0) > 5);
+      // Computed after options.amount, so tags and card resources (whose amount comes in the options) count too.
+      this.showDigit = showDigitFor(this.amount);
     }
 
     if (options === undefined) {
       return this;
     }
     this.size = options.size;
-    if (options.amount !== undefined) {
-      this.amount = options.amount;
-    }
     this.anyPlayer = options.all;
     this.secondaryTag = options.secondaryTag;
 

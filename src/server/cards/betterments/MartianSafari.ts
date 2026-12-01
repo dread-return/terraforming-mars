@@ -22,7 +22,7 @@ export class MartianSafari extends Card implements IProjectCard {
       metadata: {
         cardNumber: 'B03',
         renderData: CardRenderer.builder((b) => {
-          b.effect('Whenever any player plays an animal tag, including this, increase your M€ production 1 step.', (eb) => {
+          b.effect('When any player plays an animal tag, including this, increase your M€ production 1 step.', (eb) => {
             eb.tag(Tag.ANIMAL, {all}).startEffect.production((pb) => pb.megacredits(1));
           }).br;
           b.vpText('1 VP per animal tag you have.');

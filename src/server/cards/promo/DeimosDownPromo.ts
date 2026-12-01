@@ -18,7 +18,7 @@ export class DeimosDownPromo extends Card implements IProjectCard {
         b.temperature(3).nbsp.tile(TileType.DEIMOS_DOWN, true).asterix().br;
         b.steel(4, {digit}).nbsp.plants(-6, {all});
       }),
-      description: 'Raise temperature 3 steps and gain 4 steel. Place this tile ADJACENT TO no city tile. Remove up to 6 plants from any player.',
+      description: 'Place this tile ADJACENT TO no city tile. Raise temperature 3 steps and gain 4 steel. Remove up to 6 plants from any player.',
     },
   ) {
     super({

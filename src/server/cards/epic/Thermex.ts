@@ -24,7 +24,7 @@ export class Thermex extends CorporationCard implements ICorporationCard {
           b.megacredits(38).production((pb) => pb.energy(1).heat(1));
           b.corpBox('effect', (ce) => {
             ce.vSpace(Size.MEDIUM);
-            ce.effect('When your energy production decreases, raise your heat production as many steps.', (eb) => {
+            ce.effect('When your energy production decreases, increase your heat production as many steps.', (eb) => {
               eb.production((pb) => pb.minus().energy(1)).startEffect.production((pb) => pb.heat(1));
             });
           });

@@ -22,10 +22,10 @@ export class MicroorganismMutation extends ActionCard implements IProjectCard {
       metadata: {
         cardNumber: 'E89',
         renderData: CardRenderer.builder((b) => {
-          b.action('Add a microbe to any card.', (eb) => eb.empty().startAction.resource(CardResource.MICROBE).asterix()).br;
+          b.action('Add a microbe to ANY card.', (eb) => eb.empty().startAction.resource(CardResource.MICROBE).asterix()).br;
           b.resource(CardResource.MICROBE).text('x2', {size: Size.SMALL}).asterix().nbsp.text('10+:', {size: Size.SMALL}).tr(1);
         }),
-        description: 'Requires -20 \u00b0C or warmer. Double the microbes on all cards in play. Then if one of your cards has 10+ microbes, raise your TR 1 step.',
+        description: 'Requires -20 C or warmer. Double the microbes on all cards in play. Then if one of your cards has 10+ microbes, raise your TR 1 step.',
       },
     });
   }

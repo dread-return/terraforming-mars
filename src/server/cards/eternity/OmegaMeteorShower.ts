@@ -23,7 +23,7 @@ export class OmegaMeteorShower extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.temperature(2).oxygen(1).br.titanium(1, {all}).minus().plants(6, {all});
         }),
-        description: 'Raise the temperature 2 steps and oxygen 1 step. ALL players gain 1 titanium and lose 6 plants.',
+        description: 'Raise temperature 2 steps and oxygen 1 step. ALL players gain 1 titanium and lose 6 plants.',
       },
     });
   }

@@ -26,7 +26,7 @@ export class ELM extends CorporationCard implements ICorporationCard {
           b.megacredits(38);
           b.corpBox('effect', (ce) => {
             ce.vSpace(Size.SMALL);
-            ce.effect('When anyone plays an Earth tag, add 1 influence here.', (eb) => {
+            ce.effect('When any player plays an Earth tag, add 1 influence here.', (eb) => {
               eb.tag(Tag.EARTH, {all}).startEffect.resource(CardResource.INFLUENCE);
             });
             ce.vSpace(Size.SMALL);

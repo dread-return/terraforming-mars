@@ -20,9 +20,9 @@ export class MiningDepot extends PostludeCard implements IActionCard {
       metadata: {
         cardNumber: 'L12',
         renderData: CardRenderer.builder((b) => {
-          b.action('Get 1 steel for each empty tile adjacent to the Mining Depot.', (ab) => ab.empty().startAction.steel(1).slash().emptyTile('normal', {size: Size.SMALL}).asterix());
+          b.action('Gain 1 steel for each empty tile adjacent to the Mining Depot.', (ab) => ab.empty().startAction.steel(1).slash().emptyTile('normal', {size: Size.SMALL}).asterix());
         }),
-        description: 'Place the Mining Depot tile on top of one of your cities. Action: get 1 steel for each empty tile adjacent to the Mining Depot. (The printed text says titanium, but the icon shows steel.)',
+        description: 'Place the Mining Depot tile on top of one of your cities. Action: gain 1 steel for each empty tile adjacent to the Mining Depot. (The printed text says titanium, but the icon shows steel.)',
       },
     });
   }

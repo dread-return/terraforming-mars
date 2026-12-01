@@ -33,7 +33,7 @@ export class BreedingFarms extends ActionCard implements IProjectCard {
           b.br;
           b.temperature(1);
         }),
-        description: 'Requires 1 science tag and 1 animal tag. Raise the temperature 1 step.',
+        description: 'Requires 1 science tag and 1 animal tag. Raise temperature 1 step.',
       },
     });
   }

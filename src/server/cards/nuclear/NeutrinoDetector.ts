@@ -33,7 +33,7 @@ export class NeutrinoDetector extends ActionCard implements IProjectCard {
             eb.tag(Tag.SCIENCE).startEffect.energy(1).arrow().heat(1);
           });
         }),
-        description: '1 VP for every 4 radiation on this card.',
+        description: '1 VP per 4 radiation on this card.',
       },
     });
   }

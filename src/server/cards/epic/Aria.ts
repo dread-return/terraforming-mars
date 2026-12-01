@@ -28,7 +28,7 @@ export class Aria extends CorporationCard implements ICorporationCard {
 
       metadata: {
         cardNumber: 'EP-ARI',
-        description: 'You start with 40 M€. First action: place an ocean. *Your cities score adjacent oceans INSTEAD of greeneries.',
+        description: 'You start with 40 M€. First action: place an ocean tile. *Your cities score adjacent oceans INSTEAD of greeneries.',
         renderData: CardRenderer.builder((b) => {
           b.br;
           b.megacredits(40).oceans(1);

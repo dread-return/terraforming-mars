@@ -24,7 +24,7 @@ export class Veles extends CorporationCard implements ICorporationCard, IActionC
       },
       metadata: {
         cardNumber: 'MMC04',
-        description: 'You start with 44 M€. Increase your heat production 2 steps. 1 VP for every 2 animals on this card.',
+        description: 'You start with 44 M€. Increase your heat production 2 steps. 1 VP per 2 animals on this card.',
         renderData: CardRenderer.builder((b) => {
           b.br.br;
           b.megacredits(44).production((pb) => pb.heat(2));

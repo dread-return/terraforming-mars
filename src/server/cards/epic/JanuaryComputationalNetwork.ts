@@ -25,7 +25,7 @@ export class JanuaryComputationalNetwork extends CorporationCard implements ICor
           b.megacredits(35).production((pb) => pb.wild(1));
           b.corpBox('effect', (ce) => {
             ce.vSpace(Size.MEDIUM);
-            ce.effect('Each time you complete a set of an event, an automated and an active card, raise any production 1 step.', (eb) => {
+            ce.effect('When you complete a set of an event, an automated and an active card, raise any production 1 step.', (eb) => {
               eb.cards(1, {secondaryTag: Tag.EVENT}).cards(1, {secondaryTag: AltSecondaryTag.GREEN}).cards(1, {secondaryTag: AltSecondaryTag.BLUE})
                 .startEffect.production((pb) => pb.wild(1));
             });

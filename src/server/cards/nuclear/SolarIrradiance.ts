@@ -28,7 +28,7 @@ export class SolarIrradiance extends Card implements IProjectCard {
           b.megacredits(1).steel(1).titanium(1).plants(1).br;
           b.heat(1).energy(1).nbsp.resource(CardResource.RADIATION).asterix();
         }),
-        description: 'Requires 3 science tags. Decrease your heat production 1 step. Gain 1 M€, 1 steel, 1 titanium, 1 plant, 1 heat and 1 energy, ' +
+        description: 'Requires 3 science tags. Decrease your heat production 1 step. Gain 1 M€, 1 steel, 1 titanium, 1 plant, 1 energy and 1 heat, ' +
           'and add a radiation to ANY card.',
       },
     });

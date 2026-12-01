@@ -30,7 +30,7 @@ export class EnvironmentalDisaster extends Card implements IProjectCard {
           b.minus().plants(2, {all}).resource(CardResource.MICROBE, {all}).resource(CardResource.ANIMAL, {all}).br;
           b.resource(CardResource.RADIATION, 2).asterix();
         }),
-        description: 'Requires a plant tag and an animal tag. Raise the temperature and oxygen 1 step. ' +
+        description: 'Requires a plant tag and an animal tag. Raise temperature and oxygen 1 step. ' +
           'Remove 2 plants, 1 microbe and 1 animal from any player or players. Add 2 radiation to ANY card.',
       },
     });

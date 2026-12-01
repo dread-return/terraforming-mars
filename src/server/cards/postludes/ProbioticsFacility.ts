@@ -28,7 +28,7 @@ export class ProbioticsFacility extends PostludeCard implements IActionCard {
         renderData: CardRenderer.builder((b) => {
           b.action('Spend 1 microbe from any card to add 1 probiotic to this card, OR spend 1 probiotic here to get 1 M€ for every generation reached.', (ab) => ab.resource(CardResource.MICROBE).startAction.resource(CardResource.PROBIOTIC).or().resource(CardResource.PROBIOTIC).colon().megacredits(1, {text: 'gen'}));
         }),
-        description: 'Place the Probiotics Facility tile on top of one of your greeneries. Action: spend 1 microbe from any card to add 1 probiotic to this card, OR spend 1 probiotic here to get 1 M\u20ac for every generation reached. 1 VP for every 2 probiotics here.',
+        description: 'Place the Probiotics Facility tile on top of one of your greeneries. Action: spend 1 microbe from any card to add 1 probiotic to this card, OR spend 1 probiotic here to get 1 M€ for every generation reached. 1 VP per 2 probiotics here.',
       },
     });
   }

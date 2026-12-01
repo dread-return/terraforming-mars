@@ -31,7 +31,7 @@ export class PreciousMetalAsteroid extends Card implements IProjectCard {
           b.temperature(1).megacredits(5).br;
           b.text('3').emptyTile().colon().megacredits(5).asterix().nbsp.minus().plants(3, {all, digit});
         }),
-        description: 'Raise the temperature 1 step and gain 5 M€. Mark 3 empty, non-reserved land areas: ' +
+        description: 'Raise temperature 1 step and gain 5 M€. Mark 3 empty, non-reserved land areas: ' +
           'any player who places a tile on one gains 5 M€. Remove up to 3 plants from any player.',
       },
     });

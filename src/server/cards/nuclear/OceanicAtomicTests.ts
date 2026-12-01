@@ -28,12 +28,12 @@ export class OceanicAtomicTests extends Card implements IProjectCard {
           b.effect('When an ocean tile is placed, add a radiation to ANY card.', (eb) => {
             eb.oceans(1, {all}).startEffect.resource(CardResource.RADIATION).asterix();
           }).br;
-          b.effect('While the temperature is -4 °C or colder, your cards cost 1 M€ less; at -2 °C or warmer they cost 1 M€ more.', (eb) => {
+          b.effect('While the temperature is -4 C or colder, your cards cost 1 M€ less; at -2 C or warmer they cost 1 M€ more.', (eb) => {
             eb.temperature(1).asterix().startEffect.megacredits(-1).slash().megacredits(1);
           }).br;
           b.resource(CardResource.RADIATION, {amount: 5, digit}).asterix().nbsp.tr(1);
         }),
-        description: 'Add 5 radiation to up to 5 different cards. Raise your TR 1 step.',
+        description: 'Raise your TR 1 step. Add 5 radiation to up to 5 different cards.',
       },
     });
   }

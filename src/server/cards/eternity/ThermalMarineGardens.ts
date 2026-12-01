@@ -19,7 +19,7 @@ export class ThermalMarineGardens extends PreludeCard {
         renderData: CardRenderer.builder((b) => {
           b.plants(5, {digit}).heat(5, {digit}).megacredits(5).br.oceans(1).cards(1);
         }),
-        description: 'Gain 5 plants, 5 heat and 5 M\u20ac. Place an ocean tile. Draw a card.',
+        description: 'Place an ocean tile. Gain 5 M€, 5 plants and 5 heat. Draw a card.',
       },
     });
   }

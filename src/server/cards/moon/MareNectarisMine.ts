@@ -24,7 +24,7 @@ export class MareNectarisMine extends Card implements IProjectCard {
       reserveUnits: {titanium: 1},
 
       metadata: {
-        description: 'Spend 1 titanium. Increase your steel production 1 step. Place a mine ON THE RESERVED AREA and raise the mining rate 1 step.',
+        description: 'Spend 1 titanium. Place a mine ON THE RESERVED AREA and raise the mining rate 1 step. Increase your steel production 1 step.',
         cardNumber: 'M01',
         renderData: CardRenderer.builder((b) => {
           b.titanium(-1).nbsp;

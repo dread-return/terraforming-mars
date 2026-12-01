@@ -32,7 +32,7 @@ export class UraniumEnrichmentFacility extends ActionCard implements IProjectCar
           b.action('Spend 1 steel or 1 titanium to add a radiation to ANY card.', (eb) => {
             eb.steel(1).slash().titanium(1).startAction.resource(CardResource.RADIATION).asterix();
           }).br;
-          b.vpText('1 VP for every 4 radiation on this card.');
+          b.vpText('1 VP per 4 radiation on this card.');
         }),
       },
     });

@@ -20,7 +20,7 @@ export class ReleaseOfInertGases extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.tr(2);
         }),
-        description: 'Raise your terraforming rating 2 steps.',
+        description: 'Raise your TR 2 steps.',
       },
     });
   }

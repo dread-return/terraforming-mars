@@ -18,7 +18,7 @@ export class AsteroidMiningMvM extends ActCard {
         renderData: CardRenderer.builder((b) => {
           b.resource(CardResource.ASTEROID, 2).asterix().or().titanium(4, {digit});
         }),
-        description: 'Resolve (both): add 2 asteroids to any card OR gain 4 titanium.',
+        description: 'Resolve (both): add 2 asteroids to ANY card OR gain 4 titanium.',
       },
     });
   }

@@ -19,7 +19,7 @@ export class HeliostatMirrorArray extends Card {
       reserveUnits: {titanium: 1},
 
       metadata: {
-        description: 'Spend 1 titanium. Gain 1 heat. Increase your energy production 2 steps.',
+        description: 'Spend 1 titanium. Increase your energy production 2 steps. Gain 1 heat.',
         cardNumber: 'M41',
         renderData: CardRenderer.builder((b) => {
           b.titanium(-1).heat(1);

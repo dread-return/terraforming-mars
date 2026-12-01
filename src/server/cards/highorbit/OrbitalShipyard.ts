@@ -18,7 +18,7 @@ export class OrbitalShipyard extends InfrastructureActionCard {
       metadata: {
         cardNumber: 'INF11',
         renderData: CardRenderer.builder((b) => {
-          b.action('Add 1 ore to any card.', (eb) => eb.empty().startAction.resource(CardResource.ORE).asterix()).br;
+          b.action('Add 1 ore to ANY card.', (eb) => eb.empty().startAction.resource(CardResource.ORE).asterix()).br;
           b.effect('Ore here is worth 1 titanium when paying for infrastructures, or 3 M€ when paying for colonies.', (eb) => {
             eb.tag(Tag.INFRASTRUCTURE).slash().colonies(1).startEffect.resource(CardResource.ORE).equals().titanium(1).slash().megacredits(3);
           });

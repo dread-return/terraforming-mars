@@ -26,7 +26,7 @@ export class VenusianTransports extends ActionCard implements IProjectCard {
             eb.empty().startAction.megacredits(1).slash().tag(Tag.VENUS);
           });
         }),
-        description: 'Requires 12% Venus.',
+        description: 'Requires Venus 12%.',
       },
     });
   }

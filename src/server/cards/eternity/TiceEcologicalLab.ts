@@ -25,7 +25,7 @@ export class TiceEcologicalLab extends Card implements IProjectCard {
           b.megacredits(4).colon().resource(CardResource.MICROBE, 2).asterix().br;
           b.megacredits(5).colon().production((pb) => pb.plants(1));
         }),
-        description: 'You may do each: pay 3 M\u20ac to add 1 animal to any card; pay 4 M\u20ac to add 2 microbes to any card; pay 5 M\u20ac to increase your plant production 1 step.',
+        description: 'You may do each: pay 3 M€ to add 1 animal to ANY card; pay 4 M€ to add 2 microbes to ANY card; pay 5 M€ to increase your plant production 1 step.',
       },
     });
   }

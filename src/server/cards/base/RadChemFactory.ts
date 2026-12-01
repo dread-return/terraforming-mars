@@ -24,7 +24,7 @@ export class RadChemFactory extends Card implements IProjectCard {
           b.production((pb) => pb.energy(-1)).br;
           b.tr(2);
         }),
-        description: 'Decrease your energy production 1 step. Raise your TR 2 steps.',
+        description: 'Raise your TR 2 steps. Decrease your energy production 1 step.',
       },
     });
   }

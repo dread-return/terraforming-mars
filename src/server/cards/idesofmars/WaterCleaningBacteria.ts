@@ -35,12 +35,12 @@ export class WaterCleaningBacteria extends ActionCard implements IProjectCard {
           b.effect('When any ocean is placed, add 3 microbes here.', (eb) => {
             eb.oceans(1, {all}).startEffect.resource(CardResource.MICROBE, {amount: 3, digit});
           }).br;
-          b.action('Remove 8 microbes here to place an ocean.', (eb) => {
+          b.action('Remove 8 microbes here to place an ocean tile.', (eb) => {
             eb.resource(CardResource.MICROBE, {amount: 8, digit}).startAction.oceans(1);
           }).br;
           b.production((pb) => pb.energy(1));
         }),
-        description: 'Requires -18 °C. Energy production +1.',
+        description: 'Requires -18 C or warmer. Increase your energy production 1 step.',
       },
     });
   }

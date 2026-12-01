@@ -22,7 +22,7 @@ export class JellyfishFarms extends PreludeCard {
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => pb.megacredits(3)).oceans(1).tag(Tag.ANIMAL);
         }),
-        description: 'Increase your M\u20ac production 3 steps. Place an ocean tile and mark it with an animal tag. Anyone placing a tile adjacent to this ocean may add an animal to a card.',
+        description: 'Place an ocean tile and mark it with an animal tag. Anyone placing a tile adjacent to this ocean may add an animal to a card. Increase your M€ production 3 steps.',
       },
     });
   }

@@ -30,8 +30,7 @@ export class SolarStorm extends Card implements IProjectCard {
           b.plants(-2, {all}).asterix().nbsp.resource(CardResource.DATA, {amount: -3, digit, all}).br;
           b.production((pb) => pb.heat(1)).nbsp.temperature(1);
         }),
-        description: 'Every player loses 2 plants. Remove up to 3 data from any player. ' +
-          'Raise your heat production 1 step. Raise the temperature 1 step.',
+        description: 'Every player loses 2 plants. Raise temperature 1 step. Increase your heat production 1 step. Remove up to 3 data from any player.',
       },
     });
   }

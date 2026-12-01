@@ -20,7 +20,7 @@ export class OvdaRegioMassDriver extends Card implements IProjectCard {
       metadata: {
         cardNumber: 'V50',
         renderData: CardRenderer.builder((b) => {
-          b.effect('Whenever you raise Venus, gain 3 heat per step.', (eb) => {
+          b.effect('When you raise Venus, gain 3 heat per step.', (eb) => {
             eb.venus(1).startEffect.heat(3);
           });
         }),

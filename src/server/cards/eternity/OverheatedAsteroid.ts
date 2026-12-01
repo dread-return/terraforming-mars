@@ -23,7 +23,7 @@ export class OverheatedAsteroid extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.temperature(1).heat(10, {digit}).minus().plants(2, {all});
         }),
-        description: 'Raise the temperature 1 step. Gain 10 heat. Remove up to 2 plants from any player.',
+        description: 'Raise temperature 1 step. Gain 10 heat. Remove up to 2 plants from any player.',
       },
     });
   }

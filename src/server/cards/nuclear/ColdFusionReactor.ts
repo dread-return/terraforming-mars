@@ -24,7 +24,7 @@ export class ColdFusionReactor extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => pb.energy(5, {digit})).nbsp.tr(2);
         }),
-        description: 'Requires 6 radioactive tags in play. Increase your energy production 5 steps. Raise your TR 2 steps.',
+        description: 'Requires 6 radioactive tags in play. Raise your TR 2 steps. Increase your energy production 5 steps.',
       },
     });
   }

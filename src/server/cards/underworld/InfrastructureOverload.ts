@@ -28,7 +28,7 @@ export class InfrastructureOverload extends Card implements IProjectCard {
           b.corruption(1);
           b.production((pb) => pb.text('-2').energy(1, {all}));
         }),
-        description: 'Gain 1 corruption. Reduce any energy production 2 steps.',
+        description: 'Decrease any energy production 2 steps. Gain 1 corruption.',
       },
     });
   }

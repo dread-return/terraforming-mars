@@ -32,7 +32,7 @@ export class RobinHaulings extends ActiveCorporationCard implements ICorporation
         description: 'You start with 39 M€.',
         renderData: CardRenderer.builder((b) => {
           b.megacredits(39).br;
-          b.effect('Whenever you play a card with a Venus tag add 1 floater to ANY card.', (eb) => {
+          b.effect('When you play a card with a Venus tag add 1 floater to ANY card.', (eb) => {
             eb.tag(Tag.VENUS).asterix().startEffect.resource(CardResource.FLOATER).asterix();
           });
           b.br;

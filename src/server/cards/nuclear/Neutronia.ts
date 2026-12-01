@@ -23,7 +23,7 @@ export class Neutronia extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => pb.minus().energy(2).br.plus().megacredits(3).steel(1)).nbsp.city();
         }),
-        description: 'Decrease your energy production 2 steps and increase your M€ production 3 steps and your steel production 1 step. Place a city tile.',
+        description: 'Place a city tile. Decrease your energy production 2 steps and increase your M€ production 3 steps and your steel production 1 step.',
       },
     });
   }

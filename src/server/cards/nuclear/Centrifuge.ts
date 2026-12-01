@@ -35,7 +35,7 @@ export class Centrifuge extends Card implements IProjectCard, IActionCard {
             eb.resource(CardResource.RADIATION).asterix().startEffect.steel(1).slash().titanium(1);
           });
         }),
-        description: '1 VP for every 4 radiation on this card.',
+        description: '1 VP per 4 radiation on this card.',
       },
     });
   }

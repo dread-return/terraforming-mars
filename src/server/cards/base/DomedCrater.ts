@@ -26,7 +26,7 @@ export class DomedCrater extends Card implements IProjectCard {
       metadata: {
         cardNumber: '016',
         description: {
-          text: 'Oxygen must be 7% or less. Gain 3 plants. Place a city tile. Decrease your energy production 1 step and increase your M€ production 3 steps.',
+          text: 'Oxygen must be 7% or less. Place a city tile. Decrease your energy production 1 step and increase your M€ production 3 steps. Gain 3 plants.',
           align: 'left',
         },
         renderData: CardRenderer.builder((b) => {

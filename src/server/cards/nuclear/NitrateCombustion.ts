@@ -24,7 +24,7 @@ export class NitrateCombustion extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.temperature(1).nbsp.production((pb) => pb.energy(2)).nbsp.resource(CardResource.MICROBE, 2).asterix();
         }),
-        description: 'Raise the temperature 1 step. Increase your energy production 2 steps. Add 2 microbes to ANY card.',
+        description: 'Raise temperature 1 step. Increase your energy production 2 steps. Add 2 microbes to ANY card.',
       },
     });
   }

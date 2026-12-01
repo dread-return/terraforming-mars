@@ -19,7 +19,7 @@ export class NewHorizon extends PreludeCard {
       metadata: {
         cardNumber: 'EP42',
         renderData: CardRenderer.builder((b) => {
-          b.tr(1).megacredits(12).cards(1).asterix();
+          b.tr(1).megacredits(12).cards(1, {secondaryTag: Tag.WILD}).asterix();
         }),
         description: 'Raise your TR 1 step. Gain 12 M\u20ac. Name a tag; reveal cards until you reveal that tag. Take that card and discard the rest.',
       },

@@ -30,7 +30,7 @@ export class Recyclon extends CorporationCard implements ICorporationCard {
           b.br.br;
           b.megacredits(38).nbsp.production((pb) => pb.steel(1));
           b.corpBox('effect', (ce) => {
-            ce.effect('When you play a building tag, including this, gain 1 microbe to this card, or remove 2 microbes here and raise your plant production 1 step.', (eb) => {
+            ce.effect('When you play a building tag, including this, gain 1 microbe to this card, or remove 2 microbes here and increase your plant production 1 step.', (eb) => {
               eb.tag(Tag.BUILDING).colon().resource(CardResource.MICROBE).or();
               eb.resource(CardResource.MICROBE, {amount: 2, digit}).startEffect.production((pb) => pb.plants(1));
             });

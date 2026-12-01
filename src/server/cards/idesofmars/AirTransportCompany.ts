@@ -25,7 +25,7 @@ export class AirTransportCompany extends Card implements IProjectCard {
           b.resource(CardResource.FLOATER, 2).asterix().br;
           b.text('move up to 4').resource(CardResource.FLOATER).asterix();
         }),
-        description: 'Requires 2 Venus tags. Add 2 floaters to any card. Move up to 4 floaters between two of your cards.',
+        description: 'Requires 2 Venus tags. Add 2 floaters to ANY card. Move up to 4 floaters between two of your cards.',
       },
     });
   }

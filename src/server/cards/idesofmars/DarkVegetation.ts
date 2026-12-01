@@ -24,7 +24,7 @@ export class DarkVegetation extends Card implements IProjectCard {
           b.production((pb) => pb.plants(1).heat(1)).nbsp.or().br;
           b.text('3').tag(Tag.PLANT).colon().production((pb) => pb.plants(2));
         }),
-        description: 'Requires 7% oxygen. Increase your heat and plant production 1 step, ' +
+        description: 'Requires 7% oxygen. Increase your plant and heat production 1 step, ' +
           'OR increase your plant production 2 steps if you own 3 or more plant tags (including this).',
       },
     });

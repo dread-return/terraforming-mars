@@ -32,7 +32,7 @@ export class XenosZoological extends ActiveCorporationCard implements ICorporati
           b.megacredits(30).production((pb) => pb.megacredits(1));
           b.corpBox('effect-action', (ce) => {
             ce.vSpace(Size.MEDIUM);
-            ce.effect('Place a city: add an animal here.', (eb) => {
+            ce.effect('Place a city tile: add an animal here.', (eb) => {
               eb.city({size: Size.SMALL}).startEffect.resource(CardResource.ANIMAL);
             });
             ce.vSpace(Size.TINY);

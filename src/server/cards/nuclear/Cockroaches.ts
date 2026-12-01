@@ -35,7 +35,7 @@ export class Cockroaches extends Card implements IProjectCard, IActionCard {
             eb.resource(CardResource.RADIATION, {all}).startAction.resource(CardResource.RADIATION).asterix();
           });
         }),
-        description: 'Requires 6% oxygen. 1 VP for every 2 animals on this card.',
+        description: 'Requires 6% oxygen. 1 VP per 2 animals on this card.',
       },
     });
   }

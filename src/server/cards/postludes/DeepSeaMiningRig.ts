@@ -23,7 +23,7 @@ export class DeepSeaMiningRig extends PostludeCard {
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => pb.steel(1));
         }),
-        description: 'Place the Mining Rig tile on top of an ocean. Increase your steel production 1 step. Adjacency bonus: 1 steel. 1 VP for every 4 steel production you have.',
+        description: 'Place the Mining Rig tile on top of an ocean. Increase your steel production 1 step. Adjacency bonus: 1 steel. 1 VP per 4 steel production you have.',
         victoryPoints: postludeVp(CardRenderItemType.STEEL, 1, 4, {production: true}),
       },
     });

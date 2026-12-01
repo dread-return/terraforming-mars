@@ -20,11 +20,10 @@ export class GaiaCity extends Card implements IProjectCard {
       metadata: {
         cardNumber: 'U005',
         renderData: CardRenderer.builder((b) => {
-          b.production((pb) => pb.energy(-1).plants(2)).br;
+          b.production((pb) => pb.minus().energy(1).br.plus().plants(2)).br;
           b.city().super((b) => b.excavate(1)).asterix();
         }),
-        description: 'Reduce your energy production one step and increase your plant production 2 steps. ' +
-          'Place a city on a NON-RESERVED SPACE WITH YOUR EXCAVATION MARKER, ignoring other placement restrictions',
+        description: 'Place a city tile on a NON-RESERVED SPACE WITH YOUR EXCAVATION MARKER, ignoring other placement restrictions. Decrease your energy production 1 step and increase your plant production 2 steps.',
       },
     });
   }

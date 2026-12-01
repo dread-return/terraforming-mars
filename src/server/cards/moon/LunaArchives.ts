@@ -25,7 +25,7 @@ export class LunaArchives extends ActionCard implements IActionCard {
           b.action('Add 1 science resource here for each Moon tag you have.',
             (ab) => ab.empty().startAction.resource(CardResource.SCIENCE).slash().tag(Tag.MOON));
           b.br;
-          b.effect('When playing a Moon tag, science resources here may be used as payment, and are worth 1M€ each.',
+          b.effect('When playing a Moon tag, science resources here may be used as payment, and are worth 1 M€ each.',
             (eb) => eb.tag(Tag.MOON).startEffect.resource(CardResource.SCIENCE).equals().megacredits(1));
         }),
       },

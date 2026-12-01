@@ -20,9 +20,9 @@ export class MarsCasino extends PostludeCard implements IActionCard {
       metadata: {
         cardNumber: 'L08',
         renderData: CardRenderer.builder((b) => {
-          b.action('Draw a card for each tile of yours adjacent to the Casino, and reveal and discard one card. Keep a card that costs more than the discarded card. Discard the rest.', (ab) => ab.empty().startAction.cards(1, {text: 'x'}).asterix().cards(1, {secondaryTag: Tag.EVENT}).text('>'));
+          b.action('Draw a card for each tile of yours adjacent to the Casino, and reveal and discard 1 card. Keep a card that costs more than the discarded card. Discard the rest.', (ab) => ab.empty().startAction.cards(1, {text: 'x'}).asterix().cards(1, {secondaryTag: Tag.EVENT}).text('>'));
         }),
-        description: 'Place the Casino tile on top of one of your cities. Action: draw a card for each tile of yours adjacent to the Casino, and discard one card from the deck. Keep a drawn card that costs more than the discarded card. Discard the rest.',
+        description: 'Place the Casino tile on top of one of your cities. Action: draw a card for each tile of yours adjacent to the Casino, and discard 1 card from the deck. Keep a drawn card that costs more than the discarded card. Discard the rest.',
       },
     });
   }

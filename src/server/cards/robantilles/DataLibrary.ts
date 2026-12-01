@@ -23,7 +23,7 @@ export class DataLibrary extends Card implements IProjectCard {
           b.action('Add a data resource to this card.', (eb) => {
             eb.empty().startAction.resource(CardResource.DATA);
           }).br;
-          b.effect('Whenever there are 2 data here, remove them to draw a card.', (eb) => {
+          b.effect('When there are 2 data here, remove them to draw a card.', (eb) => {
             eb.resource(CardResource.DATA, 2).startEffect.cards(1);
           });
         }),

@@ -26,7 +26,7 @@ export class StandardBusiness extends WildResourceCorporation {
 
       metadata: {
         cardNumber: 'EP-STB',
-        description: 'You start with 40 M€ (+3 per other player). First action: place a city, greenery or ocean.',
+        description: 'You start with 40 M€ (+3 per other player). First action: place a city tile, greenery or ocean.',
         renderData: CardRenderer.builder((b) => {
           b.megacredits(40).megacredits(3, {text: '+3'}).slash().otherPlayer().emptyTile('normal', {size: Size.SMALL}).asterix();
           b.corpBox('effect-action', (ce) => {

@@ -28,7 +28,7 @@ export class Jellyfish extends ActionCard implements IProjectCard {
           }).br;
           b.resource(CardResource.ANIMAL).slash().oceans(2);
         }),
-        description: 'Requires 5 oceans in play. Add an animal to this card for every 2 oceans in play. 1 VP for every 2 animals on this card.',
+        description: 'Requires 5 ocean tiles in play. Add an animal to this card for every 2 oceans in play. 1 VP per 2 animals on this card.',
       },
     });
   }

@@ -26,7 +26,7 @@ export class IshtarEnergyNetwork extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.tile(TileType.VENUS_FLOATING_ARRAY).venus(1).resource(CardResource.FLOATER).asterix();
         }),
-        description: 'Place a Floating Array on Venus and raise Venus 1 step. Add a floater to any card.',
+        description: 'Place a Floating Array on Venus and raise Venus 1 step. Add a floater to ANY card.',
       },
     });
   }

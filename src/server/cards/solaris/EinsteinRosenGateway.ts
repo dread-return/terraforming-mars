@@ -25,7 +25,7 @@ export class EinsteinRosenGateway extends Card implements IActionCard, IProjectC
           b.action('Trade with a colony for free. This uses one of your trade fleets.', (eb) => {
             eb.empty().startAction.trade();
           }).br;
-          b.vpText('3 VP for each Galactic tag you have, including this.');
+          b.vpText('3 VP per Galactic tag you have, including this.');
         }),
         description: 'Requires that you have 3 colonies.',
       },

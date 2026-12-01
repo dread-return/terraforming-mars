@@ -24,7 +24,7 @@ export class ChromatinWaterGenerator extends Card implements IProjectCard {
         cardNumber: 'E53',
         victoryPoints: tagsSum([Tag.SCIENCE, Tag.MICROBE], 1, 3),
         renderData: CardRenderer.builder((b) => {
-          b.action('Spend 1 titanium, 1 plant, 1 heat and 1 energy to place an ocean and add 1 microbe to any card.', (eb) => {
+          b.action('Spend 1 titanium, 1 plant, 1 heat and 1 energy to place an ocean tile and add 1 microbe to ANY card.', (eb) => {
             eb.titanium(1).plants(1).heat(1).energy(1).startAction.wrap.oceans(1).resource(CardResource.MICROBE).asterix();
           });
         }),

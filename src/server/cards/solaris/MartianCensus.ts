@@ -23,7 +23,7 @@ export class MartianCensus extends Card implements IProjectCard {
           b.production((pb) => pb.megacredits(1)).slash().partyLeaders().br;
           b.megacredits(1).slash().city().asterix();
         }),
-        description: 'Requires Populists ruling or 2 delegates there. +1 M€ production per party leader you have. Gain 1 M€ per city you own.',
+        description: 'Requires that Populists are ruling or that you have 2 delegates there. Increase your M€ production 1 step for each party leader you have. Gain 1 M€ for each city you own.',
       },
     });
   }

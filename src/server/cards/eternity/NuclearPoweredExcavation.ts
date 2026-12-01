@@ -19,7 +19,7 @@ export class NuclearPoweredExcavation extends PreludeCard {
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => pb.steel(1).energy(2)).megacredits(-3);
         }),
-        description: 'Increase your steel production 1 step and your energy production 2 steps. Pay 3 M\u20ac.',
+        description: 'Pay 3 M€. Increase your steel production 1 step and your energy production 2 steps.',
       },
     });
   }

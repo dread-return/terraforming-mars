@@ -26,7 +26,7 @@ export class Biocomputers extends Card implements IProjectCard {
           }).br;
           b.resource(CardResource.MICROBE, 2).asterix();
         }),
-        description: 'Requires 3 science tags. Add 2 microbes to any card.',
+        description: 'Requires 3 science tags. Add 2 microbes to ANY card.',
       },
     });
   }

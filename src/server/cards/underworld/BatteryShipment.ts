@@ -19,7 +19,7 @@ export class BatteryShipment extends PreludeCard {
         renderData: CardRenderer.builder((b) => {
           b.energy(12).production((pb) => pb.energy(2));
         }),
-        description: 'Gain 12 energy. Increase your energy production 2 steps.',
+        description: 'Increase your energy production 2 steps. Gain 12 energy.',
       },
     });
   }

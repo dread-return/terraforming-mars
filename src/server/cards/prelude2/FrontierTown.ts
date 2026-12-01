@@ -27,9 +27,7 @@ export class FrontierTown extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => pb.energy(-1)).city().asterix();
         }),
-        description: 'Requires that Mars First is ruling or that you have 2 delegates there. ' +
-        'Decrease your energy production one step. Place a city tile. ' +
-        'GAIN THE PRINTED PLACEMENT BONUS 2 ADDITIONAL TIMES.',
+        description: 'Requires that Mars First is ruling or that you have 2 delegates there. Place a city tile. GAIN THE PRINTED PLACEMENT BONUS 2 ADDITIONAL TIMES. Decrease your energy production 1 step.',
       },
     });
   }

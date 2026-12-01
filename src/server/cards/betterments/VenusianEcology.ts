@@ -27,7 +27,7 @@ export class VenusianEcology extends ActionCard implements IProjectCard {
             eb.plants(3).startAction.venus(1);
           });
         }),
-        description: 'Requires 12% Venus.',
+        description: 'Requires Venus 12%.',
       },
     });
   }

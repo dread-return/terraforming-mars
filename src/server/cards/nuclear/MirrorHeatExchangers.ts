@@ -29,7 +29,7 @@ export class MirrorHeatExchangers extends Card implements IProjectCard, IActionC
           }).br;
           b.plants(1).heat(1);
         }),
-        description: 'Requires -20 °C or warmer. Gain 1 plant and 1 heat.',
+        description: 'Requires -20 C or warmer. Gain 1 plant and 1 heat.',
       },
     });
   }

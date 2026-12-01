@@ -27,7 +27,7 @@ export class UndergroundResearchCenter extends Card implements IProjectCard {
         cardNumber: 'U062',
         renderData: CardRenderer.builder((b) => {
           // TODO(kberg): can this look like an any tag superscript thing?
-          b.excavate().cards(1).asterix();
+          b.excavate().cards(1, {secondaryTag: Tag.WILD}).asterix();
         }),
 
         description: 'Requires you have 4 underground tokens. ' +

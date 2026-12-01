@@ -19,7 +19,7 @@ export class FloodIrrigation extends PreludeCard {
         renderData: CardRenderer.builder((b) => {
           b.oceans(1).plants(4, {digit}).production((pb) => pb.plants(2));
         }),
-        description: 'Place an ocean tile. Gain 4 plants. Increase your plant production 2 steps.',
+        description: 'Place an ocean tile. Increase your plant production 2 steps. Gain 4 plants.',
       },
     });
   }

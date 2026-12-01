@@ -27,8 +27,7 @@ export class NewAlexandria extends Card implements IProjectCard {
           b.production((pb) => pb.minus().energy(1).nbsp.plus().megacredits(3)).br;
           b.tile(TileType.VENUS_HABITAT).venus(1);
         }),
-        description: 'Requires 6% Venus. Decrease your energy production 1 step and increase your M€ production 3 steps. ' +
-          'Place a Venus Habitat and raise Venus 1 step.',
+        description: 'Requires Venus 6%. Place a Venus Habitat and raise Venus 1 step. Decrease your energy production 1 step and increase your M€ production 3 steps.',
       },
     });
   }

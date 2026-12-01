@@ -24,7 +24,7 @@ export class UniversalBioStore extends PostludeCard implements IActionCard {
         renderData: CardRenderer.builder((b) => {
           b.action('Get 1 M€ for every microbe, plant and animal tag you have.', (ab) => ab.empty().startAction.megacredits(1).slash().tag(Tag.MICROBE).tag(Tag.PLANT).tag(Tag.ANIMAL));
         }),
-        description: 'Place the Bio-Store tile on top of one of your greeneries. Action: get 1 M\u20ac for every microbe, plant and animal tag you have. 1 VP for every adjacent tile.',
+        description: 'Place the Bio-Store tile on top of one of your greeneries. Action: get 1 M€ for every microbe, plant and animal tag you have. 1 VP per adjacent tile.',
         victoryPoints: postludeVp(CardRenderItemType.EMPTY_TILE, 1, 1, {asterisk: true}),
       },
     });

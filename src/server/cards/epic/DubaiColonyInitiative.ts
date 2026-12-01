@@ -31,7 +31,7 @@ export class DubaiColonyInitiative extends CorporationCard implements ICorporati
           b.megacredits(36).steel(10, {digit});
           b.corpBox('effect', (ce) => {
             ce.vSpace(Size.MEDIUM);
-            ce.effect('When your greenery leaves a city with exactly 3 adjacent greeneries, +1 M€ production and place a city next to that city.', (eb) => {
+            ce.effect('When your greenery leaves a city with exactly 3 adjacent greeneries, +1 M€ production and place a city tile next to that city.', (eb) => {
               eb.greenery({size: Size.SMALL}).text('3', {size: Size.SMALL}).city({size: Size.SMALL}).startEffect.production((pb) => pb.megacredits(1)).city({size: Size.SMALL});
             });
           });

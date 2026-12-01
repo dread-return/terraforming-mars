@@ -27,7 +27,7 @@ export class TrojanSpaceLogistics extends CorporationCard implements ICorporatio
           b.megacredits(35);
           b.corpBox('action', (ce) => {
             ce.vSpace(Size.LARGE);
-            ce.effect('Whenever any player plays a blue card, add 1 ore to ANY card.', (eb) => {
+            ce.effect('When any player plays a blue card, add 1 ore to ANY card.', (eb) => {
               eb.text('any blue card').startEffect.resource(CardResource.ORE).asterix();
             });
             ce.action('Spend 2 ore here to reuse a silver card action.', (eb) => {

@@ -25,7 +25,7 @@ export class TitanManufacturingColony extends ActionCard implements IProjectCard
       metadata: {
         cardNumber: 'U044',
         renderData: CardRenderer.builder((b) => {
-          b.effect('Whenever you play a Jovian tag, (including this one), add 1 tool resource on this card.',
+          b.effect('When you play a Jovian tag, (including this one), add 1 tool resource on this card.',
             (ab) => ab.tag(Tag.JOVIAN).startEffect.resource(CardResource.TOOL)).br;
           b.action('Spend 1 tool resource on this card to excavate an underground resource.',
             (ab) => ab.resource(CardResource.TOOL).startAction.excavate(1));

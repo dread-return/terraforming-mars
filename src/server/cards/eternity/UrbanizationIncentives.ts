@@ -27,7 +27,7 @@ export class UrbanizationIncentives extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.city().minus().tr(1).br.production((pb) => pb.minus().plants(1).plus().energy(4));
         }),
-        description: 'Place a city. Lower your TR 1 step. Decrease your plant production 1 step and increase your energy production 4 steps. -1 VP per energy production you have.',
+        description: 'Place a city tile. Lower your TR 1 step. Decrease your plant production 1 step and increase your energy production 4 steps. -1 VP per energy production you have.',
       },
     });
   }

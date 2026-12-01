@@ -37,7 +37,7 @@ export class Starbucks extends ActiveCorporationCard {
           b.effect('When any greenery is placed, you may pay its owner 3 M€ (free if it\'s yours) to put coffee on it.', (eb) => {
             eb.greenery({size: Size.SMALL, withO2: false, any: true}).startEffect.megacredits(3).asterix().coffee();
           }).br;
-          b.action('Pay 5 M€, +1 per Starbucks already there, to open a Starbucks in a city next to coffee. Each city can have up to one per adjacent coffee. Raise your M€ production 2 steps.', (eb) => {
+          b.action('Pay 5 M€, +1 per Starbucks already there, to open a Starbucks in a city next to coffee. Each city can have up to one per adjacent coffee. Increase your M€ production 2 steps.', (eb) => {
             eb.megacredits(5, {text: '5+'}).startAction.coffee().city({size: Size.SMALL, all}).store().production((pb) => pb.megacredits(2));
           });
         }),

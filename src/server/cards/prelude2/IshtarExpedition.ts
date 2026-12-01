@@ -27,7 +27,7 @@ export class IshtarExpedition extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.titanium(3).cards(2, {secondaryTag: Tag.VENUS});
         }),
-        description: 'Requires Venus 10%. Gain 3 titanium and draw 2 Venus cards.',
+        description: 'Requires Venus 10%. Gain 3 titanium and draw 2 cards with a Venus tag.',
       },
     });
   }

@@ -24,7 +24,7 @@ export class SulphurExports extends Card implements IProjectCard {
           b.venus(1).br;
           b.production((pb) => pb.megacredits(1).slash().tag(Tag.VENUS));
         }),
-        description: 'Increase Venus 1 step. Increase your M€ production 1 step for each Venus tag you have, including this.',
+        description: 'Raise Venus 1 step. Increase your M€ production 1 step for each Venus tag you have, including this.',
       },
     });
   }

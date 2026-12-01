@@ -21,7 +21,7 @@ export class UnstableElementMining extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => pb.energy(2).steel(1).titanium(1)).br.minus().tr(2);
         }),
-        description: 'Increase your energy production 2 steps and your steel and titanium production 1 step each. Decrease your TR 2 steps.',
+        description: 'Lower your TR 2 steps. Increase your energy production 2 steps and your steel and titanium production 1 step each.',
       },
     });
   }

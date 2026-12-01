@@ -22,8 +22,7 @@ export class TheWomb extends Card {
       reserveUnits: {titanium: 2},
 
       metadata: {
-        description: 'Decrease your energy production 2 steps and increase your M€ production 4 steps. ' +
-          'Spend 2 titanium. Place a habitat tile on The Moon and raise the habitat rate 1 step.',
+        description: 'Spend 2 titanium. Place a habitat tile on The Moon and raise the habitat rate 1 step. Decrease your energy production 2 steps and increase your M€ production 4 steps.',
         cardNumber: 'M08',
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => {

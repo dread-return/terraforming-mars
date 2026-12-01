@@ -22,7 +22,7 @@ export class ToxicBiometalBacteria extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => pb.titanium(1).plants(1)).minus().tr(1);
         }),
-        description: 'Requires 1 ocean in play. Increase your titanium and plant production 1 step each. Lower your TR 1 step.',
+        description: 'Requires 1 ocean in play. Lower your TR 1 step. Increase your titanium and plant production 1 step each.',
       },
     });
   }

@@ -21,7 +21,7 @@ export class ExperimentalBioSeeding extends PreludeCard {
         renderData: CardRenderer.builder((b) => {
           b.greenery().production((pb) => pb.plants(1)).megacredits(-4).cards(1, {secondaryTag: Tag.PLANT});
         }),
-        description: 'Place a greenery. Increase your plant production 1 step. Lose 4 M\u20ac. Reveal cards until you reveal a plant card; take it and discard the rest.',
+        description: 'Lose 4 M€. Place a greenery tile. Increase your plant production 1 step. Reveal cards until you reveal a plant card; take it and discard the rest.',
       },
     });
   }

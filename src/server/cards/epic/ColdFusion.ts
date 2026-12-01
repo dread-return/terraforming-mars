@@ -23,7 +23,7 @@ export class ColdFusion extends CorporationCard {
         description: 'You start with 20 M€, 10 energy production, TR 18.',
         renderData: CardRenderer.builder((b) => {
           b.megacredits(20).production((pb) => pb.energy(10, {digit})).nbsp.tr(1, {text: '-2'}).br;
-          b.effect('Cards that lower your energy production cost 4 M€ less per step.', (eb) => {
+          b.effect('Cards that decrease your energy production cost 4 M€ less per step.', (eb) => {
             eb.minus().production((pb) => pb.energy(1)).startEffect.megacredits(-4);
           }).br;
           b.effect('Sell energy for 1 M€ each, any time.', (eb) => {

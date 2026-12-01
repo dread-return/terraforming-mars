@@ -30,7 +30,7 @@ export class HarborBorealis extends Card implements IProjectCard {
           b.tile(TileType.HARBOR, false).asterix().nbsp;
           b.production((pb) => pb.megacredits(1).slash().oceans(1).asterix());
         }),
-        description: 'Requires 5 oceans. Place the Harbor over an ocean next to a city. +1 M€ production and 1 VP ' +
+        description: 'Requires 5 ocean tiles. Place the Harbor over an ocean next to a city. +1 M€ production and 1 VP ' +
           'per ocean next to it. Adjacency bonus: 1 steel.',
         victoryPoints: oceans(1, 1),
       },

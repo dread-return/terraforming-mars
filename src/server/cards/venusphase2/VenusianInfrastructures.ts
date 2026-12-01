@@ -30,7 +30,7 @@ export class VenusianInfrastructures extends ActionCard implements IProjectCard 
           }).br;
           b.vpText('1 VP for every 2 floaters on this card.');
         }),
-        description: 'Requires 12% Venus.',
+        description: 'Requires Venus 12%.',
       },
     });
   }

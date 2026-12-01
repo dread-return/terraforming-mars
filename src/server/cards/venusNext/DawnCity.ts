@@ -23,7 +23,7 @@ export class DawnCity extends Card implements IProjectCard {
 
       metadata: {
         cardNumber: '220',
-        description: 'Requires 4 science tags. Decrease your energy production 1 step. Increase your titanium production 1 step. Place a city tile on the RESERVED AREA.',
+        description: 'Requires 4 science tags. Place a city tile on the RESERVED AREA. Decrease your energy production 1 step. Increase your titanium production 1 step.',
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => {
             pb.energy(-1).br;

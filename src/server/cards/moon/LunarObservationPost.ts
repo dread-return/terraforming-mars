@@ -22,7 +22,7 @@ export class LunarObservationPost extends ActionCard {
       },
 
       metadata: {
-        description: 'Spend 1 titanium. 1 VP for every 3 data resources here.',
+        description: 'Spend 1 titanium. 1 VP per 3 data resources here.',
         cardNumber: 'M22',
         renderData: CardRenderer.builder((b) => {
           b.action('Add 1 data resource to ANY card', (ab) => {

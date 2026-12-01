@@ -28,8 +28,7 @@ export class Sideralis extends Card implements IProjectCard {
           b.production((pb) => pb.titanium(1).megacredits(4)).nbsp.city().asterix();
         }),
         description: {
-          text: 'Requires that you have an off-world city. Increase your titanium production 1 step and your M€ production 4 steps. ' +
-            'Place a city tile ON THE RESERVED AREA. 1 VP for each off-world city you have, including this.',
+          text: 'Requires that you have an off-world city. Place a city tile ON THE RESERVED AREA. Increase your titanium production 1 step and your M€ production 4 steps. 1 VP per off-world city you have, including this.',
           align: 'left',
         },
       },

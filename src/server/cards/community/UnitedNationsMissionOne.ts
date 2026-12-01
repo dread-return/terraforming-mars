@@ -21,7 +21,7 @@ export class UnitedNationsMissionOne extends CorporationCard implements ICorpora
 
       metadata: {
         cardNumber: 'R50',
-        description: 'You start with 39 M€. Increase your TR 1 step.',
+        description: 'You start with 39 M€. Raise your TR 1 step.',
         renderData: CardRenderer.builder((b) => {
           b.br.br.br;
           b.megacredits(39).nbsp.tr(1);

@@ -15,7 +15,7 @@ export class TranquilRespite extends PreludeCard {
         renderData: CardRenderer.builder((b) => {
           b.oceans(1).greenery().asterix().plants(2);
         }),
-        description: 'Place an ocean tile next to an open space where a greenery can be played, then place a greenery adjacent to that ocean. Gain 2 plants.',
+        description: 'Place an ocean tile next to an open space where a greenery can be played, then place a greenery tile adjacent to that ocean. Gain 2 plants.',
       },
     });
   }

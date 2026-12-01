@@ -29,7 +29,7 @@ export class FukushimaFarming extends Card implements IProjectCard {
           b.production((pb) => pb.plants(2)).plants(1).br;
           b.resource(CardResource.MICROBE, 2).asterix().nbsp.resource(CardResource.RADIATION, 3).asterix();
         }),
-        description: 'Requires -12 °C or warmer. Increase your plant production 2 steps, gain 1 plant, add 2 microbes to ANY card and add 3 radiation to ANY card.',
+        description: 'Requires -12 C or warmer. Increase your plant production 2 steps, gain 1 plant, add 2 microbes to ANY card and add 3 radiation to ANY card.',
       },
     });
   }

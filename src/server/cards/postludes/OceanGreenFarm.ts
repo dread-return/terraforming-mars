@@ -23,7 +23,7 @@ export class OceanGreenFarm extends PostludeCard {
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => pb.plants(1));
         }),
-        description: 'Place the Oceanic Green Farm tile on top of an ocean. Increase your plant production 1 step. Adjacency bonus: 1 plant. 1 VP for every 4 plant production you have.',
+        description: 'Place the Oceanic Green Farm tile on top of an ocean. Increase your plant production 1 step. Adjacency bonus: 1 plant. 1 VP per 4 plant production you have.',
         victoryPoints: postludeVp(CardRenderItemType.PLANTS, 1, 4, {production: true}),
       },
     });

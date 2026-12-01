@@ -17,7 +17,7 @@ export class RareTalent extends ActCard {
       metadata: {
         cardNumber: 'ACT54',
         renderData: CardRenderer.builder((b) => {
-          b.text('victory:', {size: Size.SMALL}).cards(1).asterix();
+          b.text('victory:', {size: Size.SMALL}).cards(1, {secondaryTag: Tag.WILD}).asterix();
         }),
         description: 'Victory: draw a card with a tag of your choice. After being played, when you perform an action, the wild tag counts as any tag of your choice.',
       },

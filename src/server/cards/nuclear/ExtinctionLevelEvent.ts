@@ -27,7 +27,7 @@ export class ExtinctionLevelEvent extends Card implements IProjectCard {
           b.temperature(2).nbsp.minus().resource(CardResource.MICROBE, {amount: 2, all}).resource(CardResource.ANIMAL, {amount: 2, all}).br;
           b.resource(CardResource.RADIATION, 3).asterix();
         }),
-        description: 'Raise the temperature 2 steps. Remove 2 microbes and 2 animals from any player or players. Add 3 radiation to ANY card.',
+        description: 'Raise temperature 2 steps. Add 3 radiation to ANY card. Remove 2 microbes and 2 animals from any player or players.',
       },
     });
   }

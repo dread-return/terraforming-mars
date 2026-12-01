@@ -28,7 +28,7 @@ export class ExplorationMiningSite extends Card implements IProjectCard {
           b.production((pb) => pb.steel(2)).nbsp.cards(2).br;
           b.resource(CardResource.RADIATION).asterix();
         }),
-        description: 'Requires -14 °C or colder. Increase your steel production 2 steps, draw 2 cards and add a radiation to ANY card.',
+        description: 'Requires -14 C or colder. Increase your steel production 2 steps, draw 2 cards and add a radiation to ANY card.',
       },
     });
   }

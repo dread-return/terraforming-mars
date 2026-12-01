@@ -20,7 +20,7 @@ export class GalacticPanorama extends PreludeCard {
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => pb.megacredits(1)).greenery().steel(1).megacredits(2).br.or().br.production((pb) => pb.megacredits(2)).oceans(1).titanium(1);
         }),
-        description: 'Choose 1: increase your M\u20ac production 1 step, place a greenery, gain 1 steel and 2 M\u20ac; OR increase your M\u20ac production 2 steps, place an ocean and gain 1 titanium.',
+        description: 'Choose 1: increase your M€ production 1 step, place a greenery tile, gain 2 M€ and 1 steel; OR increase your M€ production 2 steps, place an ocean tile and gain 1 titanium.',
       },
     });
   }

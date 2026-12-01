@@ -17,7 +17,7 @@ export class UndergroundDetonators extends Card implements IProjectCard {
       },
 
       metadata: {
-        description: 'Gain 1 steel and 1 titanium. Raise the mining rate 1 step.',
+        description: 'Raise the mining rate 1 step. Gain 1 steel and 1 titanium.',
         cardNumber: 'M34',
         renderData: CardRenderer.builder((b) => {
           b.steel(1).titanium(1);

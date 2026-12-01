@@ -21,7 +21,7 @@ export class BiosphereSupport extends PreludeCard {
             pb.plants(2);
           });
         }),
-        description: 'Increase your plant production 2 steps. Decrease your M€ production 1 step.',
+        description: 'Decrease your M€ production 1 step and increase your plant production 2 steps.',
       },
     });
   }

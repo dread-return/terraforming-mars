@@ -46,7 +46,7 @@ export class GeneticMutations extends ActionCard implements IProjectCard {
             eb.resource(CardResource.RADIATION, {amount: 2, digit}).startAction.minus().plants(2, {all, digit}).slash().resource(CardResource.MICROBE, {amount: 2, all, digit});
           });
         }),
-        description: 'Requires 2 plant tags and 2 radioactive tags. 1 VP for every 4 radiation on this card.',
+        description: 'Requires 2 plant tags and 2 radioactive tags. 1 VP per 4 radiation on this card.',
       },
     });
   }

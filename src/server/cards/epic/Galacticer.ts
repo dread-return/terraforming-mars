@@ -29,7 +29,7 @@ export class Galacticer extends CorporationCard implements ICorporationCard {
           b.megacredits(45).cards(1, {secondaryTag: Tag.GALACTIC});
           b.corpBox('effect', (ce) => {
             ce.vSpace(Size.MEDIUM);
-            ce.effect('When anyone plays a galactic tag, gain 10 M€ and draw 2 cards.', (eb) => {
+            ce.effect('When any player plays a galactic tag, gain 10 M€ and draw 2 cards.', (eb) => {
               eb.tag(Tag.GALACTIC, {all}).startEffect.megacredits(10, {digit}).cards(2);
             });
           });

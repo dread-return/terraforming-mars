@@ -25,7 +25,7 @@ export class MiningExpedition extends Card implements IProjectCard {
           b.plants(-2, {all});
           b.steel(2);
         }),
-        description: 'Raise oxygen 1 step. Remove 2 plants from any player. Gain 2 steel.',
+        description: 'Raise oxygen 1 step. Gain 2 steel. Remove 2 plants from any player.',
       },
     });
   }

@@ -23,7 +23,7 @@ export class WaterRecycleComplex extends PostludeCard {
         renderData: CardRenderer.builder((b) => {
           b.effect('Get 1 microbe for every microbe tag you own, including this. Adjacency bonus: 1 microbe.', (eb) => eb.empty().startEffect.resource(CardResource.MICROBE).slash().tag(Tag.MICROBE));
         }),
-        description: 'Place the Water Recycle Complex tile on top of an ocean. Get 1 microbe for every microbe tag you own, including this. Adjacency bonus: 1 microbe. 1 VP for every 4 microbe tags you own.',
+        description: 'Place the Water Recycle Complex tile on top of an ocean. Get 1 microbe for every microbe tag you own, including this. Adjacency bonus: 1 microbe. 1 VP per 4 microbe tags you own.',
       },
     });
   }

@@ -20,7 +20,7 @@ export class ColonizationProject extends PreludeCard {
         renderData: CardRenderer.builder((b) => {
           b.greenery().city().asterix().megacredits(-8);
         }),
-        description: 'Place a greenery tile. Place a city tile not adjacent to any other tile. Pay 8 M\u20ac.',
+        description: 'Pay 8 M€. Place a greenery tile. Place a city tile not adjacent to any other tile.',
       },
     });
   }

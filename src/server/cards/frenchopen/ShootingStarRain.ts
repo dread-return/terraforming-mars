@@ -37,13 +37,13 @@ export class ShootingStarRain extends Card implements IProjectCard {
     const options = new OrOptions();
     options.title = 'Shooting Star Rain: raise a global parameter';
     if (game.getTemperature() < game.max.temperature) {
-      options.options.push(new SelectOption('Raise the temperature').andThen(() => {
+      options.options.push(new SelectOption('Raise temperature').andThen(() => {
         game.increaseTemperature(player, 1);
         return undefined;
       }));
     }
     if (game.getOxygenLevel() < game.max.oxygen) {
-      options.options.push(new SelectOption('Raise the oxygen').andThen(() => {
+      options.options.push(new SelectOption('Raise oxygen').andThen(() => {
         game.increaseOxygenLevel(player, 1);
         return undefined;
       }));

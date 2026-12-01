@@ -25,9 +25,9 @@ export class NationalGreenPark extends PostludeCard {
       metadata: {
         cardNumber: 'L27',
         renderData: CardRenderer.builder((b) => {
-          b.effect('When you place an adjacent greenery, draw cards until you find a plant, microbe or animal tag. Add that card to your hand and reshuffle the rest.', (eb) => eb.greenery({size: Size.SMALL}).asterix().startEffect.cards(1).asterix());
+          b.effect('When you place an adjacent greenery, draw cards until you find a plant, microbe or animal tag. Add that card to your hand and reshuffle the rest.', (eb) => eb.greenery({size: Size.SMALL}).asterix().startEffect.cards(1, {secondaryTag: Tag.PLANT}).slash().cards(1, {secondaryTag: Tag.MICROBE}).slash().cards(1, {secondaryTag: Tag.ANIMAL}).asterix());
         }),
-        description: 'Place the National Green Park tile on top of one of your greeneries. Effect: when you place a greenery adjacent to the National Green Park, draw cards until you find a plant, microbe or animal tag. Add that card to your hand and reshuffle the rest. 1 VP for every adjacent greenery of yours.',
+        description: 'Place the National Green Park tile on top of one of your greeneries. Effect: when you place a greenery tile adjacent to the National Green Park, draw cards until you find a plant, microbe or animal tag. Add that card to your hand and reshuffle the rest. 1 VP per adjacent greenery of yours.',
         victoryPoints: postludeVp(CardRenderItemType.GREENERY, 1, 1, {asterisk: true}),
       },
     });

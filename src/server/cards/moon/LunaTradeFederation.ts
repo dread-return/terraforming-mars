@@ -36,11 +36,11 @@ export class LunaTradeFederation extends CorporationCard implements ICorporation
           // b.effect('When any mine tile is placed on The Moon, raise your titanium production 1 step.', (eb) => {
           //   eb.moonMine({size: Size.SMALL, all}).startEffect.production((pb) => pb.titanium(1)).nbsp;
           // });
-          b.effect('When you place a mine tile on The Moon, raise your titanium production 1 step.', (eb) => {
+          b.effect('When you place a mine tile on The Moon, increase your titanium production 1 step.', (eb) => {
             eb.moonMine().startEffect.production((pb) => pb.titanium(1)).nbsp;
           });
           b.br;
-          b.effect('You may use titanium resources as 2M€ each.', (eb) => {
+          b.effect('You may use titanium resources as 2 M€ each.', (eb) => {
             eb.startEffect.text('X').titanium(1).equals().megacredits(1, {text: '2x'});
           });
         }),

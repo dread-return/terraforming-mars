@@ -24,7 +24,7 @@ export class ExtraplanetaryUrbanizator extends ActionCard implements IActionCard
           b.action('Place a city tile on Mars and increase your M€ production 1 step.', (eb) => {
             eb.empty().startAction.city().production((pb) => pb.megacredits(1));
           }).br;
-          b.vpText('3 VP for each Galactic tag you have, including this.');
+          b.vpText('3 VP per Galactic tag you have, including this.');
         }),
         description: 'Requires a TR of at least 40.',
       },

@@ -35,7 +35,7 @@ export class IonizedGasHarvest extends ActionCard implements IProjectCard {
             eb.titanium(1).startAction.resource(CardResource.RADIATION, 2).asterix();
           }).br;
           b.or().br;
-          b.action('Remove 1 radiation here: gain 1 energy and 1 steel.', (eb) => {
+          b.action('Remove 1 radiation here: gain 1 steel and 1 energy.', (eb) => {
             eb.resource(CardResource.RADIATION).startAction.energy(1).steel(1);
           }).br;
           b.cards(2);

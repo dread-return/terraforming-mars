@@ -25,11 +25,11 @@ export class StreamlineLogistics extends WildResourceCorporation {
           b.corpBox('effect-action', (ce) => {
             ce.vSpace(Size.MEDIUM);
             ce.effect('Play an event: add a wild resource.', (eb) => {
-              eb.cards(1, {secondaryTag: Tag.EVENT}).startEffect.resource(CardResource.WILD_RESOURCE).text('=').wild(1);
+              eb.tag(Tag.EVENT).startEffect.resource(CardResource.WILD_RESOURCE).text('=').wild(1);
             });
             ce.vSpace(Size.TINY);
-            ce.action('Spend 1 wild: 2 extra actions this turn. You may use this action up to 3 times per generation.', (eb) => {
-              eb.resource(CardResource.WILD_RESOURCE).startAction.text('+2 actions', {size: Size.SMALL}).text('(max 3/gen)', {size: Size.TINY});
+            ce.action('Spend 1 wild resource to take another two actions this turn (up to 3 times per generation).', (eb) => {
+              eb.resource(CardResource.WILD_RESOURCE).startAction.colon().nbsp.arrow().arrow().text('(max 3/gen)', {size: Size.TINY});
             });
           });
         }),

@@ -23,7 +23,7 @@ export class HydraulicPowerPlant extends PostludeCard {
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => pb.energy(1));
         }),
-        description: 'Place the Hydraulic Power Plant tile on top of an ocean. Increase your energy production 1 step. Adjacency bonus: 1 energy. 1 VP for every 4 energy production you have.',
+        description: 'Place the Hydraulic Power Plant tile on top of an ocean. Increase your energy production 1 step. Adjacency bonus: 1 energy. 1 VP per 4 energy production you have.',
         victoryPoints: postludeVp(CardRenderItemType.ENERGY, 1, 4, {production: true}),
       },
     });

@@ -35,7 +35,7 @@ export class Fish extends ActionCard implements IProjectCard {
             eb.empty().startAction.resource(CardResource.ANIMAL);
           }).br;
           b.production((pb) => pb.plants(-1, {all})).br;
-          b.vpText('1 VP for each animal on this card.');
+          b.vpText('1 VP per animal on this card.');
         }),
         description: {
           text: 'Requires +2 C° or warmer. Decrease any plant production 1 step.',

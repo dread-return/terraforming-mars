@@ -26,7 +26,7 @@ export class Amityville extends CorporationCard implements ICorporationCard {
           b.megacredits(43).production((pb) => pb.plants(1));
           b.corpBox('effect', (ce) => {
             ce.vSpace(Size.MEDIUM);
-            ce.effect('When you remove plants from other players, you may gain that many plants, or add that many radiation to another card.', (eb) => {
+            ce.effect('When you remove plants from other players, you may gain that many plants, or add that many radiation to ANOTHER card.', (eb) => {
               eb.minus().plants(1, {all}).text('x').startEffect.plants(1).text('x').or().resource(CardResource.RADIATION).text('x');
             });
           });

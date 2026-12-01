@@ -20,7 +20,7 @@ export class MoonHabitatStandardProjectVariant2 extends MoonHabitatStandardProje
       metadata: {
         cardNumber: '',
         renderData: CardRenderer.builder((b) =>
-          b.standardProject('Spend 26 M€ to place a habitat on The Moon and raise your M€ production 1 step.', (eb) => {
+          b.standardProject('Spend 26 M€ to place a habitat on The Moon and increase your M€ production 1 step.', (eb) => {
             eb.megacredits(26).startAction.moonHabitat({secondaryTag: AltSecondaryTag.MOON_HABITAT_RATE}).production((pb) => pb.megacredits(1));
           }),
         ),
@@ -45,7 +45,7 @@ export class MoonMineStandardProjectVariant2 extends MoonMineStandardProject {
       metadata: {
         cardNumber: '',
         renderData: CardRenderer.builder((b) =>
-          b.standardProject('Spend 24 M€ to place a mine on The Moon, raise the mining rate 1 step, and raise steel production 1 step.', (eb) => {
+          b.standardProject('Spend 24 M€ to place a mine on The Moon, raise the mining rate 1 step, and increase your steel production 1 step.', (eb) => {
             eb.megacredits(23).startAction.moonMine({secondaryTag: AltSecondaryTag.MOON_MINING_RATE}).production((pb) => pb.steel(1));
           }),
         ),

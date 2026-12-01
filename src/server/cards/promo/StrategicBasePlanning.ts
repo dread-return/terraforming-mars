@@ -23,7 +23,7 @@ export class StrategicBasePlanning extends PreludeCard {
         renderData: CardRenderer.builder((b) => {
           b.minus().megacredits(3).city().colonies();
         }),
-        description: 'Pay 3M€. Place a city. Place a colony.',
+        description: 'Pay 3 M€. Place a city tile. Place a colony.',
       },
     });
   }

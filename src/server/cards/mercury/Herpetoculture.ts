@@ -24,7 +24,7 @@ export class Herpetoculture extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => pb.minus().heat(2)).resource(CardResource.ANIMAL, 3).asterix().asset(1);
         }),
-        description: 'Decrease your heat production 2 steps. Add 3 animals to any card. Add 1 asset to an Act.',
+        description: 'Decrease your heat production 2 steps. Add 3 animals to ANY card. Add 1 asset to an Act.',
       },
     });
   }

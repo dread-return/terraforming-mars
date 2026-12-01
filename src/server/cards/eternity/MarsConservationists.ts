@@ -19,7 +19,7 @@ export class MarsConservationists extends CorporationCard implements ICorporatio
         production: {plants: 2},
       },
       firstAction: {
-        text: 'Place a greenery tile and raise the oxygen 1 step',
+        text: 'Place a greenery tile and raise oxygen 1 step',
         greenery: {},
       },
       metadata: {
@@ -29,7 +29,7 @@ export class MarsConservationists extends CorporationCard implements ICorporatio
           b.effect('Everyone pays +3 M€ for cities.', (eb) => eb.city().startEffect.plus().megacredits(3)).br;
           b.effect('Any greenery: +1 plant, +5 M€.', (eb) => eb.greenery({any: true, withO2: false}).startEffect.plants(1).megacredits(5));
         }),
-        description: 'First action: place a greenery.',
+        description: 'First action: place a greenery tile.',
       },
     });
   }

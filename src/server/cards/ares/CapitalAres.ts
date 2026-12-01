@@ -13,7 +13,7 @@ export class CapitalAres extends Capital {
       {
         cardNumber: 'A05',
         description: {
-          text: 'Requires 4 ocean tiles. Place tile with ADJACENCY BONUS of 2 M€. Energy prod -2 and M€ prod +5.',
+          text: 'Requires 4 ocean tiles. Place this tile, which grants an ADJACENCY BONUS of 2 M€. Decrease your energy production 2 steps and increase your M€ production 5 steps.',
           align: 'left',
         },
         renderData: CardRenderer.builder((b) => {

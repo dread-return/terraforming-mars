@@ -27,7 +27,7 @@ export class MartianZoo extends Card implements IProjectCard {
           b.effect('When you play an Earth tag, place an animal here.', (eb) => {
             eb.tag(Tag.EARTH).startEffect.resource(CardResource.ANIMAL);
           }).br;
-          b.action('Gain 1M€ per animal here.', (eb) => {
+          b.action('Gain 1 M€ per animal here.', (eb) => {
             eb.empty().startAction.megacredits(1).slash().resource(CardResource.ANIMAL);
           });
         }),

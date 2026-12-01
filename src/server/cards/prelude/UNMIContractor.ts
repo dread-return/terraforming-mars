@@ -20,7 +20,7 @@ export class UNMIContractor extends PreludeCard {
           b.tr(3).br;
           b.cards(1);
         }),
-        description: 'Increase your TR 3 steps. Draw a card.',
+        description: 'Raise your TR 3 steps. Draw a card.',
       },
     });
   }

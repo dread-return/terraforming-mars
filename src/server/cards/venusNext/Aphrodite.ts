@@ -23,7 +23,7 @@ export class Aphrodite extends CorporationCard implements ICorporationCard {
           b.br;
           b.production((pb) => pb.plants(1)).nbsp.megacredits(47);
           b.corpBox('effect', (ce) => {
-            ce.effect('Whenever Venus is terraformed 1 step, you gain 2 M€.', (eb) => {
+            ce.effect('When Venus is terraformed 1 step, you gain 2 M€.', (eb) => {
               eb.venus(1, {all}).startEffect.megacredits(2);
             });
           });

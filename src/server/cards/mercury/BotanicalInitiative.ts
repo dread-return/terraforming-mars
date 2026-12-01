@@ -25,7 +25,7 @@ export class BotanicalInitiative extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => pb.plants(2)).plants(2).resource(CardResource.DATA, 2).asterix();
         }),
-        description: 'Requires that Scientists are ruling or that you have 2 delegates there. Increase your plant production 2 steps. Gain 2 plants. Add 2 data to any card.',
+        description: 'Requires that Scientists are ruling or that you have 2 delegates there. Increase your plant production 2 steps. Gain 2 plants. Add 2 data to ANY card.',
       },
     });
   }

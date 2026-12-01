@@ -23,7 +23,7 @@ export class SagaBioengineering extends ActiveCorporationCard {
 
       metadata: {
         cardNumber: 'EP-SAG',
-        description: 'You start with 43 M€ and raise the oxygen 2 steps.',
+        description: 'You start with 43 M€ and raise oxygen 2 steps.',
         renderData: CardRenderer.builder((b) => {
           b.megacredits(43).plus().oxygen(2);
           b.corpBox('action', (ce) => {

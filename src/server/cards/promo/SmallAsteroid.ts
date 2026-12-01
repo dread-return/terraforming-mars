@@ -25,7 +25,7 @@ export class SmallAsteroid extends Card implements IProjectCard {
           b.temperature(1).br;
           b.plants(-2, {all});
         }),
-        description: 'Increase temperature 1 step. Remove up to 2 plants from any player.',
+        description: 'Raise temperature 1 step. Remove up to 2 plants from any player.',
       },
     });
   }

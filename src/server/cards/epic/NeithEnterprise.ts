@@ -25,7 +25,7 @@ export class NeithEnterprise extends ActiveCorporationCard {
 
       metadata: {
         cardNumber: 'EP-NTH',
-        description: 'You start with 43 M€. As your first action, place a city on the off-Mars area reserved for Neith HQ.',
+        description: 'You start with 43 M€. As your first action, place a city tile on the off-Mars area reserved for Neith HQ.',
         renderData: CardRenderer.builder((b) => {
           b.megacredits(43).city().asterix();
           b.corpBox('effect-action', (ce) => {

@@ -20,11 +20,11 @@ export class BioWasteReactor extends ActionCard implements IProjectCard {
         or: {
           behaviors: [
             {
-              title: 'Add 2 microbes to any card',
+              title: 'Add 2 microbes to ANY card',
               addResourcesToAnyCard: {count: 2, type: CardResource.MICROBE},
             },
             {
-              title: 'Add 1 animal to any card',
+              title: 'Add 1 animal to ANY card',
               addResourcesToAnyCard: {count: 1, type: CardResource.ANIMAL},
             },
           ],
@@ -34,7 +34,7 @@ export class BioWasteReactor extends ActionCard implements IProjectCard {
       metadata: {
         cardNumber: 'V55',
         renderData: CardRenderer.builder((b) => {
-          b.action('Spend 4 plants to add 2 microbes or 1 animal to any card.', (eb) => {
+          b.action('Spend 4 plants to add 2 microbes or 1 animal to ANY card.', (eb) => {
             eb.plants(4, {digit}).startAction.resource(CardResource.MICROBE, {amount: 2, digit}).asterix().or().resource(CardResource.ANIMAL).asterix();
           });
         }),

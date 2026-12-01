@@ -27,7 +27,7 @@ export class Gyropolis extends Card implements IProjectCard {
             pb.plus().megacredits(1).slash().tag(Tag.EARTH).br;
           }).nbsp.city();
         }),
-        description: 'Decrease your energy production 2 steps. Increase your M€ production 1 step for each Venus and Earth tag you have. Place a city tile.',
+        description: 'Place a city tile. Decrease your energy production 2 steps. Increase your M€ production 1 step for each Venus and Earth tag you have.',
       },
     });
   }

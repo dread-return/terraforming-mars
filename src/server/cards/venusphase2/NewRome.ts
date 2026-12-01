@@ -33,7 +33,7 @@ export class NewRome extends Card implements IProjectCard, IActionCard {
           }).br;
           b.tile(TileType.VENUS_HABITAT).venus(1);
         }),
-        description: 'Requires 16% Venus. Place a Venus Habitat and raise Venus 1 step.',
+        description: 'Requires Venus 16%. Place a Venus Habitat and raise Venus 1 step.',
       },
     });
   }

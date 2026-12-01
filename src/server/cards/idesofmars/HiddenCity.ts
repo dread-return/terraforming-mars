@@ -24,8 +24,8 @@ export class HiddenCity extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => pb.minus().energy(1).br.megacredits(2)).nbsp.city().asterix();
         }),
-        description: 'Requires 2 Mars tags. Energy prod -1, M€ prod +2. ' +
-          'At game end, after final greeneries, place a city on Mars (or in space if no area on Mars is free).',
+        description: 'Requires 2 Mars tags. Decrease your energy production 1 step and increase your M€ production 2 steps. ' +
+          'At game end, after final greeneries, place a city tile on Mars (or in space if no area on Mars is free).',
       },
     });
   }

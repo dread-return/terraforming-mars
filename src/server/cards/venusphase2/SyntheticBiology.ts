@@ -20,7 +20,7 @@ export class SyntheticBiology extends Card implements IProjectCard {
       metadata: {
         cardNumber: 'V54',
         renderData: CardRenderer.builder((b) => {
-          b.effect('Whenever you add a microbe to a card, gain 1 M€ per microbe.', (eb) => {
+          b.effect('When you add a microbe to a card, gain 1 M€ per microbe.', (eb) => {
             eb.resource(CardResource.MICROBE).startEffect.megacredits(1);
           });
         }),

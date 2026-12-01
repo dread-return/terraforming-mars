@@ -25,7 +25,7 @@ export class WobblingAsteroid extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.venus(1).production((pb) => pb.heat(1)).resource(CardResource.FLOATER, 2).asterix().br.minus().plants(3, {all});
         }),
-        description: 'Raise Venus 1 step. Increase your heat production 1 step. Add 2 floaters to any card. Remove up to 3 plants from any player.',
+        description: 'Raise Venus 1 step. Increase your heat production 1 step. Add 2 floaters to ANY card. Remove up to 3 plants from any player.',
       },
     });
   }

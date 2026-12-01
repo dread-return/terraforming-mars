@@ -33,7 +33,7 @@ export class H2OMoleculesResearch extends Card implements IActionCard, IProjectC
           }).br;
           b.vpText('3 VP if there is at least one science resource here.');
         }),
-        description: 'Requires 3 oceans in play.',
+        description: 'Requires 3 ocean tiles in play.',
         victoryPoints: searchForLife(),
       },
     });

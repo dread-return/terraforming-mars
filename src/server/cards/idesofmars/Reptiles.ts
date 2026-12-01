@@ -31,7 +31,7 @@ export class Reptiles extends ActionCard implements IProjectCard {
           }).br;
           b.vpText('1 VP for every animal on this card.');
         }),
-        description: 'Requires 0 °C or warmer.',
+        description: 'Requires 0 C or warmer.',
       },
     });
   }

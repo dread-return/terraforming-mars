@@ -23,7 +23,7 @@ export class Steelworks extends ActionCard implements IProjectCard {
       metadata: {
         cardNumber: '103',
         renderData: CardRenderer.builder((b) => {
-          b.action('Spend 4 energy to gain 2 steel and increase oxygen 1 step.', (eb) => {
+          b.action('Spend 4 energy to gain 2 steel and raise oxygen 1 step.', (eb) => {
             eb.energy(4, {digit}).startAction.steel(2).oxygen(1);
           });
         }),

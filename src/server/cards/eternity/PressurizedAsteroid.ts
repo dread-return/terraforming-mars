@@ -23,7 +23,7 @@ export class PressurizedAsteroid extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.oxygen(2).oceans(1).br.minus().plants(2, {all});
         }),
-        description: 'Raise oxygen 2 steps. Place an ocean. Remove up to 2 plants from any player.',
+        description: 'Place an ocean tile. Raise oxygen 2 steps. Remove up to 2 plants from any player.',
       },
     });
   }

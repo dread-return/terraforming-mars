@@ -21,8 +21,7 @@ export class LunarTradeFleet extends Card implements IProjectCard {
 
       requirements: {production: Resource.TITANIUM, count: 2},
       metadata: {
-        description: 'Requires that you have 2 titanium production. ' +
-        'Increase your M€ production 1 step. Raise the logistic rate 1 step.',
+        description: 'Requires that you have 2 titanium production. Raise the logistic rate 1 step. Increase your M€ production 1 step.',
         cardNumber: 'M35',
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => pb.megacredits(1));

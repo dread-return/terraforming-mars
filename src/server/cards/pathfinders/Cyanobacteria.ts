@@ -28,7 +28,7 @@ export class Cyanobacteria extends Card implements IProjectCard {
           b.oxygen(1).br;
           b.resource(CardResource.MICROBE).asterix().slash().oceans(1).br;
         }),
-        description: 'Raise the oxygen level 1%. For every ocean tile, add a microbe to ANY card.',
+        description: 'Raise oxygen 1%. For every ocean tile, add a microbe to ANY card.',
       },
     });
   }

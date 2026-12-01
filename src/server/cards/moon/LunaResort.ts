@@ -22,7 +22,7 @@ export class LunaResort extends Card {
       requirements: {habitatTiles: 2, all},
       metadata: {
         description:
-          'Requires 2 habitats on The Moon. Spend 2 titanium. Decrease your energy production 1 step and increase your M€ production 3 steps. Raise the habitat rate 1 step.',
+          'Requires 2 habitats on The Moon. Spend 2 titanium. Raise the habitat rate 1 step. Decrease your energy production 1 step and increase your M€ production 3 steps.',
         cardNumber: 'M21',
         renderData: CardRenderer.builder((b) => {
           b.titanium(-2).production((pb) => {

@@ -22,7 +22,7 @@ export class Schlockmeister extends CorporationCard implements ICorporationCard 
           b.megacredits(40);
           b.corpBox('effect', (ce) => {
             ce.vSpace(Size.MEDIUM);
-            ce.effect('When you raise any non-M€ production, you may also raise M€ production 1 step and add 1 deficit here.', (eb) => {
+            ce.effect('When you raise any non-M€ production, you may also increase your M€ production 1 step and add 1 deficit here.', (eb) => {
               eb.production((pb) => pb.wild(1)).asterix().startEffect.production((pb) => pb.megacredits(1)).resource(CardResource.DEFICIT);
             });
           });

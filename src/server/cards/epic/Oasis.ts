@@ -26,7 +26,7 @@ export class Oasis extends CorporationCard implements ICorporationCard {
 
       metadata: {
         cardNumber: 'EP-OAS',
-        description: 'You start with 45 M€. First action: place a greenery.',
+        description: 'You start with 45 M€. First action: place a greenery tile.',
         renderData: CardRenderer.builder((b) => {
           b.br;
           b.megacredits(45).greenery();

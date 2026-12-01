@@ -33,7 +33,7 @@ export class HydraulicCity extends Card implements IProjectCard {
           b.production((pb) => pb.minus().energy(1)).nbsp.tile(TileType.OCEAN_CITY, false, true).tr(2).br;
           b.cards(1).slash().oceans(2, {all}).asterix();
         }),
-        description: 'Requires 5 ocean tiles. Decrease your energy production 1 step. Place this city tile on top of an ocean tile, ignoring the usual placement rules for cities; it still counts as an ocean. Raise your TR 2 steps. Draw 1 card for every 2 ocean tiles in play.',
+        description: 'Requires 5 ocean tiles. Place this city tile on top of an ocean tile, ignoring the usual placement rules for cities; it still counts as an ocean. Raise your TR 2 steps. Decrease your energy production 1 step. Draw 1 card for every 2 ocean tiles in play.',
       },
     });
   }

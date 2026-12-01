@@ -22,7 +22,7 @@ export class ProjectEden extends PreludeCard {
         renderData: CardRenderer.builder((b) => {
           b.oceans(1).city().greenery().text('-3').cards(1);
         }),
-        description: 'Place 1 ocean tile, 1 city tile, and 1 greenery tile. Discard 3 cards.',
+        description: 'Discard 3 cards. Place an ocean tile, a city tile and a greenery tile.',
       },
     });
   }
@@ -46,7 +46,7 @@ export class ProjectEden extends PreludeCard {
     }
     if (!this.selected.includes('ocean')) {
       options.push(
-        new SelectOption('Place an ocean').andThen(() => {
+        new SelectOption('Place an ocean tile').andThen(() => {
           this.selected.push('ocean');
           player.game
             .defer(new PlaceOceanTile(player))
@@ -57,7 +57,7 @@ export class ProjectEden extends PreludeCard {
     }
     if (!this.selected.includes('city')) {
       options.push(
-        new SelectOption('Place a city').andThen(() => {
+        new SelectOption('Place a city tile').andThen(() => {
           this.selected.push('city');
           player.game
             .defer(new PlaceCityTile(player))
@@ -68,7 +68,7 @@ export class ProjectEden extends PreludeCard {
     }
     if (!this.selected.includes('greenery')) {
       options.push(
-        new SelectOption('Place a greenery').andThen(() => {
+        new SelectOption('Place a greenery tile').andThen(() => {
           this.selected.push('greenery');
           player.game
             .defer(new PlaceGreeneryTile(player))

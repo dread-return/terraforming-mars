@@ -29,7 +29,7 @@ export class AquatechCorp extends CorporationCard implements ICorporationCard {
 
       metadata: {
         cardNumber: 'EP-AQT',
-        description: 'You start with 25 M€. First action: place an ocean. *1 VP per ocean next to each of your cities.',
+        description: 'You start with 25 M€. First action: place an ocean tile. *1 VP per ocean next to each of your cities.',
         renderData: CardRenderer.builder((b) => {
           b.megacredits(25).oceans(1);
           b.corpBox('effect', (ce) => {

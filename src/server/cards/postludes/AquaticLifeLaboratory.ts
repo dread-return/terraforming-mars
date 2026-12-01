@@ -21,9 +21,9 @@ export class AquaticLifeLaboratory extends PostludeCard {
       metadata: {
         cardNumber: 'L28',
         renderData: CardRenderer.builder((b) => {
-          b.effect('Add 2 science resources to any card. Adjacency bonus: 1 science resource.', (eb) => eb.empty().startEffect.resource(CardResource.SCIENCE, 2));
+          b.effect('Add 2 science resources to ANY card. Adjacency bonus: 1 science resource.', (eb) => eb.empty().startEffect.resource(CardResource.SCIENCE, 2));
         }),
-        description: 'Place the Aquatic Life Laboratory tile on top of an ocean. Add 2 science resources to any card. Adjacency bonus: 1 science resource. 1 VP for every 4 science tags you own.',
+        description: 'Place the Aquatic Life Laboratory tile on top of an ocean. Add 2 science resources to ANY card. Adjacency bonus: 1 science resource. 1 VP per 4 science tags you own.',
       },
     });
   }

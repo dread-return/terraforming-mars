@@ -22,7 +22,7 @@ export class SportDivingSchool extends PostludeCard {
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => pb.megacredits(2));
         }),
-        description: 'Place the Sport Diving School tile on top of an ocean. Increase your M\u20ac production 2 steps. Adjacency bonus: 2 M\u20ac. 1 VP for every adjacent city.',
+        description: 'Place the Sport Diving School tile on top of an ocean. Increase your M€ production 2 steps. Adjacency bonus: 2 M€. 1 VP per adjacent city.',
         victoryPoints: postludeVp(CardRenderItemType.CITY, 1, 1, {asterisk: true}),
       },
     });

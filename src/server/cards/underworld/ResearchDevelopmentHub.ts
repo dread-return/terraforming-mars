@@ -28,7 +28,7 @@ export class ResearchDevelopmentHub extends Card implements IProjectCard {
             'add 1 data here for EACH OTHER PLAYER that has 7 or more cards in their hand.',
             (eb) => eb.text('7+').cards(1, {all}).asterix().startEffect.resource(CardResource.DATA));
         }),
-        description: '1 VP for every 3 data resources on this card.',
+        description: '1 VP per 3 data resources on this card.',
       },
     });
   }

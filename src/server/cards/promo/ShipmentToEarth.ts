@@ -28,7 +28,7 @@ export class ShipmentToEarth extends Card implements IProjectCard {
           b.tr(3, {digit}).br;
           b.megacredits(2).slash().tag(Tag.EARTH);
         }),
-        description: 'Lose 3 plants and 3 steel. Raise TR 3 steps. Gain 2 M€ per Earth tag.',
+        description: 'Lose 3 plants and 3 steel. Raise your TR 3 steps. Gain 2 M€ per Earth tag.',
       },
     });
   }

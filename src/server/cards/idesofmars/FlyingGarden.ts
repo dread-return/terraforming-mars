@@ -38,7 +38,7 @@ export class FlyingGarden extends Card implements IProjectCard {
           b.production((pb) => pb.minus().energy(1).nbsp.plus().plants(1)).nbsp.greenery().asterix();
         }),
         description: 'Requires Spome ruling or 2 delegates there. Swap 1 energy production for 1 plant production. ' +
-          'Place a greenery next to an off-world city (no oxygen).',
+          'Place a greenery tile next to an off-world city (no oxygen).',
       },
     });
   }

@@ -36,7 +36,7 @@ export class OxygenGardensMvM extends Card implements IProjectCard {
           b.greenery().asterix().or().colonies(1).asterix().br;
           b.plants(2).resource(CardResource.ANIMAL).asterix();
         }),
-        description: 'Requires that you own a colony or a city in space. Place a greenery tile next to any city tile NOT on Mars (kept on this card: 1 VP) OR on any colony tile (it counts as a colony). Gain 2 plants. Add 1 animal to any card.',
+        description: 'Requires that you own a colony or a city in space. Place a greenery tile next to any city tile NOT on Mars (kept on this card: 1 VP) OR on any colony tile (it counts as a colony). Gain 2 plants. Add 1 animal to ANY card.',
         victoryPoints: questionmark(),
       },
     });

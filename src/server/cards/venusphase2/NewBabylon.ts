@@ -26,7 +26,7 @@ export class NewBabylon extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.tile(TileType.VENUS_HABITAT).venus(1).nbsp.production((pb) => pb.plants(2));
         }),
-        description: 'Requires 12% Venus. Increase your plant production 2 steps. Place a Venus Habitat and raise Venus 1 step.',
+        description: 'Requires Venus 12%. Place a Venus Habitat and raise Venus 1 step. Increase your plant production 2 steps.',
       },
     });
   }

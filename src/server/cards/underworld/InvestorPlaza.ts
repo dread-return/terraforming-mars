@@ -19,7 +19,7 @@ export class InvestorPlaza extends PreludeCard {
         renderData: CardRenderer.builder((b) => {
           b.city().corruption();
         }),
-        description: 'Place a city and gain 1 corruption.',
+        description: 'Place a city tile and gain 1 corruption.',
       },
     });
   }

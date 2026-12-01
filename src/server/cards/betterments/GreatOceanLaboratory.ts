@@ -22,7 +22,7 @@ export class GreatOceanLaboratory extends Card implements IProjectCard {
       metadata: {
         cardNumber: 'B16',
         renderData: CardRenderer.builder((b) => {
-          b.effect('Whenever any player plays a microbe tag, including this, increase your M€ production 1 step.', (eb) => {
+          b.effect('When any player plays a microbe tag, including this, increase your M€ production 1 step.', (eb) => {
             eb.tag(Tag.MICROBE, {all}).startEffect.production((pb) => pb.megacredits(1));
           }).br;
           b.vpText('1 VP per microbe tag you have.');

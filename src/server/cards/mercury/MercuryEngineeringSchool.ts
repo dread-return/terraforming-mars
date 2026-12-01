@@ -22,7 +22,7 @@ export class MercuryEngineeringSchool extends Card implements IProjectCard {
       metadata: {
         cardNumber: 'MM19',
         renderData: CardRenderer.builder((b) => {
-          b.effect('Whenever any player plays a Mercury tag, including this, draw a card.', (eb) => {
+          b.effect('When any player plays a Mercury tag, including this, draw a card.', (eb) => {
             eb.tag(Tag.MERCURY, {all}).startEffect.cards(1);
           }).br;
           b.cards(2, {secondaryTag: Tag.BUILDING});

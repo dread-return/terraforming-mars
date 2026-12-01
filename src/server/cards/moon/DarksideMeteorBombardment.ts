@@ -19,7 +19,7 @@ export class DarksideMeteorBombardment extends Card implements IProjectCard {
       },
 
       metadata: {
-        description: 'Gain 2 steel and 2 titanium. Raise the mining rate 2 steps.',
+        description: 'Raise the mining rate 2 steps. Gain 2 steel and 2 titanium.',
         cardNumber: 'M33',
         renderData: CardRenderer.builder((b) => {
           b.steel(2).titanium(2);

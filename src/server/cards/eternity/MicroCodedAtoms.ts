@@ -23,7 +23,7 @@ export class MicroCodedAtoms extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.greenery().tr(1);
         }),
-        description: 'Requires 5 science tags and 5 microbe tags. Place a greenery. Raise your TR 1 step.',
+        description: 'Requires 5 science tags and 5 microbe tags. Place a greenery tile. Raise your TR 1 step.',
       },
     });
   }

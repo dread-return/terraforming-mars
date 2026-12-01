@@ -35,7 +35,7 @@ export class MiMix extends ActiveCorporationCard implements ICorporationCard {
 
       metadata: {
         cardNumber: 'EP-MMX',
-        description: 'You start with 30 M€ and 1 plant production. First action: draw a microbe card.',
+        description: 'You start with 30 M€ and 1 plant production. First action: draw a card with a microbe tag.',
         renderData: CardRenderer.builder((b) => {
           b.megacredits(30).production((pb) => pb.plants(1)).cards(1, {secondaryTag: Tag.MICROBE});
           b.corpBox('effect-action', (ce) => {

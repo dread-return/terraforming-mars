@@ -26,9 +26,7 @@ export class MiningComplex extends PreludeCard {
       tilesBuilt: [TileType.MOON_MINE, TileType.MOON_ROAD],
 
       metadata: {
-        description: 'Place a mine tile on The Moon and raise the mining rate 1 step. ' +
-        'Place a road tile adjacent to placed mine tile and raise the logistic rate 1 step. ' +
-        'Pay 7 M€.',
+        description: 'Pay 7 M€. Place a mine tile on The Moon and raise the mining rate 1 step. Place a road tile adjacent to placed mine tile and raise the logistic rate 1 step.',
         cardNumber: 'MP5',
         renderData: CardRenderer.builder((b) =>
           b.moonMine({secondaryTag: AltSecondaryTag.MOON_MINING_RATE}).moonRoad({secondaryTag: AltSecondaryTag.MOON_LOGISTIC_RATE}).asterix().br.minus().megacredits(7),

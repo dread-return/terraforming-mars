@@ -30,7 +30,7 @@ export class SpartansSecurity extends CorporationCard implements ICorporationCar
 
       metadata: {
         cardNumber: 'EP-SPS',
-        description: 'You start with 40 M€ and 1 steel. First action: place a city.',
+        description: 'You start with 40 M€ and 1 steel. First action: place a city tile.',
         renderData: CardRenderer.builder((b) => {
           b.br.br;
           b.megacredits(40).steel(1).city();

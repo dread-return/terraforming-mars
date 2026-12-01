@@ -22,7 +22,7 @@ export class AquiferPumping extends ActionCard implements IActionCard, IProjectC
       metadata: {
         cardNumber: '187',
         renderData: CardRenderer.builder((b) => {
-          b.action('Spend 8 M€ to place 1 ocean tile. STEEL MAY BE USED as if you were playing a building card.',
+          b.action('Spend 8 M€ to place an ocean tile. STEEL MAY BE USED as if you were playing a building card.',
             (eb) => eb.megacredits(8).super((b) => b.steel(1)).startAction.oceans(1));
         }),
       },

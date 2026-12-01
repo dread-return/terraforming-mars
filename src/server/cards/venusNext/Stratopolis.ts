@@ -42,7 +42,7 @@ export class Stratopolis extends ActionCard {
           b.vpText('1 VP for every 3rd Floater on this card.');
         }),
         description: {
-          text: 'Requires 2 science tags. Increase your M€ production 2 steps. Place a city tile ON THE RESERVED AREA',
+          text: 'Requires 2 science tags. Place a city tile ON THE RESERVED AREA. Increase your M€ production 2 steps.',
           align: 'left',
         },
       },

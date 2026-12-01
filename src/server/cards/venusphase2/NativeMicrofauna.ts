@@ -25,7 +25,7 @@ export class NativeMicrofauna extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.resource(CardResource.MICROBE, 2).asterix();
         }),
-        description: 'Venus must be 16% or lower. Add 2 microbes to any card.',
+        description: 'Venus must be 16% or lower. Add 2 microbes to ANY card.',
       },
     });
   }

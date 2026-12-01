@@ -25,7 +25,7 @@ export class SeaOrbiter extends PostludeCard {
         renderData: CardRenderer.builder((b) => {
           b.effect('Get 1 data for every Mars tag you own, including this. Adjacency bonus: 1 data.', (eb) => eb.empty().startEffect.resource(CardResource.DATA).slash().tag(Tag.MARS));
         }),
-        description: 'Place the Sea Orbiter tile on top of an ocean. Get 1 data for every Mars tag you own, including this. Adjacency bonus: 1 data. 1 VP for every 4 data you have.',
+        description: 'Place the Sea Orbiter tile on top of an ocean. Get 1 data for every Mars tag you own, including this. Adjacency bonus: 1 data. 1 VP per 4 data you have.',
         victoryPoints: postludeVp(CardRenderItemType.RESOURCE, 1, 4, {resource: CardResource.DATA}),
       },
     });

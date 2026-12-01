@@ -29,7 +29,7 @@ export class PolyPlantae extends ActiveCorporationCard implements ICorporationCa
           b.megacredits(40).titanium(6, {digit});
           b.corpBox('action', (ce) => {
             ce.vSpace(Size.MEDIUM);
-            ce.action('Spend 13 M€ (titanium may be used) to place a greenery. It does NOT raise oxygen.', (eb) => {
+            ce.action('Spend 13 M€ (titanium may be used) to place a greenery tile. It does NOT raise oxygen.', (eb) => {
               eb.megacredits(13).super((sb) => sb.titanium(1)).startAction.greenery({withO2: false}).asterix();
             });
           });

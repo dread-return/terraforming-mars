@@ -23,7 +23,7 @@ export class RevoltingColonists extends Card implements IProjectCard {
       requirements: {habitatRate: 4},
 
       metadata: {
-        description: 'Requires 4 habitat rate. All players pay 3M€ for each habitat tile they own.',
+        description: 'Requires 4 habitat rate. All players pay 3 M€ for each habitat tile they own.',
         cardNumber: 'M51',
         renderData: CardRenderer.builder((b) => {
           b.minus().megacredits(3, {all}).slash().moonHabitat({size: Size.SMALL, all});

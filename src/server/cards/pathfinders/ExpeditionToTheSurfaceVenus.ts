@@ -25,7 +25,7 @@ export class ExpeditionToTheSurfaceVenus extends Card implements IProjectCard {
           b.cards(2).venus(1).br;
           b.megacredits(1).slash().tag(Tag.VENUS);
         }),
-        description: 'Draw 2 cards. Raise Venus 1 step. Gain 1M€ for each of your Venus tags, including this.',
+        description: 'Raise Venus 1 step. Draw 2 cards. Gain 1 M€ for each of your Venus tags, including this.',
       },
     });
   }

@@ -33,7 +33,7 @@ export class Polaris extends CorporationCard implements ICorporationCard {
           b.br;
           b.megacredits(32).oceans(1);
           b.corpBox('effect', (ce) => {
-            ce.effect('When any ocean tile is placed ON MARS, increase your M€ production 1 step. When you place an ocean tile, gain 4M€.', (eb) => {
+            ce.effect('When any ocean tile is placed ON MARS, increase your M€ production 1 step. When you place an ocean tile, gain 4 M€.', (eb) => {
               eb.oceans(1, {size: Size.SMALL, all}).colon().production((pb) => pb.megacredits(1));
               eb.nbsp;
               eb.oceans(1, {size: Size.SMALL}).startEffect.megacredits(4, {digit});

@@ -20,7 +20,7 @@ export class AntidesertificationTechniques extends PreludeCard {
           b.megacredits(3).br;
           b.production((pb) => pb.plants(1).steel(1));
         }),
-        description: 'Gain 3 M€. Increase your plant production 1 step and your steel production 1 step.',
+        description: 'Increase your plant production 1 step and your steel production 1 step. Gain 3 M€.',
       },
     });
   }

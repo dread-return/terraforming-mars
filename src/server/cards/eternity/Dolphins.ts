@@ -25,9 +25,9 @@ export class Dolphins extends Card implements IProjectCard {
       metadata: {
         cardNumber: 'E64',
         renderData: CardRenderer.builder((b) => {
-          b.effect('When anyone places an ocean or raises the temperature, add 1 animal here.', (eb) => eb.oceans(1, {all}).slash().temperature(1, {all}).startEffect.resource(CardResource.ANIMAL));
+          b.effect('When any player places an ocean or raises the temperature, add 1 animal here.', (eb) => eb.oceans(1, {all}).slash().temperature(1, {all}).startEffect.resource(CardResource.ANIMAL));
         }),
-        description: 'Requires 0 \u00b0C or warmer, 1 ocean and 8% oxygen. 1 VP per 2 animals here.',
+        description: 'Requires 0 C or warmer, 1 ocean and 8% oxygen. 1 VP per 2 animals here.',
       },
     });
   }

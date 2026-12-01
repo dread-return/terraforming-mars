@@ -18,7 +18,7 @@ export class MedicalFacilities extends ActCard {
         renderData: CardRenderer.builder((b) => {
           b.megacredits(6).resource(CardResource.MICROBE, 2).asterix();
         }),
-        description: 'Both players require a city. Resolve (both): gain 6 M€. Add 2 microbes to any card.',
+        description: 'Both players require a city. Resolve (both): gain 6 M€. Add 2 microbes to ANY card.',
       },
     });
   }

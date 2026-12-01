@@ -19,7 +19,7 @@ export class TrojanAsteroids extends ActionCard implements IProjectCard {
         or: {
           behaviors: [
             {
-              title: 'Pay 1 energy to add 1 asteroid to any card',
+              title: 'Pay 1 energy to add 1 asteroid to ANY card',
               spend: {energy: 1},
               addResourcesToAnyCard: {type: CardResource.ASTEROID, count: 1},
             },
@@ -39,7 +39,7 @@ export class TrojanAsteroids extends ActionCard implements IProjectCard {
       metadata: {
         cardNumber: 'MM38',
         renderData: CardRenderer.builder((b) => {
-          b.action('Pay 1 energy to add 1 asteroid to any card.', (ab) => {
+          b.action('Pay 1 energy to add 1 asteroid to ANY card.', (ab) => {
             ab.energy(1).startAction.resource(CardResource.ASTEROID).asterix();
           }).br;
           b.or().br;

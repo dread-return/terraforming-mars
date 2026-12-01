@@ -19,7 +19,7 @@ export class Bioreactors extends Card implements IProjectCard {
       metadata: {
         cardNumber: 'H36',
         renderData: CardRenderer.builder((b) => {
-          b.effect('Whenever you add microbes to a card, add 1 more.', (eb) => {
+          b.effect('When you add microbes to a card, add 1 more.', (eb) => {
             eb.resource(CardResource.MICROBE).startEffect.text('+1');
           });
         }),

@@ -36,7 +36,7 @@ export class VeneraBase extends ActionCard {
           b.br;
           b.vpText('1 VP per 2 Venus tags you have.');
         }),
-        description: 'Requires Unity is ruling or that you have 2 delegates there. Raise your M€ production 3 steps and place a city tile ON THE RESERVED AREA.',
+        description: 'Requires Unity is ruling or that you have 2 delegates there. Place a city tile ON THE RESERVED AREA. Increase your M€ production 3 steps.',
       },
     });
   }

@@ -23,11 +23,11 @@ export class PrefabricationofHumanHabitats extends Card implements IProjectCard 
       metadata: {
         cardNumber: 'Pf02',
         renderData: CardRenderer.builder((b) => {
-          b.effect('Cards with a city tag cost 2M€ less.', (eb) => {
+          b.effect('Cards with a city tag cost 2 M€ less.', (eb) => {
             eb.tag(Tag.CITY, {size: Size.MEDIUM}).startEffect.megacredits(-2);
           });
           b.br;
-          b.effect('The CITY STANDARD PROJECT costs 2M€ less. STEEL MAY BE USED as if you were playing a building card.', (eb) => {
+          b.effect('The CITY STANDARD PROJECT costs 2 M€ less. STEEL MAY BE USED as if you were playing a building card.', (eb) => {
             eb.city().asterix().startEffect.megacredits(23).super((b) => b.steel(1));
           });
         }),

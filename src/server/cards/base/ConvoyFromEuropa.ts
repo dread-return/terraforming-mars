@@ -20,7 +20,7 @@ export class ConvoyFromEuropa extends Card implements IProjectCard {
 
       metadata: {
         cardNumber: '161',
-        description: 'Place 1 ocean tile and draw 1 card.',
+        description: 'Place an ocean tile and draw 1 card.',
         renderData: CardRenderer.builder((b) => b.oceans(1).cards(1)),
       },
     });

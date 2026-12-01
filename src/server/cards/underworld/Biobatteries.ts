@@ -36,7 +36,7 @@ export class Biobatteries extends Card implements IProjectCard {
         }),
         description: 'Increase your energy production 1 step. Gain 1 energy ' +
           'for every microbe tag you have (including this.) For every power ' +
-          'tag you have (including this) put 1 microbe on another card.',
+          'tag you have (including this) put 1 microbe on ANOTHER card.',
       },
     });
   }

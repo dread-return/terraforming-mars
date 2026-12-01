@@ -19,7 +19,7 @@ export class IceCapMelting extends Card implements IProjectCard {
       metadata: {
         cardNumber: '181',
         renderData: CardRenderer.builder((b) => b.oceans(1)),
-        description: 'Requires +2 C or warmer. Place 1 ocean tile.',
+        description: 'Requires +2 C or warmer. Place an ocean tile.',
       },
     });
   }

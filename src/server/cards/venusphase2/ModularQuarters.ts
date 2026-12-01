@@ -26,7 +26,7 @@ export class ModularQuarters extends Card implements IProjectCard {
       metadata: {
         cardNumber: 'V58',
         renderData: CardRenderer.builder((b) => {
-          b.effect('Whenever any Venus Habitat is placed, add 2 floaters to any card.', (eb) => {
+          b.effect('When any Venus Habitat is placed, add 2 floaters to ANY card.', (eb) => {
             eb.tile(TileType.VENUS_HABITAT).asterix().startEffect.resource(CardResource.FLOATER, 2).asterix();
           }).br;
           b.venus(1);

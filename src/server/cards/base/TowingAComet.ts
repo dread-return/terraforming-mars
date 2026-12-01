@@ -25,7 +25,7 @@ export class TowingAComet extends Card implements IProjectCard {
           b.oxygen(1).oceans(1).br;
           b.plants(2);
         }),
-        description: 'Gain 2 plants. Raise oxygen level 1 step and place an ocean tile.',
+        description: 'Raise oxygen 1 step and place an ocean tile. Gain 2 plants.',
       },
     });
   }

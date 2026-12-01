@@ -25,7 +25,7 @@ export class FailedKudzuExperiment extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.greenery().asterix().br.production((pb) => pb.minus().megacredits(5).plus().plants(3)).plants(1);
         }),
-        description: 'Requires 5 plant tags. Place a greenery next to no cities or greeneries. Decrease your M\u20ac production 5 steps, increase your plant production 3 steps and gain 1 plant.',
+        description: 'Requires 5 plant tags. Place a greenery tile next to no cities or greeneries. Decrease your M€ production 5 steps, increase your plant production 3 steps and gain 1 plant.',
       },
     });
   }

@@ -27,8 +27,7 @@ export class EsotericCommunity extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => pb.minus().energy(2).br.plus().steel(1).titanium(1)).nbsp.tile(TileType.ESOTERIC_COMMUNITY, false);
         }),
-        description: 'Decrease your energy production 2 steps and increase your steel and titanium production 1 step. ' +
-          'Place the Esoteric Community tile on a non-reserved area; it counts as a city. Adjacency bonus: 2 M€. 1 VP for every special tile next to it.',
+        description: 'Place the Esoteric Community tile on a non-reserved area; it counts as a city. Adjacency bonus: 2 M€. Decrease your energy production 2 steps and increase your steel and titanium production 1 step. 1 VP per special tile next to it.',
         victoryPoints: questionmark(1, 1),
       },
     });

@@ -22,7 +22,7 @@ export class FlightAcademy extends PostludeCard implements IActionCard {
         renderData: CardRenderer.builder((b) => {
           b.action('You may transfer a resource between two active cards holding the same type.', (ab) => ab.cards(1, {text: 'x'}).startAction.arrow().cards(1, {text: 'y'}));
         }),
-        description: 'Place the Flight Academy tile on top of one of your cities. Action: you may transfer a resource between two cards of yours holding the same type of resource.',
+        description: 'Place the Flight Academy tile on top of one of your cities. Action: you may transfer a resource between 2 cards of yours holding the same type of resource.',
       },
     });
   }

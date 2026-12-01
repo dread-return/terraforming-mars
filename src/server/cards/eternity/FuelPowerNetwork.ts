@@ -19,7 +19,7 @@ export class FuelPowerNetwork extends PreludeCard {
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => pb.energy(2).heat(2)).megacredits(-3);
         }),
-        description: 'Increase your energy and heat production 2 steps. Pay 3 M\u20ac.',
+        description: 'Pay 3 M€. Increase your energy and heat production 2 steps.',
       },
     });
   }

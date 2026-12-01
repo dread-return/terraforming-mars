@@ -33,13 +33,13 @@ export class CloudCity extends ActionCard implements IProjectCard {
       metadata: {
         cardNumber: 'H19',
         renderData: CardRenderer.builder((b) => {
-          b.action('Add up to 2 floaters to any card(s).', (eb) => {
+          b.action('Add up to 2 floaters to ANY card(s).', (eb) => {
             eb.empty().startAction.resource(CardResource.FLOATER, 2).asterix();
           }).br;
           b.city().asterix();
           b.vpText('1 VP for each card you have with at least 1 floater.');
         }),
-        description: 'Requires 12% Venus. Place a city on Venus.',
+        description: 'Requires Venus 12%. Place a city tile on Venus.',
         victoryPoints: resource(CardResource.FLOATER, 1, 1),
       },
     });

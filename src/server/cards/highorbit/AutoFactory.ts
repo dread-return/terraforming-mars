@@ -23,7 +23,7 @@ export class AutoFactory extends InfrastructureActionCard implements IOreConvert
       metadata: {
         cardNumber: 'INF09',
         renderData: CardRenderer.builder((b) => {
-          b.action('Spend 1 heat to add 2 ore to any card.', (eb) => eb.heat(1).startAction.resource(CardResource.ORE, {amount: 2, digit}).asterix()).br;
+          b.action('Spend 1 heat to add 2 ore to ANY card.', (eb) => eb.heat(1).startAction.resource(CardResource.ORE, {amount: 2, digit}).asterix()).br;
           b.effect('Free action, any number of times: turn 2 ore here into 1 titanium or 2 steel.', (eb) => {
             eb.resource(CardResource.ORE, {amount: 2, digit}).startEffect.titanium(1).slash().steel(2, {digit});
           });

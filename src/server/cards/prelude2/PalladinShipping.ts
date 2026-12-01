@@ -36,7 +36,7 @@ export class PalladinShipping extends ActiveCorporationCard implements ICorporat
               eb.tag(Tag.SPACE).tag(Tag.EVENT).startEffect.titanium(1);
             });
             b.br;
-            cea.action('Spend 2 titanium to raise the temperature 1 step.', (ab) => {
+            cea.action('Spend 2 titanium to raise temperature 1 step.', (ab) => {
               ab.titanium(2).startAction.temperature(1);
             });
           });

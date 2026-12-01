@@ -27,7 +27,7 @@ export class MartianDustProcessingPlant extends Card implements IProjectCard {
           b.production((pb) => pb.energy(-1).nbsp.steel(2)).br;
           b.tr(1);
         }),
-        description: 'Decrease your energy production 1 step, and raise your steel production 2 steps. Gain 1 TR.',
+        description: 'Decrease your energy production 1 step, and increase your steel production 2 steps. Gain 1 TR.',
       },
     });
   }

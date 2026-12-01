@@ -23,7 +23,7 @@ export class EMFConnection extends PreludeCard {
           b.temperature(1).nbsp.cards(1).br;
           b.cards(1, {secondaryTag: Tag.EVENT}).colon().megacredits(-11);
         }),
-        description: 'Raise the temperature 1 step and draw a card. Play an event card from your hand, paying 11 M€ less.',
+        description: 'Raise temperature 1 step and draw a card. Play an event card from your hand, paying 11 M€ less.',
       },
     });
   }

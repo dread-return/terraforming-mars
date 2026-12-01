@@ -10,14 +10,14 @@ export class LightMetalManufacturing extends PreludeCard {
       tags: [Tag.BUILDING],
       behavior: {
         production: {megacredits: 1, heat: 1, steel: 1},
-        stock: {megacredits: 1, heat: 1, steel: 1},
+        global: {temperature: 1},
       },
       metadata: {
         cardNumber: 'EP31',
         renderData: CardRenderer.builder((b) => {
-          b.production((pb) => pb.megacredits(1).heat(1).steel(1)).br.megacredits(1).heat(1).steel(1);
+          b.production((pb) => pb.megacredits(1).heat(1).steel(1)).temperature(1);
         }),
-        description: 'Increase your M\u20ac, heat and steel production 1 step. Gain 1 M\u20ac, 1 heat and 1 steel.',
+        description: 'Increase your M\u20ac, heat and steel production 1 step. Raise the temperature 1 step.',
       },
     });
   }

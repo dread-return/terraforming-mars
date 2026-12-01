@@ -60,11 +60,11 @@ describe('Eternity preludes (second batch)', () => {
     player.playedCards.push(card);
     card.play(player);
     runAllActions(game);
-    expect(card.resourceCount).eq(2);
+    expect(card.resourceCount).eq(4);
     expect(player.cardsInHand).includes(birds);
     player.playedCards.push(birds);
     card.onCardPlayed(player, birds);
-    expect(birds.resourceCount).eq(2);
+    expect(birds.resourceCount).eq(4);
     expect(card.resourceCount).eq(0);
   });
 

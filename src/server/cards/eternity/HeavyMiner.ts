@@ -18,9 +18,9 @@ export class HeavyMiner extends PreludeCard {
         cardNumber: 'EP24',
         renderData: CardRenderer.builder((b) => {
           b.text('Counts as 2 preludes. If it is your last prelude play, play the top prelude instead.', {size: Size.SMALL, isBold: false}).br;
-          b.production((pb) => pb.steel(5, {digit}));
+          b.production((pb) => pb.steel(5, {digit})).cards(2);
         }),
-        description: 'Increase your steel production 5 steps.',
+        description: 'Increase your steel production 5 steps. Draw 2 cards.',
       },
     });
   }
@@ -28,6 +28,7 @@ export class HeavyMiner extends PreludeCard {
   public override bespokePlay(player: IPlayer) {
     EternityUtils.playDoublePrelude(player, this, () => {
       player.production.add(Resource.STEEL, 5, {log: true});
+      player.drawCard(2);
     });
     return undefined;
   }

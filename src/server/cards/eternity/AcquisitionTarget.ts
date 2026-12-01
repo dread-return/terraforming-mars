@@ -1,3 +1,4 @@
+import {message} from '../../logs/MessageBuilder';
 import {CARD_COST} from '../../../common/constants';
 import {CardName} from '../../../common/cards/CardName';
 import {CardRenderer} from '../render/CardRenderer';
@@ -21,7 +22,7 @@ export class AcquisitionTarget extends PreludeCard {
         renderData: CardRenderer.builder((b) => {
           b.text('5', {size: Size.MEDIUM}).corporation().asterix().megacredits(5);
         }),
-        description: "Draw 5 corporation cards. You may play one of them instead of your corporation (its starting M\u20ac, production and resources replace your old corporation's). Discard the rest. Gain 5 M\u20ac.",
+        description: "Draw 5 corporation cards. You may play one of them in place of one of your corporations (its starting M\u20ac, production and resources replace the old one's); it never adds a corporation. Discard the rest. Gain 5 M\u20ac.",
       },
     });
   }
@@ -61,19 +62,27 @@ export class AcquisitionTarget extends PreludeCard {
   public override bespokePlay(player: IPlayer) {
     const game = player.game;
     const deck = game.corporationDeck;
-    const old = player.playedCards.corporations()[0];
     const drawn = deck.drawN(game, 5);
     game.log('${0} drew ${1}', (b) => b.player(player).cards(drawn));
-    player.defer(new SelectCard('You may replace your corporation with one of these', 'Play', drawn, {min: 0, max: 1}).andThen(([corp]) => {
+    player.defer(new SelectCard('You may replace one of your corporations with one of these', 'Play', drawn, {min: 0, max: 1}).andThen(([corp]) => {
       for (const c of drawn) {
         if (c !== corp) {
           deck.discard(c);
         }
       }
-      if (corp !== undefined) {
-        AcquisitionTarget.swap(player, old, corp);
+      if (corp === undefined) {
+        return undefined;
       }
-      return undefined;
+      // With Merger a player can have 2 corporations. Acquisition Target replaces one of them; it never adds one.
+      const corps = player.playedCards.corporations();
+      if (corps.length === 1) {
+        AcquisitionTarget.swap(player, corps[0], corp);
+        return undefined;
+      }
+      return new SelectCard(message('Choose the corporation that ${0} replaces', (b) => b.card(corp)), 'Replace', corps, {min: 1, max: 1}).andThen(([old]) => {
+        AcquisitionTarget.swap(player, old, corp);
+        return undefined;
+      });
     }));
     return undefined;
   }

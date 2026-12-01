@@ -9,15 +9,14 @@ export class AcademicHoverInstitution extends PreludeCard {
       name: CardName.ACADEMIC_HOVER_INSTITUTION,
       tags: [Tag.VENUS, Tag.SCIENCE],
       behavior: {
-        global: {venus: 2},
-        stock: {megacredits: 6},
+        global: {venus: 3},
       },
       metadata: {
         cardNumber: 'EP00',
         renderData: CardRenderer.builder((b) => {
-          b.venus(2).megacredits(6);
+          b.venus(3);
         }),
-        description: 'Raise Venus 2 steps. Gain 6 M\u20ac.',
+        description: 'Raise Venus 3 steps.',
       },
     });
   }

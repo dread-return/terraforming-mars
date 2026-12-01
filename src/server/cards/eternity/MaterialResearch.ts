@@ -10,15 +10,15 @@ export class MaterialResearch extends PreludeCard {
       name: CardName.MATERIAL_RESEARCH,
       tags: [Tag.SCIENCE, Tag.BUILDING],
       behavior: {
-        drawCard: 2,
+        drawCard: {count: 2, tag: Tag.BUILDING},
         stock: {steel: 6},
       },
       metadata: {
         cardNumber: 'EP35',
         renderData: CardRenderer.builder((b) => {
-          b.cards(2).steel(6, {digit});
+          b.cards(2, {secondaryTag: Tag.BUILDING}).steel(6, {digit});
         }),
-        description: 'Draw 2 cards. Gain 6 steel.',
+        description: 'Draw 2 cards with a building tag. Gain 6 steel.',
       },
     });
   }

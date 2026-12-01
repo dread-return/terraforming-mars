@@ -8,17 +8,15 @@ export class MiningSponsors extends PreludeCard {
     super({
       name: CardName.MINING_SPONSORS,
       tags: [Tag.EARTH, Tag.BUILDING],
-      victoryPoints: 1,
       behavior: {
-        production: {megacredits: 2},
-        stock: {steel: 3},
+        stock: {megacredits: 8, steel: 3},
       },
       metadata: {
         cardNumber: 'EP39',
         renderData: CardRenderer.builder((b) => {
-          b.production((pb) => pb.megacredits(2)).steel(3);
+          b.megacredits(8).steel(3);
         }),
-        description: 'Increase your M\u20ac production 2 steps. Gain 3 steel.',
+        description: 'Gain 8 M\u20ac and 3 steel.',
       },
     });
   }

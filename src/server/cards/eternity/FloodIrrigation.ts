@@ -11,14 +11,15 @@ export class FloodIrrigation extends PreludeCard {
       tags: [Tag.PLANT, Tag.MICROBE],
       behavior: {
         ocean: {},
-        stock: {plants: 4, megacredits: 2},
+        production: {plants: 2},
+        stock: {plants: 4},
       },
       metadata: {
         cardNumber: 'EP15',
         renderData: CardRenderer.builder((b) => {
-          b.oceans(1).plants(4, {digit}).megacredits(2);
+          b.oceans(1).plants(4, {digit}).production((pb) => pb.plants(2));
         }),
-        description: 'Place an ocean tile. Gain 4 plants and 2 M\u20ac.',
+        description: 'Place an ocean tile. Gain 4 plants. Increase your plant production 2 steps.',
       },
     });
   }

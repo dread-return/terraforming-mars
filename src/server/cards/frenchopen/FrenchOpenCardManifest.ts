@@ -54,7 +54,7 @@ export const FRENCH_OPEN_CARD_MANIFEST = new ModuleManifest({
     [CardName.RESIDENCE_TAX]: {Factory: ResidenceTax},
   },
   preludeCards: {
-    [CardName.COMPROMISE]: {Factory: Compromise},
+    [CardName.COMPROMISE]: {Factory: Compromise, retired: true},
     [CardName.INDUSTRIAL_GENERATORS]: {Factory: IndustrialGenerators},
     // Places a colony and gives a trade fleet.
     [CardName.FIRST_COLONY]: {Factory: FirstColony, compatibility: 'colonies'},

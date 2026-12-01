@@ -5,9 +5,10 @@ import {GreatDamPromo} from '../promo/GreatDamPromo';
 import {SpaceBonus} from '../../../common/boards/SpaceBonus';
 
 export class GreatDamAres extends GreatDamPromo {
-  constructor() {
+  /** Fork: built under the base card's name too, which is this card in every game (see AresEverywhere.ts). */
+  constructor(name: CardName = CardName.GREAT_DAM_ARES) {
     super(
-      CardName.GREAT_DAM_ARES,
+      name,
       {bonus: [SpaceBonus.ENERGY, SpaceBonus.ENERGY]},
       {
         cardNumber: 'A25',

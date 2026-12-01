@@ -8,7 +8,7 @@ import {SelectCard} from '../../../src/server/inputs/SelectCard';
 import {TestPlayer} from '../../TestPlayer';
 import {Ants} from '../../../src/server/cards/base/Ants';
 import {Birds} from '../../../src/server/cards/base/Birds';
-import {Capital} from '../../../src/server/cards/base/Capital';
+import {CapitalAresEverywhere as Capital} from '../../../src/server/cards/ares/AresEverywhere';
 import {cast} from '../../../src/common/utils/utils';
 
 describe('JunkVentures', () => {

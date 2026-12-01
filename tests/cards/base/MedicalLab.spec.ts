@@ -1,5 +1,5 @@
 import {expect} from 'chai';
-import {Capital} from '../../../src/server/cards/base/Capital';
+import {CapitalAresEverywhere as Capital} from '../../../src/server/cards/ares/AresEverywhere';
 import {MedicalLab} from '../../../src/server/cards/base/MedicalLab';
 import {testGame} from '../../TestingUtils';
 import {cast} from '../../../src/common/utils/utils';

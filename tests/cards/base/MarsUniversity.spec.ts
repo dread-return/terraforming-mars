@@ -14,7 +14,7 @@ import {SelectCard} from '../../../src/server/inputs/SelectCard';
 import {testGame} from '../../TestGame';
 import {Leavitt} from '../../../src/server/cards/community/Leavitt';
 import {cast} from '../../../src/common/utils/utils';
-import {NaturalPreserve} from '../../../src/server/cards/base/NaturalPreserve';
+import {NaturalPreserveAresEverywhere as NaturalPreserve} from '../../../src/server/cards/ares/AresEverywhere';
 import {SelectSpace} from '../../../src/server/inputs/SelectSpace';
 import {ResearchColony} from '../../../src/server/cards/colonies/ResearchColony';
 import {SelectColony} from '../../../src/server/inputs/SelectColony';

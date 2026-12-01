@@ -1,5 +1,5 @@
 import {expect} from 'chai';
-import {RestrictedArea} from '../../../src/server/cards/base/RestrictedArea';
+import {RestrictedAreaAresEverywhere as RestrictedArea} from '../../../src/server/cards/ares/AresEverywhere';
 import {Viron} from '../../../src/server/cards/venusNext/Viron';
 import {testGame} from '../../TestGame';
 import {SelectCard} from '../../../src/server/inputs/SelectCard';

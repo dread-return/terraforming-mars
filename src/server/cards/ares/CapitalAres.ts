@@ -6,9 +6,10 @@ import {CardRenderer} from '../render/CardRenderer';
 import {oceans} from '../render/DynamicVictoryPoints';
 
 export class CapitalAres extends Capital {
-  constructor() {
+  /** Fork: built under the base card's name too, which is this card in every game (see AresEverywhere.ts). */
+  constructor(name: CardName = CardName.CAPITAL_ARES) {
     super(
-      CardName.CAPITAL_ARES,
+      name,
       {bonus: [SpaceBonus.MEGACREDITS, SpaceBonus.MEGACREDITS]},
       {
         cardNumber: 'A05',

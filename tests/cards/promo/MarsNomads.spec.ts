@@ -70,8 +70,8 @@ describe('MarsNomads', () => {
   });
 
   it('Nomads only moves to adjacent unreserved spaces', () => {
-    // 12 is an arbitrary index.
-    const space = board.getAvailableSpacesOnLand(player)[12];
+    // Space 20: its neighbours are 19 and 27 plus ocean spaces. (Was index 12 of the available spaces, which moves with the random hazards.)
+    const space = board.getSpaceOrThrow('20');
     game.nomadSpace = space.id;
 
     const selectSpace = cast(card.action(player), SelectSpace);
@@ -79,8 +79,8 @@ describe('MarsNomads', () => {
   });
 
   it('Nomads only moves to empty spaces', () => {
-    // 12 is an arbitrary index.
-    const space = board.getAvailableSpacesOnLand(player)[12];
+    // Space 20: its neighbours are 19 and 27 plus ocean spaces. (Was index 12 of the available spaces, which moves with the random hazards.)
+    const space = board.getSpaceOrThrow('20');
     game.nomadSpace = space.id;
 
     const space19 = board.getSpaceOrThrow('19');

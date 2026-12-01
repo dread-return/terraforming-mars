@@ -790,7 +790,7 @@ export enum CardName {
   GEOLOGICAL_EXPEDITION = 'Geological Expedition',
   EARLY_EXPEDITION = 'Early Expedition',
   HYDROGEN_PROCESSING_PLANT = 'Hydrogen Processing Plant',
-  POWER_PLANT_PATHFINDERS = 'Power Plant:Pathfinders',
+  POWER_PLANT_PATHFINDERS = 'Cogeneration Plant', // Fork: was Power Plant:Pathfinders (same name as the base Power Plant)
   LUXURY_ESTATE = 'Luxury Estate',
   RETURN_TO_ABANDONED_TECHNOLOGY = 'Return to Abandoned Technology',
   DESIGNED_ORGANISMS = 'Designed Organisms',

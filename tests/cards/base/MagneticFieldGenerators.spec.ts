@@ -1,5 +1,5 @@
 import {expect} from 'chai';
-import {MagneticFieldGenerators} from '../../../src/server/cards/base/MagneticFieldGenerators';
+import {MagneticFieldGeneratorsAresEverywhere as MagneticFieldGenerators} from '../../../src/server/cards/ares/AresEverywhere';
 import {Resource} from '../../../src/common/Resource';
 import {TestPlayer} from '../../TestPlayer';
 import {testGame} from '../../TestGame';

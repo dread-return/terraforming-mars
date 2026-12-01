@@ -5,9 +5,10 @@ import {TileType} from '../../../common/TileType';
 import {CardRenderer} from '../render/CardRenderer';
 
 export class RestrictedAreaAres extends RestrictedArea {
-  constructor() {
+  /** Fork: built under the base card's name too, which is this card in every game (see AresEverywhere.ts). */
+  constructor(name: CardName = CardName.RESTRICTED_AREA_ARES) {
     super(
-      CardName.RESTRICTED_AREA_ARES,
+      name,
       {bonus: [SpaceBonus.DRAW_CARD]},
       {
         cardNumber: 'A24',

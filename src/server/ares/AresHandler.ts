@@ -169,6 +169,12 @@ export class AresHandler {
     if (player.tableau.has(CardName.ATHENA) || DomesWilderness.protectedFromHazards(player, space, board)) {
       subjectToHazardAdjacency = false;
     }
+    // Fork: adjacency costs are computed in every game (the Ares Nuclear Zone is used everywhere),
+    // but hazards only cost anything with Ares.
+    const hazards = player.game.gameOptions.aresExtension;
+    if (!hazards) {
+      subjectToHazardAdjacency = false;
+    }
 
     let megaCreditCost = 0;
     const productionCost: AresProductionCost = {...EMPTY_ARES_PRODUCTION_COST};
@@ -191,7 +197,7 @@ export class AresHandler {
       }
     });
 
-    const severity = hazardSeverity(space.tile?.tileType);
+    const severity = hazards ? hazardSeverity(space.tile?.tileType) : 'none';
     megaCreditCost += HAZARD_STEPS[severity] * 8;
     const tr = HAZARD_STEPS[severity];
 

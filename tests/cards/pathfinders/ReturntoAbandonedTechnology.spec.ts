@@ -5,7 +5,7 @@ import {IGame} from '../../../src/server/IGame';
 import {TestPlayer} from '../../TestPlayer';
 import {Ants} from '../../../src/server/cards/base/Ants';
 import {Birds} from '../../../src/server/cards/base/Birds';
-import {Capital} from '../../../src/server/cards/base/Capital';
+import {CapitalAresEverywhere as Capital} from '../../../src/server/cards/ares/AresEverywhere';
 import {Decomposers} from '../../../src/server/cards/base/Decomposers';
 import {EarthOffice} from '../../../src/server/cards/base/EarthOffice';
 import {runAllActions} from '../../TestingUtils';

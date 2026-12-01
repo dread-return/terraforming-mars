@@ -2,7 +2,7 @@ import {expect} from 'chai';
 import {cast} from '@/common/utils/utils';
 import {Ants} from '../../../src/server/cards/base/Ants';
 import {Birds} from '../../../src/server/cards/base/Birds';
-import {EcologicalZone} from '../../../src/server/cards/base/EcologicalZone';
+import {EcologicalZoneAresEverywhere as EcologicalZone} from '../../../src/server/cards/ares/AresEverywhere';
 import {Moss} from '../../../src/server/cards/base/Moss';
 import {ViralEnhancers} from '../../../src/server/cards/base/ViralEnhancers';
 import {IGame} from '../../../src/server/IGame';

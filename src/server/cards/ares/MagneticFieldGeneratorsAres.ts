@@ -6,9 +6,10 @@ import {digit} from '../Options';
 import {MagneticFieldGeneratorsPromo} from '../promo/MagneticFieldGeneratorsPromo';
 
 export class MagneticFieldGeneratorsAres extends MagneticFieldGeneratorsPromo {
-  constructor() {
+  /** Fork: built under the base card's name too, which is this card in every game (see AresEverywhere.ts). */
+  constructor(name: CardName = CardName.MAGNETIC_FIELD_GENERATORS_ARES) {
     super(
-      CardName.MAGNETIC_FIELD_GENERATORS_ARES,
+      name,
       {bonus: [SpaceBonus.PLANT, SpaceBonus.MICROBE]},
       {
         cardNumber: 'Axx',

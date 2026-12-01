@@ -1,5 +1,6 @@
 import {expect} from 'chai';
-import {CommercialDistrict} from '../../../src/server/cards/base/CommercialDistrict';
+import {SpaceBonus} from '../../../src/common/boards/SpaceBonus';
+import {CommercialDistrictAresEverywhere as CommercialDistrict} from '../../../src/server/cards/ares/AresEverywhere';
 import {IGame} from '../../../src/server/IGame';
 import {SelectSpace} from '../../../src/server/inputs/SelectSpace';
 import {Resource} from '../../../src/common/Resource';
@@ -39,6 +40,7 @@ describe('CommercialDistrict', () => {
     adjacent[0].tile = {tileType: TileType.CITY, card: card.name};
     adjacent[0].player = player;
     expect(card.getVictoryPoints(player)).to.eq(1);
-    expect(action.spaces[0].adjacency?.bonus).eq(undefined);
+    // Fork: the Ares version is used in every game.
+    expect(action.spaces[0].adjacency?.bonus).deep.eq([SpaceBonus.MEGACREDITS, SpaceBonus.MEGACREDITS]);
   });
 });

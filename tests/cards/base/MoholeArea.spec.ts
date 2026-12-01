@@ -1,5 +1,6 @@
 import {expect} from 'chai';
-import {MoholeArea} from '../../../src/server/cards/base/MoholeArea';
+import {SpaceBonus} from '../../../src/common/boards/SpaceBonus';
+import {MoholeAreaAresEverywhere as MoholeArea} from '../../../src/server/cards/ares/AresEverywhere';
 import {testGame} from '../../TestGame';
 import {SelectSpace} from '../../../src/server/inputs/SelectSpace';
 import {TileType} from '../../../src/common/TileType';
@@ -18,6 +19,7 @@ describe('MoholeArea', () => {
 
     expect(space.tile?.tileType).to.eq(TileType.MOHOLE_AREA);
     expect(player.production.heat).to.eq(4);
-    expect(space.adjacency?.bonus).eq(undefined);
+    // Fork: the Ares version is used in every game.
+    expect(space.adjacency?.bonus).deep.eq([SpaceBonus.HEAT, SpaceBonus.HEAT]);
   });
 });

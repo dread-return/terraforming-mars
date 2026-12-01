@@ -21,7 +21,7 @@ import {EvacuationZone} from '../../../src/server/cards/nuclear/EvacuationZone';
 import {AerosolIsotopes} from '../../../src/server/cards/nuclear/AerosolIsotopes';
 import {Tardigrades} from '../../../src/server/cards/base/Tardigrades';
 import {Fish} from '../../../src/server/cards/base/Fish';
-import {NuclearZone} from '../../../src/server/cards/base/NuclearZone';
+import {NuclearZoneAresEverywhere as NuclearZone} from '../../../src/server/cards/ares/AresEverywhere';
 import {OrOptions} from '../../../src/server/inputs/OrOptions';
 import {SelectOption} from '../../../src/server/inputs/SelectOption';
 import {IGame} from '../../../src/server/IGame';

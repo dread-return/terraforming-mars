@@ -183,10 +183,7 @@ export abstract class Board {
       }
     }
 
-    if (player.game.gameOptions.aresExtension === false && player.game.gameOptions.nuclearExpansion === false) {
-      return costs;
-    }
-
+    // Fork: adjacency costs (Nuclear Zone) count in every game, not only with Ares or Nuclear.
     const aresCosts = AresHandler.computePlacementCosts(player, this, space, subjectToHazardAdjacency);
     costs.megacredits += aresCosts.megacredits;
     if (aresCosts.tr > 0) {

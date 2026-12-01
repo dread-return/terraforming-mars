@@ -1,5 +1,5 @@
 import {expect} from 'chai';
-import {GreatDam} from '../../../src/server/cards/base/GreatDam';
+import {GreatDamAresEverywhere as GreatDam} from '../../../src/server/cards/ares/AresEverywhere';
 import {TestPlayer} from '../../TestPlayer';
 import {maxOutOceans} from '../../TestingUtils';
 import {testGame} from '../../TestGame';

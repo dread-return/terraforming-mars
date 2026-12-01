@@ -43,6 +43,8 @@ export const CARD_RENAMES = new Map<string, CardName>([
   ['Venus Tradeship', CardName.VENUS_TRADESHIP],
   ['Venus Trade Station', CardName.VENUS_TRADE_STATION],
   ['Venus Development Contract', CardName.VENUS_DEVELOPMENT_CONTRACT],
+  // Fork: official card versions (2026-12-01).
+  ['Power Plant:Pathfinders', CardName.POWER_PLANT_PATHFINDERS],
 ]);
 
 export function resolveCardName(cardName: CardName): CardName {

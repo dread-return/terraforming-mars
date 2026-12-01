@@ -1,5 +1,5 @@
 import {expect} from 'chai';
-import {MiningArea} from '../../../src/server/cards/base/MiningArea';
+import {MiningAreaAresEverywhere as MiningArea} from '../../../src/server/cards/ares/AresEverywhere';
 import {IGame} from '../../../src/server/IGame';
 import {SelectSpace} from '../../../src/server/inputs/SelectSpace';
 import {TestPlayer} from '../../TestPlayer';
@@ -46,9 +46,9 @@ describe('MiningArea', () => {
     runAllActions(game);
 
     expect(titaniumSpace.player).to.eq(player);
-    expect(titaniumSpace.tile?.tileType).to.eq(TileType.MINING_AREA);
+    expect(titaniumSpace.tile?.tileType).to.eq(TileType.MINING_TITANIUM_BONUS); // Fork: the Ares version
     expect(player.production.titanium).to.eq(1);
-    expect(titaniumSpace.adjacency?.bonus).eq(undefined);
+    expect(titaniumSpace.adjacency?.bonus).deep.eq([SpaceBonus.TITANIUM]);
 
     const steelSpace = selectSpace.spaces.find((space) => space.bonus.includes(SpaceBonus.TITANIUM) === false && space.bonus.includes(SpaceBonus.STEEL))!;
     expect(steelSpace).is.not.undefined;
@@ -58,8 +58,8 @@ describe('MiningArea', () => {
     runAllActions(game);
 
     expect(steelSpace.player).to.eq(player);
-    expect(steelSpace.tile?.tileType).to.eq(TileType.MINING_AREA);
+    expect(steelSpace.tile?.tileType).to.eq(TileType.MINING_STEEL_BONUS); // Fork: the Ares version
     expect(player.production.steel).to.eq(1);
-    expect(steelSpace.adjacency?.bonus).eq(undefined);
+    expect(steelSpace.adjacency?.bonus).deep.eq([SpaceBonus.STEEL]);
   });
 });

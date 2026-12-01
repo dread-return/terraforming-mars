@@ -5,9 +5,10 @@ import {NaturalPreserve} from '../base/NaturalPreserve';
 import {CardRenderer} from '../render/CardRenderer';
 
 export class NaturalPreserveAres extends NaturalPreserve {
-  constructor() {
+  /** Fork: built under the base card's name too, which is this card in every game (see AresEverywhere.ts). */
+  constructor(name: CardName = CardName.NATURAL_PRESERVE_ARES) {
     super(
-      CardName.NATURAL_PRESERVE_ARES,
+      name,
       {bonus: [SpaceBonus.MEGACREDITS]},
       {
         cardNumber: 'A18',

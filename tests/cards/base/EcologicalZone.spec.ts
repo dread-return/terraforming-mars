@@ -1,5 +1,6 @@
 import {expect} from 'chai';
-import {EcologicalZone} from '../../../src/server/cards/base/EcologicalZone';
+import {SpaceBonus} from '../../../src/common/boards/SpaceBonus';
+import {EcologicalZoneAresEverywhere as EcologicalZone} from '../../../src/server/cards/ares/AresEverywhere';
 import {EcologyExperts} from '../../../src/server/cards/prelude/EcologyExperts';
 import {IGame} from '../../../src/server/IGame';
 import {SelectSpace} from '../../../src/server/inputs/SelectSpace';
@@ -43,7 +44,8 @@ describe('EcologicalZone', () => {
     card.onCardPlayed(player, card);
     expect(card.resourceCount).to.eq(2);
     expect(card.getVictoryPoints(player)).to.eq(1);
-    expect(adjacentSpace.adjacency?.bonus).eq(undefined);
+    // Fork: the Ares version is used in every game.
+    expect(adjacentSpace.adjacency?.bonus).deep.eq([SpaceBonus.ANIMAL]);
   });
 
   it('Should get triggered by EcoExperts if played together', () => {

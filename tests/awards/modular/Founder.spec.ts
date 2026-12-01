@@ -4,7 +4,7 @@ import {IGame} from '../../../src/server/IGame';
 import {testGame} from '../../TestGame';
 import {addGreenery, addCity, runAllActions} from '../../TestingUtils';
 import {SelectSpace} from '../../../src/server/inputs/SelectSpace';
-import {NaturalPreserve} from '../../../src/server/cards/base/NaturalPreserve';
+import {NaturalPreserveAresEverywhere as NaturalPreserve} from '../../../src/server/cards/ares/AresEverywhere';
 import {EmptyBoard} from '../../testing/EmptyBoard';
 import {Founder} from '../../../src/server/awards/modular/Founder';
 import {cast} from '../../../src/common/utils/utils';

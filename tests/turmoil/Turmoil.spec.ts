@@ -27,7 +27,7 @@ import {PoliticalAgendas} from '../../src/server/turmoil/PoliticalAgendas';
 import {IParty} from '../../src/server/turmoil/parties/IParty';
 import {GreeneryStandardProject} from '../../src/server/cards/base/standardProjects/GreeneryStandardProject';
 import {ArtificialLake} from '../../src/server/cards/base/ArtificialLake';
-import {LavaFlows} from '../../src/server/cards/base/LavaFlows';
+import {LavaFlowsAresEverywhere as LavaFlows} from '../../src/server/cards/ares/AresEverywhere';
 import {StripMine} from '../../src/server/cards/base/StripMine';
 import {GiantSolarShade} from '../../src/server/cards/venusNext/GiantSolarShade';
 import {WaterTreatmentComplex} from '../../src/server/cards/moon/WaterTreatmentComplex';

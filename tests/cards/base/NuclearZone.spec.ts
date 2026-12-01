@@ -1,5 +1,5 @@
 import {expect} from 'chai';
-import {NuclearZone} from '../../../src/server/cards/base/NuclearZone';
+import {NuclearZoneAresEverywhere as NuclearZone} from '../../../src/server/cards/ares/AresEverywhere';
 import {testGame} from '../../TestGame';
 import {TileType} from '../../../src/common/TileType';
 import {SelectSpace} from '../../../src/server/inputs/SelectSpace';
@@ -17,7 +17,8 @@ describe('NuclearZone', () => {
     action.cb(space);
     expect(space.tile?.tileType).to.eq(TileType.NUCLEAR_ZONE);
     expect(card.getVictoryPoints(player)).to.eq(-2);
-    expect(space.adjacency?.cost).eq(undefined);
+    // Fork: the Ares version is used in every game.
+    expect(space.adjacency?.cost).eq(2);
     expect(game.getTemperature()).to.eq(-26);
   });
 

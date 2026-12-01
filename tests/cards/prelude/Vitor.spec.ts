@@ -1,6 +1,6 @@
 import {expect} from 'chai';
 import {Ants} from '../../../src/server/cards/base/Ants';
-import {LavaFlows} from '../../../src/server/cards/base/LavaFlows';
+import {LavaFlowsAresEverywhere as LavaFlows} from '../../../src/server/cards/ares/AresEverywhere';
 import {DustSeals} from '../../../src/server/cards/base/DustSeals';
 import {Vitor} from '../../../src/server/cards/prelude/Vitor';
 import {AncientShipyards} from '../../../src/server/cards/moon/AncientShipyards';

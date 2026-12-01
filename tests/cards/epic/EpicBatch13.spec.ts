@@ -23,7 +23,7 @@ import {Asteroid} from '../../../src/server/cards/base/Asteroid';
 import {AsteroidMining} from '../../../src/server/cards/base/AsteroidMining';
 import {AsteroidStandardProject} from '../../../src/server/cards/base/standardProjects/AsteroidStandardProject';
 import {DomedCrater} from '../../../src/server/cards/base/DomedCrater';
-import {MagneticFieldGenerators} from '../../../src/server/cards/base/MagneticFieldGenerators';
+import {MagneticFieldGeneratorsAresEverywhere as MagneticFieldGenerators} from '../../../src/server/cards/ares/AresEverywhere';
 import {Energizer} from '../../../src/server/milestones/Energizer';
 import {energyStorageCapacity} from '../../../src/server/cards/robantilles/EnergyStorage';
 

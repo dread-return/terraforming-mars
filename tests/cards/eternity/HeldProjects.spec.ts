@@ -44,7 +44,7 @@ import {Birds} from '../../../src/server/cards/base/Birds';
 import {AICentral} from '../../../src/server/cards/base/AICentral';
 import {NuclearPower} from '../../../src/server/cards/base/NuclearPower';
 import {ReleaseOfInertGases} from '../../../src/server/cards/base/ReleaseOfInertGases';
-import {RestrictedArea} from '../../../src/server/cards/base/RestrictedArea';
+import {RestrictedAreaAresEverywhere as RestrictedArea} from '../../../src/server/cards/ares/AresEverywhere';
 import {SpaceStation} from '../../../src/server/cards/base/SpaceStation';
 import {Mine} from '../../../src/server/cards/base/Mine';
 import {Biofuels} from '../../../src/server/cards/prelude/Biofuels';

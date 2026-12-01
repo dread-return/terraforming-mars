@@ -5,9 +5,10 @@ import {TileType} from '../../../common/TileType';
 import {CardRenderer} from '../render/CardRenderer';
 
 export class LavaFlowsAres extends LavaFlows {
-  constructor() {
+  /** Fork: built under the base card's name too, which is this card in every game (see AresEverywhere.ts). */
+  constructor(name: CardName = CardName.LAVA_FLOWS_ARES) {
     super(
-      CardName.LAVA_FLOWS_ARES,
+      name,
       {bonus: [SpaceBonus.HEAT, SpaceBonus.HEAT]},
       {
         cardNumber: 'A11',

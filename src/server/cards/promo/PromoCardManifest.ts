@@ -135,10 +135,10 @@ export const PROMO_CARD_MANIFEST = new ModuleManifest({
     [CardName.POTATOES]: {Factory: Potatoes},
     [CardName.MEAT_INDUSTRY]: {Factory: MeatIndustry},
     [CardName.ADVERTISING]: {Factory: Advertising},
-    // Fork: Deimos Down is the Ares version in every game (see base/DeimosDown).
+    // Fork: these three are the Ares versions in every game (see base/DeimosDown, ares/AresEverywhere).
     [CardName.DEIMOS_DOWN_PROMO]: {Factory: DeimosDownPromo, retired: true},
-    [CardName.GREAT_DAM_PROMO]: {Factory: GreatDamPromo},
-    [CardName.MAGNETIC_FIELD_GENERATORS_PROMO]: {Factory: MagneticFieldGeneratorsPromo},
+    [CardName.GREAT_DAM_PROMO]: {Factory: GreatDamPromo, retired: true},
+    [CardName.MAGNETIC_FIELD_GENERATORS_PROMO]: {Factory: MagneticFieldGeneratorsPromo, retired: true},
     [CardName.SATURN_SURFING]: {Factory: SaturnSurfing},
     [CardName.BIO_PRINTING_FACILITY]: {Factory: BioPrintingFacility},
     [CardName.BACTOVIRAL_RESEARCH]: {Factory: BactoviralResearch},
@@ -197,9 +197,8 @@ export const PROMO_CARD_MANIFEST = new ModuleManifest({
     [CardName.BOOM_TOWN]: {Factory: BoomTown},
   },
 
-  cardsToRemove: [
-    CardName.GREAT_DAM,
-    CardName.MAGNETIC_FIELD_GENERATORS],
+  // Fork: Deimos Down, Great Dam and Magnetic Field Generators are the Ares versions in every game.
+  cardsToRemove: [],
 
   corporationCards: {
     [CardName.ARCADIAN_COMMUNITIES]: {Factory: ArcadianCommunities},

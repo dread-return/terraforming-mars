@@ -1,5 +1,5 @@
 import {expect} from 'chai';
-import {MiningRights} from '../../../src/server/cards/base/MiningRights';
+import {MiningRightsAresEverywhere as MiningRights} from '../../../src/server/cards/ares/AresEverywhere';
 import {IGame} from '../../../src/server/IGame';
 import {OrOptions} from '../../../src/server/inputs/OrOptions';
 import {SelectSpace} from '../../../src/server/inputs/SelectSpace';
@@ -44,9 +44,9 @@ describe('MiningRights', () => {
     runAllActions(game);
 
     expect(titaniumSpace.player).to.eq(player);
-    expect(titaniumSpace.tile?.tileType).to.eq(TileType.MINING_RIGHTS);
+    expect(titaniumSpace.tile?.tileType).to.eq(TileType.MINING_TITANIUM_BONUS); // Fork: the Ares version
     expect(player.production.asUnits()).deep.eq(Units.of({titanium: 1}));
-    expect(titaniumSpace.adjacency?.bonus).eq(undefined);
+    expect(titaniumSpace.adjacency?.bonus).deep.eq([SpaceBonus.TITANIUM]);
   });
 
   it('Should play - steel', () => {
@@ -59,9 +59,9 @@ describe('MiningRights', () => {
     runAllActions(game);
 
     expect(steelSpace.player).to.eq(player);
-    expect(steelSpace.tile?.tileType).to.eq(TileType.MINING_RIGHTS);
+    expect(steelSpace.tile?.tileType).to.eq(TileType.MINING_STEEL_BONUS); // Fork: the Ares version
     expect(player.production.asUnits()).deep.eq(Units.of({steel: 1}));
-    expect(steelSpace.adjacency?.bonus).eq(undefined);
+    expect(steelSpace.adjacency?.bonus).deep.eq([SpaceBonus.STEEL]);
   });
 
   it('Should play when space bonus is both steel and titanium', () => {
@@ -129,7 +129,7 @@ describe('MiningRights', () => {
     // The tile's own placement bonus.
     cast(player.popWaitingFor(), SelectResource).process({type: 'resource', resource: 'plants'});
 
-    expect(space.tile?.tileType).to.eq(TileType.MINING_RIGHTS);
+    expect(space.tile?.tileType).to.eq(TileType.MINING_TITANIUM_BONUS); // Fork: the Ares version
     expect(player.production.asUnits()).deep.eq(Units.of({titanium: 1}));
     expect(player.plants).eq(1);
   });

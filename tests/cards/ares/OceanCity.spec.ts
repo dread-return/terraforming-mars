@@ -5,7 +5,7 @@ import {Resource} from '../../../src/common/Resource';
 import {TileType} from '../../../src/common/TileType';
 import {SpaceType} from '../../../src/common/boards/SpaceType';
 import {TestPlayer} from '../../TestPlayer';
-import {Capital} from '../../../src/server/cards/base/Capital';
+import {CapitalAresEverywhere as Capital} from '../../../src/server/cards/ares/AresEverywhere';
 import {SpaceBonus} from '../../../src/common/boards/SpaceBonus';
 import {addOcean, runAllActions} from '../../TestingUtils';
 import {SelectSpace} from '../../../src/server/inputs/SelectSpace';

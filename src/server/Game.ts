@@ -1547,9 +1547,10 @@ export class Game implements IGame, Logger {
     AresHandler.ifAres(this, () => {
       AresHandler.assertCanPay(player, space, subjectToHazardAdjacency);
     });
-    // Nuclear (GIGA): Nuclear Zones charge adjacency costs even without Ares.
-    const nuclearWithoutAres = this.gameOptions.nuclearExpansion && !this.gameOptions.aresExtension;
-    if (nuclearWithoutAres) {
+    // Adjacency costs (Nuclear Zone's 2 M€) apply without Ares too: the fork uses the Ares Nuclear Zone in every game,
+    // and Nuclear (GIGA) charges for every Nuclear Zone. Without Ares there are no hazards, so only those costs apply.
+    const adjacencyCostsWithoutAres = !this.gameOptions.aresExtension;
+    if (adjacencyCostsWithoutAres) {
       AresHandler.assertCanPay(player, space, subjectToHazardAdjacency);
     }
 
@@ -1558,7 +1559,7 @@ export class Game implements IGame, Logger {
     AresHandler.ifAres(this, () => {
       AresHandler.payAdjacencyAndHazardCosts(player, space, subjectToHazardAdjacency);
     });
-    if (nuclearWithoutAres) {
+    if (adjacencyCostsWithoutAres) {
       AresHandler.payAdjacencyAndHazardCosts(player, space, subjectToHazardAdjacency);
     }
 

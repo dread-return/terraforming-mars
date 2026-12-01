@@ -1,5 +1,6 @@
 import {expect} from 'chai';
-import {Capital} from '../../../src/server/cards/base/Capital';
+import {SpaceBonus} from '../../../src/common/boards/SpaceBonus';
+import {CapitalAresEverywhere as Capital} from '../../../src/server/cards/ares/AresEverywhere';
 import {TestPlayer} from '../../TestPlayer';
 import {IGame} from '../../../src/server/IGame';
 import {SpaceType} from '../../../src/common/boards/SpaceType';
@@ -60,7 +61,8 @@ describe('Capital', () => {
     expect(citySpace.player).to.eq(player);
     expect(citySpace.tile?.tileType).to.eq(TileType.CAPITAL);
     expect(card.getVictoryPoints(player)).to.eq(1);
-    expect(citySpace.adjacency?.bonus).eq(undefined);
+    // Fork: the Ares version is used in every game.
+    expect(citySpace.adjacency?.bonus).deep.eq([SpaceBonus.MEGACREDITS, SpaceBonus.MEGACREDITS]);
   });
 
   it('Capital special tile counts as a city', () => {

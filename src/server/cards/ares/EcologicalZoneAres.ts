@@ -7,9 +7,10 @@ import {CardResource} from '../../../common/CardResource';
 import {Tag} from '../../../common/cards/Tag';
 
 export class EcologicalZoneAres extends EcologicalZone {
-  constructor() {
+  /** Fork: built under the base card's name too, which is this card in every game (see AresEverywhere.ts). */
+  constructor(name: CardName = CardName.ECOLOGICAL_ZONE_ARES) {
     super(
-      CardName.ECOLOGICAL_ZONE_ARES,
+      name,
       11,
       {bonus: [SpaceBonus.ANIMAL]},
       {

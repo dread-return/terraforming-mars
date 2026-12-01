@@ -4,7 +4,7 @@ import {expect} from 'chai';
 import {Resource} from '../../../src/common/Resource';
 import {TileType} from '../../../src/common/TileType';
 import {SpaceType} from '../../../src/common/boards/SpaceType';
-import {Capital} from '../../../src/server/cards/base/Capital';
+import {CapitalAresEverywhere as Capital} from '../../../src/server/cards/ares/AresEverywhere';
 import {SpaceBonus} from '../../../src/common/boards/SpaceBonus';
 import {addOcean, runAllActions, testGame} from '../../TestingUtils';
 import {TestPlayer} from '../../TestPlayer';

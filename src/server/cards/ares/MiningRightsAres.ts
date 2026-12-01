@@ -6,9 +6,10 @@ import {CardRenderer} from '../render/CardRenderer';
 export class MiningRightsAres extends MiningRights {
   protected override readonly isAres = true;
 
-  constructor() {
+  /** Fork: built under the base card's name too, which is this card in every game (see AresEverywhere.ts). */
+  constructor(name: CardName = CardName.MINING_RIGHTS_ARES) {
     super(
-      CardName.MINING_RIGHTS_ARES,
+      name,
       {
         cardNumber: 'A15',
         renderData: CardRenderer.builder((b) => {

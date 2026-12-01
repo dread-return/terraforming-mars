@@ -6,9 +6,10 @@ import {TileType} from '../../../common/TileType';
 import {cities} from '../render/DynamicVictoryPoints';
 
 export class CommercialDistrictAres extends CommercialDistrict {
-  constructor() {
+  /** Fork: built under the base card's name too, which is this card in every game (see AresEverywhere.ts). */
+  constructor(name: CardName = CardName.COMMERCIAL_DISTRICT_ARES) {
     super(
-      CardName.COMMERCIAL_DISTRICT_ARES,
+      name,
       {bonus: [SpaceBonus.MEGACREDITS, SpaceBonus.MEGACREDITS]},
       {
         cardNumber: 'A06',

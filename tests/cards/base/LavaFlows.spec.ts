@@ -1,5 +1,6 @@
 import {expect} from 'chai';
-import {LavaFlows} from '../../../src/server/cards/base/LavaFlows';
+import {SpaceBonus} from '../../../src/common/boards/SpaceBonus';
+import {LavaFlowsAresEverywhere as LavaFlows} from '../../../src/server/cards/ares/AresEverywhere';
 import {IGame} from '../../../src/server/IGame';
 import {TileType} from '../../../src/common/TileType';
 import {runAllActions} from '../../TestingUtils';
@@ -81,6 +82,7 @@ describe('LavaFlows', () => {
     expect(space.tile!.tileType).to.eq(TileType.LAVA_FLOWS);
     expect(space.player).to.eq(player);
     expect(game.getTemperature()).to.eq(-26);
-    expect(space.adjacency?.bonus).eq(undefined);
+    // Fork: the Ares version is used in every game.
+    expect(space.adjacency?.bonus).deep.eq([SpaceBonus.HEAT, SpaceBonus.HEAT]);
   });
 });

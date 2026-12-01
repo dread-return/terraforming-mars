@@ -248,9 +248,20 @@ export const PATHFINDERS_CARD_MANIFEST = new ModuleManifest({
 
   // Perhaps these community cards should just move to this manifest, but only if it becomes
   // generally easier to just add all the preludes that match what game someone's playing.
-  cardsToRemove: [
-    CardName.RESEARCH_GRANT,
-    CardName.VALUABLE_GASES,
-  ],
+  // Fork: the community Research Grant and Valuable Gases are retired, so nothing to swap.
+  cardsToRemove: [],
 });
 
+/**
+ * Fork (Leo, 2026-12-01): only the Pathfinders Research Grant and Valuable Gases are kept. They used to
+ * replace the community ones in Pathfinders games; now the community ones are retired, and games with
+ * community cards but without Pathfinders deal these two instead. Not in ALL_MODULE_MANIFESTS, so
+ * /cards lists each card once.
+ */
+export const PATHFINDERS_SHARED_PRELUDES = new ModuleManifest({
+  module: 'pathfinders',
+  preludeCards: {
+    [CardName.VALUABLE_GASES_PATHFINDERS]: {Factory: ValuableGases, compatibility: 'venus'},
+    [CardName.RESEARCH_GRANT_PATHFINDERS]: {Factory: ResearchGrant},
+  },
+});

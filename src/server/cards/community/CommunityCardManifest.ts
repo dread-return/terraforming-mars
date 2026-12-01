@@ -38,8 +38,9 @@ export const COMMUNITY_CARD_MANIFEST = new ModuleManifest({
     [CardName.ATHENA]: {Factory: Athena, compatibility: 'ares'},
   },
   preludeCards: {
-    [CardName.RESEARCH_GRANT]: {Factory: ResearchGrant},
-    [CardName.VALUABLE_GASES]: {Factory: ValuableGases, compatibility: 'venus'},
+    // Fork: the Pathfinders versions are used instead (see GameCards: PATHFINDERS_SHARED_PRELUDES).
+    [CardName.RESEARCH_GRANT]: {Factory: ResearchGrant, retired: true},
+    [CardName.VALUABLE_GASES]: {Factory: ValuableGases, compatibility: 'venus', retired: true},
     [CardName.AEROSPACE_MISSION]: {Factory: AerospaceMission, compatibility: 'colonies'},
     [CardName.TRADE_ADVANCE]: {Factory: TradeAdvance, compatibility: 'colonies'},
     [CardName.POLITICAL_UPRISING]: {Factory: PoliticalUprising, compatibility: 'turmoil'},

@@ -8,8 +8,8 @@ import {SelectCard} from '../../../src/server/inputs/SelectCard';
 import {MicroMills} from '../../../src/server/cards/base/MicroMills';
 import {AICentral} from '../../../src/server/cards/base/AICentral';
 import {BribedCommittee} from '../../../src/server/cards/base/BribedCommittee';
-import {MoholeArea} from '../../../src/server/cards/base/MoholeArea';
-import {LavaFlows} from '../../../src/server/cards/base/LavaFlows';
+import {MoholeAreaAresEverywhere as MoholeArea} from '../../../src/server/cards/ares/AresEverywhere';
+import {LavaFlowsAresEverywhere as LavaFlows} from '../../../src/server/cards/ares/AresEverywhere';
 
 describe('AstraMechanica', () => {
   const canPlayRuns = [

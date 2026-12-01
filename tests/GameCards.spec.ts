@@ -16,7 +16,9 @@ describe('GameCards', () => {
     };
     const names = new GameCards(gameOptions).getProjectCards().map(toName);
     expect(names).to.contain(CardName.SOLAR_FARM);
-    expect(names).to.not.contain(CardName.CAPITAL);
+    // Fork: Ares no longer swaps cards out; the base Capital is the Ares version in every game.
+    expect(names).to.contain(CardName.CAPITAL);
+    expect(names).to.not.contain(CardName.CAPITAL_ARES);
   });
 
   it('correctly separates 71 corporate era cards', () => {

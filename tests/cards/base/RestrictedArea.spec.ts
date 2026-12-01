@@ -1,5 +1,6 @@
 import {expect} from 'chai';
-import {RestrictedArea} from '../../../src/server/cards/base/RestrictedArea';
+import {SpaceBonus} from '../../../src/common/boards/SpaceBonus';
+import {RestrictedAreaAresEverywhere as RestrictedArea} from '../../../src/server/cards/ares/AresEverywhere';
 import {IGame} from '../../../src/server/IGame';
 import {TileType} from '../../../src/common/TileType';
 import {TestPlayer} from '../../TestPlayer';
@@ -31,7 +32,8 @@ describe('RestrictedArea', () => {
     action.cb(space);
 
     expect(space.tile?.tileType).to.eq(TileType.RESTRICTED_AREA);
-    expect(space.adjacency?.bonus).eq(undefined);
+    // Fork: the Ares version is used in every game.
+    expect(space.adjacency?.bonus).deep.eq([SpaceBonus.DRAW_CARD]);
   });
 
   it('Should act', () => {

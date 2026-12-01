@@ -5,7 +5,7 @@ import {ALL_MODULE_MANIFESTS} from '../../../src/server/cards/AllManifests';
 import {CapitalAres} from '../../../src/server/cards/ares/CapitalAres';
 import {SolarFarm} from '../../../src/server/cards/ares/SolarFarm';
 import {BiomassCombustors} from '../../../src/server/cards/base/BiomassCombustors';
-import {Capital} from '../../../src/server/cards/base/Capital';
+import {CapitalAresEverywhere as Capital} from '../../../src/server/cards/ares/AresEverywhere';
 import {FoodFactory} from '../../../src/server/cards/base/FoodFactory';
 import {NoctisFarming} from '../../../src/server/cards/base/NoctisFarming';
 import {RoboticWorkforce} from '../../../src/server/cards/base/RoboticWorkforce';

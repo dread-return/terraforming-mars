@@ -1,5 +1,6 @@
 import {expect} from 'chai';
-import {NaturalPreserve} from '../../../src/server/cards/base/NaturalPreserve';
+import {SpaceBonus} from '../../../src/common/boards/SpaceBonus';
+import {NaturalPreserveAresEverywhere as NaturalPreserve} from '../../../src/server/cards/ares/AresEverywhere';
 import {IGame} from '../../../src/server/IGame';
 import {SelectSpace} from '../../../src/server/inputs/SelectSpace';
 import {TestPlayer} from '../../TestPlayer';
@@ -46,7 +47,8 @@ describe('NaturalPreserve', () => {
     action.cb(space);
     expect(player.production.megacredits).to.eq(1);
     expect(space.tile?.tileType).to.eq(TileType.NATURAL_PRESERVE);
-    expect(space.adjacency?.bonus).eq(undefined);
+    // Fork: the Ares version is used in every game.
+    expect(space.adjacency?.bonus).deep.eq([SpaceBonus.MEGACREDITS]);
 
     expect(card.getVictoryPoints(player)).to.eq(1);
   });

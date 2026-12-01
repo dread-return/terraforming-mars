@@ -4,9 +4,10 @@ import {NuclearZone} from '../base/NuclearZone';
 import {CardRenderer} from '../render/CardRenderer';
 
 export class NuclearZoneAres extends NuclearZone {
-  constructor() {
+  /** Fork: built under the base card's name too, which is this card in every game (see AresEverywhere.ts). */
+  constructor(name: CardName = CardName.NUCLEAR_ZONE_ARES) {
     super(
-      CardName.NUCLEAR_ZONE_ARES,
+      name,
       11,
       {bonus: [], cost: 2},
       {

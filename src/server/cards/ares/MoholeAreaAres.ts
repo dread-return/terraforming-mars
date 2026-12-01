@@ -6,9 +6,10 @@ import {CardRenderer} from '../render/CardRenderer';
 import {digit} from '../Options';
 
 export class MoholeAreaAres extends MoholeArea {
-  constructor() {
+  /** Fork: built under the base card's name too, which is this card in every game (see AresEverywhere.ts). */
+  constructor(name: CardName = CardName.MOHOLE_AREA_ARES) {
     super(
-      CardName.MOHOLE_AREA_ARES,
+      name,
       {bonus: [SpaceBonus.HEAT, SpaceBonus.HEAT]},
       {
         cardNumber: 'A16',

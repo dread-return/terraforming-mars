@@ -1,3 +1,18 @@
+import {
+  CapitalAresEverywhere,
+  CommercialDistrictAresEverywhere,
+  EcologicalZoneAresEverywhere,
+  GreatDamAresEverywhere,
+  IndustrialCenterAresEverywhere,
+  LavaFlowsAresEverywhere,
+  MagneticFieldGeneratorsAresEverywhere,
+  MiningAreaAresEverywhere,
+  MiningRightsAresEverywhere,
+  MoholeAreaAresEverywhere,
+  NaturalPreserveAresEverywhere,
+  NuclearZoneAresEverywhere,
+  RestrictedAreaAresEverywhere,
+} from './ares/AresEverywhere';
 import {CardName} from '../../common/cards/CardName';
 import {AcquiredCompany} from './base/AcquiredCompany';
 import {AdaptationTechnology} from './base/AdaptationTechnology';
@@ -30,7 +45,6 @@ import {Bushes} from './base/Bushes';
 import {BusinessContacts} from './base/BusinessContacts';
 import {BusinessNetwork} from './base/BusinessNetwork';
 import {CallistoPenalMines} from './base/CallistoPenalMines';
-import {Capital} from './base/Capital';
 import {CarbonateProcessing} from './base/CarbonateProcessing';
 import {ModuleManifest} from './ModuleManifest';
 import {CaretakerContract} from './base/CaretakerContract';
@@ -39,7 +53,6 @@ import {CEOsFavoriteProject} from './base/CEOsFavoriteProject';
 import {CloudSeeding} from './base/CloudSeeding';
 import {ColonizerTrainingCamp} from './base/ColonizerTrainingCamp';
 import {Comet} from './base/Comet';
-import {CommercialDistrict} from './base/CommercialDistrict';
 import {ConvoyFromEuropa} from './base/ConvoyFromEuropa';
 import {CorporateStronghold} from './base/CorporateStronghold';
 import {CrediCor} from './corporation/CrediCor';
@@ -64,7 +77,6 @@ import {DomedCrater} from './base/DomedCrater';
 import {DustSeals} from './base/DustSeals';
 import {EarthCatapult} from './base/EarthCatapult';
 import {EarthOffice} from './base/EarthOffice';
-import {EcologicalZone} from './base/EcologicalZone';
 import {ElectroCatapult} from './base/ElectroCatapult';
 import {EnergySaving} from './base/EnergySaving';
 import {EnergyTapping} from './base/EnergyTapping';
@@ -86,7 +98,6 @@ import {GHGProducingBacteria} from './base/GHGProducingBacteria';
 import {GiantIceAsteroid} from './base/GiantIceAsteroid';
 import {GiantSpaceMirror} from './base/GiantSpaceMirror';
 import {Grass} from './base/Grass';
-import {GreatDam} from './base/GreatDam';
 import {GreatEscarpmentConsortium} from './base/GreatEscarpmentConsortium';
 import {Greenhouses} from './base/Greenhouses';
 import {Hackers} from './base/Hackers';
@@ -103,7 +114,6 @@ import {ImportedHydrogen} from './base/ImportedHydrogen';
 import {ImportedNitrogen} from './base/ImportedNitrogen';
 import {ImportOfAdvancedGHG} from './base/ImportOfAdvancedGHG';
 import {IndenturedWorkers} from './base/IndenturedWorkers';
-import {IndustrialCenter} from './base/IndustrialCenter';
 import {IndustrialMicrobes} from './base/IndustrialMicrobes';
 import {Insects} from './base/Insects';
 import {Insulation} from './base/Insulation';
@@ -118,14 +128,12 @@ import {LagrangeObservatory} from './base/LagrangeObservatory';
 import {LakeMarineris} from './base/LakeMarineris';
 import {LandClaim} from './base/LandClaim';
 import {LargeConvoy} from './base/LargeConvoy';
-import {LavaFlows} from './base/LavaFlows';
 import {Lichen} from './base/Lichen';
 import {LightningHarvest} from './base/LightningHarvest';
 import {Livestock} from './base/Livestock';
 import {LocalHeatTrapping} from './base/LocalHeatTrapping';
 import {LunarBeam} from './base/LunarBeam';
 import {MagneticFieldDome} from './base/MagneticFieldDome';
-import {MagneticFieldGenerators} from './base/MagneticFieldGenerators';
 import {Mangrove} from './base/Mangrove';
 import {MarsUniversity} from './base/MarsUniversity';
 import {MartianRails} from './base/MartianRails';
@@ -137,20 +145,15 @@ import {MethaneFromTitan} from './base/MethaneFromTitan';
 import {MicroMills} from './base/MicroMills';
 import {Mine} from './base/Mine';
 import {MineralDeposit} from './base/MineralDeposit';
-import {MiningArea} from './base/MiningArea';
 import {MiningExpedition} from './base/MiningExpedition';
-import {MiningRights} from './base/MiningRights';
 import {MirandaResort} from './base/MirandaResort';
-import {MoholeArea} from './base/MoholeArea';
 import {Moss} from './base/Moss';
-import {NaturalPreserve} from './base/NaturalPreserve';
 import {NitriteReducingBacteria} from './base/NitriteReducingBacteria';
 import {NitrogenRichAsteroid} from './base/NitrogenRichAsteroid';
 import {NitrophilicMoss} from './base/NitrophilicMoss';
 import {NoctisCity} from './base/NoctisCity';
 import {NoctisFarming} from './base/NoctisFarming';
 import {NuclearPower} from './base/NuclearPower';
-import {NuclearZone} from './base/NuclearZone';
 import {OlympusConference} from './base/OlympusConference';
 import {OpenCity} from './base/OpenCity';
 import {OptimalAerobraking} from './base/OptimalAerobraking';
@@ -175,7 +178,6 @@ import {RegolithEaters} from './base/RegolithEaters';
 import {ReleaseOfInertGases} from './base/ReleaseOfInertGases';
 import {Research} from './base/Research';
 import {ResearchOutpost} from './base/ResearchOutpost';
-import {RestrictedArea} from './base/RestrictedArea';
 import {RoboticWorkforce} from './base/RoboticWorkforce';
 import {RoverConstruction} from './base/RoverConstruction';
 import {Sabotage} from './base/Sabotage';
@@ -254,7 +256,7 @@ export const BASE_CARD_MANIFEST = new ModuleManifest({
     [CardName.BLACK_POLAR_DUST]: {Factory: BlackPolarDust},
     [CardName.BREATHING_FILTERS]: {Factory: BreathingFilters},
     [CardName.BUSHES]: {Factory: Bushes},
-    [CardName.CAPITAL]: {Factory: Capital},
+    [CardName.CAPITAL]: {Factory: CapitalAresEverywhere}, // Fork: the Ares version in every game
     [CardName.CARBONATE_PROCESSING]: {Factory: CarbonateProcessing},
     [CardName.CLOUD_SEEDING]: {Factory: CloudSeeding},
     [CardName.COLONIZER_TRAINING_CAMP]: {Factory: ColonizerTrainingCamp},
@@ -267,7 +269,7 @@ export const BASE_CARD_MANIFEST = new ModuleManifest({
     [CardName.DESIGNED_MICROORGANISMS]: {Factory: DesignedMicroOrganisms},
     [CardName.DOMED_CRATER]: {Factory: DomedCrater},
     [CardName.DUST_SEALS]: {Factory: DustSeals},
-    [CardName.ECOLOGICAL_ZONE]: {Factory: EcologicalZone},
+    [CardName.ECOLOGICAL_ZONE]: {Factory: EcologicalZoneAresEverywhere}, // Fork: the Ares version in every game
     [CardName.ENERGY_SAVING]: {Factory: EnergySaving},
     [CardName.EOS_CHASMA_NATIONAL_PARK]: {Factory: EosChasmaNationalPark},
     [CardName.EQUATORIAL_MAGNETIZER]: {Factory: EquatorialMagnetizer},
@@ -285,7 +287,7 @@ export const BASE_CARD_MANIFEST = new ModuleManifest({
     [CardName.GIANT_ICE_ASTEROID]: {Factory: GiantIceAsteroid},
     [CardName.GIANT_SPACE_MIRROR]: {Factory: GiantSpaceMirror},
     [CardName.GRASS]: {Factory: Grass},
-    [CardName.GREAT_DAM]: {Factory: GreatDam},
+    [CardName.GREAT_DAM]: {Factory: GreatDamAresEverywhere}, // Fork: the Ares version in every game
     [CardName.GREENHOUSES]: {Factory: Greenhouses},
     [CardName.HEATHER]: {Factory: Heather},
     [CardName.HEAT_TRAPPERS]: {Factory: HeatTrappers},
@@ -305,29 +307,29 @@ export const BASE_CARD_MANIFEST = new ModuleManifest({
     [CardName.KELP_FARMING]: {Factory: KelpFarming},
     [CardName.LAKE_MARINERIS]: {Factory: LakeMarineris},
     [CardName.LARGE_CONVOY]: {Factory: LargeConvoy},
-    [CardName.LAVA_FLOWS]: {Factory: LavaFlows},
+    [CardName.LAVA_FLOWS]: {Factory: LavaFlowsAresEverywhere}, // Fork: the Ares version in every game
     [CardName.LICHEN]: {Factory: Lichen},
     [CardName.LIVESTOCK]: {Factory: Livestock},
     [CardName.LOCAL_HEAT_TRAPPING]: {Factory: LocalHeatTrapping},
     [CardName.LUNAR_BEAM]: {Factory: LunarBeam},
     [CardName.MAGNETIC_FIELD_DOME]: {Factory: MagneticFieldDome},
-    [CardName.MAGNETIC_FIELD_GENERATORS]: {Factory: MagneticFieldGenerators},
+    [CardName.MAGNETIC_FIELD_GENERATORS]: {Factory: MagneticFieldGeneratorsAresEverywhere}, // Fork: the Ares version in every game
     [CardName.MANGROVE]: {Factory: Mangrove},
     [CardName.MARTIAN_RAILS]: {Factory: MartianRails},
     [CardName.METHANE_FROM_TITAN]: {Factory: MethaneFromTitan},
     [CardName.MICRO_MILLS]: {Factory: MicroMills},
     [CardName.MINING_EXPEDITION]: {Factory: MiningExpedition},
-    [CardName.MINING_RIGHTS]: {Factory: MiningRights},
-    [CardName.MOHOLE_AREA]: {Factory: MoholeArea},
+    [CardName.MINING_RIGHTS]: {Factory: MiningRightsAresEverywhere}, // Fork: the Ares version in every game
+    [CardName.MOHOLE_AREA]: {Factory: MoholeAreaAresEverywhere}, // Fork: the Ares version in every game
     [CardName.MOSS]: {Factory: Moss},
-    [CardName.NATURAL_PRESERVE]: {Factory: NaturalPreserve},
+    [CardName.NATURAL_PRESERVE]: {Factory: NaturalPreserveAresEverywhere}, // Fork: the Ares version in every game
     [CardName.NITRITE_REDUCING_BACTERIA]: {Factory: NitriteReducingBacteria},
     [CardName.NITROGEN_RICH_ASTEROID]: {Factory: NitrogenRichAsteroid},
     [CardName.NITROPHILIC_MOSS]: {Factory: NitrophilicMoss},
     [CardName.NOCTIS_CITY]: {Factory: NoctisCity},
     [CardName.NOCTIS_FARMING]: {Factory: NoctisFarming},
     [CardName.NUCLEAR_POWER]: {Factory: NuclearPower},
-    [CardName.NUCLEAR_ZONE]: {Factory: NuclearZone},
+    [CardName.NUCLEAR_ZONE]: {Factory: NuclearZoneAresEverywhere}, // Fork: the Ares version in every game
     [CardName.OPEN_CITY]: {Factory: OpenCity},
     [CardName.OPTIMAL_AEROBRAKING]: {Factory: OptimalAerobraking},
     [CardName.ORE_PROCESSOR]: {Factory: OreProcessor},
@@ -417,7 +419,7 @@ export const CORP_ERA_CARD_MANIFEST = new ModuleManifest({
     [CardName.CARETAKER_CONTRACT]: {Factory: CaretakerContract},
     [CardName.CARTEL]: {Factory: Cartel},
     [CardName.CEOS_FAVORITE_PROJECT]: {Factory: CEOsFavoriteProject},
-    [CardName.COMMERCIAL_DISTRICT]: {Factory: CommercialDistrict},
+    [CardName.COMMERCIAL_DISTRICT]: {Factory: CommercialDistrictAresEverywhere}, // Fork: the Ares version in every game
     [CardName.CORPORATE_STRONGHOLD]: {Factory: CorporateStronghold},
     [CardName.DEVELOPMENT_CENTER]: {Factory: DevelopmentCenter},
     [CardName.EARTH_CATAPULT]: {Factory: EarthCatapult},
@@ -430,7 +432,7 @@ export const CORP_ERA_CARD_MANIFEST = new ModuleManifest({
     [CardName.HACKERS]: {Factory: Hackers},
     [CardName.HIRED_RAIDERS]: {Factory: HiredRaiders},
     [CardName.INDENTURED_WORKERS]: {Factory: IndenturedWorkers},
-    [CardName.INDUSTRIAL_CENTER]: {Factory: IndustrialCenter},
+    [CardName.INDUSTRIAL_CENTER]: {Factory: IndustrialCenterAresEverywhere}, // Fork: the Ares version in every game
     [CardName.INTERSTELLAR_COLONY_SHIP]: {Factory: InterstellarColonyShip},
     [CardName.INVENTION_CONTEST]: {Factory: InventionContest},
     [CardName.INVENTORS_GUILD]: {Factory: InventorsGuild},
@@ -446,7 +448,7 @@ export const CORP_ERA_CARD_MANIFEST = new ModuleManifest({
     [CardName.MEDICAL_LAB]: {Factory: MedicalLab},
     [CardName.MINE]: {Factory: Mine},
     [CardName.MINERAL_DEPOSIT]: {Factory: MineralDeposit},
-    [CardName.MINING_AREA]: {Factory: MiningArea},
+    [CardName.MINING_AREA]: {Factory: MiningAreaAresEverywhere}, // Fork: the Ares version in every game
     [CardName.MIRANDA_RESORT]: {Factory: MirandaResort},
     [CardName.OLYMPUS_CONFERENCE]: {Factory: OlympusConference},
     [CardName.PHYSICS_COMPLEX]: {Factory: PhysicsComplex},
@@ -456,7 +458,7 @@ export const CORP_ERA_CARD_MANIFEST = new ModuleManifest({
     [CardName.QUANTUM_EXTRACTOR]: {Factory: QuantumExtractor},
     [CardName.RAD_SUITS]: {Factory: RadSuits},
     [CardName.RESEARCH]: {Factory: Research},
-    [CardName.RESTRICTED_AREA]: {Factory: RestrictedArea},
+    [CardName.RESTRICTED_AREA]: {Factory: RestrictedAreaAresEverywhere}, // Fork: the Ares version in every game
     [CardName.ROBOTIC_WORKFORCE]: {Factory: RoboticWorkforce},
     [CardName.SABOTAGE]: {Factory: Sabotage},
     [CardName.SATELLITES]: {Factory: Satellites},

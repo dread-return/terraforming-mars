@@ -8,7 +8,7 @@ import {SelectCard} from '../../../src/server/inputs/SelectCard';
 import {MicroMills} from '../../../src/server/cards/base/MicroMills';
 import {AICentral} from '../../../src/server/cards/base/AICentral';
 import {BribedCommittee} from '../../../src/server/cards/base/BribedCommittee';
-import {MoholeArea} from '../../../src/server/cards/base/MoholeArea';
+import {MoholeAreaAresEverywhere as MoholeArea} from '../../../src/server/cards/ares/AresEverywhere';
 import {AstraMechanica} from '../../../src/server/cards/promo/AstraMechanica';
 
 describe('PatentManipulation', () => {

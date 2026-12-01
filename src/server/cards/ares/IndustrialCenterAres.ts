@@ -5,9 +5,10 @@ import {TileType} from '../../../common/TileType';
 import {CardRenderer} from '../render/CardRenderer';
 
 export class IndustrialCenterAres extends IndustrialCenter {
-  constructor() {
+  /** Fork: built under the base card's name too, which is this card in every game (see AresEverywhere.ts). */
+  constructor(name: CardName = CardName.INDUSTRIAL_CENTER_ARES) {
     super(
-      CardName.INDUSTRIAL_CENTER_ARES,
+      name,
       {bonus: [SpaceBonus.STEEL]},
       {
         cardNumber: 'A10',

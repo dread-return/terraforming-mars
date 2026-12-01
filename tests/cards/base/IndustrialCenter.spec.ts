@@ -1,5 +1,6 @@
 import {expect} from 'chai';
-import {IndustrialCenter} from '../../../src/server/cards/base/IndustrialCenter';
+import {SpaceBonus} from '../../../src/common/boards/SpaceBonus';
+import {IndustrialCenterAresEverywhere as IndustrialCenter} from '../../../src/server/cards/ares/AresEverywhere';
 import {IGame} from '../../../src/server/IGame';
 import {TileType} from '../../../src/common/TileType';
 import {TestPlayer} from '../../TestPlayer';
@@ -42,6 +43,7 @@ describe('IndustrialCenter', () => {
     selectSpace.cb(space);
 
     expect(space.tile?.tileType).to.eq(TileType.INDUSTRIAL_CENTER);
-    expect(space.adjacency?.bonus).eq(undefined);
+    // Fork: the Ares version is used in every game.
+    expect(space.adjacency?.bonus).deep.eq([SpaceBonus.STEEL]);
   });
 });

@@ -15,7 +15,6 @@ export class VenusAircraftHaven extends ActionCard implements IProjectCard {
       cost: 13,
       resourceType: CardResource.FLOATER,
       requirements: {venus: 6},
-      victoryPoints: {resourcesHere: {}, per: 3},
 
       behavior: {
         addResources: 2,

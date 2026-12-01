@@ -120,7 +120,8 @@ describe('Eternity', () => {
 
   it('Earth\'s Last City Rebuilt blocks city-tag cards', () => {
     player.megaCredits = 100;
-    player.production.add(Resource.ENERGY, 2);
+    player.production.add(Resource.ENERGY, 1);
+    player.production.add(Resource.STEEL, 1);
     const steelCity = new SteelCityOnMars();
     expect(steelCity.canPlay(player)).is.true;
     player.playedCards.push(new EarthsLastCityRebuilt());

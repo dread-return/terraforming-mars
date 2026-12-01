@@ -21,7 +21,7 @@ export class NewFrontier extends Card implements IProjectCard {
           b.colonyTile().nbsp.colonies(1).asterix();
         }),
         description: 'Requires that every colony tile in play has at least 1 colony. ' +
-          'Add a colony tile of your choice to the game and place a colony on it.',
+          'Draw 3 random colony tiles not in play, add 1 of them to the game and place a colony on it.',
       },
     });
   }
@@ -34,8 +34,9 @@ export class NewFrontier extends Card implements IProjectCard {
 
   public override bespokePlay(player: IPlayer) {
     ColoniesHandler.addColonyTile(player, {
-      title: 'Select a colony tile to add and colonize',
+      title: 'Select one of 3 random colony tiles to add and colonize',
       activateableOnly: true,
+      randomCount: 3,
       cb: (colony) => colony.addColony(player),
     });
     return undefined;

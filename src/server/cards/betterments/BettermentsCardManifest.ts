@@ -98,7 +98,7 @@ export const BETTERMENTS_CARD_MANIFEST = new ModuleManifest({
     [CardName.BASE_ON_TITAN]: {Factory: BaseOnTitan},
     [CardName.VENUSIAN_ECOLOGY]: {Factory: VenusianEcology, compatibility: 'venus'},
     [CardName.AITKEN_DRILLING_OPERATIONS]: {Factory: AitkenDrillingOperations},
-    [CardName.MARTIAN_LIZARDS]: {Factory: MartianLizards},
+    [CardName.MARTIAN_LIZARDS]: {Factory: MartianLizards, retired: true},
     [CardName.INGEGNERI_SPAZIALI]: {Factory: IngegneriSpaziali},
     [CardName.MONOPOLY_BREAKUP]: {Factory: MonopolyBreakup},
     [CardName.COMPANY_INCENTIVES]: {Factory: CompanyIncentives},

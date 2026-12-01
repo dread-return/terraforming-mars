@@ -14,20 +14,20 @@ export class Suburbs extends Card implements IProjectCard {
     super({
       type: CardType.AUTOMATED,
       name: CardName.SUBURBS,
-      tags: [Tag.CITY, Tag.BUILDING],
+      tags: [Tag.CITY, Tag.PLANT, Tag.BUILDING],
       cost: 21,
       tilesBuilt: [TileType.SUBURBS],
 
       behavior: {
-        production: {megacredits: 3},
+        production: {energy: -1, plants: 2},
       },
 
       metadata: {
         cardNumber: 'H01',
         renderData: CardRenderer.builder((b) => {
-          b.production((pb) => pb.megacredits(3)).nbsp.tile(TileType.SUBURBS, false).asterix();
+          b.production((pb) => pb.minus().energy(1).br.plus().plants(2)).nbsp.tile(TileType.SUBURBS, false).asterix();
         }),
-        description: 'Increase your M€ production 3 steps. Place the Suburbs tile on top of one of your greenery tiles. ' +
+        description: 'Decrease your energy production 1 step and increase your plant production 2 steps. Place the Suburbs tile on top of one of your greenery tiles. ' +
           'It counts as a city and a greenery. Adjacency bonus: 1 M€.',
       },
     });

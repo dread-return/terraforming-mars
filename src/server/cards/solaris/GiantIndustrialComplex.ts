@@ -12,7 +12,7 @@ export class GiantIndustrialComplex extends Card implements IProjectCard {
       type: CardType.AUTOMATED,
       name: CardName.GIANT_INDUSTRIAL_COMPLEX,
       tags: [Tag.BUILDING],
-      cost: 24,
+      cost: 20,
       requirements: {party: PartyName.MARS},
 
       behavior: {

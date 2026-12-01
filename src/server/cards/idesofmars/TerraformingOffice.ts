@@ -9,8 +9,8 @@ import {IPlayer} from '../../IPlayer';
 import {IActionCard} from '../ICard';
 
 /**
- * I30. "Once per generation, take an action out of turn." Online there is no out-of-turn play, so using
- * the card does not count as one of your actions and gives you one extra action this turn.
+ * I30. "Once per generation, take an action out of turn." Online there is no out-of-turn play, so it works
+ * like Mars Maths's action: take another two actions this turn.
  */
 export class TerraformingOffice extends Card implements IProjectCard, IActionCard {
   constructor() {
@@ -24,8 +24,8 @@ export class TerraformingOffice extends Card implements IProjectCard, IActionCar
       metadata: {
         cardNumber: 'I30',
         renderData: CardRenderer.builder((b) => {
-          b.action('Once per generation, take an extra action (this action does not count as one of your actions).', (eb) => {
-            eb.empty().startAction.text('+1 action');
+          b.action('Take another two actions this turn.', (eb) => {
+            eb.empty().startAction.colon().nbsp.arrow().arrow();
           });
         }),
         description: 'Requires that Bureaucrats are ruling or that you have 2 delegates there.',
@@ -38,9 +38,9 @@ export class TerraformingOffice extends Card implements IProjectCard, IActionCar
   }
 
   public action(player: IPlayer) {
-    // One action to give back the one this card used, and the extra one.
+    // Same as Mars Maths: two more actions this turn.
     player.availableActionsThisRound += 2;
-    player.game.log('/bin/bash takes an extra action this turn', (b) => b.player(player));
+    player.game.log('${0} takes two more actions this turn', (b) => b.player(player));
     return undefined;
   }
 }

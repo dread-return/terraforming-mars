@@ -4,13 +4,13 @@ import {testGame} from '../../TestGame';
 import {runAllActions} from '../../TestingUtils';
 
 describe('SupernovaExplosion', () => {
-  it('raises temperature and grants energy and heat', () => {
+  it('raises the temperature 3 steps and gives nothing else', () => {
     const card = new SupernovaExplosion();
     const [game, player] = testGame(2);
     card.play(player);
     runAllActions(game);
-    expect(game.getTemperature()).eq(-28);
-    expect(player.energy).eq(5);
-    expect(player.heat).eq(5);
+    expect(game.getTemperature()).eq(-24);
+    expect(player.energy).eq(0);
+    expect(player.heat).eq(0);
   });
 });

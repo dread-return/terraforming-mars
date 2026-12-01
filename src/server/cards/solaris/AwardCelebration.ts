@@ -54,7 +54,7 @@ export class AwardCelebration extends Card implements IProjectCard {
     }
     return new OrOptions(...milestones.map((milestone) =>
       new SelectOption(milestone.name).andThen(() => {
-        player.game.log('/bin/bash celebrated ', (b) => b.player(player).milestone(milestone));
+        player.game.log('${0} celebrated ${1}', (b) => b.player(player).milestone(milestone));
         AwardCelebration.celebrate(player, milestone);
         return undefined;
       }))).setTitle('Select an unclaimed milestone');

@@ -21,10 +21,10 @@ export class Takeover extends Card implements IProjectCard {
       metadata: {
         cardNumber: 'I60',
         renderData: CardRenderer.builder((b) => {
-          b.text('5').corporation().asterix().nbsp.minus().megacredits(25);
+          b.text('5').corporation().asterix().nbsp.minus().megacredits(35);
         }),
         description: 'Requires that it is at least generation 5. Draw 5 corporation cards and play 1 of them, ' +
-          'including its actions, bonuses and starting M€ minus 25. Discard the rest.',
+          'including its actions, bonuses and starting M€ minus 35. Discard the rest.',
       },
     });
   }
@@ -50,7 +50,7 @@ export class Takeover extends Card implements IProjectCard {
             game.corporationDeck.discard(other);
           }
         }
-        const penalty = Math.min(25, player.megaCredits);
+        const penalty = Math.min(35, player.megaCredits);
         player.stock.deduct(Resource.MEGACREDITS, penalty);
         game.log('${0} paid ${1} M€ of the starting M€ of ${2} (${3})', (b) => b.player(player).number(penalty).card(corp).card(this));
         return undefined;

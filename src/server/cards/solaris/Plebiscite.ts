@@ -58,7 +58,7 @@ export class Plebiscite extends Card implements IProjectCard {
           party.delegates.add(player);
         }
         party.partyLeader = player;
-        game.log('/bin/bash became the leader of ', (b) => b.player(player).party(party));
+        game.log('${0} became the leader of ${1}', (b) => b.player(player).party(party));
         return undefined;
       });
   }

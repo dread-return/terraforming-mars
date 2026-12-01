@@ -26,7 +26,7 @@ export class NewHorizons extends Card implements IProjectCard {
           b.colonyTile().colonies(1).asterix().br;
           b.oceans(1).or().temperature(2);
         }),
-        description: 'Requires that Unity are ruling or that you have 2 delegates there. Put a new colony tile into play and place a colony on it. Place an ocean on Mars OR raise temperature 2 steps.',
+        description: 'Requires that Unity are ruling or that you have 2 delegates there. Draw 3 random colony tiles not in play, put 1 of them into play and place a colony on it. Place an ocean on Mars OR raise temperature 2 steps.',
       },
     });
   }
@@ -34,7 +34,9 @@ export class NewHorizons extends Card implements IProjectCard {
   public override bespokePlay(player: IPlayer) {
     const game = player.game;
     ColoniesHandler.addColonyTile(player, {
+      title: 'Select one of 3 random colony tiles to add and colonize',
       activateableOnly: true,
+      randomCount: 3,
       cb: (colony) => {
         player.game.defer(new BuildColony(player, {colonies: [colony]}));
       },

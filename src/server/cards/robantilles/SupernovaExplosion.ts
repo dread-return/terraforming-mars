@@ -15,18 +15,17 @@ export class SupernovaExplosion extends Card implements IProjectCard {
       cost: 22,
 
       behavior: {
-        global: {temperature: 1},
-        stock: {energy: 5, heat: 5},
+        global: {temperature: 3},
         removeAnyPlants: 4,
       },
 
       metadata: {
         cardNumber: 'H43',
         renderData: CardRenderer.builder((b) => {
-          b.temperature(1).nbsp.energy(5, {digit}).nbsp.heat(5, {digit}).br;
+          b.temperature(3).br;
           b.minus().plants(4, {all, digit});
         }),
-        description: 'Raise the temperature 1 step. Gain 5 energy and 5 heat. Remove up to 4 plants from any player.',
+        description: 'Raise the temperature 3 steps. Remove up to 4 plants from any player.',
       },
     });
   }

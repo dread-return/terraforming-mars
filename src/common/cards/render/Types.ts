@@ -32,6 +32,8 @@ export interface ICardRenderTile extends CardComponent {
   tile: TileType;
   hasSymbol?: true;
   isAres?: true;
+  /** A postlude's own board tile (its slug), drawn instead of `tile`. */
+  postlude?: string;
   readonly is: 'tile';
 }
 

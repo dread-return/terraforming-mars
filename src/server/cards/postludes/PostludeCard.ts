@@ -14,6 +14,13 @@ import {CardRenderItemType} from '../../../common/cards/render/CardRenderItemTyp
 import {CardRenderDynamicVictoryPoints} from '../../../common/cards/render/CardRenderDynamicVictoryPoints';
 import {Size} from '../../../common/cards/render/Size';
 import {CardResource} from '../../../common/CardResource';
+import {postludeSlug} from '../../../common/postludes/Postludes';
+import {TileType} from '../../../common/TileType';
+import {ICardRenderRoot} from '../../../common/cards/render/Types';
+import {CardComponent} from '../../../common/cards/render/CardComponent';
+import {CardName} from '../../../common/cards/CardName';
+import {postludeTileItem} from '../render/CardRenderer';
+import {isLiveServer} from '../../utils/server';
 
 export type PostludeProperties = StaticCardProperties & {postludeKind: PostludeKind};
 
@@ -35,6 +42,23 @@ export function postludeVp(
   };
 }
 
+const KIND_TILE: Record<PostludeKind, TileType> = {
+  city: TileType.CITY,
+  greenery: TileType.GREENERY,
+  ocean: TileType.OCEAN,
+};
+
+/** Every postlude card shows its own tile on its first row. */
+function withPostludeTile(name: CardName, kind: PostludeKind, renderData: CardComponent | undefined): CardComponent | undefined {
+  // The live server never reads renderData (see CardRenderer.builder).
+  if (renderData === undefined || renderData.is !== 'root' || isLiveServer()) {
+    return renderData;
+  }
+  const root = renderData as ICardRenderRoot;
+  const withTile: ICardRenderRoot = {is: 'root', rows: [[postludeTileItem(KIND_TILE[kind], postludeSlug(name))], ...root.rows]};
+  return withTile;
+}
+
 /**
  * Base class of the Postlude cards (Epic / GIGA edition).
  *
@@ -47,7 +71,7 @@ export abstract class PostludeCard extends Card implements IPostludeCard {
 
   constructor(properties: PostludeProperties) {
     const {postludeKind, ...rest} = properties;
-    super(rest);
+    super({...rest, metadata: {...rest.metadata, renderData: withPostludeTile(rest.name, postludeKind, rest.metadata.renderData)}});
     this.postludeKind = postludeKind;
   }
 

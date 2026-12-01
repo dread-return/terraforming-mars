@@ -23,9 +23,9 @@ export class IoThermalization extends ActionCard implements IProjectCard {
               production: {heat: 1},
             },
             {
-              title: 'Decrease your heat production 2 steps to raise your TR 1 step',
-              production: {heat: -2},
-              tr: 1,
+              title: 'Decrease your heat production 3 steps to raise the temperature 1 step',
+              production: {heat: -3},
+              global: {temperature: 1},
             },
           ],
         },
@@ -38,8 +38,8 @@ export class IoThermalization extends ActionCard implements IProjectCard {
             eb.titanium(1).startAction.production((pb) => pb.heat(1));
           }).br;
           b.or().br;
-          b.action('Decrease your heat production 2 steps to raise your TR 1 step.', (eb) => {
-            eb.production((pb) => pb.heat(2)).startAction.tr(1);
+          b.action('Decrease your heat production 3 steps to raise the temperature 1 step.', (eb) => {
+            eb.production((pb) => pb.heat(3)).startAction.temperature(1);
           });
         }),
       },

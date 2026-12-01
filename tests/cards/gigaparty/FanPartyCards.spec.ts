@@ -298,10 +298,11 @@ describe('Fan-party cards: Solaris', () => {
     const [game, player] = gigaGame([PartyName.TRANSHUMANISTS]);
     setRulingParty(game, PartyName.TRANSHUMANISTS);
     play(player, new Cyborgs());
-    expect(player.production.megacredits).eq(1);
+    // Project card review (2026-12-01): +2 M€ production.
+    expect(player.production.megacredits).eq(2);
     expect(new StrongArtificialIntelligence().tags).deep.eq([Tag.WILD, Tag.WILD]);
     play(player, new StrongArtificialIntelligence());
-    expect(player.production.megacredits).eq(1);
+    expect(player.production.megacredits).eq(2);
   });
 
   it('Cold Fusion Technology and Martian Agriculture', () => {

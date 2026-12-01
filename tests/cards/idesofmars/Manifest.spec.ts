@@ -18,7 +18,8 @@ describe('Ides of Mars manifest', () => {
   it('all cards but Mercurial Laboratory and the 3 fan-party cards join the deck with Colonies, Turmoil and Venus on', () => {
     const [game] = testGame(3, {idesofmarsExpansion: true, coloniesExtension: true, turmoilExtension: true, venusNextExtension: true});
     const inGame = idesCardsInGame(game).map((c) => c.name);
-    expect(inGame).has.length(60);
+    // 3 retired (Patent Pooling, Patent Theft, Martian Hour; project card review 2026-12-01).
+    expect(inGame).has.length(57);
     // Mercurial Laboratory only joins with Mercury vs Mars.
     expect(inGame).does.not.include(CardName.MERCURIAL_LABORATORY);
   });
@@ -26,7 +27,7 @@ describe('Ides of Mars manifest', () => {
   it('Mercurial Laboratory joins with Mercury vs Mars', () => {
     const [game] = testGame(3, {idesofmarsExpansion: true, coloniesExtension: true, turmoilExtension: true, venusNextExtension: true, mercuryExpansion: true});
     const inGame = idesCardsInGame(game).map((c) => c.name);
-    expect(inGame).has.length(61);
+    expect(inGame).has.length(58);
     expect(inGame).includes(CardName.MERCURIAL_LABORATORY);
   });
 
@@ -34,7 +35,7 @@ describe('Ides of Mars manifest', () => {
     const [game] = testGame(3, {idesofmarsExpansion: true, coloniesExtension: true, turmoilExtension: true, venusNextExtension: true,
       gigaTurmoil: true, politicalAgendasExtension: 'Chairman'});
     const inGame = idesCardsInGame(game).map((c) => c.name);
-    expect(inGame).has.length(63);
+    expect(inGame).has.length(60);
     expect(inGame).includes(CardName.FREE_CITY);
   });
 
@@ -43,7 +44,8 @@ describe('Ides of Mars manifest', () => {
     const inGame = idesCardsInGame(game).map((c) => c.name);
     // 12 cards need Colonies, Turmoil or Venus (Air Transport Company now too); Mercurial Laboratory needs Mercury vs Mars;
     // 3 need Giga Turmoil.
-    expect(inGame).has.length(64 - 16);
+    // 3 more are retired.
+    expect(inGame).has.length(64 - 16 - 3);
     expect(inGame).does.not.include(CardName.AIR_TRANSPORT_COMPANY);
     expect(inGame).does.not.include(CardName.SPACE_PIRATES);
     expect(inGame).does.not.include(CardName.BACKSTABBING);

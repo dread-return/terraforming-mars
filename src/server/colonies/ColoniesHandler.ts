@@ -8,6 +8,7 @@ import {IPlayer} from '../IPlayer';
 import {inplaceRemove, toName} from '../../common/utils/utils';
 import {comparing} from '../../common/utils/Ordering';
 import {CardName} from '../../common/cards/CardName';
+import {inplaceShuffle} from '../utils/shuffle';
 
 export class ColoniesHandler {
   public static getColony(game: IGame, colonyName: ColonyName, includeDiscardedColonies: boolean = false): IColony {
@@ -70,6 +71,8 @@ export class ColoniesHandler {
     title?: string,
     colonies?: Array<IColony>,
     activateableOnly?: boolean,
+    /** Offer only this many tiles, drawn at random from the ones that qualify. */
+    randomCount?: number,
     cb?: (colony: IColony) => void,
   }): void {
     const game = player.game;
@@ -80,6 +83,11 @@ export class ColoniesHandler {
     if (colonyTiles.length === 0) {
       game.log('No available colony tiles for ${0} to choose from', (b) => b.player(player));
       return;
+    }
+    if (options?.randomCount !== undefined && colonyTiles.length > options.randomCount) {
+      const drawn = [...colonyTiles];
+      inplaceShuffle(drawn, game.rng);
+      colonyTiles = drawn.slice(0, options.randomCount);
     }
 
     const title = options?.title ?? 'Select colony tile to add';

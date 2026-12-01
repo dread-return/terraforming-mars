@@ -35,7 +35,7 @@ export class ManagementCrisis extends Card implements IProjectCard {
     for (const opponent of player.opponents) {
       opponent.availableActionsThisRound = Math.min(opponent.availableActionsThisRound, 1);
     }
-    player.game.log('For the rest of generation /bin/bash, \'s opponents take only 1 action per turn',
+    player.game.log('For the rest of generation ${0}, ${1}\'s opponents take only 1 action per turn',
       (b) => b.number(player.game.generation).player(player));
     return undefined;
   }

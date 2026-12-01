@@ -12,7 +12,7 @@ export class NuclearMartianSummit extends Card implements IProjectCard {
     super({
       type: CardType.EVENT,
       name: CardName.NUCLEAR_MARTIAN_SUMMIT,
-      tags: [Tag.MARS],
+      tags: [Tag.MARS, Tag.RADIOACTIVE],
       cost: 1,
 
       metadata: {
@@ -21,7 +21,7 @@ export class NuclearMartianSummit extends Card implements IProjectCard {
           b.text('this generation:', {size: Size.SMALL}).br;
           b.cards(1).colon().megacredits(-1).nbsp.cards(1, {secondaryTag: Tag.EVENT}).colon().megacredits(-2);
         }),
-        description: 'This generation, cards you play cost 1 M€ less and event cards you play cost 2 M€ less.',
+        description: 'This generation, cards you play cost 1 M€ less, and event cards cost 2 M€ less on top of that (3 M€ less in all).',
       },
     });
   }
@@ -37,6 +37,7 @@ export class NuclearMartianSummit extends Card implements IProjectCard {
     if (this.generationUsed !== player.game.generation) {
       return 0;
     }
-    return card.type === CardType.EVENT ? 2 : 1;
+    // Additive: 1 M€ off every card, plus 2 M€ more off events (3 M€ in all).
+    return card.type === CardType.EVENT ? 3 : 1;
   }
 }

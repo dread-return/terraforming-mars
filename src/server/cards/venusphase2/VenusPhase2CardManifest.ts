@@ -60,7 +60,7 @@ export const VENUS_PHASE_2_CARD_MANIFEST = new ModuleManifest({
     [CardName.CALLISTO_DOCKING_STATION]: {Factory: CallistoDockingStation},
     [CardName.COMPUTATIONAL_BIOLOGY]: {Factory: ComputationalBiology},
     [CardName.COOLING_PILLARS]: {Factory: CoolingPillars},
-    [CardName.DYSON_HARROP_SATELLITE]: {Factory: DysonHarropSatellite},
+    [CardName.DYSON_HARROP_SATELLITE]: {Factory: DysonHarropSatellite, retired: true},
     [CardName.FLOATER_FACTORY]: {Factory: FloaterFactory},
     [CardName.GAS_TURBINES]: {Factory: GasTurbines},
     [CardName.HEAT_TRAPPERS_NETWORK]: {Factory: HeatTrappersNetwork},

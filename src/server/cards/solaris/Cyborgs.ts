@@ -13,20 +13,19 @@ export class Cyborgs extends Card implements IProjectCard {
       type: CardType.AUTOMATED,
       name: CardName.CYBORGS,
       tags: [Tag.WILD],
-      cost: 14,
-      victoryPoints: 1,
+      cost: 8,
       requirements: {party: PartyName.TRANSHUMANISTS},
 
       behavior: {
-        production: {megacredits: 1},
+        production: {megacredits: 2},
       },
 
       metadata: {
         cardNumber: 'S22',
         renderData: CardRenderer.builder((b) => {
-          b.production((pb) => pb.megacredits(1));
+          b.production((pb) => pb.megacredits(2));
         }),
-        description: 'Requires that Transhumanists are ruling or that you have 2 delegates there. Increase your M€ production 1 step. The wild tag counts as any tag.',
+        description: 'Requires that Transhumanists are ruling or that you have 2 delegates there. Increase your M€ production 2 steps. The wild tag counts as any tag.',
       },
     });
   }

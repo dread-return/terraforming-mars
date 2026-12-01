@@ -12,9 +12,9 @@ export class FloatingRig extends ActionCard implements IProjectCard {
     super({
       type: CardType.ACTIVE,
       name: CardName.FLOATING_RIG,
-      tags: [Tag.VENUS, Tag.BUILDING],
+      tags: [Tag.VENUS, Tag.POWER],
       cost: 6,
-      requirements: {venus: 16, max},
+      requirements: {venus: 8, max},
       resourceType: CardResource.FLOATER,
       victoryPoints: {resourcesHere: {}, per: 2},
 
@@ -35,7 +35,7 @@ export class FloatingRig extends ActionCard implements IProjectCard {
           }).br;
           b.production((pb) => pb.energy(3));
         }),
-        description: 'Requires Venus 16% or lower. Increase your energy production 3 steps.',
+        description: 'Requires Venus 8% or lower. Increase your energy production 3 steps.',
       },
     });
   }

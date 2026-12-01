@@ -40,7 +40,7 @@ export class FirstManMonument extends Card implements IProjectCard {
       const parties = turmoil.parties.map((p) => p.name).filter((name) => name !== exclude);
       return new SelectParty('Select where to send a delegate', 'Send delegate', parties).andThen((partyName) => {
         turmoil.sendDelegateToParty(player, partyName, game);
-        game.log('/bin/bash sent a delegate in  area', (b) => b.player(player).partyName(partyName));
+        game.log('${0} sent a delegate in ${1} area', (b) => b.player(player).partyName(partyName));
         if (exclude === undefined) {
           player.defer(() => send(partyName));
         }

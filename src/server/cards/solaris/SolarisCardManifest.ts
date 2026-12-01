@@ -73,7 +73,7 @@ export const SOLARIS_CARD_MANIFEST = new ModuleManifest({
     [CardName.SIDERALIS]: {Factory: Sideralis},
     [CardName.STELLATRON]: {Factory: Stellatron, compatibility: 'venus'},
     [CardName.CONDENSATION_PLANT]: {Factory: CondensationPlant, compatibility: 'turmoil'},
-    [CardName.WASTE_INCINERATOR]: {Factory: WasteIncinerator, compatibility: 'turmoil'},
+    [CardName.WASTE_INCINERATOR]: {Factory: WasteIncinerator, retired: true, compatibility: 'turmoil'},
     [CardName.STELLAR_ENGINE]: {Factory: StellarEngine},
     [CardName.GIANT_INDUSTRIAL_COMPLEX]: {Factory: GiantIndustrialComplex, compatibility: 'turmoil'},
     [CardName.TRADE_AGREEMENTS]: {Factory: TradeAgreements, compatibility: ['turmoil', 'colonies']},

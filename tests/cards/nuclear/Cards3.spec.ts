@@ -114,7 +114,9 @@ describe('Nuclear cards 57-78 and preludes', () => {
     card.play(player);
     player.playedCards.push(card);
     expect(player.getCardCost(fakeCard({cost: 10}))).eq(9);
-    expect(player.getCardCost(fakeCard({cost: 10, type: CardType.EVENT}))).eq(8);
+    // Additive: 1 M€ off every card plus 2 M€ more off events.
+    expect(player.getCardCost(fakeCard({cost: 10, type: CardType.EVENT}))).eq(7);
+    expect(card.tags).to.include(Tag.RADIOACTIVE);
     game.generation++;
     expect(player.getCardCost(fakeCard({cost: 10}))).eq(10);
   });

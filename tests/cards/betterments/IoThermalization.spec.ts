@@ -6,7 +6,7 @@ import {OrOptions} from '../../../src/server/inputs/OrOptions';
 import {cast} from '../../../src/common/utils/utils';
 
 describe('IoThermalization', () => {
-  it('converts titanium to heat production, or heat production to TR', () => {
+  it('converts titanium to heat production, or 3 heat production to a temperature step', () => {
     const card = new IoThermalization();
     const [game, player] = testGame(2);
     expect(card.canAct(player)).is.false;
@@ -29,7 +29,8 @@ describe('IoThermalization', () => {
       next.options[next.options.length - 1].cb(undefined);
       runAllActions(game);
     }
-    expect(player.production.heat).eq(1);
+    expect(player.production.heat).eq(0);
+    expect(game.getTemperature()).eq(-28);
     expect(player.terraformRating).eq(tr + 1);
   });
 });

@@ -271,6 +271,10 @@ export default defineComponent({
   },
   computed: {
     tiles(): ReadonlyArray<string> {
+      // A postlude's card shows the postlude's own board tile.
+      if (this.item.postlude !== undefined) {
+        return ['card-tile', 'card-tile-postlude', 'board-space-tile--postlude-' + this.item.postlude];
+      }
       const classes: string[] = ['card-tile'];
       if (this.item.hasSymbol) {
         classes.push('card-tile-canvas');

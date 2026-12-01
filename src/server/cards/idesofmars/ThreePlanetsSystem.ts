@@ -10,7 +10,7 @@ export class ThreePlanetsSystem extends Card implements IProjectCard {
     super({
       type: CardType.AUTOMATED,
       name: CardName.THREE_PLANETS_SYSTEM,
-      tags: [Tag.PLANT, Tag.VENUS, Tag.SPACE],
+      tags: [Tag.PLANT, Tag.VENUS, Tag.JOVIAN],
       cost: 19,
       requirements: {oxygen: 6},
       victoryPoints: 1,

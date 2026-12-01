@@ -58,11 +58,20 @@ class CardRenderTile implements ICardRenderTile {
   public tile: TileType;
   public hasSymbol: LiteBoolean;
   public isAres: LiteBoolean;
-  constructor(tile: TileType, hasSymbol: boolean, isAres: boolean) {
+  public postlude?: string;
+  constructor(tile: TileType, hasSymbol: boolean, isAres: boolean, postlude?: string) {
     this.tile = tile;
     this.hasSymbol = liteBoolean(hasSymbol);
     this.isAres = liteBoolean(isAres);
+    if (postlude !== undefined) {
+      this.postlude = postlude;
+    }
   }
+}
+
+/** A postlude's own board tile, shown on its card. `tile` is the kind of tile it goes on (and counts as). */
+export function postludeTileItem(tile: TileType, slug: string): ICardRenderTile {
+  return new CardRenderTile(tile, false, false, slug);
 }
 
 class CardRenderEffect implements ICardRenderEffect {

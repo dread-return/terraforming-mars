@@ -6,6 +6,8 @@ import {cast} from '../../../src/common/utils/utils';
 import {SelectSpace} from '../../../src/server/inputs/SelectSpace';
 import {TileType} from '../../../src/common/TileType';
 import {Board} from '../../../src/server/boards/Board';
+import {Tag} from '../../../src/common/cards/Tag';
+import {Resource} from '../../../src/common/Resource';
 
 describe('Suburbs', () => {
   it('goes on top of your greenery and counts as a city and a greenery', () => {
@@ -13,12 +15,18 @@ describe('Suburbs', () => {
     const [game, player, player2] = testGame(2);
     expect(card.canPlay(player)).is.false;
     const greenery = addGreenery(player);
+    // Needs 1 energy production to lose.
+    expect(card.canPlay(player)).is.false;
+    player.production.add(Resource.ENERGY, 1);
     expect(card.canPlay(player)).is.true;
     const selectSpace = cast(card.play(player), SelectSpace);
     expect(selectSpace.spaces).deep.eq([greenery]);
     selectSpace.cb(greenery);
     runAllActions(game);
-    expect(player.production.megacredits).eq(3);
+    expect(player.production.energy).eq(0);
+    expect(player.production.plants).eq(2);
+    expect(player.production.megacredits).eq(0);
+    expect(card.tags).to.include(Tag.PLANT);
     expect(greenery.tile?.tileType).eq(TileType.SUBURBS);
     expect(Board.isCitySpace(greenery)).is.true;
     expect(game.board.getCities(player)).has.length(1);

@@ -1,6 +1,7 @@
 import {expect} from 'chai';
 import fs from 'fs';
-import {RULES_PAGES, headingId, rulesPage, rulesUrl} from '../../src/common/rules/RulesPages';
+import {RULES_PAGES, boardRulesUrl, headingId, rulesPage, rulesUrl} from '../../src/common/rules/RulesPages';
+import {BoardName} from '../../src/common/boards/BoardName';
 
 describe('RulesPages', () => {
   it('every page has its markdown file, starting with its title', () => {
@@ -28,5 +29,17 @@ describe('RulesPages', () => {
   it('headingId', () => {
     expect(headingId('What is it?')).eq('what-is-it');
     expect(headingId('Revealed → current party')).eq('revealed-current-party');
+  });
+
+  it('board links point at a page and, for Legacy boards, an existing section', () => {
+    expect(boardRulesUrl(BoardName.THARSIS)).is.undefined;
+    expect(boardRulesUrl(BoardName.GIGA)).eq('/rules?page=giga-board');
+    const source = fs.readFileSync('assets/rules/legacy-of-mars.md', 'utf8');
+    const ids = source.split('\n').filter((l) => l.startsWith('## ')).map((l) => headingId(l.substring(3)));
+    for (const board of [BoardName.LEGACY_MARS, BoardName.LEGACY_GANYMEDE, BoardName.LEGACY_MEDEA, BoardName.LEGACY_PROXIMA]) {
+      const url = boardRulesUrl(board)!;
+      expect(url.startsWith('/rules?page=legacy-of-mars#'), board).is.true;
+      expect(ids, board).contains(url.split('#')[1]);
+    }
   });
 });

@@ -1,3 +1,5 @@
+import {BoardName} from '../boards/BoardName';
+
 /**
  * The fan expansion rules pages shown at /rules?page=<slug>. Each page is the markdown file
  * assets/rules/<slug>.md. They follow the layout of the official project's wiki pages
@@ -24,7 +26,27 @@ export const RULES_PAGES: ReadonlyArray<RulesPage> = [
   {slug: 'industries', title: 'Industries', icon: 'industries'},
   {slug: 'domes-wilderness', title: 'Domes and Wilderness', icon: 'domeswilderness'},
   {slug: 'merger-and-trade-fleet', title: 'Merger and Trade Fleet'},
+  {slug: 'giga-board', title: 'GIGA Board'},
+  {slug: 'legacy-of-mars', title: 'Legacy of Mars Boards'},
 ];
+
+/** The rules page (and section) for a board that has one of our pages, else undefined. */
+export function boardRulesUrl(boardName: BoardName): string | undefined {
+  switch (boardName) {
+  case BoardName.GIGA:
+    return rulesUrl('giga-board');
+  case BoardName.LEGACY_MARS:
+    return rulesUrl('legacy-of-mars') + '#mission-1-mars';
+  case BoardName.LEGACY_GANYMEDE:
+    return rulesUrl('legacy-of-mars') + '#mission-2-ganymede';
+  case BoardName.LEGACY_MEDEA:
+    return rulesUrl('legacy-of-mars') + '#mission-3-medea';
+  case BoardName.LEGACY_PROXIMA:
+    return rulesUrl('legacy-of-mars') + '#mission-4-proxima';
+  default:
+    return undefined;
+  }
+}
 
 export function rulesUrl(slug: string): string {
   return `/rules?page=${slug}`;

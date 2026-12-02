@@ -34,6 +34,7 @@
 
       <li><div class="setup-item" v-i18n>Board:</div>
         <span :class="boardColorClass" v-i18n>{{ gameOptions.boardName }}</span>
+        <a v-if="boardRules !== undefined" :href="boardRules" class="tooltip" data-tooltip="Board rules" target="_blank">&nbsp;&#9432;</a>
         &nbsp;
         <span v-if="gameOptions.shuffleMapOption" class="game-config generic" v-i18n>(randomized tiles)</span>
       </li>
@@ -110,6 +111,7 @@
 import {defineComponent} from 'vue';
 import {GameOptionsModel} from '@/common/models/GameOptionsModel';
 import {BoardName} from '@/common/boards/BoardName';
+import {boardRulesUrl} from '@/common/rules/RulesPages';
 import {RandomMAOptionType} from '@/common/ma/RandomMAOptionType';
 import {translateTextWithParams} from '@/client/directives/i18n';
 import {RULEBOOK_URLS, WIKI_URLS} from '@/client/utils/WikiLinks';
@@ -151,6 +153,9 @@ export default defineComponent({
     },
   },
   computed: {
+    boardRules(): string | undefined {
+      return boardRulesUrl(this.gameOptions.boardName);
+    },
     rulebookUrls(): typeof RULEBOOK_URLS {
       return RULEBOOK_URLS;
     },

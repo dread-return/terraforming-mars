@@ -44,6 +44,7 @@ import PopupPanel from '@/client/components/common/PopupPanel.vue';
 import {BoardName, LEGACY_BOARDS} from '@/common/boards/BoardName';
 import {boardColorClass} from '@/client/components/create/boardOptions';
 import {WIKI, WIKI_URLS} from '@/client/utils/WikiLinks';
+import {boardRulesUrl} from '@/common/rules/RulesPages';
 import {inplaceRemove} from '@/common/utils/utils';
 import {RandomBoardOption} from '@/common/boards/RandomBoardOption';
 import {boardOptions} from '@/common/boards/randomBoardOptions';
@@ -153,7 +154,8 @@ const groups: ReadonlyArray<BoardGroup> = [
 
 /** The wiki URL describing `boardName`. */
 function boardHref(boardName: BoardName): string {
-  return `${WIKI}/Maps#${WIKI_ANCHORS[boardName]}`;
+  // The GIGA and Legacy of Mars boards have our own rules pages.
+  return boardRulesUrl(boardName) ?? `${WIKI}/Maps#${WIKI_ANCHORS[boardName]}`;
 }
 
 function select(boardName: BoardName, event: Event) {

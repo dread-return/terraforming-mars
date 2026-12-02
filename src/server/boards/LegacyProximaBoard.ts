@@ -10,7 +10,7 @@ import {Space} from './Space';
 import {assignSlotBonuses} from './LegacyMarsBoard';
 import {AMAZONIS_PLANITIA_A9} from './AmazonisPlanitiaBoard';
 import {CanAffordOptions, IPlayer} from '../IPlayer';
-import {SpaceType} from '../../common/boards/SpaceType';
+import {inplaceShuffle} from '../utils/shuffle';
 
 /**
  * The Legacy of Mars, Mission 4: Proxima, a tidally locked planet. 78 spaces in rows of 6 to 11 and
@@ -33,7 +33,8 @@ export class LegacyProximaBoard extends MarsBoard {
   public override readonly citiesScoreAdjacentOceans = true;
 
   public static newInstance(gameOptions: GameOptions, rng: Random): LegacyProximaBoard {
-    const builder = new BoardBuilder(gameOptions, rng, PROXIMA_TILES_PER_ROW);
+    // Proxima randomizes its map its own way (see shuffleProxima), so the builder doesn't.
+    const builder = new BoardBuilder({...gameOptions, shuffleMapOption: false}, rng, PROXIMA_TILES_PER_ROW);
 
     const PLANT = SpaceBonus.PLANT;
     const STEEL = SpaceBonus.STEEL;
@@ -69,7 +70,7 @@ export class LegacyProximaBoard extends MarsBoard {
 
     const spaces = builder.build();
     if (gameOptions.shuffleMapOption) {
-      keepOceansOutOfTheFurnace(spaces, rng);
+      shuffleProxima(spaces, rng);
     }
     assignSlotBonuses(BoardName.LEGACY_PROXIMA, spaces, rng);
     return new LegacyProximaBoard(spaces);
@@ -109,20 +110,37 @@ export class LegacyProximaBoard extends MarsBoard {
 }
 
 /**
- * With the map randomized, ocean areas and bonuses move around as on any map (the zones stay by row),
- * but no ocean area may end up in the Furnace Zone (Leo, 2026-12-02). Each one that does swaps its
- * area type with a random land space below the Furnace Zone; the bonuses stay where the shuffle put
- * them.
+ * Proxima's randomized map (Leo, 2026-12-02). The zones stay by row, and the shuffle keeps to the
+ * map's theme:
+ *
+ * - The placement bonuses are shuffled across the whole map.
+ * - The 6 volcanic areas move around the Furnace Zone (the top two rows) only.
+ * - The Twilight Zone keeps its 2 ocean areas, in random places within it.
+ * - The other 14 ocean areas go anywhere in the Desert and Frozen Zones, never the Furnace Zone.
  */
-function keepOceansOutOfTheFurnace(spaces: ReadonlyArray<Space>, rng: Random): void {
-  for (const space of spaces) {
-    if (space.spaceType !== SpaceType.OCEAN || proximaZone(space.id) !== 'furnace') {
-      continue;
+function shuffleProxima(spaces: ReadonlyArray<Space>, rng: Random): void {
+  const map = spaces.filter((space) => proximaZone(space.id) !== undefined);
+
+  const bonuses = map.map((space) => space.bonus);
+  inplaceShuffle(bonuses, rng);
+  map.forEach((space, i) => space.bonus = bonuses[i]);
+
+  const furnace = map.filter((space) => proximaZone(space.id) === 'furnace');
+  const volcanic = furnace.map((space) => space.volcanic === true);
+  inplaceShuffle(volcanic, rng);
+  furnace.forEach((space, i) => {
+    if (volcanic[i]) {
+      space.volcanic = true;
+    } else {
+      delete space.volcanic;
     }
-    const land = spaces.filter((s) => s.spaceType === SpaceType.LAND && s.volcanic !== true &&
-      proximaZone(s.id) !== undefined && proximaZone(s.id) !== 'furnace');
-    const swap = land[rng.nextInt(land.length)];
-    space.spaceType = SpaceType.LAND;
-    swap.spaceType = SpaceType.OCEAN;
-  }
+  });
+
+  const shuffleTypes = (group: ReadonlyArray<Space>) => {
+    const types = group.map((space) => space.spaceType);
+    inplaceShuffle(types, rng);
+    group.forEach((space, i) => space.spaceType = types[i]);
+  };
+  shuffleTypes(map.filter((space) => proximaZone(space.id) === 'twilight'));
+  shuffleTypes(map.filter((space) => proximaZone(space.id) === 'desert' || proximaZone(space.id) === 'frozen'));
 }

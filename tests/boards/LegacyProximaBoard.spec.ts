@@ -61,14 +61,22 @@ describe('LegacyProximaBoard', () => {
     }
   });
 
-  it('keeps ocean areas out of the Furnace Zone when the map is randomized', () => {
+  it('randomizes within the zones', () => {
+    const layouts = new Set<string>();
     for (const seed of [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]) {
       const shuffled = LegacyProximaBoard.newInstance({...DEFAULT_GAME_OPTIONS, shuffleMapOption: true}, new SeededRandom(seed));
       const oceans = shuffled.getSpaces(SpaceType.OCEAN);
       expect(oceans).has.length(16);
-      expect(oceans.some((s) => proximaZone(s.id) === 'furnace')).is.false;
+      expect(oceans.filter((s) => proximaZone(s.id) === 'furnace')).is.empty;
+      expect(oceans.filter((s) => proximaZone(s.id) === 'twilight')).has.length(2);
       expect(shuffled.volcanicSpaceIds).has.length(6);
+      expect(shuffled.volcanicSpaceIds.every((id) => proximaZone(id) === 'furnace')).is.true;
+      // Every bonus is still on the map somewhere.
+      const all = shuffled.spaces.filter((s) => proximaZone(s.id) !== undefined).flatMap((s) => s.bonus);
+      expect(all.filter((b) => b === SpaceBonus.HEAT_PRODUCTION)).has.length(1);
+      layouts.add(oceans.map((s) => s.id).join() + '|' + shuffled.volcanicSpaceIds.join());
     }
+    expect(layouts.size).is.greaterThan(1);
   });
 
   it('puts every space in its zone', () => {

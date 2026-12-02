@@ -161,6 +161,14 @@ class RedsPolicy03 implements IPolicy {
       return false;
     }
 
+    // There must be something to lower: each parameter is either at its minimum or maxed. (On the Legacy of Mars
+    // boards without an ocean track, oceans are on the board but can't be removed this way.)
+    const parameters = [GlobalParameter.TEMPERATURE, GlobalParameter.OCEANS, GlobalParameter.OXYGEN, GlobalParameter.VENUS,
+      GlobalParameter.MOON_HABITAT_RATE, GlobalParameter.MOON_MINING_RATE, GlobalParameter.MOON_LOGISTIC_RATE];
+    if (!parameters.some((parameter) => this.canDecrease(game, parameter))) {
+      return false;
+    }
+
     return player.canAfford(4) && player.politicalAgendasActionUsedCount < POLITICAL_AGENDAS_MAX_ACTION_USES;
   }
 

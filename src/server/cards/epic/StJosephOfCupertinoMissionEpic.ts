@@ -81,9 +81,11 @@ export class StJosephOfCupertinoMissionEpic extends ActiveCorporationCard implem
     const board = player.game.board;
     let points = 0;
     for (const id of this.data.temples) {
-      const space = board.getSpaceOrThrow(id as SpaceId);
+      // A temple can be on a Venus Phase 2 city, which is on the Venus map.
+      const map = id.startsWith('v') && board.venusMap !== undefined ? board.venusMap : board;
+      const space = map.getSpaceOrThrow(id as SpaceId);
       points++;
-      if (board.getAdjacentSpaces(space).filter((s) => Board.hasRealTile(s)).length >= 4) {
+      if (map.getAdjacentSpaces(space).filter((s) => Board.hasRealTile(s)).length >= 4) {
         points++;
       }
     }

@@ -1133,6 +1133,17 @@ export class Game implements IGame, Logger {
       );
     }
 
+    // Legacy of Mars (Medea, Proxima): radiation protection is a global parameter too.
+    if (Radiation.inPlay(this) && !Radiation.isMaxed(this)) {
+      orOptions.options.push(
+        new SelectOption('Increase radiation protection', 'Increase').andThen(() => {
+          Radiation.increase(player, 1);
+          this.log('${0} acted as World Government and increased radiation protection', (b) => b.player(player));
+          return undefined;
+        }),
+      );
+    }
+
     if (this.gameOptions.aresExtension && this.gameOptions.aresExtremeVariant && this.isSoloMode()) {
       const unprotectedHazardSpaces = this.board.getUnprotectedHazards();
 
@@ -1185,6 +1196,11 @@ export class Game implements IGame, Logger {
   public worldGovernmentTerraforming(): void {
     const player = this.first;
     const input = this.worldGovernmentTerraformingInput(player);
+    // Nothing left that World Government can raise (only a parameter it doesn't move is unfinished).
+    if (input.options.length === 0) {
+      this.finishSolarPhase();
+      return;
+    }
     player.setWaitingFor(input, () => {
       this.finishSolarPhase();
     });

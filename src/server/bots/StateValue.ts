@@ -3,6 +3,11 @@ import {temperatureIndex, temperatureValues} from '../../common/boards/temperatu
 import {IGame} from '../IGame';
 import {IPlayer} from '../IPlayer';
 import {calculateVictoryPoints} from '../game/calculateVictoryPoints';
+import {trackMissing} from '../../common/boards/requirementScale';
+import {SpaceBonus} from '../../common/boards/SpaceBonus';
+import {SpaceType} from '../../common/boards/SpaceType';
+import {Orbit} from '../boards/Orbit';
+import {Space} from '../boards/Space';
 
 /**
  * How much a position is worth to one player, in M€. The medium bot compares the value before and after each option
@@ -51,6 +56,11 @@ export const WEIGHTS = {
   activeCardShare: 0.6,
   /** Opponents' total gains count against the player at this rate, split between them. */
   opponents: 0.8,
+  /** Legacy of Mars orbit: what one planet visit is worth, net, in M€. The ship's progress along the orbit track counts
+   *  towards a visit every generation once it arrives. */
+  orbitVisit: 3,
+  /** Share of a reserved space's placement bonus that the reservation is worth (Land Claim, Proxima's Protection). */
+  reservedSpaceShare: 0.6,
 };
 
 /** Generations a game usually lasts with preludes, by player count (strategy guides: 2p mostly 9-12, 5p 6-9). */
@@ -73,6 +83,11 @@ function tracks(game: IGame): Array<Track> {
   ];
   if (game.gameOptions.requiresVenusTrackCompletion) {
     result.push({done: game.getVenusScaleLevel() / max.venusStep, total: max.venus / max.venusStep});
+  }
+  // Legacy of Mars (Medea, Proxima): radiation protection has to be finished too.
+  if (max.radiation !== undefined) {
+    const r = max.radiation;
+    result.push({done: (game.radiation - r.min) / r.step, total: (r.max - r.min) / r.step});
   }
   return result;
 }
@@ -150,11 +165,13 @@ export function playerValue(game: IGame, player: IPlayer, left: number = generat
 
   const temperatureOpen = game.getTemperature() < game.max.temperature;
   const oxygenOpen = game.getOxygenLevel() < game.max.oxygen;
-  // 8 heat raise the temperature a step; once it's maxed heat is only good as M€ (Helion) or for card effects.
-  const heatAsTR = temperatureOpen ? WEIGHTS.conversionShare * tr / 8 : 0;
-  const heat = Math.max(heatAsTR, player.canUseHeatAsMegaCredits ? 1 : WEIGHTS.spentHeat);
   // 8 plants make a greenery: a VP for the tile, plus a TR while oxygen can rise. Still worth it after oxygen is done.
   const plant = WEIGHTS.conversionShare * (vp + (oxygenOpen ? tr : 0)) / 8;
+  // 8 heat raise the temperature a step; once it's maxed heat is only good as M€ (Helion) or for card effects.
+  const heatAsTR = temperatureOpen ? WEIGHTS.conversionShare * tr / 8 : 0;
+  // Legacy of Mars, Proxima: no temperature track, but Twilight farming turns 4 heat into 2 plants.
+  const heatAsPlants = trackMissing('temperature', game.max) ? plant / 2 : 0;
+  const heat = Math.max(heatAsTR, heatAsPlants, player.canUseHeatAsMegaCredits ? 1 : WEIGHTS.spentHeat);
 
   let value = 0;
   value += p.megacredits * income;
@@ -187,11 +204,44 @@ export function playerValue(game: IGame, player: IPlayer, left: number = generat
     value += (card.cost ?? 0) * share;
   }
 
+  // Legacy of Mars orbit track: each step brings the ship closer to a visit every generation.
+  const trackSteps = Orbit.trackSteps(game);
+  if (trackSteps > 0) {
+    value += Math.min(1, Orbit.position(player) / trackSteps) * WEIGHTS.orbitVisit * annuity(left - 1);
+  }
+
+  // Reserved spaces (Land Claim; Proxima's Protection, which its Furnace Zone needs): a share of the bonus they keep.
+  for (const space of game.board.spaces) {
+    if (space.player === player && space.tile === undefined && space.spaceType !== SpaceType.COLONY) {
+      value += WEIGHTS.reservedSpaceShare * bonusValue(space, {plant, heat, income, left, game});
+    }
+  }
+
   // All victory points: tiles, cards, milestones, awards, and the TR point.
   value += calculateVictoryPoints(player).total * vp;
   // TR is counted as a VP above; this is the income it brings.
   value += player.terraformRating * income;
   return value;
+}
+
+/** Roughly what a space's placement bonus is worth, in M€. */
+function bonusValue(space: Space, v: {plant: number, heat: number, income: number, left: number, game: IGame}): number {
+  let total = 0;
+  for (const bonus of space.bonus) {
+    switch (bonus) {
+    case SpaceBonus.TITANIUM: total += WEIGHTS.titanium; break;
+    case SpaceBonus.STEEL: total += WEIGHTS.steel; break;
+    case SpaceBonus.PLANT: total += v.plant; break;
+    case SpaceBonus.HEAT: total += v.heat; break;
+    case SpaceBonus.ENERGY: total += WEIGHTS.energy; break;
+    case SpaceBonus.MEGACREDITS: total += 1; break;
+    case SpaceBonus.DRAW_CARD: total += cardValue(v.game, v.left); break;
+    case SpaceBonus.ENERGY_PRODUCTION: total += WEIGHTS.energyProduction * v.income; break;
+    case SpaceBonus.HEAT_PRODUCTION: total += v.heat * v.income; break;
+    default: total += 1; break;
+    }
+  }
+  return total;
 }
 
 /** A card in hand: worth its buying price while there is time to play it, then only what selling it brings. */

@@ -1,3 +1,4 @@
+import {Phase} from '../../common/Phase';
 import {IGame} from '../IGame';
 import {IPlayer} from '../IPlayer';
 import {CardName} from '../../common/cards/CardName';
@@ -77,7 +78,10 @@ export class Radiation {
     const to = from + raised * track.step;
     game.radiation = to;
     game.log('${0} raised radiation protection ${1} step(s)', (b) => b.player(player).number(raised));
-    player.increaseTerraformRating(raised);
+    // Like the other global parameters, no TR in the solar phase (World Government Terraforming).
+    if (game.phase !== Phase.SOLAR) {
+      player.increaseTerraformRating(raised);
+    }
     grantGlobalParameterTrackBonuses(player, 'radiation', from, to);
     return raised;
   }

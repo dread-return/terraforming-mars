@@ -5,7 +5,7 @@ import {SeededRandom} from '@/common/utils/Random';
 import {SpaceType} from '@/common/boards/SpaceType';
 import {SpaceBonus} from '@/common/boards/SpaceBonus';
 import {BoardName} from '@/common/boards/BoardName';
-import {SpaceName} from '@/common/boards/SpaceName';
+import {LEGACY_SLOTS} from '@/common/boards/legacyMaps';
 import {TileType} from '@/common/TileType';
 import {testGame} from '../TestGame';
 import {TestPlayer} from '../TestPlayer';
@@ -39,9 +39,21 @@ describe('LegacyMarsBoard', () => {
     expect(board.getSpaceOrThrow('63').bonus).deep.eq([SpaceBonus.PLANT]);
   });
 
-  it('gives the off-Mars spaces the bonuses of their space areas', () => {
-    expect(board.getSpaceOrThrow(SpaceName.GANYMEDE_COLONY).bonus).deep.eq([SpaceBonus.STANDARD_RESOURCE]);
-    expect(board.getSpaceOrThrow(SpaceName.PHOBOS_SPACE_HAVEN).bonus).deep.eq([SpaceBonus.TITANIUM, SpaceBonus.TITANIUM]);
+  it('deals the space-area bonuses to the off-Mars spaces at random', () => {
+    const options = {...DEFAULT_GAME_OPTIONS, expansions: {...DEFAULT_GAME_OPTIONS.expansions, venus: true, promo: true, pathfinders: true}};
+    const signature = (seed: number) => {
+      const b = LegacyMarsBoard.newInstance(options, new SeededRandom(seed));
+      const offMars = b.spaces.filter((s) => s.spaceType === SpaceType.COLONY);
+      // Ganymede, Phobos, Stanford Torus, 4 Venus cities, 3 Pathfinders spaces (Venera Base also
+      // needs Turmoil): 10 spaces for 8 bonuses.
+      expect(offMars).has.length(10);
+      // The 8 printed bonuses (one of them, the rocket, is empty) are all dealt out once.
+      const dealt = offMars.map((s) => s.bonus.join(',')).filter((x) => x !== '').sort();
+      const printed = (LEGACY_SLOTS[BoardName.LEGACY_MARS] ?? []).map((bonus) => bonus.join(',')).filter((x) => x !== '').sort();
+      expect(dealt).deep.eq(printed);
+      return offMars.map((s) => s.id + ':' + s.bonus.join(',')).join(' ');
+    };
+    expect(signature(0.1)).not.eq(signature(0.7));
   });
 
   it('keeps the north pole ocean spaces when shuffled', () => {

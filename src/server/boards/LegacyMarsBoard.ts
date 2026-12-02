@@ -2,7 +2,7 @@ import {SpaceBonus} from '../../common/boards/SpaceBonus';
 import {BoardName} from '../../common/boards/BoardName';
 import {SpaceType} from '../../common/boards/SpaceType';
 import {getGlobalParameterMaximums} from '../../common/boards/GlobalParameterMaximums';
-import {GLACIER_MELT_TEMPERATURE, LEGACY_MARS_OCEAN_BONUS_COSTS, LEGACY_SLOTS, legacySlotAssignment} from '../../common/boards/legacyMaps';
+import {GLACIER_MELT_TEMPERATURE, LEGACY_MARS_OCEAN_BONUS_COSTS, LEGACY_SLOTS, OFF_PLANET_BONUS_SPACES} from '../../common/boards/legacyMaps';
 import {Random} from '../../common/utils/Random';
 import {GameOptions} from '../game/GameOptions';
 import {BoardBuilder} from './BoardBuilder';
@@ -52,7 +52,7 @@ export class LegacyMarsBoard extends MarsBoard {
     builder.row((r) => r.land(PLANT, PLANT).land(PLANT, PLANT).land(PLANT, PLANT).land(PLANT, PLANT).land(PLANT));
 
     const spaces = builder.build();
-    assignSlotBonuses(BoardName.LEGACY_MARS, spaces);
+    assignSlotBonuses(BoardName.LEGACY_MARS, spaces, rng);
     return new LegacyMarsBoard(spaces);
   }
 
@@ -75,15 +75,27 @@ export class LegacyMarsBoard extends MarsBoard {
   }
 }
 
-/** Gives the off-Mars spaces on the board's space areas the bonus printed there. */
-export function assignSlotBonuses(boardName: BoardName, spaces: Array<Space>): void {
-  const slots = LEGACY_SLOTS[boardName] ?? [];
-  const colonySpaces = spaces.filter((s) => s.spaceType === SpaceType.COLONY);
-  const assignment = legacySlotAssignment(boardName, colonySpaces.map((s) => s.id));
-  for (const space of colonySpaces) {
-    const slot = assignment.get(space.id);
-    if (slot !== undefined) {
-      space.bonus = [...slots[slot]];
+/**
+ * Hands out the bonuses printed on the board's space areas to the off-Mars spaces in the game, at
+ * random: which spaces get one and which bonus each gets changes from game to game, so no space (and
+ * no card that builds there) is always the lucky one (Leo, 2026-12-02). With more off-Mars spaces
+ * than bonuses, the rest get none.
+ */
+export function assignSlotBonuses(boardName: BoardName, spaces: Array<Space>, rng: Random): void {
+  const bonuses = [...(LEGACY_SLOTS[boardName] ?? [])];
+  const eligible = spaces.filter((s) => s.spaceType === SpaceType.COLONY && OFF_PLANET_BONUS_SPACES.includes(s.id));
+  shuffleInPlace(bonuses, rng);
+  shuffleInPlace(eligible, rng);
+  eligible.forEach((space, idx) => {
+    if (idx < bonuses.length) {
+      space.bonus = [...bonuses[idx]];
     }
+  });
+}
+
+function shuffleInPlace<T>(array: Array<T>, rng: Random): void {
+  for (let i = array.length - 1; i > 0; i--) {
+    const j = rng.nextInt(i + 1);
+    [array[i], array[j]] = [array[j], array[i]];
   }
 }

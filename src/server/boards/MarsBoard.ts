@@ -94,8 +94,40 @@ export class MarsBoard extends Board {
     this.max = max;
   }
 
-  /** What the player pays for the extra ocean of the OCEAN space bonus (the bottom of Hellas). */
-  public oceanBonusCost(): number {
+  /**
+   * The temperature at which this board's glaciers melt (the Legacy of Mars boards), or undefined when
+   * the board has no glaciers. See Glaciers.ts.
+   */
+  public readonly meltTemperature: number | undefined = undefined;
+
+  /**
+   * True when the whole surface is ice (Legacy of Mars, Ganymede): melting turns any empty land
+   * space into water, and placing an ocean melts a space instead. See Glaciers.ts.
+   */
+  public readonly meltsAnywhere: boolean = false;
+
+  /**
+   * True when the board has no ocean track or ocean areas but placing an ocean puts water on any
+   * empty land space, with no TR (Legacy of Mars, Medea). See Glaciers.ts.
+   */
+  public readonly oceansOnLand: boolean = false;
+
+  /** True when cities also score 1 VP for each adjacent ocean (Legacy of Mars, Proxima). */
+  public readonly citiesScoreAdjacentOceans: boolean = false;
+
+  /**
+   * True when an ocean placed on `space` is always ice, whatever the temperature (Proxima's Frozen
+   * Zone). It never melts: it only looks different. See Glaciers.placesFrozen.
+   */
+  public freezesOcean(_space: Space): boolean {
+    return false;
+  }
+
+  /**
+   * What the player pays for the extra ocean of the OCEAN space bonus (the bottom of Hellas). `space`
+   * is the space with the bonus, for boards where it differs from space to space.
+   */
+  public oceanBonusCost(_space?: Space): number {
     return constants.HELLAS_BONUS_OCEAN_COST;
   }
 
@@ -334,6 +366,10 @@ export class MarsBoard extends Board {
   }
 
   public getAvailableSpacesForOcean(player: IPlayer): ReadonlyArray<Space> {
+    // Legacy of Mars, Ganymede and Medea: no ocean areas; an ocean goes on any empty land space.
+    if (this.meltsAnywhere || this.oceansOnLand) {
+      return super.getAvailableSpacesOnLand(player, undefined, false);
+    }
     const spaces = this.getSpaces(SpaceType.OCEAN)
       .filter((space) => space.tile === undefined && (space.player === undefined || space.player === player));
     // Epic Corporations: Aquatix may place oceans on land too, except next to 2 or more cities.
@@ -374,7 +410,7 @@ export class MarsBoard extends Board {
   public static canAffordPlacementBonuses(player: IPlayer, space: Space): boolean {
     const game = player.game;
     if (space.bonus.includes(SpaceBonus.OCEAN) && game.canAddOcean()) {
-      if (!player.canAfford({cost: game.board.oceanBonusCost(), tr: {oceans: 1}})) {
+      if (!player.canAfford({cost: game.board.oceanBonusCost(space), tr: {oceans: 1}})) {
         return false;
       }
     }

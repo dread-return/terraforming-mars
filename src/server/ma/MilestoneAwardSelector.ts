@@ -184,6 +184,8 @@ function pickSome<T>(list: ReadonlyArray<T>, count: number): Array<T> {
 export const BOARDS_WITHOUT_VOLCANIC_SPACES: ReadonlyArray<BoardName> = [
   BoardName.HELLAS,
   BoardName.UTOPIA_PLANITIA,
+  BoardName.LEGACY_MARS,
+  BoardName.LEGACY_GANYMEDE,
   BoardName.HOLLANDIA,
 ];
 

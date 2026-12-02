@@ -238,6 +238,9 @@ export default defineComponent({
       if (this.isSpaceCity) {
         return 'City in space.';
       }
+      if (this.space.frozen === true) {
+        return 'Glacier: an ocean in every way. One melts with every temperature raise from 0 °C (see the glacier tile beside the board).';
+      }
       return descriptions[this.tileType];
     },
     klass(): string {
@@ -261,6 +264,10 @@ export default defineComponent({
           cssClass += '-rotated';
         }
         css += ' board-space-tile--' + cssClass;
+        // Legacy of Mars: an ocean on its glacier side.
+        if (this.space.frozen === true) {
+          css += ' board-space-tile--glacier';
+        }
       } else {
         switch (this.spaceType) {
         case SpaceType.OCEAN:

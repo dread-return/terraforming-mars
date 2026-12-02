@@ -44,8 +44,12 @@ import {TurmoilHandler} from './turmoil/TurmoilHandler';
 import {AllOptions, DrawCards, DrawOptions} from './deferredActions/DrawCards';
 import {Units} from '../common/Units';
 import {MoonExpansion} from './moon/MoonExpansion';
+import {Radiation} from './boards/Radiation';
+import {Orbit} from './boards/Orbit';
 import {ConvertPlants} from './cards/base/standardActions/ConvertPlants';
 import {ConvertHeat} from './cards/base/standardActions/ConvertHeat';
+import {TwilightFarming} from './cards/base/standardActions/TwilightFarming';
+import {trackMissing} from '../common/boards/requirementScale';
 import {KELVINISTS_POLICY_3} from './turmoil/parties/Kelvinists';
 import {GlobalParameter} from '../common/GlobalParameter';
 import {LogHelper} from './LogHelper';
@@ -1129,6 +1133,7 @@ export class Player implements IPlayer {
     // in tests (because they use card.play instead of player.playCard).
     const action = selectedCard.play(this);
     this.defer(action, Priority.DEFAULT);
+    Radiation.onCardPlayed(this, selectedCard.name);
 
     // This could probably include 'nothing' but for now this will work.
     if (cardAction !== 'discard') {
@@ -1895,7 +1900,15 @@ export class Player implements IPlayer {
     }
 
     // Convert Heat. Kelvinists kp03 swaps in a 6-heat variant in this slot.
-    if (PartyHooks.shouldApplyPolicy(this, PartyName.KELVINISTS, 'kp03')) {
+    // Legacy of Mars, Proxima: no temperature track, so heat goes into Twilight farming instead.
+    if (trackMissing('temperature', this.game.max)) {
+      const twilightFarming = new TwilightFarming();
+      if (twilightFarming.canAct(this)) {
+        action.options.push(new SelectOption('Spend 4 heat to gain 2 plants (Twilight farming)', 'Farm').andThen(() => {
+          return twilightFarming.action(this);
+        }));
+      }
+    } else if (PartyHooks.shouldApplyPolicy(this, PartyName.KELVINISTS, 'kp03')) {
       if (KELVINISTS_POLICY_3.canAct(this)) {
         action.options.push(KELVINISTS_POLICY_3.action(this));
       }
@@ -1949,6 +1962,12 @@ export class Player implements IPlayer {
     const coloniesTradeAction = this.colonies.coloniesTradeAction();
     if (coloniesTradeAction !== undefined) {
       action.options.push(coloniesTradeAction);
+    }
+
+    // Legacy of Mars: visit a planet in orbit.
+    const orbitVisit = Orbit.visitAction(this);
+    if (orbitVisit !== undefined) {
+      action.options.push(orbitVisit);
     }
 
     // Mercury vs Mars: develop an Act.

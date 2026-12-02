@@ -1,3 +1,4 @@
+import {Glaciers} from '../../boards/Glaciers';
 import {CardName} from '../../../common/cards/CardName';
 import {CardRenderer} from '../render/CardRenderer';
 import {IPlayer} from '../../IPlayer';
@@ -24,7 +25,7 @@ export class SunkenCity extends PreludeCard {
   }
 
   public override bespokeCanPlay(player: IPlayer) {
-    return player.game.canAddOcean() && player.game.board.getAvailableSpacesForOcean(player).length > 0;
+    return Glaciers.canPlaceOcean(player.game) && player.game.board.getAvailableSpacesForOcean(player).length > 0;
   }
   public override bespokePlay(player: IPlayer) {
     const game = player.game;
@@ -48,7 +49,7 @@ export class SunkenCity extends PreludeCard {
       game.addOcean(player, o1);
       oceans.push(o1);
       const next = board.getAvailableSpacesForOcean(player).filter((s) => board.getAdjacentSpaces(o1).includes(s));
-      if (next.length === 0 || !game.canAddOcean()) {
+      if (next.length === 0 || !Glaciers.canPlaceOcean(game)) {
         return city();
       }
       return new SelectSpace('Select space for the second ocean (connected to the first)', next).andThen((o2) => {

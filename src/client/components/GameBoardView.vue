@@ -25,6 +25,7 @@
           :oceans_count="game.oceans"
           :oxygen_level="game.oxygenLevel"
           :temperature="game.temperature"
+          :radiation="game.radiation"
           :altVenusBoard="game.gameOptions.altVenusBoard"
           :venusPhase2Track="game.gameOptions.expansions.venusphase2 && game.gameOptions.expansions.venus"
           :hideVenusTrack="game.venusMap !== undefined"
@@ -34,6 +35,7 @@
           id="shortkey-board"
         />
         <ContaminationTrack v-if="game.contamination !== undefined" :level="game.contamination" :alt="game.gameOptions.altContaminationTrack" />
+        <OrbitPanel v-if="game.orbit !== undefined" :model="game.orbit" />
       </div>
 
       <div v-if="hasPlanets" class="boards-row__planets" data-test="planets">
@@ -83,6 +85,7 @@ import IndividualTracksBoard from '@/client/components/individualTracks/Individu
 import MercuryBoard from '@/client/components/mercury/MercuryBoard.vue';
 import MercuryActs from '@/client/components/mercury/MercuryActs.vue';
 import ContaminationTrack from '@/client/components/nuclear/ContaminationTrack.vue';
+import OrbitPanel from '@/client/components/legacy/OrbitPanel.vue';
 import Milestones from '@/client/components/Milestones.vue';
 import Awards from '@/client/components/Awards.vue';
 import Turmoil from '@/client/components/turmoil/Turmoil.vue';
@@ -117,6 +120,7 @@ export default defineComponent({
   components: {
     Board,
     ContaminationTrack,
+    OrbitPanel,
     DeltaProjectBoard,
     IndividualTracksBoard,
     MercuryBoard,

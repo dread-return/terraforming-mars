@@ -1,3 +1,4 @@
+import {OrbitPlanet} from '../common/boards/orbit';
 import {SerializedPostludes} from './postludes/Postludes';
 import {SerializedHighOrbit} from './highOrbit/HighOrbit';
 import {SerializedMercury} from './mercury/Mercury';
@@ -77,6 +78,12 @@ export type SerializedGame = {
     tradeEmbargo?: boolean;
     // Nuclear (GIGA) contamination track
     contamination?: number;
+    // Legacy of Mars glaciers
+    meltCount?: number;
+    radiation?: number;
+    // Legacy of Mars orbit visits this generation
+    orbitVisits?: Partial<Record<OrbitPlanet, PlayerId>>;
+    orbitPositions?: Partial<Record<PlayerId, number>>;
     turmoil?: SerializedTurmoil;
     undoCount: number;
     underworldData: UnderworldData;

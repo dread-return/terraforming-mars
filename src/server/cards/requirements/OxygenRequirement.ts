@@ -4,6 +4,7 @@ import {GlobalParameterRequirement} from './GlobalParameterRequirement';
 import {GlobalParameter} from '../../../common/GlobalParameter';
 import {RequirementType} from '../../../common/cards/RequirementType';
 import {MAX_OXYGEN_LEVEL, MIN_OXYGEN_LEVEL} from '../../../common/constants';
+import {oxygenInTharsisUnits} from '../../../common/boards/requirementScale';
 
 /**
  * Evaluate whether the game's oxygen level is at least (or at most) a given value.
@@ -22,6 +23,7 @@ export class OxygenRequirement extends GlobalParameterRequirement {
   }
 
   public getGlobalValue(player: IPlayer) {
-    return player.game.getOxygenLevel();
+    // On the Legacy of Mars boards, read as a position along the track (see requirementScale.ts).
+    return oxygenInTharsisUnits(player.game.getOxygenLevel(), player.game.max);
   }
 }

@@ -11,11 +11,20 @@
         <div class="party-name party-name-indicator" :class="rulingPartyClass"> <span v-i18n>{{ rulingParty }}</span></div>
       </div>
       <div class="global_params">
-        <GlobalParameterValue :param="globalParameter.TEMPERATURE" :value="temperature" :boardName="gameOptions.boardName" />
+        <!-- Proxima (Legacy of Mars) has no temperature track. -->
+        <GlobalParameterValue v-if="!trackMissing('temperature', maximums)" :param="globalParameter.TEMPERATURE" :value="temperature" :boardName="gameOptions.boardName" />
         <GlobalParameterValue :param="globalParameter.OXYGEN" :value="oxygen" :boardName="gameOptions.boardName" />
-        <GlobalParameterValue :param="globalParameter.OCEANS" :value="oceans" :boardName="gameOptions.boardName" />
+        <!-- Some Legacy of Mars boards have no ocean track (their oceans are glaciers or melts). -->
+        <GlobalParameterValue v-if="maximums.oceans > 0" :param="globalParameter.OCEANS" :value="oceans" :boardName="gameOptions.boardName" />
         <GlobalParameterValue v-if="gameOptions.expansions.venus" :param="globalParameter.VENUS" :value="venus" :boardName="gameOptions.boardName" :venusPhase2Track="gameOptions.expansions.venusphase2" />
         <MoonGlobalParameterValue v-if="moonData" :moonData="moonData" />
+        <div v-if="maximums.radiation !== undefined && radiation !== undefined" :title="$t('Radiation protection (µT)')" data-test="radiation">
+          <div class="radiation-tile"></div>
+          <div class="global_params_value">
+            <img v-if="radiation >= maximums.radiation.max" src="assets/misc/checkmark.png" class="checkmark" :alt="$t('Completed!')">
+            <template v-else>{{ radiation }}</template>
+          </div>
+        </div>
         <div v-if="contamination !== undefined" :title="contaminationTitle" data-test="contamination">
           <div class="contamination-tile"></div>
           <div class="global_params_value">{{ contamination }}</div>
@@ -79,6 +88,8 @@ import {OtherDeckSizesModel} from '@/common/models/GameModel';
 import GlobalParameterValue from '@/client/components/GlobalParameterValue.vue';
 import MoonGlobalParameterValue from '@/client/components/moon/MoonGlobalParameterValue.vue';
 import {GlobalParameter} from '@/common/GlobalParameter';
+import {GlobalParameterMaximums, getGlobalParameterMaximums} from '@/common/boards/GlobalParameterMaximums';
+import {trackMissing} from '@/common/boards/requirementScale';
 import {MoonModel} from '@/common/models/MoonModel';
 import PreferencesIcon from '@/client/components/PreferencesIcon.vue';
 import LanguageIcon from '@/client/components/LanguageIcon.vue';
@@ -136,6 +147,11 @@ export default defineComponent({
       type: Number as () => number | undefined,
       default: undefined,
     },
+    // Legacy of Mars radiation protection; undefined on boards without the track.
+    radiation: {
+      type: Number as () => number | undefined,
+      default: undefined,
+    },
     turmoil: {
       type: Object as () => TurmoilModel | undefined,
     },
@@ -184,6 +200,7 @@ export default defineComponent({
     };
   },
   methods: {
+    trackMissing,
     /**
      * With many expansions the global parameters, ruling party and shortcuts can be taller than a short window
      * leaves above the pinned buttons. Shrinks that part (down to 60%) so nothing overlaps.
@@ -204,6 +221,9 @@ export default defineComponent({
     },
   },
   computed: {
+    maximums(): GlobalParameterMaximums {
+      return getGlobalParameterMaximums(this.gameOptions.boardName, this.gameOptions.expansions.venusphase2);
+    },
     contaminationTitle(): string {
       const level = this.contamination ?? 0;
       const track = contaminationTrack(this.gameOptions.altContaminationTrack);

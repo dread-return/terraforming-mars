@@ -1,3 +1,4 @@
+import {Glaciers} from '../../boards/Glaciers';
 import {CardType} from '../../../common/cards/CardType';
 import {IProjectCard} from '../IProjectCard';
 import {CardName} from '../../../common/cards/CardName';
@@ -33,7 +34,7 @@ export class ArtesianAquifer extends Card implements IProjectCard {
   }
 
   public override bespokeCanPlay(player: IPlayer): boolean {
-    if (!player.game.canAddOcean()) {
+    if (!Glaciers.canPlaceOcean(player.game)) {
       this.addWarning('maxoceans');
     }
     return this.availableSpaces(player).length > 0;

@@ -1,3 +1,4 @@
+import {OrbitPlanet} from '../common/boards/orbit';
 import {PostludesState} from './postludes/Postludes';
 import {HighOrbitState} from './highOrbit/HighOrbit';
 import {MercuryState} from './mercury/Mercury';
@@ -138,6 +139,14 @@ export interface IGame extends Logger {
   tradeEmbargo: boolean;
   /** Nuclear (GIGA) contamination track, 0 to 19. */
   contamination: number;
+  /** Legacy of Mars: how many temperature raises have counted towards melting glaciers. */
+  meltCount: number;
+  /** Legacy of Mars: radiation protection in µT, on the boards that have it. */
+  radiation: number;
+  /** Legacy of Mars: which player visited each planet in orbit this generation. */
+  orbitVisits: Partial<Record<OrbitPlanet, PlayerId>>;
+  /** Legacy of Mars: how far each player's ship has travelled along the orbit track. */
+  orbitPositions: Partial<Record<PlayerId, number>>;
   /** True when Behold The Emperor is in effect this coming Turmoil phase */
   beholdTheEmperor: boolean;
   /** Double Down: tracking when an action is due to double down. Does not need to be serialized. */
@@ -258,6 +267,8 @@ export interface IGame extends Logger {
    * Calls f(cardOwner, card) for every card in every player's tableau,
    * in generation order.
    */
+  /** Runs every card's "when a tile is placed" effect for a tile `player` placed on `space`. */
+  triggerTilePlaced(player: IPlayer, space: Space): void;
   triggerForAllCards(f: (cardOwner: IPlayer, card: ICard) => void): void;
 
   /**
@@ -276,7 +287,7 @@ export interface IGame extends Logger {
    *
    * `onStandardResource` is called with the resource chosen for a STANDARD_RESOURCE bonus.
    */
-  grantSpaceBonus(player: IPlayer, spaceBonus: SpaceBonus, count?: number, onStandardResource?: (resource: Resource) => void): void;
+  grantSpaceBonus(player: IPlayer, spaceBonus: SpaceBonus, count?: number, onStandardResource?: (resource: Resource) => void, space?: Space): void;
   addGreenery(player: IPlayer, space: Space, shouldRaiseOxygen?: boolean): void;
   addCity(player: IPlayer, space: Space, cardName?: CardName | undefined): void;
   canAddOcean(): boolean;

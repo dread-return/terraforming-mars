@@ -108,6 +108,11 @@ import {IdesOfMars} from './cards/idesofmars/IdesOfMars';
 import {Nuclear} from './cards/nuclear/Nuclear';
 import {IndividualTracks} from './individualTracks/IndividualTracks';
 import {Eternity} from './cards/eternity/Eternity';
+import {temperatureAfterSteps, temperatureStepsLeft} from '../common/boards/temperatureTrack';
+import {Radiation} from './boards/Radiation';
+import {Orbit} from './boards/Orbit';
+import {OrbitPlanet} from '../common/boards/orbit';
+import {Glaciers} from './boards/Glaciers';
 import {Scavenger} from './cards/epic/Scavenger';
 import {EpicHooks} from './cards/epic/EpicHooks';
 import {FrenchOpen} from './cards/frenchopen/FrenchOpen';
@@ -207,6 +212,14 @@ export class Game implements IGame, Logger {
   public tradeEmbargo: boolean = false;
   // Nuclear (GIGA) contamination track, 0 to 19.
   public contamination: number = 0;
+  // Legacy of Mars: how many temperature raises have counted towards melting glaciers (see Glaciers.ts).
+  public meltCount: number = 0;
+  // Legacy of Mars: radiation protection in µT, on the boards that have it (see Radiation.ts).
+  public radiation: number = 0;
+  // Legacy of Mars: which player visited each planet in orbit this generation (see Orbit.ts).
+  public orbitVisits: Partial<Record<OrbitPlanet, PlayerId>> = {};
+  // Legacy of Mars: how far each player's ship has travelled along the orbit track (Medea).
+  public orbitPositions: Partial<Record<PlayerId, number>> = {};
   // Behold The Emperor
   public beholdTheEmperor: boolean = false;
   // Double Down
@@ -270,6 +283,10 @@ export class Game implements IGame, Logger {
     this.ceoDeck = ceoDeck;
     this.board = board;
     this.max = withVenusPhase2Track(board.max, isVenusPhase2Track(gameOptions));
+    // Some Legacy of Mars tracks start elsewhere. A loaded game sets these again from its save.
+    this.oxygenLevel = this.max.oxygenMin;
+    this.temperature = this.max.temperatureMin;
+    this.radiation = this.max.radiation?.min ?? 0;
 
     this.players.forEach((player) => {
       player.setup(this);
@@ -635,6 +652,10 @@ export class Game implements IGame, Logger {
       temperature: this.temperature,
       tradeEmbargo: this.tradeEmbargo,
       contamination: this.contamination,
+      meltCount: this.meltCount,
+      radiation: this.radiation,
+      orbitVisits: this.orbitVisits,
+      orbitPositions: this.orbitPositions,
       underworldData: this.underworldData,
       undoCount: this.undoCount,
       venusScaleLevel: this.venusScaleLevel,
@@ -690,7 +711,8 @@ export class Game implements IGame, Logger {
     const oxygenMaxed = this.oxygenLevel >= this.max.oxygen;
     const temperatureMaxed = this.temperature >= this.max.temperature;
     const oceansMaxed = !this.canAddOcean();
-    let globalParametersMaxed = oxygenMaxed && temperatureMaxed && oceansMaxed;
+    // Legacy of Mars: radiation protection also has to be maxed on the boards that have it.
+    let globalParametersMaxed = oxygenMaxed && temperatureMaxed && oceansMaxed && Radiation.isMaxed(this);
 
     if (this.moonData && this.gameOptions.requiresMoonTrackCompletion) {
       const moonMaxed =
@@ -1037,6 +1059,7 @@ export class Game implements IGame, Logger {
     this.updateGlobalsForTheGeneration();
 
     this.generation++;
+    Orbit.onNewGeneration(this);
     this.log('Generation ${0}', (b) => b.forNewGeneration().number(this.generation));
     this.setNextFirstPlayer();
     Postludes.onGenerationStart(this);
@@ -1372,7 +1395,7 @@ export class Game implements IGame, Logger {
 
     // PoliticalAgendas Reds P3 && Magnetic Field Stimulation Delays hook
     if (increments < 0) {
-      this.oxygenLevel = Math.max(constants.MIN_OXYGEN_LEVEL, this.oxygenLevel + increments * oxygenStep);
+      this.oxygenLevel = Math.max(this.max.oxygenMin, this.oxygenLevel + increments * oxygenStep);
       return undefined;
     }
 
@@ -1465,20 +1488,22 @@ export class Game implements IGame, Logger {
 
   public increaseTemperature(player: IPlayer, increments: -2 | -1 | 1 | 2 | 3): undefined {
     if (this.temperature >= this.max.temperature) {
+      // Legacy of Mars: raising a maxed temperature still melts glaciers.
+      if (increments > 0) {
+        Glaciers.onTemperatureRaised(player, increments);
+      }
       return undefined;
     }
 
-    // Each step is 2 °C, or 1 °C on the GIGA board.
-    const temperatureStep = this.max.temperatureStep;
-
+    // Each step is 2 °C, or 1 °C on the GIGA board; Ganymede (Legacy of Mars) has uneven steps.
     if (increments === -2 || increments === -1) {
-      this.temperature = Math.max(constants.MIN_TEMPERATURE, this.temperature + increments * temperatureStep);
+      this.temperature = temperatureAfterSteps(this.max, this.temperature, increments);
       return undefined;
     }
 
     // Literal typing makes |increments| a const
-    const steps = Math.min(increments, (this.max.temperature - this.temperature) / temperatureStep);
-    const newTemperature = this.temperature + steps * temperatureStep;
+    const steps = Math.min(increments, temperatureStepsLeft(this.max, this.temperature));
+    const newTemperature = temperatureAfterSteps(this.max, this.temperature, steps);
 
     if (this.phase !== Phase.SOLAR) {
       for (const card of player.playedCards) {
@@ -1493,6 +1518,9 @@ export class Game implements IGame, Logger {
     }
 
     grantGlobalParameterTrackBonuses(player, 'temperature', this.temperature, newTemperature);
+
+    // Legacy of Mars: each step at or above the melting point, and each raise past the maximum, counts towards melting.
+    Glaciers.onTemperatureRaised(player, Glaciers.meltingRaises(this, this.temperature, steps, increments));
 
     this.temperature = newTemperature;
     if (this.temperature >= this.max.temperature) {
@@ -1605,12 +1633,7 @@ export class Game implements IGame, Logger {
     // Clear out underworld components.
     UnderworldExpansion.onTilePlaced(this, space);
 
-    this.triggerForAllCards((p, c) => {
-      // French Open: Thieves' Guild doubles the effect of the card it holds.
-      for (let i = 0; i < FrenchOpen.effectMultiplier(p, c); i++) {
-        c.onTilePlaced?.(p, player, space, BoardType.MARS);
-      }
-    });
+    this.triggerTilePlaced(player, space);
 
     // Sedimentary Rocks (Rob Antilles): 3 M€ for placing a city on a Sediment tile.
     if (initialTileType === TileType.SEDIMENT && CITY_TILES.has(tile.tileType)) {
@@ -1622,6 +1645,16 @@ export class Game implements IGame, Logger {
         AresHandler.grantBonusForRemovingHazard(player, initialTileType);
       });
     }
+  }
+
+  /** Runs every card's "when a tile is placed" effect for a tile `player` placed on `space`. */
+  public triggerTilePlaced(player: IPlayer, space: Space): void {
+    this.triggerForAllCards((p, c) => {
+      // French Open: Thieves' Guild doubles the effect of the card it holds.
+      for (let i = 0; i < FrenchOpen.effectMultiplier(p, c); i++) {
+        c.onTilePlaced?.(p, player, space, BoardType.MARS);
+      }
+    });
   }
 
   public triggerForAllCards(f: (cardOwner: IPlayer, card: ICard) => void) {
@@ -1704,6 +1737,10 @@ export class Game implements IGame, Logger {
   }
 
   public simpleAddTile(player: IPlayer, space: Space, tile: Tile) {
+    // Legacy of Mars: oceans placed below the melting point are glaciers.
+    if (tile.tileType === TileType.OCEAN && Glaciers.placesFrozen(this, space)) {
+      tile = {...tile, frozen: true};
+    }
     space.tile = tile;
     if (tile.tileType === TileType.OCEAN) {
       space.player = undefined;
@@ -1716,7 +1753,7 @@ export class Game implements IGame, Logger {
   public grantSpaceBonuses(player: IPlayer, space: Space, onStandardResource?: (resource: Resource) => void) {
     const bonuses = MultiSet.from(space.bonus);
     bonuses.forEachMultiplicity((count: number, bonus: SpaceBonus) => {
-      this.grantSpaceBonus(player, bonus, count, onStandardResource);
+      this.grantSpaceBonus(player, bonus, count, onStandardResource, space);
     });
   }
 
@@ -1726,7 +1763,7 @@ export class Game implements IGame, Logger {
     });
   }
 
-  public grantSpaceBonus(player: IPlayer, spaceBonus: SpaceBonus, count: number = 1, onStandardResource?: (resource: Resource) => void) {
+  public grantSpaceBonus(player: IPlayer, spaceBonus: SpaceBonus, count: number = 1, onStandardResource?: (resource: Resource) => void, space?: Space) {
     switch (spaceBonus) {
     case SpaceBonus.DRAW_CARD:
       player.drawCard(count);
@@ -1746,7 +1783,7 @@ export class Game implements IGame, Logger {
     case SpaceBonus.OCEAN:
       // Hellas special requirements ocean tile
       if (this.canAddOcean()) {
-        this.defer(new SelectPaymentDeferred(player, this.board.oceanBonusCost(), {title: 'Select how to pay for placement bonus ocean'}))
+        this.defer(new SelectPaymentDeferred(player, this.board.oceanBonusCost(space), {title: 'Select how to pay for placement bonus ocean'}))
           .andThen(() => {
             this.defer(new PlaceOceanTile(player, {title: 'Select space for ocean from placement bonus'}));
             return undefined;
@@ -1794,6 +1831,9 @@ export class Game implements IGame, Logger {
         constants.TERRA_CIMMERIA_COLONY_COST,
         {title: 'Select how to pay for building a colony'}))
         .andThen(() => this.defer(new BuildColony(player)));
+      break;
+    case SpaceBonus.HEAT_PRODUCTION:
+      player.production.add(Resource.HEAT, count, {log: true});
       break;
     case SpaceBonus.INCENTIVE_5MC:
       player.stock.add(Resource.MEGACREDITS, 5 * count, {log: true});
@@ -1851,6 +1891,11 @@ export class Game implements IGame, Logger {
   }
 
   public addOcean(player: IPlayer, space: Space): void {
+    // Legacy of Mars, Ganymede and Medea: no ocean track; the ocean's substitute goes there instead.
+    if (Glaciers.replacesOceans(this)) {
+      Glaciers.placeSubstituteOcean(player, space);
+      return;
+    }
     if (this.canAddOcean() === false) {
       // Epic Corporations: Aquarin Ent. may keep placing oceans, with no global parameter or TR gain.
       if (EpicHooks.oceansPastMax(player)) {
@@ -1941,6 +1986,18 @@ export class Game implements IGame, Logger {
           return gameOptions.venusPhase2Expansion === true && gameOptions.venusNextExtension === true;
         case CardName.EXCAVATE_STANDARD_PROJECT:
           return gameOptions.underworldExpansion === true;
+        // The Legacy of Mars boards: their own standard projects, and the ones their boards leave out.
+        case CardName.RADIATION_PROTECTION_STANDARD_PROJECT:
+          return this.max.radiation !== undefined;
+        case CardName.TITANIUM_MINING_AREA_STANDARD_PROJECT:
+        case CardName.MOHOLE_STANDARD_PROJECT:
+          return gameOptions.boardName === BoardName.LEGACY_MEDEA;
+        case CardName.PROTECTION_STANDARD_PROJECT:
+          return gameOptions.boardName === BoardName.LEGACY_PROXIMA;
+        case CardName.ASTEROID_STANDARD_PROJECT:
+          return gameOptions.boardName !== BoardName.LEGACY_MEDEA && gameOptions.boardName !== BoardName.LEGACY_PROXIMA;
+        case CardName.AQUIFER_STANDARD_PROJECT:
+          return this.max.oceans > 0;
         case CardName.COLLUSION_STANDARD_PROJECT:
           return gameOptions.underworldExpansion === true && gameOptions.turmoilExtension === true;
         default:
@@ -2108,6 +2165,10 @@ export class Game implements IGame, Logger {
     game.nomadSpace = d.nomadSpace;
     game.tradeEmbargo = d.tradeEmbargo ?? false;
     game.contamination = d.contamination ?? 0;
+    game.meltCount = d.meltCount ?? 0;
+    game.radiation = d.radiation ?? game.max.radiation?.min ?? 0;
+    game.orbitVisits = d.orbitVisits ?? {};
+    game.orbitPositions = d.orbitPositions ?? {};
     game.beholdTheEmperor = d.beholdTheEmperor ?? false;
     game.globalsPerGeneration = d.globalsPerGeneration;
     game.verminInEffect = d.verminInEffect;

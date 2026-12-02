@@ -128,6 +128,10 @@ const boardColorClass: Record<BoardName, string> = {
   [BoardName.HOLLANDIA]: 'game-config board-hollandia map',
   [BoardName.AMAZONIS_PLANITIA]: 'game-config board-amazonis_planitia map',
   [BoardName.GIGA]: 'game-config board-giga map',
+  [BoardName.LEGACY_MARS]: 'game-config board-legacy-mars map',
+  [BoardName.LEGACY_GANYMEDE]: 'game-config board-legacy-ganymede map',
+  [BoardName.LEGACY_MEDEA]: 'game-config board-legacy-medea map',
+  [BoardName.LEGACY_PROXIMA]: 'game-config board-legacy-proxima map',
 };
 
 export default defineComponent({

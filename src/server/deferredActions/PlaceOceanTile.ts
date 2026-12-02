@@ -3,6 +3,7 @@ import {SelectSpace} from '../inputs/SelectSpace';
 import {EpicHooks} from '../cards/epic/EpicHooks';
 import {DeferredAction} from './DeferredAction';
 import {Priority} from './Priority';
+import {Glaciers} from '../boards/Glaciers';
 import {PlacementType} from '../boards/PlacementType';
 import {Space} from '../boards/Space';
 import {CardName} from '../../common/cards/CardName';
@@ -26,6 +27,24 @@ export class PlaceOceanTile extends DeferredAction<Space | undefined> {
   }
 
   public execute() {
+    // Legacy of Mars, Ganymede and Medea: no ocean track; the ocean's substitute goes on any empty
+    // land space (Game.addOcean handles it).
+    if (Glaciers.replacesOceans(this.player.game)) {
+      const game = this.player.game;
+      const spaces = this.options.spaces ?? game.board.getAvailableSpacesForOcean(this.player);
+      if (spaces.length === 0) {
+        this.player.defer(this.cb(undefined));
+        return undefined;
+      }
+      const title = this.options.title ?? (game.board.meltsAnywhere ?
+        'Select a space of ice to melt into water (instead of placing an ocean)' :
+        'Select a land space for the ocean (no TR on this board)');
+      return new SelectSpace(title, spaces).andThen((space) => {
+        this.creditedPlayer.game.addOcean(this.creditedPlayer, space);
+        this.creditedPlayer.defer(this.cb(space));
+        return undefined;
+      });
+    }
     // Epic Corporations: Aquarin Ent. may keep placing oceans after the maximum.
     const pastMax = !this.player.game.canAddOcean() && EpicHooks.oceansPastMax(this.creditedPlayer) &&
       this.player.game.board.getAvailableSpacesForOcean(this.player).length > 0;

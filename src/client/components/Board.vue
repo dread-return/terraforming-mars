@@ -17,6 +17,8 @@
         {{ tileView }} tiles
       </div>
     </div>
+    <!-- Legacy of Mars: how glaciers work, beside the board. -->
+    <GlacierInfo v-if="hasGlaciers" :boardName="boardName" />
     <div class="board-outer-spaces" id="colony_spaces">
       <BoardSpace v-if="hasSpace(SpaceName.GANYMEDE_COLONY)" :space="getSpace(SpaceName.GANYMEDE_COLONY)" text="Ganymede Colony" :tileView="tileView" />
       <BoardSpace v-if="hasSpace(SpaceName.PHOBOS_SPACE_HAVEN)" :space="getSpace(SpaceName.PHOBOS_SPACE_HAVEN)" text="Phobos Space Haven" :tileView="tileView" />
@@ -41,7 +43,7 @@
     </div>
 
     <div class="global-numbers" :class="{'global-numbers--large': isLargeBoard, 'global-numbers--venus2': drawVenusPhase2Track}">
-      <div class="global-numbers-temperature">
+      <div v-if="hasTemperatureTrack" class="global-numbers-temperature">
         <div :class="getScaleCSS(lvl)" v-for="(lvl, idx) in getValuesForParameter('temperature')" :key="idx">{{ lvl.strValue }}</div>
       </div>
 
@@ -49,11 +51,16 @@
         <div :class="getScaleCSS(lvl)" v-for="(lvl, idx) in getValuesForParameter('oxygen')" :key="idx">{{ lvl.strValue }}</div>
       </div>
 
+      <!-- Legacy of Mars: radiation protection, on the boards that have it. -->
+      <div class="global-numbers-radiation" v-if="radiationLevels.length > 0">
+        <div :class="getScaleCSS(lvl)" v-for="(lvl, idx) in radiationLevels" :key="idx">{{ lvl.strValue }}</div>
+      </div>
+
       <div class="global-numbers-venus" v-if="showVenusTrack">
         <div :class="getScaleCSS(lvl)" v-for="(lvl, idx) in getValuesForParameter('venus')" :key="idx">{{ lvl.strValue }}</div>
       </div>
 
-      <div class="global-numbers-oceans">
+      <div v-if="globalParameterMaximums.oceans > 0" class="global-numbers-oceans">
         <span v-if="oceans_count === globalParameterMaximums.oceans">
           <img width="26" src="assets/misc/circle-checkmark.png" class="board-ocean-checkmark" :alt="$t('Completed!')">
         </span>
@@ -98,6 +105,7 @@
         v-for="curSpace in allSpacesOnMars"
         :key="curSpace.id"
         :space="curSpace"
+        :class="spaceClass(curSpace)"
         :aresExtension="expansions.ares"
         :nuclearExpansion="expansions.nuclear"
         :tileView="tileView"
@@ -385,9 +393,22 @@ import {SpaceId} from '@/common/Types';
 import {spacesById} from '@/client/utils/spacesById';
 import {TileView} from '@/client/components/board/TileView';
 import {BoardName} from '@/common/boards/BoardName';
+import {GLACIER_BOARDS, LEGACY_MARS_OCEAN_BONUS_COSTS} from '@/common/boards/legacyMaps';
+import {proximaZone} from '@/common/boards/proxima';
+import {trackMissing} from '@/common/boards/requirementScale';
+import GlacierInfo from '@/client/components/legacy/GlacierInfo.vue';
+import {temperatureValues} from '@/common/boards/temperatureTrack';
+import {SpaceBonus} from '@/common/boards/SpaceBonus';
 import {LEGENDS} from '@/client/components/Legends';
 import {Expansion} from '@/common/cards/GameModule';
 import {SpaceName} from '@/common/boards/SpaceName';
+
+const LEGACY_SLUGS: Partial<Record<BoardName, string>> = {
+  [BoardName.LEGACY_MARS]: 'mars',
+  [BoardName.LEGACY_GANYMEDE]: 'ganymede',
+  [BoardName.LEGACY_MEDEA]: 'medea',
+  [BoardName.LEGACY_PROXIMA]: 'proxima',
+};
 
 class GlobalParamLevel {
   constructor(public value: number, public isActive: boolean, public strValue: string) {
@@ -435,6 +456,11 @@ export default defineComponent({
       type: Number,
       default: constants.MIN_TEMPERATURE,
     },
+    // Legacy of Mars radiation protection; undefined on boards without the track.
+    radiation: {
+      type: Number,
+      default: undefined,
+    },
     expansions: {
       type: Object as () => Record<Expansion, boolean>,
       required: true,
@@ -451,6 +477,7 @@ export default defineComponent({
   components: {
     BoardSpace,
     GigaMarsBoard,
+    GlacierInfo,
   },
   methods: {
     hasSpace(spaceId: SpaceId): boolean {
@@ -466,23 +493,36 @@ export default defineComponent({
       }
       return space;
     },
+    // Legacy of Mars, Mission 1: the two north pole spaces show what their ocean costs.
+    spaceClass(space: SpaceModel): string {
+      // Proxima (Legacy of Mars): each space is tinted by its zone.
+      if (this.boardName === BoardName.LEGACY_PROXIMA) {
+        const zone = proximaZone(space.id);
+        return zone === undefined ? '' : `legacy-zone legacy-zone--${zone}`;
+      }
+      if (this.boardName !== BoardName.LEGACY_MARS || !space.bonus.includes(SpaceBonus.OCEAN)) {
+        return '';
+      }
+      const cost = LEGACY_MARS_OCEAN_BONUS_COSTS[space.id];
+      return cost === undefined ? '' : `legacy-ocean-cost-${cost}`;
+    },
     getValuesForParameter(targetParameter: string): Array<GlobalParamLevel> {
       const values = [];
       let startValue: number;
       let endValue: number;
       let step: number;
       let curValue: number;
-      let strValue: string;
 
       switch (targetParameter) {
       case 'oxygen':
-        startValue = constants.MIN_OXYGEN_LEVEL;
+        // Some Legacy of Mars tracks start higher.
+        startValue = this.globalParameterMaximums.oxygenMin;
         endValue = this.globalParameterMaximums.oxygen;
         step = 1;
         curValue = this.oxygen_level;
         break;
       case 'temperature':
-        startValue = constants.MIN_TEMPERATURE;
+        startValue = this.globalParameterMaximums.temperatureMin;
         endValue = this.globalParameterMaximums.temperature;
         step = 2;
         curValue = this.temperature;
@@ -498,6 +538,11 @@ export default defineComponent({
         throw new Error('Wrong parameter to get values from: ' + targetParameter);
       }
 
+      // The temperature track can be uneven (Ganymede, Legacy of Mars), so it comes from its list of values.
+      if (targetParameter === 'temperature') {
+        return temperatureValues(this.globalParameterMaximums).toReversed().map((value) =>
+          new GlobalParamLevel(value, value === curValue, value > 0 ? '+' + value : value.toString()));
+      }
       // Above 30%, the Venus scale moves 1% per step (Amazonis Planitia goes to 33%, unless Venus Phase 2 replaces its track).
       if (targetParameter === 'venus') {
         for (let value = this.globalParameterMaximums.venus; value > endValue; value--) {
@@ -505,10 +550,7 @@ export default defineComponent({
         }
       }
       for (let value = endValue; value >= startValue; value -= step) {
-        strValue = (targetParameter === 'temperature' && value > 0) ? '+'+value : value.toString();
-        values.push(
-          new GlobalParamLevel(value, value === curValue, strValue),
-        );
+        values.push(new GlobalParamLevel(value, value === curValue, value.toString()));
       }
       return values;
     },
@@ -537,9 +579,33 @@ export default defineComponent({
     globalParameterMaximums() {
       return getGlobalParameterMaximums(this.boardName, this.venusPhase2Track);
     },
+    radiationLevels(): Array<GlobalParamLevel> {
+      const track = this.globalParameterMaximums.radiation;
+      if (track === undefined) {
+        return [];
+      }
+      const current = this.radiation ?? track.min;
+      const levels: Array<GlobalParamLevel> = [];
+      for (let value = track.max; value >= track.min; value -= track.step) {
+        levels.push(new GlobalParamLevel(value, value === current, value.toString()));
+      }
+      return levels;
+    },
+    hasGlaciers(): boolean {
+      return GLACIER_BOARDS.includes(this.boardName);
+    },
+    // The Legacy of Mars boards draw their own planet under a copy of the dial (see legacy.less).
+    legacySlug(): string | undefined {
+      return LEGACY_SLUGS[this.boardName];
+    },
     // The larger map needs a bigger board container.
     isLargeBoard(): boolean {
-      return this.boardName === BoardName.AMAZONIS_PLANITIA;
+      // Proxima (Legacy of Mars) uses the top nine rows of the large map, on the large dial.
+      return this.boardName === BoardName.AMAZONIS_PLANITIA || this.boardName === BoardName.LEGACY_PROXIMA;
+    },
+    // Proxima (Legacy of Mars) has no temperature track.
+    hasTemperatureTrack(): boolean {
+      return !trackMissing('temperature', this.globalParameterMaximums);
     },
     BoardName(): typeof BoardName {
       return BoardName;
@@ -577,6 +643,9 @@ export default defineComponent({
       }
       if (this.drawVenusPhase2Track) {
         css += ' board-cont--venus2';
+      }
+      if (this.legacySlug !== undefined) {
+        css += ' board-cont--legacy board-cont--legacy-' + this.legacySlug;
       }
       return css;
     },

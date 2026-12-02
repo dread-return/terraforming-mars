@@ -4,6 +4,7 @@ import {CardRenderer} from '../../render/CardRenderer';
 import {IPlayer} from '../../../IPlayer';
 import {FrenchOpen} from '../../frenchopen/FrenchOpen';
 import {Units} from '../../../../common/Units';
+import {Glaciers} from '../../../boards/Glaciers';
 
 
 export class ConvertHeat extends StandardActionCard {
@@ -22,7 +23,8 @@ export class ConvertHeat extends StandardActionCard {
   }
 
   public canAct(player: IPlayer): boolean {
-    if (player.game.getTemperature() === player.game.max.temperature) {
+    // Legacy of Mars: at the maximum, raising the temperature still melts glaciers.
+    if (player.game.getTemperature() === player.game.max.temperature && !Glaciers.canStillMelt(player.game)) {
       this.addWarning('maxtemp');
     }
 

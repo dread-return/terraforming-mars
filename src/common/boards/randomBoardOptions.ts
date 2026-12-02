@@ -1,4 +1,4 @@
-import {BoardName} from '@/common/boards/BoardName';
+import {BoardName, LEGACY_BOARDS} from '@/common/boards/BoardName';
 import {RandomBoardOption} from '@/common/boards/RandomBoardOption';
 
 const OFFICIAL_BOARDS = [
@@ -11,8 +11,8 @@ const OFFICIAL_BOARDS = [
 ];
 
 export function boardOptions(board: RandomBoardOption): Array<BoardName> {
-  // The GIGA board is a different game, so it is never picked at random.
-  const allBoards = Object.values(BoardName).filter((boardName) => boardName !== BoardName.GIGA);
+  // The GIGA board is a different game, so it is never picked at random. Nor are the Legacy of Mars boards.
+  const allBoards = Object.values(BoardName).filter((boardName) => boardName !== BoardName.GIGA && !LEGACY_BOARDS.includes(boardName));
 
   switch (board) {
   case RandomBoardOption.ALL:

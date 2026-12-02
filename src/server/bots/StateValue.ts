@@ -1,5 +1,5 @@
 import {CardType} from '../../common/cards/CardType';
-import * as constants from '../../common/constants';
+import {temperatureIndex, temperatureValues} from '../../common/boards/temperatureTrack';
 import {IGame} from '../IGame';
 import {IPlayer} from '../IPlayer';
 import {calculateVictoryPoints} from '../game/calculateVictoryPoints';
@@ -64,10 +64,10 @@ type Track = {done: number, total: number};
 function tracks(game: IGame): Array<Track> {
   const max = game.max;
   const result: Array<Track> = [
-    {done: game.getOxygenLevel() / max.oxygenStep, total: max.oxygen / max.oxygenStep},
+    {done: (game.getOxygenLevel() - max.oxygenMin) / max.oxygenStep, total: (max.oxygen - max.oxygenMin) / max.oxygenStep},
     {
-      done: (game.getTemperature() - constants.MIN_TEMPERATURE) / max.temperatureStep,
-      total: (max.temperature - constants.MIN_TEMPERATURE) / max.temperatureStep,
+      done: temperatureIndex(max, game.getTemperature()),
+      total: temperatureValues(max).length - 1,
     },
     {done: game.board.getOceanSpaces().length, total: max.oceans},
   ];

@@ -7,7 +7,7 @@ import {IPolicy} from '../Policy';
 import {SelectPaymentDeferred} from '../../deferredActions/SelectPaymentDeferred';
 import {IPlayer} from '../../IPlayer';
 import {CardName} from '../../../common/cards/CardName';
-import {MAXIMUM_HABITAT_RATE, MAXIMUM_LOGISTIC_RATE, MAXIMUM_MINING_RATE, MIN_OXYGEN_LEVEL, MIN_TEMPERATURE, MIN_VENUS_SCALE, POLITICAL_AGENDAS_MAX_ACTION_USES} from '../../../common/constants';
+import {MAXIMUM_HABITAT_RATE, MAXIMUM_LOGISTIC_RATE, MAXIMUM_MINING_RATE, MIN_VENUS_SCALE, POLITICAL_AGENDAS_MAX_ACTION_USES} from '../../../common/constants';
 import {RemoveOceanTile} from '../../deferredActions/RemoveOceanTile';
 import {OrOptions} from '../../inputs/OrOptions';
 import {SelectOption} from '../../inputs/SelectOption';
@@ -107,12 +107,12 @@ class RedsPolicy03 implements IPolicy {
     switch (parameter) {
     case GlobalParameter.TEMPERATURE:
       const temp = game.getTemperature();
-      return temp > MIN_TEMPERATURE && temp !== game.max.temperature;
+      return temp > game.max.temperatureMin && temp !== game.max.temperature;
     case GlobalParameter.OCEANS:
       return game.canRemoveOcean();
     case GlobalParameter.OXYGEN:
       const oxygenLevel = game.getOxygenLevel();
-      return oxygenLevel > MIN_OXYGEN_LEVEL && oxygenLevel !== game.max.oxygen;
+      return oxygenLevel > game.max.oxygenMin && oxygenLevel !== game.max.oxygen;
     case GlobalParameter.VENUS:
       const venusScaleLevel = game.getVenusScaleLevel();
       return game.gameOptions.venusNextExtension === true && venusScaleLevel > MIN_VENUS_SCALE && venusScaleLevel !== game.max.venus;
@@ -149,9 +149,9 @@ class RedsPolicy03 implements IPolicy {
     const venusScaleLevel = game.getVenusScaleLevel();
 
     const basicParametersAtMinimum =
-      temperature === MIN_TEMPERATURE &&
+      temperature === game.max.temperatureMin &&
       oceansPlaced === 0 &&
-      oxygenLevel === MIN_OXYGEN_LEVEL &&
+      oxygenLevel === game.max.oxygenMin &&
       venusScaleLevel === MIN_VENUS_SCALE;
 
     const moonData = player.game.moonData;

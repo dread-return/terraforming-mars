@@ -1,3 +1,5 @@
+import {Glaciers} from '../boards/Glaciers';
+import {Radiation} from '../boards/Radiation';
 import {Units} from '../../common/Units';
 import {ICard} from '../cards/ICard';
 import {TRSource} from '../../common/cards/TRSource';
@@ -129,7 +131,7 @@ export class Executor implements BehaviorExecutor {
       }
     }
 
-    if (behavior.ocean !== undefined && game.board.getOceanSpaces().length >= game.max.oceans) {
+    if (behavior.ocean !== undefined && game.board.getOceanSpaces().length >= game.max.oceans && !Glaciers.replacesOceans(game)) {
       card.addWarning('maxoceans');
     }
 
@@ -585,7 +587,11 @@ export class Executor implements BehaviorExecutor {
       const count = ctx.count(behavior.tr);
       const log = typeof(behavior.tr) === 'object';
       if (count >= 0) {
-        player.increaseTerraformRating(count, {log: log});
+        // Legacy of Mars: on the radiation boards, magnetic-field cards raise radiation instead.
+        const rest = Radiation.trAsRadiation(player, card.name, count);
+        if (rest > 0 || count === 0) {
+          player.increaseTerraformRating(rest, {log: log});
+        }
       } else {
         player.decreaseTerraformRating(-count, {log: log});
       }

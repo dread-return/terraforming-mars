@@ -29,6 +29,8 @@ export type SpaceCosts = {
 export abstract class Board {
   private maxX: number = 0;
   private maxY: number = 0;
+  /** The widest row, where rows switch from widening to narrowing. The middle row on symmetric maps. */
+  private widestRow: number = 0;
   private map: Map<SpaceId, Space> = new Map();
   public readonly volcanicSpaceIds: ReadonlyArray<SpaceId>;
   public readonly bottomRow: number;
@@ -44,6 +46,7 @@ export abstract class Board {
     public readonly noctisCitySpaceId?: SpaceId | undefined) {
     this.maxX = Math.max(...spaces.map((s) => s.x));
     this.maxY = Math.max(...spaces.map((s) => s.y));
+    this.widestRow = Board.findWidestRow(spaces, this.maxY);
     spaces.forEach((space) => {
       const adjacentSpaces = this.computeAdjacentSpaces(space);
       const filtered = adjacentSpaces.filter((space) => space !== undefined);
@@ -86,9 +89,26 @@ export abstract class Board {
     return space;
   }
 
+  /**
+   * The row with the most spaces, when exactly one row has the most; otherwise the middle row. Rows
+   * widen down to it and narrow after it. On every symmetric map that is the middle row; Proxima
+   * (Legacy of Mars), whose rows run 6 to 11 and back to 8, widens down to its sixth row.
+   */
+  private static findWidestRow(spaces: ReadonlyArray<Space>, maxY: number): number {
+    const counts = new Map<number, number>();
+    for (const space of spaces) {
+      if (space.spaceType !== SpaceType.COLONY) {
+        counts.set(space.y, (counts.get(space.y) ?? 0) + 1);
+      }
+    }
+    const most = Math.max(0, ...counts.values());
+    const widest = [...counts.entries()].filter(([, count]) => count === most).map(([y]) => y);
+    return widest.length === 1 ? widest[0] : maxY / 2;
+  }
+
   protected computeAdjacentSpaces(space: Space): ReadonlyArray<Space | undefined> {
-    // Expects an odd number of rows. If a funny shape appears, it can be addressed.
-    const middleRow = this.maxY / 2;
+    // Rows widen to the widest row and narrow after it (see findWidestRow).
+    const middleRow = this.widestRow;
     if (space.spaceType !== SpaceType.COLONY) {
       if (space.y < 0 || space.y > this.maxY) {
         throw new Error('Unexpected space y value: ' + space.y);
@@ -233,6 +253,10 @@ export abstract class Board {
         return false;
       }
 
+      if (!this.canBuildOn(player, space)) {
+        return false;
+      }
+
       const playableSpace = space.tile === undefined || (AresHandler.hasHazardTile(space) && space.tile?.protectedHazard !== true);
 
       if (!playableSpace) {
@@ -292,6 +316,14 @@ export abstract class Board {
         return Board.hasRealTile(adj) && adj.player === player;
       });
     }).length;
+  }
+
+  /**
+   * Whether `player` may put a tile on the land space `space`, beyond the usual checks. Proxima
+   * (Legacy of Mars) needs your own reservation in its Furnace Zone.
+   */
+  protected canBuildOn(_player: IPlayer, _space: Space): boolean {
+    return true;
   }
 
   public canPlaceTile(space: Space): boolean {

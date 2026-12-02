@@ -1,3 +1,4 @@
+import {Orbit} from '../boards/Orbit';
 import {CardModel} from '../../common/models/CardModel';
 import {Color} from '../../common/Color';
 import {IGame} from '../IGame';
@@ -92,6 +93,8 @@ export class Server {
       passedPlayers: game.getPassedPlayers(),
       pathfinders: createPathfindersModel(game),
       contamination: game.gameOptions.nuclearExpansion ? game.contamination : undefined,
+      orbit: Orbit.model(game),
+      radiation: game.max.radiation === undefined ? undefined : game.radiation,
       mercury: Mercury.model(game),
       phase: game.phase,
       spaces: this.getSpaces(game.board, game.gagarinBase, game.stJosephCathedrals, game.nomadSpace, this.jellyfishSpaces(game), this.holidaySpaces(game), this.starbucksSpaces(game), this.railSpaces(game), this.arcSpaces(game)),
@@ -489,6 +492,9 @@ export class Server {
       }
       if (space.tile?.rotated === true) {
         model.rotated = true;
+      }
+      if (space.tile?.frozen === true) {
+        model.frozen = true;
       }
       const gagarinIndex = gagarin.indexOf(space.id);
       if (gagarinIndex > -1) {

@@ -2,7 +2,6 @@ import {CardName} from '../../../common/cards/CardName';
 import {CardType} from '../../../common/cards/CardType';
 import {Tag} from '../../../common/cards/Tag';
 import {TileType} from '../../../common/TileType';
-import {Size} from '../../../common/cards/render/Size';
 import {CardRenderer} from '../render/CardRenderer';
 import {Card} from '../Card';
 import {IProjectCard} from '../IProjectCard';
@@ -23,8 +22,8 @@ export class GeologicalDrilling extends Card implements IProjectCard {
       metadata: {
         cardNumber: 'MM20',
         renderData: CardRenderer.builder((b) => {
-          b.tile(TileType.BOREHOLES, false, true).asterix().oceans(1).br;
-          b.text('adjacency bonus:', {size: Size.SMALL}).asset(1);
+          // The tile shows its adjacency bonus (1 asset) at the bottom of the hex.
+          b.tile(TileType.BOREHOLES, false, true).asterix().oceans(1);
         }),
         description: 'Place the Boreholes special tile on Mars on an area with NO placement bonus. Placing a tile next to it gives 1 asset. Place an ocean tile on Mars.',
       },

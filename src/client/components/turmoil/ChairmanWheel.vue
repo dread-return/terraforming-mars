@@ -6,7 +6,7 @@
       <thead>
         <tr>
           <th colspan="2"></th>
-          <th class="chairman-wheel-open" v-i18n>Inner circle</th>
+          <th class="chairman-wheel-open" v-i18n>Tier 1</th>
           <th :class="{'chairman-wheel-open': outerOpen, 'chairman-wheel-closed': !outerOpen}">{{ outerHeading }}</th>
         </tr>
       </thead>
@@ -28,7 +28,7 @@ import {CHAIRMAN_WHEEL_ROWS, ChairmanWheelRow, OUTER_RING_GENERATION} from '@/co
 import {renderIcons} from '@/client/markdown/markdown';
 import {translateText} from '@/client/directives/i18n';
 
-/** The Giga Turmoil chairman wheel as a table: what a new chairman can choose, inner and outer circle. */
+/** The Giga Turmoil chairman wheel as a table: what a new chairman can choose, tier 1 and tier 2 (the printed wheel's inner and outer ring). */
 export default defineComponent({
   name: 'ChairmanWheel',
   props: {
@@ -49,7 +49,7 @@ export default defineComponent({
       return this.generation >= OUTER_RING_GENERATION;
     },
     outerHeading(): string {
-      return translateText('Outer circle') + (this.outerOpen ? '' : ` (${translateText('gen')} ${OUTER_RING_GENERATION}+)`);
+      return translateText('Tier 2') + (this.outerOpen ? '' : ` (${translateText('gen')} ${OUTER_RING_GENERATION}+)`);
     },
     note(): string {
       return translateText('A new chairman picks one reward.');

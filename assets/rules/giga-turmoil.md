@@ -46,9 +46,9 @@ When a new chairman is elected, the chairman chooses **one bonus and one policy*
 
 ## Chairman rewards
 
-The new chairman no longer simply gains 1 TR. Instead they choose one reward from the chairman wheel. The outer circle, with bigger rewards, opens up from generation 8. The same table is shown in the game, to the right of the parties, with the outer circle greyed out until it opens.
+The new chairman no longer simply gains 1 TR. Instead they choose one reward from the table below (a wheel on the printed GIGA board). Tier 2, with bigger rewards, opens up from generation 8. The same table is shown in the game, to the right of the parties, with Tier 2 greyed out until it opens.
 
-| Reward | Inner circle | Outer circle (generation 8 on) |
+| Reward | Tier 1 | Tier 2 (generation 8 on) |
 |---|---|---|
 | :i:tr: Terraform rating | +1 TR | +2 TR |
 | :i:influence: Influence (permanent) | +1 | +2 |
@@ -117,7 +117,7 @@ Giga Turmoil here combines the GIGA rules with the Epic comprehensive rules, plu
 **Our changes:**
 
 - **Cards for a party that's not in the game are discarded and replaced.** GIGA also allows playing them for 6 M€ more instead; that option isn't used.
-- **The outer circle of chairman rewards opens in generation 8**, not 11 as printed.
+- **Tier 2 of the chairman rewards (the printed wheel's outer ring) opens in generation 8**, not 11 as printed.
 - **Financial Crisis: influence reduces the M€ production loss.** The card prints "+ influence", which we read as a misprint.
 - **The party draft happens after the starting card selection**, so you can draft parties that suit your corporation and cards.
 - **The starting ruling party, and every party's starting bonus and policy, are random.**

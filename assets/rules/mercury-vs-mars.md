@@ -1,6 +1,6 @@
 # Mercury vs Mars
 
-Status: Available (2 of the 55 Act cards are left out, see the end of the page) | Source: Mercury vs Mars, a fan expansion by Aphi (print-and-play sheets)
+Status: Available (2 of the 55 Act cards are left out, see the end of the page) | Source: Mercury vs Mars, a fan expansion by Aphi (rulebook and print-and-play sheets)
 
 ## What is it?
 
@@ -36,6 +36,8 @@ An Act is played by two players together. Each Act card shows how many assets it
 - For a **Rivalry**, choose who you challenge. They can't refuse.
 
 **Limit:** every player can take part in at most **2 Acts** at a time, whether they started them or were asked to join.
+
+**Requirements** printed on an Act are checked when it is put into development, not when it resolves.
 
 **When an Act resolves**, its card goes to the played cards of the player who started the Treaty, or of the Rivalry's winner. Resolved Acts count for the Opportunist milestone and the Tycoonist award. The player who started the Act draws a new Act card.
 
@@ -78,7 +80,9 @@ Every Mercury tag you play raises the Mercury track one step (it goes from 0 to 
 
 Shadow Colonies and The Asteroid Belt join the normal random colony draw. Market Colonies is added on top of it.
 
-**The market.** If you gain microbes, floaters, data or another card resource (not animals) and you have no card that can hold them, they go onto Market Colonies instead, and you gain **1 asset for each one**. Each column holds 6 resources. A player who trades with Market Colonies takes them from there onto their own cards.
+**The market.** If you gain microbes, floaters, data or another card resource (not animals) and you have no card that can hold them, they go onto Market Colonies instead, and you gain **1 asset for each one**. Resources from colony tiles never go to the market. Each column holds 6 resources. A player who trades with Market Colonies takes them from there onto their own cards.
+
+**Colonies "on Mercury".** Cards that place a colony on Mercury let you choose Market Colonies or, if it's in the game, Shadow Colonies. The fourth colony space there is only for Mercurial Shadow Colony.
 
 ## Other new rules
 
@@ -96,6 +100,8 @@ Shadow Colonies and The Asteroid Belt join the normal random colony draw. Market
 ## How this differs from the printed rules
 
 - **Renamed cards.** A few cards share a name with a card that was already in the game, so they have new names here: the Acts *Asteroid Mining* → **Asteroid Haul**, *Asteroid Rights* → **Claim Jumping** and *Seed Sharing* → **Crop Exchange**, and the cards *Executive Order* → **Chairman's Decree**, *Oxygen Gardens* → **Off-World Gardens**, *Atmosphere Collectors* → **Venus Heat Race** and *Interplanetary Trade Center* → **Earth Trade Center**.
+- **The negotiations phase** isn't a separate phase: each player is asked right before their own first action of the generation, in turn order.
+- **The market** takes card resources that no card of yours can hold, whatever gave them. The printed rules list the sources (green and red cards, blue cards that place on any card, Pathfinders and global events), and let you choose whether to sell them; here it's automatic.
 - **Two Acts are left out:** Corporate Coalition and Outsourcing make two players share a corporation or an active card, which the game can't do.
 - **Milestones and awards** replace board ones instead of adding to them, so the game keeps the usual count (see above).
 - **Mercurial Laboratory** (from Ides of Mars) only joins the deck when Mercury vs Mars is in the game.

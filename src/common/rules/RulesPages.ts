@@ -8,14 +8,16 @@ export type RulesPage = {
   readonly slug: string;
   /** Page title, shown in the sidebar and the Help page. */
   readonly title: string;
-  /** Suffix of the expansion icon class, `expansion-icon-<icon>`. */
-  readonly icon: string;
+  /** Suffix of the expansion icon class, `expansion-icon-<icon>`. Options without an icon of their own leave it out. */
+  readonly icon?: string;
 };
 
 export const RULES_PAGES: ReadonlyArray<RulesPage> = [
   {slug: 'giga-turmoil', title: 'Giga Turmoil', icon: 'turmoil'},
   {slug: 'mercury-vs-mars', title: 'Mercury vs Mars', icon: 'mercury'},
   {slug: 'french-open', title: 'French Open', icon: 'frenchopen'},
+  {slug: 'postludes', title: 'Postludes', icon: 'postludes'},
+  {slug: 'individual-tracks', title: 'Individual Tracks'},
 ];
 
 export function rulesUrl(slug: string): string {

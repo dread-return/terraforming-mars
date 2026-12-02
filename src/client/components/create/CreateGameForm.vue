@@ -286,7 +286,7 @@
             <input type="checkbox" name="postludes" id="postludes-checkbox" v-model="expansions.postludes">
             <label for="postludes-checkbox" class="expansion-button">
               <div class="create-game-expansion-icon expansion-icon-postludes"></div>
-              <span v-i18n>Postludes</span><span></span>&nbsp;<a :href="wikiUrls.postludes" class="tooltip" v-i18n data-tooltip="Link opens in a new tab/window" target="_blank">&#9432;</a>
+              <span v-i18n>Postludes</span><span></span>&nbsp;<a :href="wikiUrls.postludes" class="tooltip" v-i18n data-tooltip="Upgrades for your cities, greeneries and oceans, earned on the individual tracks, at 25 and 35 TR, in generation 7 and by funding awards. Link opens the rules page in a new tab/window" target="_blank">&#9432;</a>
             </label>
 
             <input type="checkbox" name="highorbit" id="highorbit-checkbox" v-model="expansions.highorbit">
@@ -537,7 +537,7 @@
 
             <input type="checkbox" v-model="individualTracks" id="individualTracks-checkbox" :disabled="expansions.postludes">
             <label for="individualTracks-checkbox">
-              <span v-i18n>Individual global parameter tracks</span>&nbsp;<span class="tooltip" v-i18n data-tooltip="Each player tracks their own contribution to oxygen, temperature, oceans and cities. Reaching spots on a track gives one-time rewards, and the leader of each track gets a resource every generation and 3 VP at the end. Postludes need the tracks, so they turn them on.">&#9432;</span>
+              <span v-i18n>Individual global parameter tracks</span>&nbsp;<a :href="wikiUrls.individualTracks" class="tooltip" v-i18n data-tooltip="Each player tracks their own contribution to oxygen, temperature, oceans and cities. Reaching spots on a track gives one-time rewards, and the leader of each track gets a resource every generation and 3 VP at the end. Postludes need the tracks, so they turn them on. Link opens the rules page in a new tab/window" target="_blank">&#9432;</a>
             </label>
 
             <input type="checkbox" name="showOtherPlayersVP" v-model="showOtherPlayersVP" id="realTimeVP-checkbox">

@@ -61,6 +61,7 @@ const fanExpansions: ReadonlyArray<RulebookEntry> = [
   {module: 'gigaTurmoil', name: 'Giga Turmoil', iconClass: 'turmoil', url: WIKI_URLS.gigaTurmoil},
   {module: 'industries', name: 'Industries', iconClass: 'industries', url: RULEBOOK_URLS.industries},
   {module: 'postludes', name: 'Postludes', iconClass: 'postludes', url: RULEBOOK_URLS.postludes},
+  {module: 'individualTracks', name: 'Individual Tracks', iconClass: '', url: WIKI_URLS.individualTracks},
   {module: 'highorbit', name: 'High Orbit', iconClass: 'highorbit', url: RULEBOOK_URLS.highorbit},
 ];
 

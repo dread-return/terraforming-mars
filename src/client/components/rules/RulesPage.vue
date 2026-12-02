@@ -10,7 +10,7 @@
         <p>How each fan expansion added to this copy of the game works. Pick one from the list.</p>
         <ul class="rules-index">
           <li v-for="p in pages" :key="p.slug">
-            <a :href="url(p.slug)"><span :class="`create-game-expansion-icon expansion-icon-${p.icon}`"></span>{{ p.title }}</a>
+            <a :href="url(p.slug)"><span v-if="p.icon !== undefined" :class="`create-game-expansion-icon expansion-icon-${p.icon}`"></span><span v-else class="create-game-expansion-icon rules-no-icon"></span>{{ p.title }}</a>
           </li>
         </ul>
         <p>Rules for the official expansions and the fan expansions that came with the game (Ares, The Moon, Pathfinders and so on) are on the <a :href="wiki" target="_blank">official project's wiki</a>.</p>
@@ -32,7 +32,7 @@
         <div class="rules-sidebar-title">Fan expansion rules</div>
         <ul class="rules-pages">
           <li v-for="p in pages" :key="p.slug" :class="{'rules-current': page !== undefined && p.slug === page.slug}">
-            <a :href="url(p.slug)"><span :class="`create-game-expansion-icon expansion-icon-${p.icon}`"></span>{{ p.title }}</a>
+            <a :href="url(p.slug)"><span v-if="p.icon !== undefined" :class="`create-game-expansion-icon expansion-icon-${p.icon}`"></span><span v-else class="create-game-expansion-icon rules-no-icon"></span>{{ p.title }}</a>
           </li>
         </ul>
         <div class="rules-sidebar-foot"><a :href="wiki" target="_blank">Official expansions (wiki) &#8599;</a></div>

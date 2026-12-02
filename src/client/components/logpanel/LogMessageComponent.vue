@@ -102,7 +102,8 @@ export default defineComponent({
     },
     spaceName(id: SpaceId): string {
       const game = this.viewModel.game;
-      const spaces = id.startsWith('m') ? game.moon?.spaces : game.spaces;
+      // Moon spaces start with 'm', Venus Phase 2 map spaces with 'v'.
+      const spaces = id.startsWith('m') ? game.moon?.spaces : id.startsWith('v') ? game.venusMap?.spaces : game.spaces;
       if (spaces === undefined) {
         return 'n/a';
       }

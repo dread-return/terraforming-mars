@@ -39,6 +39,16 @@ describe('LogMessageComponent', () => {
     expect(clicks).to.eq(1);
   });
 
+  it('names Venus Phase 2 map spaces', () => {
+    const message = new LogMessage(LogMessageType.DEFAULT, '${0}', [
+      {type: LogMessageDataType.SPACE, value: 'v13'},
+    ]);
+    const viewModel = fakeViewModel();
+    viewModel.game = {...viewModel.game, venusMap: {spaces: [{id: 'v13', spaceType: 'land', bonus: [], a9: '3.4'}]}} as typeof viewModel.game;
+    const wrapper = shallowMount(LogMessageComponent, {...globalConfig, props: {message, viewModel}});
+    expect(wrapper.find('.log-space-id').text()).eq('3.4');
+  });
+
   it('renders CARD type as a single card span', () => {
     const message = new LogMessage(LogMessageType.DEFAULT, '${0}', [
       {type: LogMessageDataType.CARD, value: CardName.ANTS},

@@ -244,7 +244,7 @@
               <input type="checkbox" name="venusphase2" id="venusphase2-checkbox" v-model="expansions.venusphase2">
               <label for="venusphase2-checkbox" class="expansion-button">
                 <div class="create-game-expansion-icon expansion-icon-venusphase2"></div>
-                <span v-i18n>Venus Phase 2</span><span></span>&nbsp;<a :href="wikiUrls.venusphase2" class="tooltip" v-i18n data-tooltip="Link opens in a new tab/window" target="_blank">&#9432;</a>
+                <span v-i18n>Venus Phase 2</span><span></span>&nbsp;<a :href="wikiUrls.venusphase2" class="tooltip" v-i18n data-tooltip="The Venus map with three Venus standard projects, a longer Venus track and 44 Venus cards. Needs Venus Next, which is ticked with it. Link opens the rules page in a new tab/window" target="_blank">&#9432;</a>
               </label>
 
               <input type="checkbox" name="eternity" id="eternity-checkbox" v-model="expansions.eternity">

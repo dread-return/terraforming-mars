@@ -16,7 +16,8 @@ import {cast} from '@/common/utils/utils';
 import {Payment} from '../../src/common/inputs/Payment';
 import {Phase} from '../../src/common/Phase';
 import {BONUS_IDS, POLICY_IDS, isGigaAgendaId} from '../../src/common/turmoil/Types';
-import {chairmanWheelInput, availableWheelRewards, OUTER_RING_GENERATION} from '../../src/server/turmoil/ChairmanWheel';
+import {chairmanWheelInput, availableWheelRewards, OUTER_RING_GENERATION, INNER_RING, OUTER_RING} from '../../src/server/turmoil/ChairmanWheel';
+import {CHAIRMAN_WHEEL_ROWS} from '../../src/common/turmoil/ChairmanWheel';
 import {Tag} from '../../src/common/cards/Tag';
 import {CardResource} from '../../src/common/CardResource';
 import {CardType} from '../../src/common/cards/CardType';
@@ -400,6 +401,16 @@ describe('Giga Turmoil', () => {
   });
 
   describe('chairman wheel', () => {
+    it('the wheel opens its outer ring in generation 8 and matches the table the client shows', () => {
+      expect(OUTER_RING_GENERATION).eq(8);
+      expect(INNER_RING).has.length(CHAIRMAN_WHEEL_ROWS.length);
+      expect(OUTER_RING).has.length(CHAIRMAN_WHEEL_ROWS.length);
+      CHAIRMAN_WHEEL_ROWS.forEach((row, i) => {
+        expect(INNER_RING[i].description).match(new RegExp(`\\b${row.inner}\\b`));
+        expect(OUTER_RING[i].description).match(new RegExp(`\\b${row.outer}\\b`));
+      });
+    });
+
     it('inner ring only before the outer ring opens', () => {
       const [, player] = gigaGame();
       const early = availableWheelRewards(player, OUTER_RING_GENERATION - 1).map((r) => r.description);

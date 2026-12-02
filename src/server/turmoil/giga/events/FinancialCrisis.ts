@@ -13,19 +13,20 @@ export class FinancialCrisis extends GlobalEvent implements IGlobalEvent {
   constructor() {
     super({
       name: GlobalEventName.FINANCIAL_CRISIS,
-      description: 'Gain 5 M€ and lower your M€ production 1 step per set of 5 TR over 15 (max 5) and per influence.',
+      description: 'Gain 5 M€. Lower your M€ production 1 step per set of 5 TR over 15 (max 5), reduced by influence.',
       revealedDelegate: PartyName.POPULISTS,
       currentDelegate: PartyName.CENTRISTS,
       renderData: CardRenderer.builder((b) => {
-        b.megacredits(5).nbsp.production((pb) => pb.minus().megacredits(1)).slash().tr(5, {digit, over: 15}).plus().influence({size: Size.SMALL});
+        b.megacredits(5).nbsp.production((pb) => pb.minus().megacredits(1)).slash().tr(5, {digit, over: 15}).influence({size: Size.SMALL});
       }),
     });
   }
 
   public override bespokeResolvePlayer(player: IPlayer) {
     gain(player, Resource.MEGACREDITS, 5, this);
+    // Influence reduces the loss (Leo, 2026-12-02: the printed "+ influence" is read as a misprint).
     // M€ production cannot go below -5.
-    const steps = Math.min(setsOfTrOverFifteen(player) + influenceOf(player), player.production.megacredits + 5);
+    const steps = Math.min(setsOfTrOverFifteen(player) - influenceOf(player), player.production.megacredits + 5);
     if (steps > 0) {
       player.production.add(Resource.MEGACREDITS, -steps, {log: true, from: {globalEvent: this}});
     }

@@ -60,6 +60,7 @@
         <a class="hotkey-target"></a>
         <div class="game-board-view__turmoil" id="shortkey-turmoil">
           <Turmoil :turmoil="game.turmoil" />
+          <ChairmanWheel v-if="game.gameOptions.gigaTurmoil" :generation="game.generation" :pathfinders="game.gameOptions.expansions.pathfinders" />
         </div>
       </template>
 
@@ -89,6 +90,7 @@ import OrbitPanel from '@/client/components/legacy/OrbitPanel.vue';
 import Milestones from '@/client/components/Milestones.vue';
 import Awards from '@/client/components/Awards.vue';
 import Turmoil from '@/client/components/turmoil/Turmoil.vue';
+import ChairmanWheel from '@/client/components/turmoil/ChairmanWheel.vue';
 import MoonBoard from '@/client/components/moon/MoonBoard.vue';
 import VenusMapBoard from '@/client/components/venus2/VenusMapBoard.vue';
 import PlanetaryTracks from '@/client/components/pathfinders/PlanetaryTracks.vue';
@@ -128,6 +130,7 @@ export default defineComponent({
     Milestones,
     Awards,
     Turmoil,
+    ChairmanWheel,
     MoonBoard,
     VenusMapBoard,
     PlanetaryTracks,

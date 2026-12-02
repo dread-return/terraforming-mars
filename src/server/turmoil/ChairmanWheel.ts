@@ -7,8 +7,9 @@ import {Tag} from '../../common/cards/Tag';
 import {PathfindersExpansion} from '../pathfinders/PathfindersExpansion';
 import {message} from '../logs/MessageBuilder';
 
-/** From this generation on, the chairman may also pick from the outer ring of the wheel. */
-export const OUTER_RING_GENERATION = 11;
+import {OUTER_RING_GENERATION} from '../../common/turmoil/ChairmanWheel';
+
+export {OUTER_RING_GENERATION};
 
 type WheelReward = {
   /** Text shown on the option, also logged. */
@@ -66,7 +67,8 @@ function marsTrack(steps: number): WheelReward {
 
 /**
  * The chairman wheel of the GIGA board. The inner ring is always available, the outer ring
- * is more generous and opens up in generation 11.
+ * is more generous and opens up in generation OUTER_RING_GENERATION (8).
+ * The amounts must match CHAIRMAN_WHEEL_ROWS in src/common/turmoil/ChairmanWheel.ts, which the client shows.
  *
  * Reading of the board, in clockwise order from the top right: Mars track, terraform rating, M€, M€ production,
  * cards, influence. The inner ring's terraform rating option is the standard +1 TR.

@@ -103,6 +103,7 @@
         <div class="boards-row boards-row--lower">
           <div v-if="game.turmoil" class="game-board-view__turmoil">
             <Turmoil :turmoil="game.turmoil" />
+            <ChairmanWheel v-if="game.gameOptions.gigaTurmoil" :generation="game.generation" :pathfinders="game.gameOptions.expansions.pathfinders" />
           </div>
           <PlanetaryTracks v-if="game.gameOptions.expansions.pathfinders" :tracks="game.pathfinders" :gameOptions="game.gameOptions" />
         </div>
@@ -124,6 +125,7 @@ import Milestones from '@/client/components/Milestones.vue';
 import Awards from '@/client/components/Awards.vue';
 import WaitingFor from '@/client/components/WaitingFor.vue';
 import Turmoil from '@/client/components/turmoil/Turmoil.vue';
+import ChairmanWheel from '@/client/components/turmoil/ChairmanWheel.vue';
 import MoonBoard from '@/client/components/moon/MoonBoard.vue';
 import VenusMapBoard from '@/client/components/venus2/VenusMapBoard.vue';
 import PlanetaryTracks from '@/client/components/pathfinders/PlanetaryTracks.vue';
@@ -168,6 +170,7 @@ export default defineComponent({
     Milestones,
     Awards,
     Turmoil,
+    ChairmanWheel,
     PlanetaryTracks,
     MoonBoard,
     VenusMapBoard,

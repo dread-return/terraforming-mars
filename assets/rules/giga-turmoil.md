@@ -1,6 +1,6 @@
 # Giga Turmoil
 
-Status: Available (a few party options and two event effects still to come, see the end of the page) | Sources: [GIGA expansion rules](https://boardgamegeek.com/thread/2293920/terraforming-mars-giga-expansion-ares-pathfinder-b) (parties, draft, chairman wheel, global events) and the Epic comprehensive rules (party bonuses and policies)
+Status: Available (a few party options and two event effects still to come, see the end of the page) | Sources: [GIGA expansion rules](https://boardgamegeek.com/thread/2293920/terraforming-mars-giga-expansion-ares-pathfinder-b) (parties, draft, chairman rewards, global events) and the Epic comprehensive rules (party bonuses and policies)
 
 ## What is it?
 
@@ -12,7 +12,7 @@ Giga Turmoil doubles the political scene of Turmoil. Six new parties join the si
 - 2 bonuses (A and B) and 4 policies (1 to 4) for every party, including the official six
 - A party draft at the start of the game
 - The chairman chooses the bonus and policy for the generation
-- The chairman wheel: a choice of rewards for becoming chairman
+- Chairman rewards: a choice of rewards for becoming chairman
 - 30 new global events
 - 30 project cards (from Rob Antilles, Solaris and Ides of Mars) that need one of the new parties
 
@@ -44,18 +44,18 @@ Every party has two bonuses (A and B) and four policies (1 to 4). In a Giga Turm
 
 When a new chairman is elected, the chairman chooses **one bonus and one policy** of the new ruling party. The bonus is paid out at once; the policy applies during the action phase of the coming generation, as in normal Turmoil. A neutral chairman means bonus A and policy 1.
 
-## The chairman wheel
+## Chairman rewards
 
-The new chairman no longer simply gains 1 TR. Instead they choose one reward from the chairman wheel. The outer ring, with bigger rewards, opens up from generation 11.
+The new chairman no longer simply gains 1 TR. Instead they choose one reward from the chairman wheel. The outer circle, with bigger rewards, opens up from generation 8. The same table is shown in the game, to the right of the parties, with the outer circle greyed out until it opens.
 
-| Reward | Inner ring | Outer ring (generation 11 on) |
+| Reward | Inner circle | Outer circle (generation 8 on) |
 |---|---|---|
-| Terraform rating | +1 TR | +2 TR |
-| Influence (permanent) | +1 | +2 |
-| Mars track (only with Pathfinders) | 2 steps | 3 steps |
-| M€ | 8 M€ | 20 M€ |
-| M€ production | +2 | +5 |
-| Cards | draw 2 | draw 5 |
+| :i:tr: Terraform rating | +1 TR | +2 TR |
+| :i:influence: Influence (permanent) | +1 | +2 |
+| :tag:mars: Mars track (only with Pathfinders) | 2 steps | 3 steps |
+| :r:mc: M€ | 8 M€ | 20 M€ |
+| :p:mc: M€ production | +2 | +5 |
+| :i:card: Cards | draw 2 | draw 5 |
 
 Cards that give the chairman something extra (like Tempest Consultancy's +1 TR) still do.
 
@@ -82,7 +82,7 @@ As with all global events, influence counts in your favour, and raising a global
 | Energy Economics | Empower → Bureaucrats | Gain 3 energy; lose 2 M€ per energy tag (max 5, reduced by influence) |
 | Extraterrestrial Politics | Centrists → Empower | 4 or more planet tags (influence counts): gain 2 titanium, 4 steel or 5 M€ |
 | Favoritism | Populists → Bureaucrats | Lose 5 delegates from your reserve, 1 fewer for every 3 cards in hand |
-| Financial Crisis | Populists → Centrists | Gain 5 M€; lose 1 M€ production for every 5 TR above 15 (max 5) and per influence |
+| Financial Crisis | Populists → Centrists | Gain 5 M€; lose 1 M€ production for every 5 TR above 15 (max 5), reduced by influence |
 | Illegal Orbiting | Bureaucrats → Centrists | Lose 1 M€ per Earth tag (max 5, reduced by influence); most space tags: +1 titanium production |
 | Independent Carriers | Bureaucrats → Spome | Gain the colony bonus of one of your colonies per influence; all colony tracks go down 1 (Colonies only) |
 | Interstellar Signal | Bureaucrats → Spome | Draw 1 card per influence |
@@ -110,13 +110,15 @@ The bad ones (Radical Geoengineering, Sanction on the Outskirts, Speciation of H
 
 Giga Turmoil here combines the GIGA rules with the Epic comprehensive rules, plus a few changes of our own.
 
-**From GIGA:** the six new parties, drafting six of the twelve, the chairman choosing the agenda, the chairman wheel, the 30 global events and the party cards.
+**From GIGA:** the six new parties, drafting six of the twelve, the chairman choosing the agenda, the chairman rewards, the 30 global events and the party cards.
 
 **From Epic:** the bonuses and policies. Epic gives every party two bonuses and four policies (GIGA has two of each), so those are used for all twelve parties.
 
 **Our changes:**
 
 - **Cards for a party that's not in the game are discarded and replaced.** GIGA also allows playing them for 6 M€ more instead; that option isn't used.
+- **The outer circle of chairman rewards opens in generation 8**, not 11 as printed.
+- **Financial Crisis: influence reduces the M€ production loss.** The card prints "+ influence", which we read as a misprint.
 - **The party draft happens after the starting card selection**, so you can draft parties that suit your corporation and cards.
 - **The starting ruling party, and every party's starting bonus and policy, are random.**
 - **Neutral delegates for parties that aren't in the game go to a random party that is.** The printed rules don't say what happens to them.
@@ -136,7 +138,7 @@ Some cards and events are not fully clear. This is how they work here:
 
 ## Compatibility
 
-- **Pathfinders:** the chairman wheel's Mars track reward is only offered with Pathfinders.
+- **Pathfinders:** the Mars track chairman reward is only offered with Pathfinders.
 - **Colonies, Venus Next:** some events, policies and party cards only take part when these are in the game.
 - **High Orbit:** infrastructure tags count for Unity bonus B, Kuiper's Expansion and Construction of the Dyson Swarm.
 - **Industries:** Empower bonus B also pays 2 M€ per industry you own.

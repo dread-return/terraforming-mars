@@ -726,21 +726,30 @@ describe('Giga global events', () => {
       expect(turmoil.parties[0].delegates.get(player)).eq(placed);
     });
 
-    it('Financial Crisis: gain 5 M€, lower M€ production per 5 TR over 15 and influence', () => {
+    it('Financial Crisis: gain 5 M€, lower M€ production per 5 TR over 15, reduced by influence', () => {
       const [game, player] = setup();
       player.setTerraformRating(30);
       influence(game, player, 1);
       resolve(game, GlobalEventName.FINANCIAL_CRISIS);
       expect(player.megaCredits).eq(5);
-      // 3 sets + 1 influence
-      expect(player.production.megacredits).eq(-4);
+      // 3 sets - 1 influence
+      expect(player.production.megacredits).eq(-2);
+    });
+
+    it('Financial Crisis: influence can cancel the loss', () => {
+      const [game, player] = setup();
+      player.setTerraformRating(25);
+      influence(game, player, 3);
+      resolve(game, GlobalEventName.FINANCIAL_CRISIS);
+      expect(player.megaCredits).eq(5);
+      expect(player.production.megacredits).eq(0);
     });
 
     it('Financial Crisis: M€ production stops at -5', () => {
-      const [game, player] = setup();
+      const [, player] = setup();
       player.setTerraformRating(45);
-      influence(game, player, 3);
-      resolve(game, GlobalEventName.FINANCIAL_CRISIS);
+      player.production.add(Resource.MEGACREDITS, -3);
+      resolve(player.game, GlobalEventName.FINANCIAL_CRISIS);
       expect(player.production.megacredits).eq(-5);
     });
 

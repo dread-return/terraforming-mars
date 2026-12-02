@@ -274,13 +274,13 @@
             <input type="checkbox" name="industries" id="industries-checkbox" v-model="expansions.industries">
             <label for="industries-checkbox" class="expansion-button">
               <div class="create-game-expansion-icon expansion-icon-industries"></div>
-              <span v-i18n>Industries</span><span></span>&nbsp;<a :href="wikiUrls.industries" class="tooltip" v-i18n data-tooltip="Link opens in a new tab/window" target="_blank">&#9432;</a>
+              <span v-i18n>Industries</span><span></span>&nbsp;<a :href="wikiUrls.industries" class="tooltip" v-i18n data-tooltip="Seven standard projects that build industry tiles, raise a production and spread resources around the tile. Link opens the rules page in a new tab/window" target="_blank">&#9432;</a>
             </label>
 
             <input type="checkbox" v-model="domesWilderness" id="domesWilderness-checkbox">
             <label for="domesWilderness-checkbox" class="expansion-button">
               <div class="create-game-expansion-icon expansion-icon-domeswilderness"></div>
-              <span v-i18n>Domes and Wilderness</span>&nbsp;<span class="tooltip" v-i18n data-tooltip="Adds the Dome (20 M€) and Wilderness (23 M€) standard projects, which upgrade one of your cities or greeneries. Cards and effects that place a city or greenery can upgrade instead.">&#9432;</span>
+              <span v-i18n>Domes and Wilderness</span>&nbsp;<a :href="wikiUrls.domesWilderness" class="tooltip" v-i18n data-tooltip="Adds the Dome (20 M€) and Wilderness (23 M€) standard projects, which upgrade one of your cities or greeneries. Cards and effects that place a city or greenery can upgrade instead. Link opens the rules page in a new tab/window" target="_blank">&#9432;</a>
             </label>
 
             <input type="checkbox" name="postludes" id="postludes-checkbox" v-model="expansions.postludes">
@@ -292,7 +292,7 @@
             <input type="checkbox" name="highorbit" id="highorbit-checkbox" v-model="expansions.highorbit">
             <label for="highorbit-checkbox" class="expansion-button">
               <div class="create-game-expansion-icon expansion-icon-highorbit"></div>
-              <span v-i18n>High Orbit</span><span></span>&nbsp;<span class="tooltip" v-i18n data-tooltip="Infrastructures (Epic rules): six stacks of silver cards bought with titanium from a menu above the standard projects, plus five corporations.">&#9432;</span>
+              <span v-i18n>High Orbit</span><span></span>&nbsp;<a :href="wikiUrls.highorbit" class="tooltip" v-i18n data-tooltip="Infrastructures (Epic rules): six stacks of silver cards bought with titanium from a menu above the standard projects, plus five corporations. Link opens the rules page in a new tab/window" target="_blank">&#9432;</a>
             </label>
 
             <label for="startingCorpNum-checkbox">

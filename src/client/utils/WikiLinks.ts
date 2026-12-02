@@ -27,8 +27,8 @@ export const RULEBOOK_URLS: Record<GameModule, string> = {
   nuclear: 'https://boardgamegeek.com/thread/2293920/terraforming-mars-giga-expansion-ares-pathfinder-b',
   venusphase2: 'https://boardgamegeek.com/thread/2293920/terraforming-mars-giga-expansion-ares-pathfinder-b',
   eternity: 'https://boardgamegeek.com/thread/2680823/tm-eternity-cards-expansion',
-  industries: 'https://boardgamegeek.com/thread/2293920/terraforming-mars-giga-expansion-ares-pathfinder-b',
-  highorbit: 'https://boardgamegeek.com/thread/2067254/high-orbit-space-infrastructure-fan-full-deck-expa',
+  industries: rulesUrl('industries'),
+  highorbit: rulesUrl('high-orbit'),
   mercury: rulesUrl('mercury-vs-mars'),
   epic: 'https://boardgamegeek.com/thread/2293920/terraforming-mars-giga-expansion-ares-pathfinder-b',
   postludes: rulesUrl('postludes'),
@@ -60,5 +60,6 @@ export const WIKI_URLS = {
   // Fan expansion rules pages of this fork (assets/rules).
   gigaTurmoil: rulesUrl('giga-turmoil'),
   individualTracks: rulesUrl('individual-tracks'),
+  domesWilderness: rulesUrl('domes-wilderness'),
   frenchOpen: rulesUrl('french-open'),
 } as const;

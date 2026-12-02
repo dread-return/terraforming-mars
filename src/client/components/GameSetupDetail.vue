@@ -48,9 +48,9 @@
         <div v-if="gameOptions.politicalAgendasExtension === 'Chairman'" class="game-config generic" v-i18n>Agendas: Chairman</div>
         <div v-else-if="gameOptions.politicalAgendasExtension === 'Random'" class="game-config generic" v-i18n>Agendas: Random</div>
       </li>
-      <li v-if="gameOptions.domesWilderness" v-i18n>Domes and Wilderness</li>
+      <li v-if="gameOptions.domesWilderness"><a :href="domesWildernessRules" target="_blank" v-i18n>Domes and Wilderness</a></li>
       <li v-if="gameOptions.coloniesTradeFleetProject" v-i18n>Trade Fleet Standard Project</li>
-      <li v-if="gameOptions.individualTracks" v-i18n>Individual global parameter tracks</li>
+      <li v-if="gameOptions.individualTracks"><a :href="individualTracksRules" target="_blank" v-i18n>Individual global parameter tracks</a></li>
       <li v-if="gameOptions.requiresVenusTrackCompletion" v-i18n>Require terraforming Venus to end the game</li>
       <li v-if="gameOptions.requiresMoonTrackCompletion" v-i18n>Require terraforming The Moon to end the game</li>
       <li v-if="gameOptions.expansions.nuclear && gameOptions.altContaminationTrack" v-i18n>Alt. Contamination track</li>
@@ -156,6 +156,12 @@ export default defineComponent({
     },
     gigaTurmoilRules(): string {
       return WIKI_URLS.gigaTurmoil;
+    },
+    domesWildernessRules(): string {
+      return WIKI_URLS.domesWilderness;
+    },
+    individualTracksRules(): string {
+      return WIKI_URLS.individualTracks;
     },
     isPoliticalAgendasOn(): boolean {
       return (this.gameOptions.politicalAgendasExtension !== 'Standard');

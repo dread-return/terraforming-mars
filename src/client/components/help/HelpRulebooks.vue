@@ -62,6 +62,7 @@ const fanExpansions: ReadonlyArray<RulebookEntry> = [
   {module: 'industries', name: 'Industries', iconClass: 'industries', url: RULEBOOK_URLS.industries},
   {module: 'postludes', name: 'Postludes', iconClass: 'postludes', url: RULEBOOK_URLS.postludes},
   {module: 'individualTracks', name: 'Individual Tracks', iconClass: '', url: WIKI_URLS.individualTracks},
+  {module: 'domesWilderness', name: 'Domes and Wilderness', iconClass: 'domeswilderness', url: WIKI_URLS.domesWilderness},
   {module: 'highorbit', name: 'High Orbit', iconClass: 'highorbit', url: RULEBOOK_URLS.highorbit},
 ];
 

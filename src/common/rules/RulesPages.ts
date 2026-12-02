@@ -18,6 +18,9 @@ export const RULES_PAGES: ReadonlyArray<RulesPage> = [
   {slug: 'french-open', title: 'French Open', icon: 'frenchopen'},
   {slug: 'postludes', title: 'Postludes', icon: 'postludes'},
   {slug: 'individual-tracks', title: 'Individual Tracks'},
+  {slug: 'high-orbit', title: 'High Orbit', icon: 'highorbit'},
+  {slug: 'industries', title: 'Industries', icon: 'industries'},
+  {slug: 'domes-wilderness', title: 'Domes and Wilderness', icon: 'domeswilderness'},
 ];
 
 export function rulesUrl(slug: string): string {

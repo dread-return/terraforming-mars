@@ -20,7 +20,7 @@ import {BoardName} from '@/common/boards/BoardName';
 
 // The rules every glacier board shares.
 const GLACIERS_ARE_OCEANS = 'A glacier is an ocean in every way: it counts for ocean requirements, the 2 M€ ocean adjacency bonus and city points (Capital…). Tiles that go on oceans (Ocean City…) can cover it, and then it no longer melts.';
-const MELT_TIMING = 'From 0 °C, the temperature raise that reaches it melts a glacier, then every second raise after that. This goes on once the temperature is maxed: converting heat or a card that raises it still counts, with no TR.';
+const MELT_TIMING = 'Every temperature raise that reaches 0 °C or higher melts a glacier. This goes on once the temperature is maxed: converting heat or a card that raises it still counts, with no TR.';
 const MELTING = 'Melting: whoever raised the temperature picks the glacier and gains 1 plant, and each tile next to it gives its owner 1 plant. No TR, no placement bonus.';
 const MELT_IS_PLACING = 'A melt counts as placing an ocean, for the cards and corporations that react to one (Arctic Algae, Lakefront Resorts…).';
 
@@ -55,7 +55,7 @@ export default defineComponent({
         return [
           'Ganymede is ice all over: there are no ocean areas and no ocean track. Ocean requirements count as met.',
           'Placing an ocean melts an empty land space of your choice into water instead: you gain 1 plant, and each tile next to it gives its owner 1 plant. No TR, no placement bonus.',
-          'From 0 °C, the temperature raise that reaches it melts a space, then every second raise after that, also once the temperature is maxed.',
+          'Every temperature raise that reaches 0 °C or higher melts a space too, also once the temperature is maxed.',
           'Water is an ocean in every way (requirements, the 2 M€ adjacency bonus, city points, tiles that go on oceans).',
           MELT_IS_PLACING,
         ];

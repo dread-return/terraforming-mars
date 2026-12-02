@@ -239,7 +239,7 @@ export default defineComponent({
         return 'City in space.';
       }
       if (this.space.frozen === true) {
-        return 'Glacier: an ocean in every way. One melts every second temperature raise from 0 °C (see the glacier tile beside the board).';
+        return 'Glacier: an ocean in every way. One melts with every temperature raise from 0 °C (see the glacier tile beside the board).';
       }
       return descriptions[this.tileType];
     },

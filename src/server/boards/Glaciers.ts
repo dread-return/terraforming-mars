@@ -18,9 +18,9 @@ import {temperatureAfterSteps} from '../../common/boards/temperatureTrack';
  * Raising the temperature melts glaciers: the player who raised it flips a glacier of their choice to
  * its water side, gains 1 plant (no placement bonus), and each tile next to the glacier gives its owner
  * 1 plant. A melt counts as that player placing an ocean, for the cards and corporations that react to
- * one (Arctic Algae, Lakefront Resorts…) (Leo, 2026-12-02). In the rulebook every raise to 0 °C or higher melts a glacier; this fork melts one every
- * second such raise (Leo's house rule, 2026-12-01): the raise that reaches the melting point melts
- * one, then every second raise after it. Raising the temperature when it is maxed still counts (no TR).
+ * one (Arctic Algae, Lakefront Resorts…) (Leo, 2026-12-02). As in the rulebook, every raise that ends at
+ * 0 °C or higher melts a glacier (Leo went back to this from melting every second raise on 2026-12-02).
+ * Raising the temperature when it is maxed still counts (no TR).
  *
  * On Ganymede the whole surface is ice (board.meltsAnywhere): a melt turns any empty land space into
  * water, an ocean tile with no owner, with the same plants. There are no glaciers there: the water
@@ -96,7 +96,7 @@ export class Glaciers {
     return raises + Math.max(increments - steps, 0);
   }
 
-  /** Counts `raises` temperature raises by `player` towards melting, and melts a glacier every second one. */
+  /** Melts a glacier for each of `raises` temperature raises by `player`. meltCount keeps the running total. */
   public static onTemperatureRaised(player: IPlayer, raises: number): void {
     const game = player.game;
     if (!Glaciers.inPlay(game)) {
@@ -104,13 +104,11 @@ export class Glaciers {
     }
     for (let i = 0; i < raises; i++) {
       game.meltCount++;
-      if (game.meltCount % 2 === 1) {
-        game.defer(new SimpleDeferredAction(player, () => Glaciers.selectMelt(player), Priority.PLACE_OCEAN_TILE));
-      }
+      game.defer(new SimpleDeferredAction(player, () => Glaciers.selectMelt(player), Priority.PLACE_OCEAN_TILE));
     }
   }
 
-  /** True when raising the maxed temperature would still melt a glacier now or on the next raise. */
+  /** True when raising the maxed temperature would still melt something. */
   public static canStillMelt(game: IGame): boolean {
     if (!Glaciers.inPlay(game)) {
       return false;

@@ -113,7 +113,7 @@ describe('LegacyMarsBoard', () => {
       expect(game.board.getOceanSpaces()).has.length(2);
     });
 
-    it('melts a glacier when the temperature reaches 0 °C, then every second raise', () => {
+    it('melts a glacier with every temperature raise from 0 °C', () => {
       const glacier = addOcean(player);
       addOcean(player);
       addOcean(player);
@@ -139,12 +139,7 @@ describe('LegacyMarsBoard', () => {
       expect(player2.plants).eq(1);
       expect(Glaciers.glaciers(game)).has.length(2);
 
-      // +2 °C: no melt.
-      game.increaseTemperature(player, 1);
-      runAllActions(game);
-      expect(player.popWaitingFor()).is.undefined;
-
-      // +4 °C: melt.
+      // +2 °C: another melt.
       game.increaseTemperature(player, 1);
       runAllActions(game);
       expect(cast(player.popWaitingFor(), SelectSpace).spaces).has.length(2);

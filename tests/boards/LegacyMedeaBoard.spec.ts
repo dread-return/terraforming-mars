@@ -103,7 +103,7 @@ describe('LegacyMedeaBoard', () => {
       expect(player.steel).is.greaterThan(0);
     });
 
-    it('melts a glacier every second temperature raise from 0 °C', () => {
+    it('melts a glacier with every temperature raise from 0 °C', () => {
       setTemperature(game, -2);
       const glaciers = Glaciers.glaciers(game).length;
       game.increaseTemperature(player, 1);
@@ -115,7 +115,7 @@ describe('LegacyMedeaBoard', () => {
       expect(Glaciers.glaciers(game)).has.length(glaciers - 1);
       game.increaseTemperature(player2, 1);
       runAllActions(game);
-      expect(player2.popWaitingFor()).is.undefined;
+      expect(cast(player2.popWaitingFor(), SelectSpace).spaces).has.length(glaciers - 1);
     });
 
     it('counts a melt as placing an ocean', () => {

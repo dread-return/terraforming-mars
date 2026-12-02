@@ -47,7 +47,14 @@ export default defineComponent({
       return this.hover || this.pinned;
     },
     heading(): string {
-      return this.boardName === BoardName.LEGACY_GANYMEDE ? 'Ice and melting' : 'Glaciers';
+      switch (this.boardName) {
+      case BoardName.LEGACY_GANYMEDE:
+        return 'Ice and melting';
+      case BoardName.LEGACY_PROXIMA:
+        return 'Proxima\'s zones';
+      default:
+        return 'Glaciers';
+      }
     },
     rules(): Array<string> {
       switch (this.boardName) {
@@ -58,6 +65,16 @@ export default defineComponent({
           'Every temperature raise that reaches 0 °C or higher melts a space too, also once the temperature is maxed.',
           'Water is an ocean in every way (requirements, the 2 M€ adjacency bonus, city points, tiles that go on oceans).',
           MELT_IS_PLACING,
+        ];
+      case BoardName.LEGACY_PROXIMA:
+        return [
+          'Furnace Zone (orange, top two rows): you can only build on a space you have reserved.',
+          'Protection (standard project, 5 M€ and 1 energy): reserve 1 area outside the Twilight Zone. Only you can build there.',
+          'Desert Zone (rows 3-4) and Frozen Zone (bottom three rows): no greenery.',
+          'Twilight Zone (green, rows 5-6): the only place for greenery. Next to one of your tiles there if you can, otherwise anywhere in it.',
+          'Cities score 1 VP for each adjacent ocean as well as each adjacent greenery.',
+          'There is no temperature track: temperature requirements count as met and raising the temperature does nothing. Twilight farming (4 heat for 2 plants) replaces converting heat.',
+          'Oceans in the Frozen Zone are ice and oceans elsewhere are water. They work the same and never melt: both are oceans, with TR as usual, up to 11.',
         ];
       case BoardName.LEGACY_MEDEA:
         return [

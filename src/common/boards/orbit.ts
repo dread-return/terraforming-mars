@@ -11,16 +11,18 @@ import {Color} from '../Color';
  * a payment stand in for them. "Standard resource" here never includes M€.
  */
 export type OrbitPlanet = 'venus' | 'earth' | 'mars' | 'ceres' | 'io' | 'titan' |
-  'triton' | 'ganymede' | 'proxima' | 'eridani' | 'tauceti';
+  'triton' | 'ganymede' | 'proxima' | 'eridani' | 'tauceti' | 'medea';
 
 export const ORBIT_PLANETS: Partial<Record<BoardName, ReadonlyArray<OrbitPlanet>>> = {
   [BoardName.LEGACY_GANYMEDE]: ['venus', 'earth', 'mars', 'ceres', 'io', 'titan'],
   [BoardName.LEGACY_MEDEA]: ['earth', 'triton', 'ganymede', 'proxima', 'eridani', 'tauceti'],
+  [BoardName.LEGACY_PROXIMA]: ['earth', 'mars', 'ganymede', 'tauceti', 'medea', 'eridani'],
 };
 
 /** How many steps of the orbit track a ship travels before it can visit the planets. */
 export const ORBIT_TRACK_STEPS: Partial<Record<BoardName, number>> = {
   [BoardName.LEGACY_MEDEA]: 3,
+  [BoardName.LEGACY_PROXIMA]: 2,
 };
 
 export const ORBIT_PLANET_NAMES: Record<OrbitPlanet, string> = {
@@ -35,6 +37,7 @@ export const ORBIT_PLANET_NAMES: Record<OrbitPlanet, string> = {
   proxima: 'Proxima',
   eridani: 'Eridani',
   tauceti: 'Tau Ceti',
+  medea: 'Medea',
 };
 
 /** What each visit costs and gives, as shown to players. */
@@ -50,6 +53,7 @@ export const ORBIT_TRADES: Record<OrbitPlanet, string> = {
   proxima: 'Spend 6 of one standard resource (not M€) to gain 1 TR',
   eridani: 'Spend 2 of one standard resource (not M€) to gain 2 of another',
   tauceti: 'Spend 2 titanium to raise radiation protection 1 step',
+  medea: 'Spend 6 M€ or discard 2 cards to gain 8 M€',
 };
 
 export type OrbitModel = {

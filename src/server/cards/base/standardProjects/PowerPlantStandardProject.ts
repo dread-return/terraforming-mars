@@ -3,6 +3,7 @@ import {CardName} from '../../../../common/cards/CardName';
 import {CardRenderer} from '../../render/CardRenderer';
 import {StandardProjectCard} from '../../StandardProjectCard';
 import {Resource} from '../../../../common/Resource';
+import {BoardName} from '../../../../common/boards/BoardName';
 
 export class PowerPlantStandardProject extends StandardProjectCard {
   constructor() {
@@ -20,6 +21,11 @@ export class PowerPlantStandardProject extends StandardProjectCard {
         ),
       },
     });
+  }
+
+  // The Legacy of Mars (Proxima) prints it at 10 M€.
+  protected override discount(player: IPlayer): number {
+    return player.game.gameOptions.boardName === BoardName.LEGACY_PROXIMA ? 1 : 0;
   }
 
   actionEssence(player: IPlayer): void {

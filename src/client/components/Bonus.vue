@@ -31,6 +31,7 @@ const css: Record<SpaceBonus, string> = {
   [SpaceBonus.TEMPERATURE_4MC]: 'bonustemperature4mc',
   [SpaceBonus.STANDARD_RESOURCE]: 'standard-resource',
   [SpaceBonus.INCENTIVE_5MC]: 'incentive5mc',
+  [SpaceBonus.HEAT_PRODUCTION]: 'heat-production',
 };
 
 export default defineComponent({

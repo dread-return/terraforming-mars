@@ -10,7 +10,7 @@ import {Space} from './Space';
 const TILES_PER_ROW = [6, 7, 8, 9, 10, 11, 10, 9, 8, 7, 6];
 
 // Coordinate labels for the eleven-row map. Rows run A to L, skipping I.
-const AMAZONIS_PLANITIA_A9 = {
+export const AMAZONIS_PLANITIA_A9 = {
   '03': 'A1',
   '04': 'A2',
   '05': 'A3',

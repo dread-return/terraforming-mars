@@ -179,6 +179,7 @@ export const milestoneManifest: MAManifest<MilestoneName, IMilestone> = {
     [BoardName.LEGACY_MARS]: [],
     [BoardName.LEGACY_GANYMEDE]: [],
     [BoardName.LEGACY_MEDEA]: [],
+    [BoardName.LEGACY_PROXIMA]: [],
   },
   expansions: {
     venus: ['Hoverlord'],

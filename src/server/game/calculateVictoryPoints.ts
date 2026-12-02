@@ -60,6 +60,7 @@ export function calculateVictoryPoints(player: IPlayer) {
   });
 
   // Victory points from board
+  const oceansScore = player.game.board.citiesScoreAdjacentOceans;
   player.game.board.spaces.forEach((space) => {
     // Victory points for greenery tiles
     if (Board.isGreenerySpace(space) && Board.spaceOwnedBy(space, player)) {
@@ -73,6 +74,10 @@ export function calculateVictoryPoints(player: IPlayer) {
       const adjacent = player.game.board.getAdjacentSpaces(space);
       for (const adj of adjacent) {
         if (Board.isGreenerySpace(adj) && !(shared && Board.spaceOwnedBy(adj, player))) {
+          builder.setVictoryPoints('city', 1);
+        }
+        // Legacy of Mars, Proxima: cities also score their adjacent oceans.
+        if (oceansScore && Board.isOceanSpace(adj)) {
           builder.setVictoryPoints('city', 1);
         }
       }

@@ -48,6 +48,8 @@ import {Radiation} from './boards/Radiation';
 import {Orbit} from './boards/Orbit';
 import {ConvertPlants} from './cards/base/standardActions/ConvertPlants';
 import {ConvertHeat} from './cards/base/standardActions/ConvertHeat';
+import {TwilightFarming} from './cards/base/standardActions/TwilightFarming';
+import {trackMissing} from '../common/boards/requirementScale';
 import {KELVINISTS_POLICY_3} from './turmoil/parties/Kelvinists';
 import {GlobalParameter} from '../common/GlobalParameter';
 import {LogHelper} from './LogHelper';
@@ -1898,7 +1900,15 @@ export class Player implements IPlayer {
     }
 
     // Convert Heat. Kelvinists kp03 swaps in a 6-heat variant in this slot.
-    if (PartyHooks.shouldApplyPolicy(this, PartyName.KELVINISTS, 'kp03')) {
+    // Legacy of Mars, Proxima: no temperature track, so heat goes into Twilight farming instead.
+    if (trackMissing('temperature', this.game.max)) {
+      const twilightFarming = new TwilightFarming();
+      if (twilightFarming.canAct(this)) {
+        action.options.push(new SelectOption('Spend 4 heat to gain 2 plants (Twilight farming)', 'Farm').andThen(() => {
+          return twilightFarming.action(this);
+        }));
+      }
+    } else if (PartyHooks.shouldApplyPolicy(this, PartyName.KELVINISTS, 'kp03')) {
       if (KELVINISTS_POLICY_3.canAct(this)) {
         action.options.push(KELVINISTS_POLICY_3.action(this));
       }

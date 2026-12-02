@@ -112,6 +112,17 @@ export class MarsBoard extends Board {
    */
   public readonly oceansOnLand: boolean = false;
 
+  /** True when cities also score 1 VP for each adjacent ocean (Legacy of Mars, Proxima). */
+  public readonly citiesScoreAdjacentOceans: boolean = false;
+
+  /**
+   * True when an ocean placed on `space` is always ice, whatever the temperature (Proxima's Frozen
+   * Zone). It never melts: it only looks different. See Glaciers.placesFrozen.
+   */
+  public freezesOcean(_space: Space): boolean {
+    return false;
+  }
+
   /**
    * What the player pays for the extra ocean of the OCEAN space bonus (the bottom of Hellas). `space`
    * is the space with the bonus, for boards where it differs from space to space.

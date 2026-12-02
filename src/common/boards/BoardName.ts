@@ -23,7 +23,9 @@ export enum BoardName {
   LEGACY_GANYMEDE = 'Legacy Ganymede',
   // Mission 3.
   LEGACY_MEDEA = 'Legacy Medea',
+  // Mission 4.
+  LEGACY_PROXIMA = 'Legacy Proxima',
 }
 
 /** The Legacy of Mars boards. They play differently enough that they are never picked at random. */
-export const LEGACY_BOARDS: ReadonlyArray<BoardName> = [BoardName.LEGACY_MARS, BoardName.LEGACY_GANYMEDE, BoardName.LEGACY_MEDEA];
+export const LEGACY_BOARDS: ReadonlyArray<BoardName> = [BoardName.LEGACY_MARS, BoardName.LEGACY_GANYMEDE, BoardName.LEGACY_MEDEA, BoardName.LEGACY_PROXIMA];

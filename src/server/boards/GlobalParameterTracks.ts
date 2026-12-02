@@ -167,6 +167,26 @@ const LEGACY_MEDEA: GlobalParameterTracks = {
   ],
 };
 
+/**
+ * The Legacy of Mars, Mission 4, Proxima. No temperature track. Oxygen (0 to 14%): a radiation step
+ * at 6% and at 11%. Radiation protection (0 to 32 µT): plant production at 6 and 12 µT, 3 plants at
+ * 20 and 28 µT.
+ */
+const LEGACY_PROXIMA: GlobalParameterTracks = {
+  temperature: [],
+  oxygen: [
+    {value: 6, bonus: 'radiation'},
+    {value: 11, bonus: 'radiation'},
+  ],
+  venus: STANDARD_VENUS_THRESHOLDS,
+  radiation: [
+    {value: 6, bonus: 'plant'},
+    {value: 12, bonus: 'plant'},
+    {value: 20, bonus: 'plants3'},
+    {value: 28, bonus: 'plants3'},
+  ],
+};
+
 /** Venus Phase 2's 24-step Venus track (to 48%); see VENUS_PHASE_2_VENUS_THRESHOLDS. */
 const VENUS_PHASE_2_VENUS: ReadonlyArray<GlobalParameterThreshold> = VENUS_PHASE_2_VENUS_THRESHOLDS;
 
@@ -182,7 +202,8 @@ export function getGlobalParameterTracks(boardName: BoardName, venusPhase2Track:
     boardName === BoardName.LEGACY_MARS ? LEGACY_MARS :
       boardName === BoardName.LEGACY_GANYMEDE ? LEGACY_GANYMEDE :
         boardName === BoardName.LEGACY_MEDEA ? LEGACY_MEDEA :
-          STANDARD;
+          boardName === BoardName.LEGACY_PROXIMA ? LEGACY_PROXIMA :
+            STANDARD;
   return venusPhase2Track ? {...tracks, venus: VENUS_PHASE_2_VENUS} : tracks;
 }
 

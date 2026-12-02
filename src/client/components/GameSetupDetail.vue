@@ -131,6 +131,7 @@ const boardColorClass: Record<BoardName, string> = {
   [BoardName.LEGACY_MARS]: 'game-config board-legacy-mars map',
   [BoardName.LEGACY_GANYMEDE]: 'game-config board-legacy-ganymede map',
   [BoardName.LEGACY_MEDEA]: 'game-config board-legacy-medea map',
+  [BoardName.LEGACY_PROXIMA]: 'game-config board-legacy-proxima map',
 };
 
 export default defineComponent({

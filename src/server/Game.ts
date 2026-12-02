@@ -1831,6 +1831,9 @@ export class Game implements IGame, Logger {
         {title: 'Select how to pay for building a colony'}))
         .andThen(() => this.defer(new BuildColony(player)));
       break;
+    case SpaceBonus.HEAT_PRODUCTION:
+      player.production.add(Resource.HEAT, count, {log: true});
+      break;
     case SpaceBonus.INCENTIVE_5MC:
       player.stock.add(Resource.MEGACREDITS, 5 * count, {log: true});
       break;
@@ -1988,8 +1991,10 @@ export class Game implements IGame, Logger {
         case CardName.TITANIUM_MINING_AREA_STANDARD_PROJECT:
         case CardName.MOHOLE_STANDARD_PROJECT:
           return gameOptions.boardName === BoardName.LEGACY_MEDEA;
+        case CardName.PROTECTION_STANDARD_PROJECT:
+          return gameOptions.boardName === BoardName.LEGACY_PROXIMA;
         case CardName.ASTEROID_STANDARD_PROJECT:
-          return gameOptions.boardName !== BoardName.LEGACY_MEDEA;
+          return gameOptions.boardName !== BoardName.LEGACY_MEDEA && gameOptions.boardName !== BoardName.LEGACY_PROXIMA;
         case CardName.AQUIFER_STANDARD_PROJECT:
           return this.max.oceans > 0;
         case CardName.COLLUSION_STANDARD_PROJECT:

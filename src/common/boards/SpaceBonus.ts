@@ -39,6 +39,9 @@ export enum SpaceBonus {
 
     // Corporate Betterments-specific (Company Incentives)
     INCENTIVE_5MC, // 20 The player placing a tile here gains 5 M€.
+
+    // Legacy of Mars (Proxima)
+    HEAT_PRODUCTION, // 21
 }
 
 const TO_STRING_MAP = {
@@ -63,6 +66,7 @@ const TO_STRING_MAP = {
   [SpaceBonus.TEMPERATURE_4MC]: 'Temperature',
   [SpaceBonus.STANDARD_RESOURCE]: 'Standard resource',
   [SpaceBonus.INCENTIVE_5MC]: '5 M€',
+  [SpaceBonus.HEAT_PRODUCTION]: 'Heat Production',
 } satisfies Record<SpaceBonus, string>;
 
 export namespace SpaceBonus {

@@ -232,6 +232,8 @@ import {MoholeStandardProject} from './base/standardProjects/MoholeStandardProje
 import {SellPatentsStandardProject} from './base/standardProjects/SellPatentsStandardProject';
 import {ConvertPlants} from './base/standardActions/ConvertPlants';
 import {ConvertHeat} from './base/standardActions/ConvertHeat';
+import {TwilightFarming} from './base/standardActions/TwilightFarming';
+import {ProtectionStandardProject} from './base/standardProjects/ProtectionStandardProject';
 import {BufferGasStandardProject} from './prelude/BufferGasStandardProject';
 
 export const BASE_CARD_MANIFEST = new ModuleManifest({
@@ -400,10 +402,12 @@ export const BASE_CARD_MANIFEST = new ModuleManifest({
     [CardName.RADIATION_PROTECTION_STANDARD_PROJECT]: {Factory: RadiationProtectionStandardProject},
     [CardName.TITANIUM_MINING_AREA_STANDARD_PROJECT]: {Factory: TitaniumMiningAreaStandardProject},
     [CardName.MOHOLE_STANDARD_PROJECT]: {Factory: MoholeStandardProject},
+    [CardName.PROTECTION_STANDARD_PROJECT]: {Factory: ProtectionStandardProject},
   },
   standardActions: {
     [CardName.CONVERT_PLANTS]: {Factory: ConvertPlants},
     [CardName.CONVERT_HEAT]: {Factory: ConvertHeat},
+    [CardName.TWILIGHT_FARMING]: {Factory: TwilightFarming},
   },
 });
 

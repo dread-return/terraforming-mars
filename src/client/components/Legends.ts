@@ -30,4 +30,5 @@ export const LEGENDS = {
   [BoardName.LEGACY_MARS]: [],
   [BoardName.LEGACY_GANYMEDE]: [],
   [BoardName.LEGACY_MEDEA]: [],
+  [BoardName.LEGACY_PROXIMA]: [],
 } satisfies Record<BoardName, Array<Key>>;

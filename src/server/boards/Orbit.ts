@@ -73,6 +73,8 @@ export class Orbit {
       return Orbit.standardResources(player, 2).length > 0;
     case 'tauceti':
       return player.titanium >= 2 && !Radiation.isMaxed(player.game);
+    case 'medea':
+      return player.canAfford(6) || player.cardsInHand.length >= 2;
     }
   }
 
@@ -188,6 +190,30 @@ export class Orbit {
       player.stock.deduct(Resource.TITANIUM, 2, {log: true});
       Radiation.increase(player, 1);
       return undefined;
+    case 'medea': {
+      // Printed: a worker or 6 M€. Workers aren't in this fork, so discarding 2 cards stands in.
+      const gain = () => player.stock.add(Resource.MEGACREDITS, 8, {log: true});
+      const options: Array<SelectOption> = [];
+      if (player.canAfford(6)) {
+        options.push(new SelectOption('Spend 6 M€').andThen(() => {
+          game.defer(new SelectPaymentDeferred(player, 6, {title: 'Select how to pay for visiting Medea'})).andThen(gain);
+          return undefined;
+        }));
+      }
+      if (player.cardsInHand.length >= 2) {
+        options.push(new SelectOption('Discard 2 cards').andThen(() => {
+          return new SelectCard('Select 2 cards to discard', 'Discard', player.cardsInHand, {min: 2, max: 2})
+            .andThen((cards) => {
+              for (const card of cards) {
+                player.discardCardFromHand(card, {log: true});
+              }
+              gain();
+              return undefined;
+            });
+        }));
+      }
+      return new OrOptions(...options).setTitle('Visit Medea');
+    }
     }
   }
 

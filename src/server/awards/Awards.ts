@@ -153,6 +153,7 @@ export const awardManifest: MAManifest<AwardName, IAward> = {
     [BoardName.LEGACY_MARS]: [],
     [BoardName.LEGACY_GANYMEDE]: [],
     [BoardName.LEGACY_MEDEA]: [],
+    [BoardName.LEGACY_PROXIMA]: [],
   },
   expansions: {
     venus: ['Venuphile'],

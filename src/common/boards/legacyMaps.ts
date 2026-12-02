@@ -40,11 +40,19 @@ const LEGACY_MEDEA_SLOTS: LegacySlots = [
   [SpaceBonus.DRAW_CARD], [SpaceBonus.STANDARD_RESOURCE], [], [SpaceBonus.TITANIUM],
 ];
 
+// Mission 4, Proxima: 2 titanium, a rocket (not used here), an asteroid, 4 M€, a card, an asteroid,
+// 4 M€.
+const LEGACY_PROXIMA_SLOTS: LegacySlots = [
+  [SpaceBonus.TITANIUM, SpaceBonus.TITANIUM], [], [SpaceBonus.ASTEROID], MC4,
+  [SpaceBonus.DRAW_CARD], [SpaceBonus.ASTEROID], MC4,
+];
+
 /** The space areas of the Legacy boards. */
 export const LEGACY_SLOTS: Partial<Record<BoardName, LegacySlots>> = {
   [BoardName.LEGACY_MARS]: LEGACY_MARS_SLOTS,
   [BoardName.LEGACY_GANYMEDE]: LEGACY_GANYMEDE_SLOTS,
   [BoardName.LEGACY_MEDEA]: LEGACY_MEDEA_SLOTS,
+  [BoardName.LEGACY_PROXIMA]: LEGACY_PROXIMA_SLOTS,
 };
 
 /** The off-Mars spaces that can get a space-area bonus. Mercury's two spaces are on Mercury, so they don't. */
@@ -81,5 +89,8 @@ export const LEGACY_MEDEA_STARTING_GLACIERS = 11;
 /** The temperature at which glaciers start to melt. */
 export const GLACIER_MELT_TEMPERATURE = 0;
 
-/** The boards with glaciers or melting ice; the client shows them a glacier rules tile. */
-export const GLACIER_BOARDS: ReadonlyArray<BoardName> = [BoardName.LEGACY_MARS, BoardName.LEGACY_GANYMEDE, BoardName.LEGACY_MEDEA];
+/**
+ * The boards that show a rules tile beside the board: glaciers (Mars, Ganymede, Medea), and Proxima's
+ * zones and fixed ice.
+ */
+export const GLACIER_BOARDS: ReadonlyArray<BoardName> = [BoardName.LEGACY_MARS, BoardName.LEGACY_GANYMEDE, BoardName.LEGACY_MEDEA, BoardName.LEGACY_PROXIMA];

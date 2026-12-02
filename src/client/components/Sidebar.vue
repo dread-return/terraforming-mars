@@ -11,7 +11,8 @@
         <div class="party-name party-name-indicator" :class="rulingPartyClass"> <span v-i18n>{{ rulingParty }}</span></div>
       </div>
       <div class="global_params">
-        <GlobalParameterValue :param="globalParameter.TEMPERATURE" :value="temperature" :boardName="gameOptions.boardName" />
+        <!-- Proxima (Legacy of Mars) has no temperature track. -->
+        <GlobalParameterValue v-if="!trackMissing('temperature', maximums)" :param="globalParameter.TEMPERATURE" :value="temperature" :boardName="gameOptions.boardName" />
         <GlobalParameterValue :param="globalParameter.OXYGEN" :value="oxygen" :boardName="gameOptions.boardName" />
         <!-- Some Legacy of Mars boards have no ocean track (their oceans are glaciers or melts). -->
         <GlobalParameterValue v-if="maximums.oceans > 0" :param="globalParameter.OCEANS" :value="oceans" :boardName="gameOptions.boardName" />
@@ -88,6 +89,7 @@ import GlobalParameterValue from '@/client/components/GlobalParameterValue.vue';
 import MoonGlobalParameterValue from '@/client/components/moon/MoonGlobalParameterValue.vue';
 import {GlobalParameter} from '@/common/GlobalParameter';
 import {GlobalParameterMaximums, getGlobalParameterMaximums} from '@/common/boards/GlobalParameterMaximums';
+import {trackMissing} from '@/common/boards/requirementScale';
 import {MoonModel} from '@/common/models/MoonModel';
 import PreferencesIcon from '@/client/components/PreferencesIcon.vue';
 import LanguageIcon from '@/client/components/LanguageIcon.vue';
@@ -198,6 +200,7 @@ export default defineComponent({
     };
   },
   methods: {
+    trackMissing,
     /**
      * With many expansions the global parameters, ruling party and shortcuts can be taller than a short window
      * leaves above the pinned buttons. Shrinks that part (down to 60%) so nothing overlaps.

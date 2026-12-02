@@ -85,3 +85,32 @@ describe('Board, Legacy of Mars Mission 3 (Medea)', () => {
     expect(wrapper.find('.global-numbers-radiation').exists()).is.false;
   });
 });
+
+describe('Board, Legacy of Mars Mission 4 (Proxima)', () => {
+  const proximaSpaces: Array<SpaceModel> = [
+    {id: '03', spaceType: SpaceType.LAND, bonus: []},
+    {id: '40', spaceType: SpaceType.LAND, bonus: []},
+    {id: '60', spaceType: SpaceType.OCEAN, bonus: []},
+  ];
+  const props = {boardName: BoardName.LEGACY_PROXIMA, spaces: proximaSpaces, expansions: DEFAULT_EXPANSIONS, venusScaleLevel: 0, temperature: 8, oxygen_level: 6, oceans_count: 2, radiation: 4};
+
+  it('uses the large map with radiation instead of temperature', () => {
+    const wrapper = shallowMount(Board, {...globalConfig, props});
+    expect(wrapper.classes()).contains('board-cont--legacy-proxima');
+    expect(wrapper.classes()).contains('board-cont--large');
+    expect(wrapper.find('.global-numbers-temperature').exists()).is.false;
+    expect(wrapper.find('.global-numbers-oxygen').findAll('.global-numbers-value')).has.length(15);
+    const radiation = wrapper.find('.global-numbers-radiation').findAll('.global-numbers-value');
+    expect(radiation).has.length(17);
+    expect(wrapper.find('.global-numbers-radiation .val-is-active').text()).eq('4');
+    expect(wrapper.find('.global-numbers-oceans').text()).contains('2/11');
+  });
+
+  it('tints the spaces by zone', () => {
+    const wrapper = shallowMount(Board, {...globalConfig, props});
+    const classes = wrapper.findAll('[data-test="board-space"]').map((s) => s.classes());
+    expect(classes[0]).contains('legacy-zone--furnace');
+    expect(classes[1]).contains('legacy-zone--twilight');
+    expect(classes[2]).contains('legacy-zone--frozen');
+  });
+});

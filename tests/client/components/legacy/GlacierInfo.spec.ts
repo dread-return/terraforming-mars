@@ -32,3 +32,14 @@ describe('GlacierInfo', () => {
     expect(wrapper.find('[data-test="glacier-info-panel"]').text()).contains('Ice and melting');
   });
 });
+
+describe('GlacierInfo, Proxima', () => {
+  it('explains the zones', async () => {
+    const wrapper = shallowMount(GlacierInfo, {...globalConfig, props: {boardName: BoardName.LEGACY_PROXIMA}});
+    await wrapper.trigger('mouseenter');
+    const text = wrapper.find('[data-test="glacier-info-panel"]').text();
+    expect(text).contains('Proxima\'s zones');
+    expect(text).contains('Furnace Zone');
+    expect(text).contains('Twilight farming');
+  });
+});

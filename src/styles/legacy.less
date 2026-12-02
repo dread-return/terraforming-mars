@@ -274,3 +274,48 @@
     font-style: italic;
   }
 }
+
+// Mission 4, Proxima: the large dial (as Amazonis Planitia), with radiation protection where the
+// temperature track usually is. The map is the top nine rows of the large map, moved 40 px down so it
+// sits in the middle of the planet. Each space is tinted by its zone (see proxima.ts).
+@legacy-proxima-planet: 100px 81px / 540px 540px no-repeat;
+
+.board-cont--legacy-proxima {
+  &.board-with-venus {
+    background: url(./assets/board/legacy-dial-proxima-venus.png) no-repeat, url(./assets/board/legacy-proxima.png) @legacy-proxima-planet;
+  }
+  &.board-without-venus {
+    background: url(./assets/board/legacy-dial-proxima-no-venus.png) no-repeat, url(./assets/board/legacy-proxima.png) @legacy-proxima-planet;
+  }
+  &.board-cont--no-venus-track {
+    background: url(./assets/board/legacy-dial-proxima-no-venus-track.png) no-repeat, url(./assets/board/legacy-proxima.png) @legacy-proxima-planet;
+  }
+  &.board-cont--venus2 {
+    background: url(./assets/board/legacy-dial-proxima-venus2.png) no-repeat, url(./assets/board/legacy-proxima.png) @legacy-proxima-planet;
+  }
+
+  .board {
+    margin-top: 125px;
+  }
+
+  // Back to the large map's spot: the legacy boards move Stratopolis for their MELT arrow.
+  .board-outer-spaces .board-space-c72 {
+    margin: 133px 0 0 650px;
+  }
+
+  .glacier-info {
+    margin-top: 650px;
+  }
+
+  .legacy-zone--furnace {
+    background-color: rgba(255, 120, 40, 0.3);
+  }
+
+  .legacy-zone--twilight {
+    background-color: rgba(160, 220, 70, 0.24);
+  }
+
+  .legacy-zone--frozen {
+    background-color: rgba(120, 170, 255, 0.12);
+  }
+}

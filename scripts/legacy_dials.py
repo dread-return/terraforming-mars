@@ -614,6 +614,177 @@ def medea_planet():
     mars.putalpha(Image.composite(mars.getchannel('A'), Image.new('L', (w, h), 0), mask))
     return mars
 
+
+# ---------------------------------------------------------------------------------------------------
+# Mission 4, Proxima: the large dial (Amazonis Planitia's, for its 78-space map). Oxygen runs 0 to 14%
+# on the large oxygen track's first 15 steps (the rest is cut off). Proxima has no temperature track:
+# the large temperature track's first 17 steps become the radiation protection track (0 to 32 µT),
+# recoloured purple, and the rest is cut off. The large dial's own bonuses are replaced by Proxima's.
+# ---------------------------------------------------------------------------------------------------
+LARGE_DIAL = (370.0, 365.2, 313.9)
+PROXIMA_PLANET = (370.0, 351.0, 270.0)  # where the planet image goes (it is drawn 540 px wide)
+LARGE_OXYGEN_ANGLES = [110, 116.1, 122, 128, 134, 140.1, 145.9, 152.1, 158, 164, 169.9, 176, 182, 188.1, 194]  # 0..14
+LARGE_TEMPERATURE_ANGLES = [70.1, 65.1, 60.2, 55.2, 50.4, 45.5, 40.5, 35.6, 30.6, 25.8, 20.9, 16, 11, 6.2, 1.2, -3.7, -8.6]
+PROXIMA_RADIATION = list(range(0, 33, 2))
+PROXIMA_OXYGEN_BONUSES = {6: 'radiation', 11: 'radiation'}
+PROXIMA_RADIATION_BONUSES = {6: ('plant-production', 1), 12: ('plant-production', 1), 20: ('plant', 3), 28: ('plant', 3)}
+PROXIMA_VARIANTS = {
+    'venus': 'mars-large.png',
+    'no-venus': 'mars-large-without-venus.png',
+    'no-venus-track': 'mars-large-without-venus-track.png',
+    'venus2': 'mars-large-venus2.png',
+}
+
+
+class large_dial:
+    """Points the drawing helpers at the large dial while building Proxima."""
+
+    def __enter__(self):
+        g = globals()
+        self.saved = {k: g[k] for k in ('DIAL_CX', 'DIAL_CY', 'DIAL_R', 'PLANET_CX', 'PLANET_CY', 'PLANET_R')}
+        g['DIAL_CX'], g['DIAL_CY'], g['DIAL_R'] = LARGE_DIAL
+        g['PLANET_CX'], g['PLANET_CY'], g['PLANET_R'] = PROXIMA_PLANET
+        return self
+
+    def __exit__(self, *args):
+        globals().update(self.saved)
+
+
+def band_cap(im, angle):
+    """The white outline across the end of a large-dial track, like its other ends."""
+    s = SUPERSAMPLE
+    layer = Image.new('RGBA', (im.width * s, im.height * s), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    a = math.radians(angle)
+    r0, r1 = DIAL_R - 15, DIAL_R + 15
+    d.line([((DIAL_CX + r0 * math.cos(a)) * s, (DIAL_CY + r0 * math.sin(a)) * s),
+            ((DIAL_CX + r1 * math.cos(a)) * s, (DIAL_CY + r1 * math.sin(a)) * s)], fill=(235, 235, 235, 255), width=2 * s)
+    im.alpha_composite(layer.resize(im.size, Image.LANCZOS))
+
+
+def recolour_radiation(im, a_from, a_to):
+    """Turns the track between the two angles purple, darker at the bottom, keeping its white outline."""
+    import colorsys
+    px = im.load()
+    lo, hi = min(a_from, a_to), max(a_from, a_to)
+    for y in range(im.height):
+        for x in range(im.width):
+            r, g, b, alpha = px[x, y]
+            if alpha == 0:
+                continue
+            dx, dy = x + 0.5 - DIAL_CX, y + 0.5 - DIAL_CY
+            dist = math.hypot(dx, dy)
+            if dist < DIAL_R - 18 or dist > DIAL_R + 18:
+                continue
+            phi = math.degrees(math.atan2(dy, dx))
+            if not lo <= phi <= hi:
+                continue
+            h, l, sat = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
+            if sat < 0.2 and l > 0.6:
+                continue  # the white outline
+            t = min(1.0, max(0.0, (a_from - phi) / (a_from - a_to)))  # 0 at the bottom, 1 at the top
+            nl = 0.22 + 0.30 * t
+            nr, ng, nb = colorsys.hls_to_rgb(0.78 - 0.04 * t, nl, 0.62)
+            px[x, y] = (int(nr * 255), int(ng * 255), int(nb * 255), alpha)
+
+
+def build_proxima(source):
+    im = Image.open('assets/board/' + source).convert('RGBA')
+    with large_dial():
+        cut_planet(im)
+        oxygen_end = LARGE_OXYGEN_ANGLES[-1] + 3.0
+        radiation_start = LARGE_TEMPERATURE_ANGLES[0] + 2.5
+        radiation_end = LARGE_TEMPERATURE_ANGLES[-1] - 2.45
+        # The large dial's own bonuses beside its oxygen and temperature tracks.
+        clear_ring(im, DIAL_R + 16, DIAL_R + 80, 100, 223)
+        clear_ring(im, DIAL_R + 16, DIAL_R + 80, -50, 80)
+        # Oxygen past 14%, and temperature past the 17 radiation steps.
+        clear_ring(im, DIAL_R - 20, DIAL_R + 20, oxygen_end, 223)
+        clear_ring(im, DIAL_R - 20, DIAL_R + 20, -50, radiation_end)
+        band_cap(im, oxygen_end)
+        recolour_radiation(im, radiation_start + 8, radiation_end)  # past the first step, to the track's rounded end
+        band_cap(im, radiation_end)
+        for value, icon in PROXIMA_OXYGEN_BONUSES.items():
+            a = LARGE_OXYGEN_ANGLES[value]
+            pointer(im, a, DIAL_R + 23)
+            place_medea_icon(im, icon, a, DIAL_R + 41)
+        for value, (icon, count) in PROXIMA_RADIATION_BONUSES.items():
+            a = LARGE_TEMPERATURE_ANGLES[PROXIMA_RADIATION.index(value)]
+            pointer(im, a, DIAL_R + 23)
+            for i in range(count):
+                place_medea_icon(im, icon, a + (i - (count - 1) / 2) * 3.6, DIAL_R + 40, 16 if count > 1 else 20)
+        text_label(im, 'µT', LARGE_TEMPERATURE_ANGLES[0] + 4, DIAL_R - 32, 16, (178, 110, 220, 255))
+    return im
+
+
+def proxima_less():
+    cx, cy, r = LARGE_DIAL[0] - 17, LARGE_DIAL[1] - 14, LARGE_DIAL[2]
+    lines = [
+        '// Proxima (Legacy of Mars): radiation protection 0 to 32 µT on the large dial, where its temperature',
+        '// track usually is. Oxygen uses the large positions.',
+        '.board-cont--legacy-proxima .global-numbers .global-numbers-radiation {',
+        '  position: absolute;',
+    ]
+    for value, a in zip(PROXIMA_RADIATION, LARGE_TEMPERATURE_ANGLES):
+        top = round(cy + r * math.sin(math.radians(a)) - 13, 1)
+        left = round(cx + r * math.cos(math.radians(a)) - 13, 1)
+        lines.append(f'  .val-{value} {{ position: absolute; margin: {top}px 0 0 {left}px; transform: rotate({round(a, 1)}deg); }}')
+    lines.append('}')
+    return '\n'.join(lines) + '\n'
+
+
+def proxima_planet():
+    """
+    Proxima b is tidally locked: a sunlit, scorched side at the top, a desert band, a green twilight
+    band, and a dark frozen side at the bottom, lined up with the map's zones. Drawn from the large
+    board's Mars.
+    """
+    import colorsys
+    cx, cy, r = PROXIMA_PLANET
+    size = int(r * 2)
+    src = Image.open('assets/board/mars-large-without-venus-track.png').convert('RGBA')
+    planet = src.crop((int(cx - r), int(cy - r), int(cx - r) + size, int(cy - r) + size))
+    px = planet.load()
+    top = cy - r  # the planet image's top, in board pixels
+    # Zone boundaries in board pixels (the map starts 40 px lower than Amazonis Planitia's).
+    furnace_desert, desert_twilight, twilight_frozen = 245.5, 327.5, 409.5
+
+    def zone_weights(y):
+        def step(edge, width=16):
+            return min(1.0, max(0.0, (y - edge + width) / (2 * width)))
+        a, b, c = step(furnace_desert), step(desert_twilight), step(twilight_frozen)
+        return (1 - a, a * (1 - b), b * (1 - c), c)
+
+    palettes = [
+        (0.045, 0.95, 1.25),  # furnace: glowing orange-red
+        (0.095, 0.45, 1.10),  # desert: sand
+        (0.21, 0.40, 0.85),   # twilight: olive green
+        (0.58, 0.45, 0.55),   # frozen: dark blue night
+    ]
+    for y in range(size):
+        weights = zone_weights(top + y)
+        for x in range(size):
+            red, green, blue, alpha = px[x, y]
+            hh, ll, ss = colorsys.rgb_to_hls(red / 255, green / 255, blue / 255)
+            mix = [0.0, 0.0, 0.0]
+            for w, (hue, sat, light) in zip(weights, palettes):
+                if w == 0:
+                    continue
+                nr, ng, nb = colorsys.hls_to_rgb(hue, min(1.0, ll * light), min(1.0, sat * (0.6 + ss)))
+                mix[0] += w * nr
+                mix[1] += w * ng
+                mix[2] += w * nb
+            px[x, y] = (int(mix[0] * 255), int(mix[1] * 255), int(mix[2] * 255), alpha)
+    # A soft glow from the star at the top.
+    glow = Image.new('RGBA', (size, size), (0, 0, 0, 0))
+    ImageDraw.Draw(glow).ellipse((size * 0.1, -size * 0.45, size * 0.9, size * 0.3), fill=(255, 170, 60, 90))
+    planet.alpha_composite(glow.filter(ImageFilter.GaussianBlur(40)))
+    # Only the disc.
+    mask = Image.new('L', (size * SUPERSAMPLE, size * SUPERSAMPLE), 0)
+    ImageDraw.Draw(mask).ellipse((2 * SUPERSAMPLE, 2 * SUPERSAMPLE, (size - 2) * SUPERSAMPLE, (size - 2) * SUPERSAMPLE), fill=255)
+    planet.putalpha(mask.resize((size, size), Image.LANCZOS))
+    return planet
+
 VARIANTS = {
     'venus': 'mars.png',
     'no-venus': 'mars-without-venus.png',
@@ -634,10 +805,14 @@ if __name__ == '__main__':
         build_ganymede(source).save(f'assets/board/legacy-dial-ganymede-{variant}.png', optimize=True)
     for variant, source in VARIANTS.items():
         build_medea(source).save(f'assets/board/legacy-dial-medea-{variant}.png', optimize=True)
+    for variant, source in PROXIMA_VARIANTS.items():
+        build_proxima(source).save(f'assets/board/legacy-dial-proxima-{variant}.png', optimize=True)
     with open('src/styles/legacy-dials.less', 'w') as f:
         f.write(ganymede_less())
         f.write(medea_less())
+        f.write(proxima_less())
     # Mission 1's planet: the standard board's Mars, at the size it has on the dial.
     mars = Image.open('assets/board/mars-without-venus-track.png').convert('RGBA').crop((93, 86, 541, 534))
     mars.save('assets/board/legacy-mars.png', optimize=True)
     medea_planet().save('assets/board/legacy-medea.png', optimize=True)
+    proxima_planet().save('assets/board/legacy-proxima.png', optimize=True)

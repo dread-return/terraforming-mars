@@ -68,7 +68,10 @@ export class Glaciers {
   }
 
   /** True when an ocean placed on `space` now goes on its glacier side. Never on Ganymede, where melts make water. */
-  public static placesFrozen(game: IGame, _space: Space): boolean {
+  public static placesFrozen(game: IGame, space: Space): boolean {
+    if (game.board.freezesOcean(space)) {
+      return true;
+    }
     const meltTemperature = game.board.meltTemperature;
     return meltTemperature !== undefined && !game.board.meltsAnywhere && game.getTemperature() < meltTemperature;
   }

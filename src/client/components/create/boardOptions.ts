@@ -17,6 +17,7 @@ const COLOR_CLASSES: Partial<Record<BoardName, string>> = {
   [BoardName.LEGACY_MARS]: 'create-game-legacy',
   [BoardName.LEGACY_GANYMEDE]: 'create-game-legacy',
   [BoardName.LEGACY_MEDEA]: 'create-game-legacy',
+  [BoardName.LEGACY_PROXIMA]: 'create-game-legacy',
 };
 
 /** CSS class coloring `boardName`'s hexagon, or empty for an uncolored one. */

@@ -43,7 +43,7 @@
     </div>
 
     <div class="global-numbers" :class="{'global-numbers--large': isLargeBoard, 'global-numbers--venus2': drawVenusPhase2Track}">
-      <div class="global-numbers-temperature">
+      <div v-if="hasTemperatureTrack" class="global-numbers-temperature">
         <div :class="getScaleCSS(lvl)" v-for="(lvl, idx) in getValuesForParameter('temperature')" :key="idx">{{ lvl.strValue }}</div>
       </div>
 
@@ -394,6 +394,8 @@ import {spacesById} from '@/client/utils/spacesById';
 import {TileView} from '@/client/components/board/TileView';
 import {BoardName} from '@/common/boards/BoardName';
 import {GLACIER_BOARDS, LEGACY_MARS_OCEAN_BONUS_COSTS} from '@/common/boards/legacyMaps';
+import {proximaZone} from '@/common/boards/proxima';
+import {trackMissing} from '@/common/boards/requirementScale';
 import GlacierInfo from '@/client/components/legacy/GlacierInfo.vue';
 import {temperatureValues} from '@/common/boards/temperatureTrack';
 import {SpaceBonus} from '@/common/boards/SpaceBonus';
@@ -405,6 +407,7 @@ const LEGACY_SLUGS: Partial<Record<BoardName, string>> = {
   [BoardName.LEGACY_MARS]: 'mars',
   [BoardName.LEGACY_GANYMEDE]: 'ganymede',
   [BoardName.LEGACY_MEDEA]: 'medea',
+  [BoardName.LEGACY_PROXIMA]: 'proxima',
 };
 
 class GlobalParamLevel {
@@ -492,6 +495,11 @@ export default defineComponent({
     },
     // Legacy of Mars, Mission 1: the two north pole spaces show what their ocean costs.
     spaceClass(space: SpaceModel): string {
+      // Proxima (Legacy of Mars): each space is tinted by its zone.
+      if (this.boardName === BoardName.LEGACY_PROXIMA) {
+        const zone = proximaZone(space.id);
+        return zone === undefined ? '' : `legacy-zone legacy-zone--${zone}`;
+      }
       if (this.boardName !== BoardName.LEGACY_MARS || !space.bonus.includes(SpaceBonus.OCEAN)) {
         return '';
       }
@@ -592,7 +600,12 @@ export default defineComponent({
     },
     // The larger map needs a bigger board container.
     isLargeBoard(): boolean {
-      return this.boardName === BoardName.AMAZONIS_PLANITIA;
+      // Proxima (Legacy of Mars) uses the top nine rows of the large map, on the large dial.
+      return this.boardName === BoardName.AMAZONIS_PLANITIA || this.boardName === BoardName.LEGACY_PROXIMA;
+    },
+    // Proxima (Legacy of Mars) has no temperature track.
+    hasTemperatureTrack(): boolean {
+      return !trackMissing('temperature', this.globalParameterMaximums);
     },
     BoardName(): typeof BoardName {
       return BoardName;

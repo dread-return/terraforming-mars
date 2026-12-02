@@ -115,6 +115,17 @@ const LEGACY_MEDEA_MAXIMUMS: GlobalParameterMaximums = {
   scaledRequirements: true,
 };
 
+// Proxima has no temperature track: a single value, so the track is always maxed and card
+// temperature requirements count as met (see requirementScale.ts).
+const LEGACY_PROXIMA_MAXIMUMS: GlobalParameterMaximums = {
+  ...STANDARD_MAXIMUMS,
+  oceans: 11,
+  temperature: constants.MAX_TEMPERATURE,
+  temperatureMin: constants.MAX_TEMPERATURE,
+  radiation: {min: 0, max: 32, step: 2},
+  scaledRequirements: true,
+};
+
 /**
  * Returns the maximums for the map `boardName`.
  *
@@ -131,6 +142,8 @@ export function getGlobalParameterMaximums(boardName: BoardName, venusPhase2Trac
     return withVenusPhase2Track(LEGACY_GANYMEDE_MAXIMUMS, venusPhase2Track);
   case BoardName.LEGACY_MEDEA:
     return withVenusPhase2Track(LEGACY_MEDEA_MAXIMUMS, venusPhase2Track);
+  case BoardName.LEGACY_PROXIMA:
+    return withVenusPhase2Track(LEGACY_PROXIMA_MAXIMUMS, venusPhase2Track);
   case BoardName.AMAZONIS_PLANITIA:
     return withVenusPhase2Track(AMAZONIS_PLANITIA_MAXIMUMS, venusPhase2Track);
   default:

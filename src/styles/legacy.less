@@ -62,6 +62,42 @@
     color: #c8d8ea;
   }
 
+  .orbit-track {
+    display: flex;
+    gap: 3px;
+    margin: 2px 0 4px;
+  }
+
+  .orbit-track-cell {
+    flex: 1;
+    min-height: 34px;
+    padding: 2px;
+    border-radius: 6px;
+    background: rgba(30, 60, 100, 0.6);
+    border: 1px solid rgba(160, 205, 255, 0.35);
+    text-align: center;
+    font-size: 11px;
+
+    &.orbit-track-cell--orbit {
+      flex: 1.6;
+      background: rgba(60, 110, 170, 0.75);
+    }
+  }
+
+  .orbit-track-label {
+    display: block;
+    color: #9fd0ff;
+  }
+
+  .orbit-ship {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin: 1px;
+    border-radius: 50% 50% 2px 2px;
+    border: 1px solid #000;
+  }
+
   .orbit-planet {
     margin-top: 6px;
     padding: 5px 7px;
@@ -132,5 +168,24 @@
   // A cold blue tinge over the land, as on the printed board.
   .board-space-type-land {
     filter: hue-rotate(185deg) saturate(0.6) brightness(1.15);
+  }
+}
+
+// Mission 3, Medea: oxygen from 7% to 23% on the left, temperature from -20 °C on the right and the
+// radiation protection track (10 to 36 µT) along the bottom, under its own dial.
+.board-cont--legacy-medea {
+  min-height: 625px;
+
+  &.board-with-venus {
+    background: url(./assets/board/legacy-dial-medea-venus.png) no-repeat, url(./assets/board/legacy-medea.png) @legacy-planet;
+  }
+  &.board-without-venus {
+    background: url(./assets/board/legacy-dial-medea-no-venus.png) no-repeat, url(./assets/board/legacy-medea.png) @legacy-planet;
+  }
+  &.board-cont--no-venus-track {
+    background: url(./assets/board/legacy-dial-medea-no-venus-track.png) no-repeat, url(./assets/board/legacy-medea.png) @legacy-planet;
+  }
+  &.board-cont--venus2 {
+    background: url(./assets/board/legacy-dial-medea-venus2.png) no-repeat, url(./assets/board/legacy-medea.png) @legacy-planet;
   }
 }

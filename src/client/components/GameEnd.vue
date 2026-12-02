@@ -203,6 +203,7 @@
                 :oceans_count="game.oceans"
                 :oxygen_level="game.oxygenLevel"
                 :temperature="game.temperature"
+                :radiation="game.radiation"
                 :tileView="tileView"
                 @toggleTileView="cycleTileView()" />
               <ContaminationTrack v-if="game.contamination !== undefined" :level="game.contamination" :alt="game.gameOptions.altContaminationTrack" />

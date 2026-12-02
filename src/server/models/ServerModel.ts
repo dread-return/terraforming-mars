@@ -94,6 +94,7 @@ export class Server {
       pathfinders: createPathfindersModel(game),
       contamination: game.gameOptions.nuclearExpansion ? game.contamination : undefined,
       orbit: Orbit.model(game),
+      radiation: game.max.radiation === undefined ? undefined : game.radiation,
       mercury: Mercury.model(game),
       phase: game.phase,
       spaces: this.getSpaces(game.board, game.gagarinBase, game.stJosephCathedrals, game.nomadSpace, this.jellyfishSpaces(game), this.holidaySpaces(game), this.starbucksSpaces(game), this.railSpaces(game), this.arcSpaces(game)),

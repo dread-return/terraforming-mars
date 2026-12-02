@@ -226,6 +226,9 @@ import {CityStandardProject} from './base/standardProjects/CityStandardProject';
 import {PowerPlantStandardProject} from './base/standardProjects/PowerPlantStandardProject';
 import {GreeneryStandardProject} from './base/standardProjects/GreeneryStandardProject';
 import {AsteroidStandardProject} from './base/standardProjects/AsteroidStandardProject';
+import {RadiationProtectionStandardProject} from './base/standardProjects/RadiationProtectionStandardProject';
+import {TitaniumMiningAreaStandardProject} from './base/standardProjects/TitaniumMiningAreaStandardProject';
+import {MoholeStandardProject} from './base/standardProjects/MoholeStandardProject';
 import {SellPatentsStandardProject} from './base/standardProjects/SellPatentsStandardProject';
 import {ConvertPlants} from './base/standardActions/ConvertPlants';
 import {ConvertHeat} from './base/standardActions/ConvertHeat';
@@ -393,6 +396,10 @@ export const BASE_CARD_MANIFEST = new ModuleManifest({
     [CardName.ASTEROID_STANDARD_PROJECT]: {Factory: AsteroidStandardProject},
     [CardName.SELL_PATENTS_STANDARD_PROJECT]: {Factory: SellPatentsStandardProject},
     [CardName.BUFFER_GAS_STANDARD_PROJECT]: {Factory: BufferGasStandardProject},
+    // The Legacy of Mars boards' standard projects (shown only on their boards; see Game.computeStandardProjects).
+    [CardName.RADIATION_PROTECTION_STANDARD_PROJECT]: {Factory: RadiationProtectionStandardProject},
+    [CardName.TITANIUM_MINING_AREA_STANDARD_PROJECT]: {Factory: TitaniumMiningAreaStandardProject},
+    [CardName.MOHOLE_STANDARD_PROJECT]: {Factory: MoholeStandardProject},
   },
   standardActions: {
     [CardName.CONVERT_PLANTS]: {Factory: ConvertPlants},

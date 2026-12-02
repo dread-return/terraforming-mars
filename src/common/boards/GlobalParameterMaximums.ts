@@ -34,6 +34,11 @@ export type GlobalParameterMaximums = {
    * temperatureStep steps. See temperatureTrack.ts.
    */
   temperatureValues?: ReadonlyArray<number>;
+  /**
+   * The radiation track (Legacy of Mars, Medea and Proxima): radiation protection in µT, from
+   * radiationMin to radiation in radiationStep steps. Absent on boards without it. See Radiation.ts.
+   */
+  radiation?: {min: number, max: number, step: number};
 };
 
 const STANDARD_MAXIMUMS: GlobalParameterMaximums = {
@@ -98,6 +103,18 @@ const LEGACY_GANYMEDE_MAXIMUMS: GlobalParameterMaximums = {
   scaledRequirements: true,
 };
 
+// The Legacy of Mars, Mission 3 (Medea): oxygen 7% to 23%, temperature -20 to +8 °C, radiation
+// protection 10 to 36 µT, and no ocean track (Medea starts with glaciers instead).
+const LEGACY_MEDEA_MAXIMUMS: GlobalParameterMaximums = {
+  ...STANDARD_MAXIMUMS,
+  oceans: 0,
+  oxygen: 23,
+  oxygenMin: 7,
+  temperatureMin: -20,
+  radiation: {min: 10, max: 36, step: 2},
+  scaledRequirements: true,
+};
+
 /**
  * Returns the maximums for the map `boardName`.
  *
@@ -112,6 +129,8 @@ export function getGlobalParameterMaximums(boardName: BoardName, venusPhase2Trac
     return withVenusPhase2Track(LEGACY_MARS_MAXIMUMS, venusPhase2Track);
   case BoardName.LEGACY_GANYMEDE:
     return withVenusPhase2Track(LEGACY_GANYMEDE_MAXIMUMS, venusPhase2Track);
+  case BoardName.LEGACY_MEDEA:
+    return withVenusPhase2Track(LEGACY_MEDEA_MAXIMUMS, venusPhase2Track);
   case BoardName.AMAZONIS_PLANITIA:
     return withVenusPhase2Track(AMAZONIS_PLANITIA_MAXIMUMS, venusPhase2Track);
   default:

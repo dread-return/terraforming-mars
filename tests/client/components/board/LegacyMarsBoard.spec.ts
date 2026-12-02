@@ -54,3 +54,29 @@ describe('Board, Legacy of Mars Mission 2 (Ganymede)', () => {
     expect(wrapper.find('.global-numbers-oceans').exists()).is.false;
   });
 });
+
+describe('Board, Legacy of Mars Mission 3 (Medea)', () => {
+  const props = {boardName: BoardName.LEGACY_MEDEA, spaces, expansions: DEFAULT_EXPANSIONS, venusScaleLevel: 0, temperature: -14, oxygen_level: 9, oceans_count: 0, radiation: 18};
+
+  it('draws its oxygen, temperature and radiation tracks', () => {
+    const wrapper = shallowMount(Board, {...globalConfig, props});
+    expect(wrapper.classes()).contains('board-cont--legacy-medea');
+    const oxygen = wrapper.find('.global-numbers-oxygen').findAll('.global-numbers-value');
+    expect(oxygen).has.length(17);
+    expect(oxygen[0].text()).eq('23');
+    const temperature = wrapper.find('.global-numbers-temperature').findAll('.global-numbers-value');
+    expect(temperature).has.length(15);
+    expect(temperature[14].text()).eq('-20');
+    const radiation = wrapper.find('.global-numbers-radiation').findAll('.global-numbers-value');
+    expect(radiation).has.length(14);
+    expect(radiation[0].text()).eq('36');
+    expect(radiation[13].text()).eq('10');
+    expect(wrapper.find('.global-numbers-radiation .val-is-active').text()).eq('18');
+    expect(wrapper.find('.global-numbers-oceans').exists()).is.false;
+  });
+
+  it('has no radiation track on the other boards', () => {
+    const wrapper = shallowMount(Board, {...globalConfig, props: {...props, boardName: BoardName.LEGACY_GANYMEDE}});
+    expect(wrapper.find('.global-numbers-radiation').exists()).is.false;
+  });
+});

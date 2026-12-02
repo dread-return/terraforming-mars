@@ -25,6 +25,7 @@
           :oceans_count="game.oceans"
           :oxygen_level="game.oxygenLevel"
           :temperature="game.temperature"
+          :radiation="game.radiation"
           :altVenusBoard="game.gameOptions.altVenusBoard"
           :venusPhase2Track="game.gameOptions.expansions.venusphase2 && game.gameOptions.expansions.venus"
           :hideVenusTrack="game.venusMap !== undefined"

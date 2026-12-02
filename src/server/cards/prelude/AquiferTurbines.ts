@@ -1,3 +1,4 @@
+import {Glaciers} from '../../boards/Glaciers';
 import {Tag} from '../../../common/cards/Tag';
 import {IPlayer} from '../../IPlayer';
 import {PreludeCard} from './PreludeCard';
@@ -79,7 +80,7 @@ export class AquiferTurbines extends PreludeCard {
   }
 
   public override bespokeCanPlay(player: IPlayer) {
-    if (!player.game.canAddOcean()) {
+    if (!Glaciers.canPlaceOcean(player.game)) {
       this.addWarning('maxoceans');
       return player.canAfford(-this.startingMegaCredits);
     }
@@ -89,7 +90,7 @@ export class AquiferTurbines extends PreludeCard {
 
   public override bespokePlay(player: IPlayer) {
     const game = player.game;
-    const spaces = game.canAddOcean() ? this.availableSpaces(player) : [];
+    const spaces = Glaciers.canPlaceOcean(game) ? this.availableSpaces(player) : [];
     game.defer(new PlaceOceanTile(player, {spaces: spaces})).andThen(() => {
       game.defer(new SelectPaymentDeferred(player, -this.startingMegaCredits), Priority.LOSE_RESOURCE_OR_PRODUCTION);
     });

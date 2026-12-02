@@ -44,6 +44,7 @@ import {TurmoilHandler} from './turmoil/TurmoilHandler';
 import {AllOptions, DrawCards, DrawOptions} from './deferredActions/DrawCards';
 import {Units} from '../common/Units';
 import {MoonExpansion} from './moon/MoonExpansion';
+import {Radiation} from './boards/Radiation';
 import {Orbit} from './boards/Orbit';
 import {ConvertPlants} from './cards/base/standardActions/ConvertPlants';
 import {ConvertHeat} from './cards/base/standardActions/ConvertHeat';
@@ -1130,6 +1131,7 @@ export class Player implements IPlayer {
     // in tests (because they use card.play instead of player.playCard).
     const action = selectedCard.play(this);
     this.defer(action, Priority.DEFAULT);
+    Radiation.onCardPlayed(this, selectedCard.name);
 
     // This could probably include 'nothing' but for now this will work.
     if (cardAction !== 'discard') {

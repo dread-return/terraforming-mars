@@ -80,8 +80,10 @@ export type SerializedGame = {
     contamination?: number;
     // Legacy of Mars glaciers
     meltCount?: number;
+    radiation?: number;
     // Legacy of Mars orbit visits this generation
     orbitVisits?: Partial<Record<OrbitPlanet, PlayerId>>;
+    orbitPositions?: Partial<Record<PlayerId, number>>;
     turmoil?: SerializedTurmoil;
     undoCount: number;
     underworldData: UnderworldData;

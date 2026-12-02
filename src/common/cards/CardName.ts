@@ -11,6 +11,10 @@ export enum CardName {
   CITY_STANDARD_PROJECT = 'City',
   AIR_SCRAPPING_STANDARD_PROJECT = 'Air Scrapping',
   AIR_SCRAPPING_STANDARD_PROJECT_VARIANT = 'Air Scrapping (Var)',
+  // The Legacy of Mars boards' standard projects.
+  RADIATION_PROTECTION_STANDARD_PROJECT = 'Radiation Protection:SP',
+  TITANIUM_MINING_AREA_STANDARD_PROJECT = 'Titanium Mining Area:SP',
+  MOHOLE_STANDARD_PROJECT = 'Mohole:SP',
 
   // Standard actions:
   CONVERT_PLANTS = 'Convert Plants',

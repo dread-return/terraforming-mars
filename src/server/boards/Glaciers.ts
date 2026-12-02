@@ -24,8 +24,41 @@ import {temperatureAfterSteps} from '../../common/boards/temperatureTrack';
  * On Ganymede the whole surface is ice (board.meltsAnywhere): a melt turns any empty land space into
  * water, an ocean tile with no owner, with the same plants. Placing an ocean there melts a space
  * instead, with no TR, since Ganymede has no ocean track (Leo, 2026-12-01).
+ *
+ * Medea has no ocean track either (board.oceansOnLand): it starts with glaciers placed at random, and
+ * placing an ocean puts water (a glacier below 0 °C) on any empty land space, with its placement
+ * bonuses but no TR.
+ *
+ * Both go through MarsBoard.getAvailableSpacesForOcean (any empty land space) and Game.addOcean
+ * (which calls placeSubstituteOcean), so every card that places an ocean works the same way.
  */
 export class Glaciers {
+  /** True when the board has no ocean track and placing an ocean does something else (Ganymede, Medea). */
+  public static replacesOceans(game: IGame): boolean {
+    return game.board.meltsAnywhere || game.board.oceansOnLand;
+  }
+
+  /** True when an ocean can be placed now, or its substitute on Ganymede and Medea. */
+  public static canPlaceOcean(game: IGame): boolean {
+    return game.canAddOcean() || Glaciers.replacesOceans(game);
+  }
+
+  /**
+   * Ganymede and Medea: what placing an ocean on `space` does. On Ganymede it melts the space (water,
+   * with the melt's plants and no placement bonus); on Medea it places water (a glacier below the
+   * melting point) with its placement bonuses. Never any TR.
+   */
+  public static placeSubstituteOcean(player: IPlayer, space: Space): void {
+    const game = player.game;
+    if (game.board.meltsAnywhere) {
+      game.simpleAddTile(player, space, {tileType: TileType.OCEAN});
+      game.log('${0} melted ice into water', (b) => b.player(player));
+      Glaciers.giveMeltPlants(player, space);
+    } else {
+      game.addTile(player, space, {tileType: TileType.OCEAN});
+    }
+  }
+
   /** True when the game's board has glaciers. */
   public static inPlay(game: IGame): boolean {
     return game.board.meltTemperature !== undefined;
@@ -98,8 +131,7 @@ export class Glaciers {
       return undefined;
     }
     return new SelectSpace(title, spaces).andThen((space) => {
-      game.simpleAddTile(player, space, {tileType: TileType.OCEAN});
-      Glaciers.giveMeltPlants(player, space);
+      Glaciers.placeSubstituteOcean(player, space);
       then?.(space);
       return undefined;
     });

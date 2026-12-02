@@ -141,8 +141,12 @@ export interface IGame extends Logger {
   contamination: number;
   /** Legacy of Mars: how many temperature raises have counted towards melting glaciers. */
   meltCount: number;
+  /** Legacy of Mars: radiation protection in µT, on the boards that have it. */
+  radiation: number;
   /** Legacy of Mars: which player visited each planet in orbit this generation. */
   orbitVisits: Partial<Record<OrbitPlanet, PlayerId>>;
+  /** Legacy of Mars: how far each player's ship has travelled along the orbit track. */
+  orbitPositions: Partial<Record<PlayerId, number>>;
   /** True when Behold The Emperor is in effect this coming Turmoil phase */
   beholdTheEmperor: boolean;
   /** Double Down: tracking when an action is due to double down. Does not need to be serialized. */

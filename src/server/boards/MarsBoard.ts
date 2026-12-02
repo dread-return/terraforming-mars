@@ -107,6 +107,12 @@ export class MarsBoard extends Board {
   public readonly meltsAnywhere: boolean = false;
 
   /**
+   * True when the board has no ocean track or ocean areas but placing an ocean puts water on any
+   * empty land space, with no TR (Legacy of Mars, Medea). See Glaciers.ts.
+   */
+  public readonly oceansOnLand: boolean = false;
+
+  /**
    * What the player pays for the extra ocean of the OCEAN space bonus (the bottom of Hellas). `space`
    * is the space with the bonus, for boards where it differs from space to space.
    */
@@ -349,6 +355,10 @@ export class MarsBoard extends Board {
   }
 
   public getAvailableSpacesForOcean(player: IPlayer): ReadonlyArray<Space> {
+    // Legacy of Mars, Ganymede and Medea: no ocean areas; an ocean goes on any empty land space.
+    if (this.meltsAnywhere || this.oceansOnLand) {
+      return super.getAvailableSpacesOnLand(player, undefined, false);
+    }
     const spaces = this.getSpaces(SpaceType.OCEAN)
       .filter((space) => space.tile === undefined && (space.player === undefined || space.player === player));
     // Epic Corporations: Aquatix may place oceans on land too, except next to 2 or more cities.

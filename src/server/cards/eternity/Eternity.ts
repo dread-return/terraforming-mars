@@ -1,3 +1,4 @@
+import {Glaciers} from '../../boards/Glaciers';
 import {IPlayer} from '../../IPlayer';
 import {ICard} from '../ICard';
 import {IProjectCard} from '../IProjectCard';
@@ -396,7 +397,7 @@ export class Eternity {
       }
       owner.defer(() => {
         game.log('The Thawing Glacier melted', (b) => b);
-        if (game.canAddOcean()) {
+        if (Glaciers.canPlaceOcean(game)) {
           game.addOcean(owner, space);
         } else {
           game.addTile(owner, space, {tileType: TileType.OCEAN});

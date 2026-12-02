@@ -49,6 +49,11 @@
         <div :class="getScaleCSS(lvl)" v-for="(lvl, idx) in getValuesForParameter('oxygen')" :key="idx">{{ lvl.strValue }}</div>
       </div>
 
+      <!-- Legacy of Mars: radiation protection, on the boards that have it. -->
+      <div class="global-numbers-radiation" v-if="radiationLevels.length > 0">
+        <div :class="getScaleCSS(lvl)" v-for="(lvl, idx) in radiationLevels" :key="idx">{{ lvl.strValue }}</div>
+      </div>
+
       <div class="global-numbers-venus" v-if="showVenusTrack">
         <div :class="getScaleCSS(lvl)" v-for="(lvl, idx) in getValuesForParameter('venus')" :key="idx">{{ lvl.strValue }}</div>
       </div>
@@ -396,6 +401,7 @@ import {SpaceName} from '@/common/boards/SpaceName';
 const LEGACY_SLUGS: Partial<Record<BoardName, string>> = {
   [BoardName.LEGACY_MARS]: 'mars',
   [BoardName.LEGACY_GANYMEDE]: 'ganymede',
+  [BoardName.LEGACY_MEDEA]: 'medea',
 };
 
 class GlobalParamLevel {
@@ -443,6 +449,11 @@ export default defineComponent({
     temperature: {
       type: Number,
       default: constants.MIN_TEMPERATURE,
+    },
+    // Legacy of Mars radiation protection; undefined on boards without the track.
+    radiation: {
+      type: Number,
+      default: undefined,
     },
     expansions: {
       type: Object as () => Record<Expansion, boolean>,
@@ -555,6 +566,18 @@ export default defineComponent({
     // The per-map maximum values of the global parameters (the larger maps raise them).
     globalParameterMaximums() {
       return getGlobalParameterMaximums(this.boardName, this.venusPhase2Track);
+    },
+    radiationLevels(): Array<GlobalParamLevel> {
+      const track = this.globalParameterMaximums.radiation;
+      if (track === undefined) {
+        return [];
+      }
+      const current = this.radiation ?? track.min;
+      const levels: Array<GlobalParamLevel> = [];
+      for (let value = track.max; value >= track.min; value -= track.step) {
+        levels.push(new GlobalParamLevel(value, value === current, value.toString()));
+      }
+      return levels;
     },
     // The Legacy of Mars boards draw their own planet under a copy of the dial (see legacy.less).
     legacySlug(): string | undefined {

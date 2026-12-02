@@ -178,6 +178,7 @@ export const milestoneManifest: MAManifest<MilestoneName, IMilestone> = {
     // The Legacy of Mars boards draw theirs at random for now (Leo, 2026-12-01).
     [BoardName.LEGACY_MARS]: [],
     [BoardName.LEGACY_GANYMEDE]: [],
+    [BoardName.LEGACY_MEDEA]: [],
   },
   expansions: {
     venus: ['Hoverlord'],

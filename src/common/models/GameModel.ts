@@ -39,6 +39,8 @@ export type GameModel = {
   contamination: number | undefined;
   // Legacy of Mars planets in orbit and who visited them this generation; absent on other boards.
   orbit?: OrbitModel;
+  // Legacy of Mars radiation protection in µT; absent on boards without the track.
+  radiation?: number;
   /** Mercury vs Mars: Acts in development, the Mercury track and Market Colonies. Absent without it. */
   mercury?: MercuryModel;
   discardedColonies: ReadonlyArray<ColonyName>;

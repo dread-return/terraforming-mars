@@ -74,6 +74,7 @@ const WIKI_ANCHORS: Record<BoardName, string> = {
   [BoardName.GIGA]: 'giga',
   [BoardName.LEGACY_MARS]: 'legacy-mars',
   [BoardName.LEGACY_GANYMEDE]: 'legacy-ganymede',
+  [BoardName.LEGACY_MEDEA]: 'legacy-medea',
 };
 
 const props = defineProps<{

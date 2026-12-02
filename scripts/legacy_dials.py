@@ -356,6 +356,226 @@ def ganymede_less():
     lines.append('}')
     return '\n'.join(lines) + '\n'
 
+
+# ---------------------------------------------------------------------------------------------------
+# Mission 3, Medea: oxygen 7% to 23% (17 cells), temperature -20 to +8 °C (the standard cells, with
+# -30 to -22 removed), and radiation protection 10 to 36 µT (14 cells) along the bottom, where the
+# ocean count usually is. The new cells are resampled cell by cell from the standard dial's own art
+# (radiation from the temperature cells, recoloured purple), so they look like the other tracks.
+# ---------------------------------------------------------------------------------------------------
+STD_OXYGEN_ANGLES = [127.3, 133.2, 139.9, 146.5, 152.5, 159, 165.3, 171.9, 178.3, 184.8, 191.1, 197.5, 203.9, 210.2, 216.5]
+STD_TEMPERATURE_ANGLES = [55.6, 50.3, 45.6, 40.6, 35.7, 30.6, 25.7, 20.6, 15.8, 10.8, 5.7, 0.8, -4.1, -9.3, -14.1, -19.2, -24.3, -29.3, -34.1, -39.4]
+MEDEA_OXYGEN = list(range(7, 24))
+MEDEA_OXYGEN_FROM, MEDEA_OXYGEN_TO = 121.0, 216.5
+MEDEA_RADIATION = list(range(10, 37, 2))
+MEDEA_RADIATION_FROM, MEDEA_RADIATION_TO = 43.0, 112.0  # 10 µT at the right, 36 µT at the left
+MEDEA_OXYGEN_BONUSES = {10: 'temperature', 16: 'radiation', 21: 'animal'}
+MEDEA_TEMPERATURE_BONUSES = {-12: 'plant-production', -6: 'orbit'}
+MEDEA_RADIATION_BONUSES = {14: 1, 18: 1, 20: 1, 22: 1, 28: 2, 34: 3}
+
+
+def spread(a_from, a_to, n):
+    return [a_from + (a_to - a_from) * i / (n - 1) for i in range(n)]
+
+
+def resample_cells(dest, source, src_angles, dst_angles, r_in, r_out, recolour=None):
+    """Copies the source track's cells to new cell positions, stretching each one to fit."""
+    src = source.load()
+    ws = abs(src_angles[-1] - src_angles[0]) / (len(src_angles) - 1)
+    wd = abs(dst_angles[-1] - dst_angles[0]) / (len(dst_angles) - 1)
+    m, n = len(src_angles), len(dst_angles)
+    layer = Image.new('RGBA', dest.size, (0, 0, 0, 0))
+    out = layer.load()
+    cos, sin, atan2, hypot, degrees = math.cos, math.sin, math.atan2, math.hypot, math.degrees
+    x0 = int(DIAL_CX - r_out - 2)
+    x1 = int(DIAL_CX + r_out + 2)
+    y0 = int(DIAL_CY - r_out - 2)
+    y1 = int(DIAL_CY + r_out + 2)
+    for y in range(max(0, y0), min(dest.height, y1)):
+        for x in range(max(0, x0), min(dest.width, x1)):
+            dx, dy = x + 0.5 - DIAL_CX, y + 0.5 - DIAL_CY
+            r = hypot(dx, dy)
+            if r < r_in or r > r_out:
+                continue
+            phi = degrees(atan2(dy, dx))
+            # Find the destination cell this angle falls in.
+            best = None
+            for k, a in enumerate(dst_angles):
+                diff = (phi - a + 540) % 360 - 180
+                if abs(diff) <= wd / 2 + 1e-6:
+                    best = (k, diff)
+                    break
+            if best is None:
+                continue
+            k, diff = best
+            j = round(k * (m - 1) / (n - 1))
+            sa = src_angles[j] + diff * ws / wd
+            sx = DIAL_CX + r * cos(math.radians(sa))
+            sy = DIAL_CY + r * sin(math.radians(sa))
+            ix, iy = int(sx), int(sy)
+            if 0 <= ix < source.width and 0 <= iy < source.height:
+                px = src[ix, iy]
+                if recolour is not None:
+                    px = recolour(px)
+                out[x, y] = px
+    dest.alpha_composite(layer)
+
+
+def to_purple(px):
+    import colorsys
+    r, g, b, a = px
+    h, l, s = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
+    nr, ng, nb = colorsys.hls_to_rgb(0.77, min(1, l * 1.05), min(1, s * 0.9 + 0.1))
+    return (int(nr * 255), int(ng * 255), int(nb * 255), a)
+
+
+def medea_icon(name, size):
+    if name == 'plant-production':
+        canvas = Image.new('RGBA', (size + 8, size + 8), (0, 0, 0, 0))
+        prod = Image.open('assets/misc/production.png').convert('RGBA').resize((size, size), Image.LANCZOS)
+        inner = int(size * 0.68)
+        plant = Image.open('assets/resources/plant.png').convert('RGBA').resize((inner, inner), Image.LANCZOS)
+        canvas.alpha_composite(prod, (4, 4))
+        canvas.alpha_composite(plant, (4 + (size - inner) // 2, 4 + (size - inner) // 2))
+    elif name == 'orbit':
+        # A small planet with an orbit ring: one step for your ship towards the planets in orbit.
+        canvas = Image.new('RGBA', (size + 8, size + 8), (0, 0, 0, 0))
+        planet = Image.open('assets/colonies-planets/europa.png').convert('RGBA')
+        side = min(planet.size)
+        planet = planet.crop(((planet.width - side) // 2, (planet.height - side) // 2, (planet.width + side) // 2, (planet.height + side) // 2))
+        planet = planet.resize((size - 4, size - 4), Image.LANCZOS)
+        mask = Image.new('L', planet.size, 0)
+        ImageDraw.Draw(mask).ellipse((0, 0, planet.width - 1, planet.height - 1), fill=255)
+        planet.putalpha(mask)
+        d = ImageDraw.Draw(canvas)
+        d.rounded_rectangle((1, 1, size + 6, size + 6), radius=4, fill=(20, 30, 50, 255), outline=(120, 170, 230, 255))
+        canvas.alpha_composite(planet, (6, 6))
+        d.ellipse((2, size // 2, size + 5, size // 2 + 8), outline=(170, 210, 255, 255), width=1)
+    elif name in ('radiation', 'animal', 'plant'):
+        canvas = Image.new('RGBA', (size + 8, size + 8), (0, 0, 0, 0))
+        img = Image.open(f'assets/resources/{name}.png').convert('RGBA').resize((size, size), Image.LANCZOS)
+        canvas.alpha_composite(img, (4, 4))
+    else:
+        return icon_image(name, size)
+    shadow = canvas.getchannel('A').filter(ImageFilter.GaussianBlur(1.5))
+    out = Image.new('RGBA', canvas.size, (0, 0, 0, 0))
+    out.paste((0, 0, 0, 160), (0, 0), shadow)
+    out.alpha_composite(canvas)
+    return out
+
+
+def place_medea_icon(im, name, angle, radius, size=20):
+    icon = medea_icon(name, size)
+    a = math.radians(angle)
+    im.alpha_composite(icon, (int(round(DIAL_CX + radius * math.cos(a) - icon.width / 2)), int(round(DIAL_CY + radius * math.sin(a) - icon.height / 2))))
+
+
+def track_ends(im, a_from, a_to):
+    """Dark rounded ends, so a track doesn't stop abruptly."""
+    for a, d in ((a_from, -1 if a_to > a_from else 1), (a_to, 1 if a_to > a_from else -1)):
+        im.alpha_composite(arc_band(im.size, DIAL_CX, DIAL_CY, DIAL_R - 16, DIAL_R + 16, a + d * 2.2, a + d * 3.6, (12, 20, 32, 230)))
+
+
+def text_label(im, text, angle, radius, size=18, colour=(40, 150, 210, 255)):
+    font = ImageFont.truetype(FONT, size)
+    d = ImageDraw.Draw(im)
+    bbox = d.textbbox((0, 0), text, font=font)
+    x = DIAL_CX + radius * math.cos(math.radians(angle)) - (bbox[2] - bbox[0]) / 2 - bbox[0]
+    y = DIAL_CY + radius * math.sin(math.radians(angle)) - (bbox[3] - bbox[1]) / 2 - bbox[1]
+    d.text((x, y), text, font=font, fill=colour)
+
+
+def build_medea(source):
+    base = Image.open('assets/board/' + source).convert('RGBA')
+    im = Image.new('RGBA', (GANYMEDE_WIDTH, GANYMEDE_HEIGHT), (0, 0, 0, 0))
+    im.alpha_composite(base)
+    cut_planet(im)
+    remove_ocean_icon(im)
+    # Clear the oxygen track, the bottom (ocean count, labels) and the temperature track below -20 °C.
+    clear_ring(im, DIAL_R - 22, DIAL_R + 62, 117, 220.5)
+    clear_ring(im, DIAL_R - 22, DIAL_R + 62, 33.2, 117)
+    clear_box(im, (150, 520, 480, 625))
+    clear_box(im, (98, 120, 135, 150))  # the standard oxygen track's end tag
+    clear_ring(im, DIAL_R + 17, DIAL_R + 62, 22, 33.2)  # the heat production bonus at -20 °C
+    # Oxygen 7..23 and radiation 10..36, resampled from the standard cells.
+    oxygen_angles = spread(MEDEA_OXYGEN_FROM, MEDEA_OXYGEN_TO, len(MEDEA_OXYGEN))
+    resample_cells(im, base, STD_OXYGEN_ANGLES, oxygen_angles, DIAL_R - 16, DIAL_R + 16)
+    track_ends(im, oxygen_angles[0], oxygen_angles[-1])
+    radiation_angles = spread(MEDEA_RADIATION_FROM, MEDEA_RADIATION_TO, len(MEDEA_RADIATION))
+    resample_cells(im, base, STD_TEMPERATURE_ANGLES, radiation_angles, DIAL_R - 16, DIAL_R + 16, to_purple)
+    track_ends(im, radiation_angles[0], radiation_angles[-1])
+    # The temperature track now starts at -20 °C.
+    im.alpha_composite(arc_band(im.size, DIAL_CX, DIAL_CY, DIAL_R - 16, DIAL_R + 16, 33.1, 34.5, (12, 20, 32, 230)))
+    melt_haze(im)
+    melt_arrow(im)
+    # Bonuses.
+    for value, icon in MEDEA_OXYGEN_BONUSES.items():
+        a = oxygen_angles[MEDEA_OXYGEN.index(value)]
+        pointer(im, a, DIAL_R + 22)
+        place_medea_icon(im, icon, a, DIAL_R + 40)
+    for value, icon in MEDEA_TEMPERATURE_BONUSES.items():
+        a = STD_TEMPERATURE_ANGLES[list(range(-30, 9, 2)).index(value)]
+        pointer(im, a, DIAL_R + 22)
+        place_medea_icon(im, icon, a, DIAL_R + 40)
+    # The radiation bonuses sit inside the ring: there is no room below the dial.
+    for value, count in MEDEA_RADIATION_BONUSES.items():
+        a = radiation_angles[MEDEA_RADIATION.index(value)]
+        for i in range(count):
+            place_medea_icon(im, 'plant', a + (i - (count - 1) / 2) * 4.2, DIAL_R - 30, 13)
+    text_label(im, 'µT', 90, DIAL_R + 30, 20, (178, 110, 220, 255))
+    text_label(im, 'O', 121, DIAL_R + 30, 20)
+    text_label(im, '2', 119.2, DIAL_R + 34, 12)
+    return im
+
+
+def medea_less():
+    cx, cy = DIAL_CX - 17, DIAL_CY - 14
+    lines = [
+        '// Medea (Legacy of Mars): oxygen 7% to 23% and radiation protection 10 to 36 µT. Temperature uses',
+        '// the standard positions.',
+        '.board-cont--legacy-medea .global-numbers {',
+    ]
+    for name, values, angles, rot in (
+        ('oxygen', MEDEA_OXYGEN, spread(MEDEA_OXYGEN_FROM, MEDEA_OXYGEN_TO, len(MEDEA_OXYGEN)), 180.6),
+        ('radiation', MEDEA_RADIATION, spread(MEDEA_RADIATION_FROM, MEDEA_RADIATION_TO, len(MEDEA_RADIATION)), 90),
+    ):
+        lines.append(f'  .global-numbers-{name} {{')
+        if name == 'radiation':
+            lines.append('    position: absolute;')
+        for value, a in zip(values, angles):
+            top = round(cy + DIAL_R * math.sin(math.radians(a)) - 13)
+            left = round(cx + DIAL_R * math.cos(math.radians(a)) - 13)
+            lines.append(f'    .val-{value} {{ position: absolute; margin: {top}px 0 0 {left}px; transform: rotate({round(a - rot, 1)}deg); }}')
+        lines.append('  }')
+    lines.append('}')
+    return '\n'.join(lines) + '\n'
+
+
+def medea_planet():
+    """Medea is fictional: the standard board's Mars, turned pale gold with icy streaks on its western side."""
+    import colorsys
+    mars = Image.open('assets/board/legacy-mars.png').convert('RGBA')
+    px = mars.load()
+    w, h = mars.size
+    for y in range(h):
+        for x in range(w):
+            r, g, b, a = px[x, y]
+            if a == 0:
+                continue
+            hh, ll, ss = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
+            west = max(0.0, 1 - x / (w * 0.55))
+            hh = 0.10 + 0.02 * (1 - west)
+            ss = ss * (0.75 - 0.45 * west)
+            ll = min(1.0, ll * (1.12 + 0.55 * west) + 0.04)
+            nr, ng, nb = colorsys.hls_to_rgb(hh, ll, ss)
+            px[x, y] = (int(nr * 255), int(ng * 255), int(nb * 255), a)
+    # Only the disc: the corners of the crop still hold bits of the standard dial.
+    mask = Image.new('L', (w * SUPERSAMPLE, h * SUPERSAMPLE), 0)
+    ImageDraw.Draw(mask).ellipse((0, 0, w * SUPERSAMPLE - 1, h * SUPERSAMPLE - 1), fill=255)
+    mask = mask.resize((w, h), Image.LANCZOS)
+    mars.putalpha(Image.composite(mars.getchannel('A'), Image.new('L', (w, h), 0), mask))
+    return mars
+
 VARIANTS = {
     'venus': 'mars.png',
     'no-venus': 'mars-without-venus.png',
@@ -374,8 +594,12 @@ if __name__ == '__main__':
         im.save(f'assets/board/legacy-dial-mars-{variant}.png', optimize=True)
     for variant, source in VARIANTS.items():
         build_ganymede(source).save(f'assets/board/legacy-dial-ganymede-{variant}.png', optimize=True)
+    for variant, source in VARIANTS.items():
+        build_medea(source).save(f'assets/board/legacy-dial-medea-{variant}.png', optimize=True)
     with open('src/styles/legacy-dials.less', 'w') as f:
         f.write(ganymede_less())
+        f.write(medea_less())
     # Mission 1's planet: the standard board's Mars, at the size it has on the dial.
     mars = Image.open('assets/board/mars-without-venus-track.png').convert('RGBA').crop((93, 86, 541, 534))
     mars.save('assets/board/legacy-mars.png', optimize=True)
+    medea_planet().save('assets/board/legacy-medea.png', optimize=True)

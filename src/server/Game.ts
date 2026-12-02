@@ -109,6 +109,7 @@ import {Nuclear} from './cards/nuclear/Nuclear';
 import {IndividualTracks} from './individualTracks/IndividualTracks';
 import {Eternity} from './cards/eternity/Eternity';
 import {temperatureAfterSteps, temperatureStepsLeft} from '../common/boards/temperatureTrack';
+import {Radiation} from './boards/Radiation';
 import {Orbit} from './boards/Orbit';
 import {OrbitPlanet} from '../common/boards/orbit';
 import {Glaciers} from './boards/Glaciers';
@@ -213,8 +214,12 @@ export class Game implements IGame, Logger {
   public contamination: number = 0;
   // Legacy of Mars: how many temperature raises have counted towards melting glaciers (see Glaciers.ts).
   public meltCount: number = 0;
+  // Legacy of Mars: radiation protection in µT, on the boards that have it (see Radiation.ts).
+  public radiation: number = 0;
   // Legacy of Mars: which player visited each planet in orbit this generation (see Orbit.ts).
   public orbitVisits: Partial<Record<OrbitPlanet, PlayerId>> = {};
+  // Legacy of Mars: how far each player's ship has travelled along the orbit track (Medea).
+  public orbitPositions: Partial<Record<PlayerId, number>> = {};
   // Behold The Emperor
   public beholdTheEmperor: boolean = false;
   // Double Down
@@ -281,6 +286,7 @@ export class Game implements IGame, Logger {
     // Some Legacy of Mars tracks start elsewhere. A loaded game sets these again from its save.
     this.oxygenLevel = this.max.oxygenMin;
     this.temperature = this.max.temperatureMin;
+    this.radiation = this.max.radiation?.min ?? 0;
 
     this.players.forEach((player) => {
       player.setup(this);
@@ -647,7 +653,9 @@ export class Game implements IGame, Logger {
       tradeEmbargo: this.tradeEmbargo,
       contamination: this.contamination,
       meltCount: this.meltCount,
+      radiation: this.radiation,
       orbitVisits: this.orbitVisits,
+      orbitPositions: this.orbitPositions,
       underworldData: this.underworldData,
       undoCount: this.undoCount,
       venusScaleLevel: this.venusScaleLevel,
@@ -703,7 +711,8 @@ export class Game implements IGame, Logger {
     const oxygenMaxed = this.oxygenLevel >= this.max.oxygen;
     const temperatureMaxed = this.temperature >= this.max.temperature;
     const oceansMaxed = !this.canAddOcean();
-    let globalParametersMaxed = oxygenMaxed && temperatureMaxed && oceansMaxed;
+    // Legacy of Mars: radiation protection also has to be maxed on the boards that have it.
+    let globalParametersMaxed = oxygenMaxed && temperatureMaxed && oceansMaxed && Radiation.isMaxed(this);
 
     if (this.moonData && this.gameOptions.requiresMoonTrackCompletion) {
       const moonMaxed =
@@ -1873,6 +1882,11 @@ export class Game implements IGame, Logger {
   }
 
   public addOcean(player: IPlayer, space: Space): void {
+    // Legacy of Mars, Ganymede and Medea: no ocean track; the ocean's substitute goes there instead.
+    if (Glaciers.replacesOceans(this)) {
+      Glaciers.placeSubstituteOcean(player, space);
+      return;
+    }
     if (this.canAddOcean() === false) {
       // Epic Corporations: Aquarin Ent. may keep placing oceans, with no global parameter or TR gain.
       if (EpicHooks.oceansPastMax(player)) {
@@ -1963,6 +1977,16 @@ export class Game implements IGame, Logger {
           return gameOptions.venusPhase2Expansion === true && gameOptions.venusNextExtension === true;
         case CardName.EXCAVATE_STANDARD_PROJECT:
           return gameOptions.underworldExpansion === true;
+        // The Legacy of Mars boards: their own standard projects, and the ones their boards leave out.
+        case CardName.RADIATION_PROTECTION_STANDARD_PROJECT:
+          return this.max.radiation !== undefined;
+        case CardName.TITANIUM_MINING_AREA_STANDARD_PROJECT:
+        case CardName.MOHOLE_STANDARD_PROJECT:
+          return gameOptions.boardName === BoardName.LEGACY_MEDEA;
+        case CardName.ASTEROID_STANDARD_PROJECT:
+          return gameOptions.boardName !== BoardName.LEGACY_MEDEA;
+        case CardName.AQUIFER_STANDARD_PROJECT:
+          return this.max.oceans > 0;
         case CardName.COLLUSION_STANDARD_PROJECT:
           return gameOptions.underworldExpansion === true && gameOptions.turmoilExtension === true;
         default:
@@ -2131,7 +2155,9 @@ export class Game implements IGame, Logger {
     game.tradeEmbargo = d.tradeEmbargo ?? false;
     game.contamination = d.contamination ?? 0;
     game.meltCount = d.meltCount ?? 0;
+    game.radiation = d.radiation ?? game.max.radiation?.min ?? 0;
     game.orbitVisits = d.orbitVisits ?? {};
+    game.orbitPositions = d.orbitPositions ?? {};
     game.beholdTheEmperor = d.beholdTheEmperor ?? false;
     game.globalsPerGeneration = d.globalsPerGeneration;
     game.verminInEffect = d.verminInEffect;

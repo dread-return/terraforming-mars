@@ -1,3 +1,4 @@
+import {Radiation} from '../../boards/Radiation';
 import {IPlayer} from '../../IPlayer';
 import {IGame} from '../../IGame';
 import {ICard} from '../ICard';
@@ -70,6 +71,8 @@ export class Nuclear {
       game.contamination++;
       raised++;
       this.grantReward(player, track, game.contamination);
+      // Legacy of Mars: on the radiation boards, contamination also raises radiation.
+      Radiation.onContamination(player);
     }
     if (raised > 0) {
       game.log('${0} raised the contamination track ${1} step(s) to ${2}',

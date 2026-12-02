@@ -33,10 +33,18 @@ const LEGACY_GANYMEDE_SLOTS: LegacySlots = [
   [SpaceBonus.MEGACREDITS, SpaceBonus.MEGACREDITS], [], [SpaceBonus.ASTEROID],
 ];
 
+// Mission 3, Medea: 4 M€ twice, 2 titanium, a card twice, a wild resource, a rocket (not used here),
+// 1 titanium.
+const LEGACY_MEDEA_SLOTS: LegacySlots = [
+  MC4, [SpaceBonus.TITANIUM, SpaceBonus.TITANIUM], [SpaceBonus.DRAW_CARD], MC4,
+  [SpaceBonus.DRAW_CARD], [SpaceBonus.STANDARD_RESOURCE], [], [SpaceBonus.TITANIUM],
+];
+
 /** The space areas of the Legacy boards. */
 export const LEGACY_SLOTS: Partial<Record<BoardName, LegacySlots>> = {
   [BoardName.LEGACY_MARS]: LEGACY_MARS_SLOTS,
   [BoardName.LEGACY_GANYMEDE]: LEGACY_GANYMEDE_SLOTS,
+  [BoardName.LEGACY_MEDEA]: LEGACY_MEDEA_SLOTS,
 };
 
 /** The off-Mars spaces that can get a space-area bonus. Mercury's two spaces are on Mercury, so they don't. */
@@ -66,6 +74,9 @@ export const LEGACY_MARS_OCEAN_BONUS_COSTS: Readonly<Partial<Record<SpaceId, num
   '04': 10,
   '05': 8,
 } as Record<SpaceId, number>;
+
+/** How many glaciers Medea starts with, placed at random (Leo, 2026-12-01). */
+export const LEGACY_MEDEA_STARTING_GLACIERS = 11;
 
 /** The temperature at which glaciers start to melt. */
 export const GLACIER_MELT_TEMPERATURE = 0;

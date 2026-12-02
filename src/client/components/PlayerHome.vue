@@ -15,6 +15,7 @@
       :generation="game.generation"
       :coloniesCount="game.colonies.length"
       :temperature="game.temperature"
+      :radiation="game.radiation"
       :oxygen="game.oxygenLevel"
       :oceans="game.oceans"
       :venus="game.venusScaleLevel"

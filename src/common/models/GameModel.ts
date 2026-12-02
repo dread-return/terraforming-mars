@@ -1,3 +1,4 @@
+import {OrbitModel} from '../boards/orbit';
 import {GameOptionsModel} from './GameOptionsModel';
 import {ColonyModel} from './ColonyModel';
 import {Color} from '../Color';
@@ -36,6 +37,8 @@ export type GameModel = {
   colonies: ReadonlyArray<ColonyModel>;
   // Nuclear (GIGA) contamination track; undefined when Nuclear is not in the game.
   contamination: number | undefined;
+  // Legacy of Mars planets in orbit and who visited them this generation; absent on other boards.
+  orbit?: OrbitModel;
   /** Mercury vs Mars: Acts in development, the Mercury track and Market Colonies. Absent without it. */
   mercury?: MercuryModel;
   discardedColonies: ReadonlyArray<ColonyName>;

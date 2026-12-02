@@ -101,6 +101,12 @@ export class MarsBoard extends Board {
   public readonly meltTemperature: number | undefined = undefined;
 
   /**
+   * True when the whole surface is ice (Legacy of Mars, Ganymede): melting turns any empty land
+   * space into water, and placing an ocean melts a space instead. See Glaciers.ts.
+   */
+  public readonly meltsAnywhere: boolean = false;
+
+  /**
    * What the player pays for the extra ocean of the OCEAN space bonus (the bottom of Hellas). `space`
    * is the space with the bonus, for boards where it differs from space to space.
    */

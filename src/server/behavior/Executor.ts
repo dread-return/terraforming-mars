@@ -129,7 +129,7 @@ export class Executor implements BehaviorExecutor {
       }
     }
 
-    if (behavior.ocean !== undefined && game.board.getOceanSpaces().length >= game.max.oceans) {
+    if (behavior.ocean !== undefined && game.board.getOceanSpaces().length >= game.max.oceans && !game.board.meltsAnywhere) {
       card.addWarning('maxoceans');
     }
 

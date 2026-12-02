@@ -4,6 +4,7 @@ import {IPlayer} from '@/server/IPlayer';
 import {PlaceOceanTile} from '@/server/deferredActions/PlaceOceanTile';
 import {BuildColony} from '@/server/deferredActions/BuildColony';
 import {Phase} from '@/common/Phase';
+import {Resource} from '@/common/Resource';
 import {AMAZONIS_PLANITIA_VENUS_THRESHOLDS, GIGA_VENUS_THRESHOLDS, STANDARD_VENUS_THRESHOLDS, VENUS_PHASE_2_VENUS_THRESHOLDS} from '@/common/venusNext/VenusTrack';
 
 /**
@@ -20,7 +21,11 @@ export type GlobalParameterTrackBonus =
   'plant' |
   'drawcard' |
   'colony' |
-  'tr';
+  'tr' |
+  // Legacy of Mars, Ganymede: 1 steel, 1 titanium, 4 heat.
+  'steel' |
+  'titanium' |
+  'heat4';
 
 /**
  * A threshold on a global-parameter track and the bonus granted when the track rises from below
@@ -94,6 +99,33 @@ const LEGACY_MARS: GlobalParameterTracks = {
   venus: STANDARD_VENUS_THRESHOLDS,
 };
 
+/**
+ * The Legacy of Mars, Mission 2 (Ganymede), read off the board: along the -150 to +2 °C track a card
+ * at -130, heat production at -115 and -76, TR at -100 and -48, steel at -96 and -64, titanium at -42,
+ * and 4 heat at -24 and -20. On the oxygen track heat production at 4% and a temperature step at 8%
+ * and 12%.
+ */
+const LEGACY_GANYMEDE: GlobalParameterTracks = {
+  temperature: [
+    {value: -130, bonus: 'drawcard'},
+    {value: -115, bonus: 'heatproduction'},
+    {value: -100, bonus: 'tr'},
+    {value: -96, bonus: 'steel'},
+    {value: -76, bonus: 'heatproduction'},
+    {value: -64, bonus: 'steel'},
+    {value: -48, bonus: 'tr'},
+    {value: -42, bonus: 'titanium'},
+    {value: -24, bonus: 'heat4'},
+    {value: -20, bonus: 'heat4'},
+  ],
+  oxygen: [
+    {value: 4, bonus: 'heatproduction'},
+    {value: 8, bonus: 'temperature'},
+    {value: 12, bonus: 'temperature'},
+  ],
+  venus: STANDARD_VENUS_THRESHOLDS,
+};
+
 /** Venus Phase 2's 24-step Venus track (to 48%); see VENUS_PHASE_2_VENUS_THRESHOLDS. */
 const VENUS_PHASE_2_VENUS: ReadonlyArray<GlobalParameterThreshold> = VENUS_PHASE_2_VENUS_THRESHOLDS;
 
@@ -105,7 +137,10 @@ export function getGlobalParameterTracks(boardName: BoardName, venusPhase2Track:
   if (boardName === BoardName.GIGA) {
     return GIGA;
   }
-  const tracks = boardName === BoardName.AMAZONIS_PLANITIA ? AMAZONIS_PLANITIA : boardName === BoardName.LEGACY_MARS ? LEGACY_MARS : STANDARD;
+  const tracks = boardName === BoardName.AMAZONIS_PLANITIA ? AMAZONIS_PLANITIA :
+    boardName === BoardName.LEGACY_MARS ? LEGACY_MARS :
+      boardName === BoardName.LEGACY_GANYMEDE ? LEGACY_GANYMEDE :
+        STANDARD;
   return venusPhase2Track ? {...tracks, venus: VENUS_PHASE_2_VENUS} : tracks;
 }
 
@@ -151,6 +186,21 @@ export function grantGlobalParameterTrackBonuses(
     case 'tr':
       if (!solar) {
         player.increaseTerraformRating(1);
+      }
+      break;
+    case 'steel':
+      if (!solar) {
+        player.stock.add(Resource.STEEL, 1, {log: true});
+      }
+      break;
+    case 'titanium':
+      if (!solar) {
+        player.stock.add(Resource.TITANIUM, 1, {log: true});
+      }
+      break;
+    case 'heat4':
+      if (!solar) {
+        player.stock.add(Resource.HEAT, 4, {log: true});
       }
       break;
     default:

@@ -28,6 +28,12 @@ export type GlobalParameterMaximums = {
    * (the Legacy of Mars boards, whose tracks differ from Tharsis). See requirementScale.ts.
    */
   scaledRequirements: boolean;
+  /**
+   * The temperature track's values in order, when its steps are uneven (Legacy of Mars, Ganymede).
+   * Absent on every other board, whose track runs from temperatureMin to temperature in
+   * temperatureStep steps. See temperatureTrack.ts.
+   */
+  temperatureValues?: ReadonlyArray<number>;
 };
 
 const STANDARD_MAXIMUMS: GlobalParameterMaximums = {
@@ -74,6 +80,24 @@ const LEGACY_MARS_MAXIMUMS: GlobalParameterMaximums = {
   scaledRequirements: true,
 };
 
+// The Legacy of Mars, Mission 2 (Ganymede): oxygen 1% to 14%, no oceans (melting turns the ice into
+// water instead), and a 47-value temperature track from -150 to +2 °C with uneven steps.
+const LEGACY_GANYMEDE_TEMPERATURES: ReadonlyArray<number> = [
+  -150, -145, -140, -135, -130, -125, -120, -115, -110, -105, -100,
+  -96, -92, -88, -84, -80, -76, -72, -68, -64,
+  -60, -57, -54, -51, -48, -45, -42, -39, -36, -33, -30,
+  -28, -26, -24, -22, -20, -18, -16, -14, -12, -10, -8, -6, -4, -2, 0, 2,
+];
+const LEGACY_GANYMEDE_MAXIMUMS: GlobalParameterMaximums = {
+  ...STANDARD_MAXIMUMS,
+  oceans: 0,
+  oxygenMin: 1,
+  temperature: 2,
+  temperatureMin: -150,
+  temperatureValues: LEGACY_GANYMEDE_TEMPERATURES,
+  scaledRequirements: true,
+};
+
 /**
  * Returns the maximums for the map `boardName`.
  *
@@ -86,6 +110,8 @@ export function getGlobalParameterMaximums(boardName: BoardName, venusPhase2Trac
     return GIGA_MAXIMUMS;
   case BoardName.LEGACY_MARS:
     return withVenusPhase2Track(LEGACY_MARS_MAXIMUMS, venusPhase2Track);
+  case BoardName.LEGACY_GANYMEDE:
+    return withVenusPhase2Track(LEGACY_GANYMEDE_MAXIMUMS, venusPhase2Track);
   case BoardName.AMAZONIS_PLANITIA:
     return withVenusPhase2Track(AMAZONIS_PLANITIA_MAXIMUMS, venusPhase2Track);
   default:

@@ -3,6 +3,7 @@ import {SelectSpace} from '../inputs/SelectSpace';
 import {EpicHooks} from '../cards/epic/EpicHooks';
 import {DeferredAction} from './DeferredAction';
 import {Priority} from './Priority';
+import {Glaciers} from '../boards/Glaciers';
 import {PlacementType} from '../boards/PlacementType';
 import {Space} from '../boards/Space';
 import {CardName} from '../../common/cards/CardName';
@@ -26,6 +27,15 @@ export class PlaceOceanTile extends DeferredAction<Space | undefined> {
   }
 
   public execute() {
+    // Legacy of Mars, Ganymede: no oceans to place; melting a space of ice takes their place.
+    if (this.player.game.board.meltsAnywhere) {
+      const melt = Glaciers.selectMelt(this.player, 'Select a space of ice to melt into water (instead of placing an ocean)',
+        (space) => this.player.defer(this.cb(space)));
+      if (melt === undefined) {
+        this.player.defer(this.cb(undefined));
+      }
+      return melt;
+    }
     // Epic Corporations: Aquarin Ent. may keep placing oceans after the maximum.
     const pastMax = !this.player.game.canAddOcean() && EpicHooks.oceansPastMax(this.creditedPlayer) &&
       this.player.game.board.getAvailableSpacesForOcean(this.player).length > 0;

@@ -44,6 +44,7 @@ import {TurmoilHandler} from './turmoil/TurmoilHandler';
 import {AllOptions, DrawCards, DrawOptions} from './deferredActions/DrawCards';
 import {Units} from '../common/Units';
 import {MoonExpansion} from './moon/MoonExpansion';
+import {Orbit} from './boards/Orbit';
 import {ConvertPlants} from './cards/base/standardActions/ConvertPlants';
 import {ConvertHeat} from './cards/base/standardActions/ConvertHeat';
 import {KELVINISTS_POLICY_3} from './turmoil/parties/Kelvinists';
@@ -1949,6 +1950,12 @@ export class Player implements IPlayer {
     const coloniesTradeAction = this.colonies.coloniesTradeAction();
     if (coloniesTradeAction !== undefined) {
       action.options.push(coloniesTradeAction);
+    }
+
+    // Legacy of Mars: visit a planet in orbit.
+    const orbitVisit = Orbit.visitAction(this);
+    if (orbitVisit !== undefined) {
+      action.options.push(orbitVisit);
     }
 
     // Mercury vs Mars: develop an Act.

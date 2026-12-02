@@ -21,8 +21,17 @@ export abstract class GlobalParameterRequirement extends InequalityRequirement {
 
   public abstract getGlobalValue(player: IPlayer): number;
 
+  /** True when the board has no track for this parameter (some Legacy of Mars boards). */
+  protected trackMissing(_player: IPlayer): boolean {
+    return false;
+  }
+
   public override satisfies(player: IPlayer, card: IProjectCard): boolean {
     if (super.satisfies(player, card)) {
+      return true;
+    }
+    // Legacy of Mars: a requirement on a track the board doesn't have counts as met.
+    if (this.trackMissing(player)) {
       return true;
     }
     if (Eternity.ignoresGlobalRequirement(player, card)) {

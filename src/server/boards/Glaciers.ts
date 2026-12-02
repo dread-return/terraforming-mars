@@ -2,10 +2,12 @@ import {IGame} from '../IGame';
 import {IPlayer} from '../IPlayer';
 import {Space} from './Space';
 import {TileType} from '../../common/TileType';
+import {SpaceType} from '../../common/boards/SpaceType';
 import {Resource} from '../../common/Resource';
 import {SelectSpace} from '../inputs/SelectSpace';
 import {SimpleDeferredAction} from '../deferredActions/DeferredAction';
 import {Priority} from '../deferredActions/Priority';
+import {temperatureAfterSteps} from '../../common/boards/temperatureTrack';
 
 /**
  * Glaciers, from The Legacy of Mars (rulebook p.3).
@@ -18,6 +20,10 @@ import {Priority} from '../deferredActions/Priority';
  * 1 plant. In the rulebook every raise to 0 °C or higher melts a glacier; this fork melts one every
  * second such raise (Leo's house rule, 2026-12-01): the raise that reaches the melting point melts
  * one, then every second raise after it. Raising the temperature when it is maxed still counts (no TR).
+ *
+ * On Ganymede the whole surface is ice (board.meltsAnywhere): a melt turns any empty land space into
+ * water, an ocean tile with no owner, with the same plants. Placing an ocean there melts a space
+ * instead, with no TR, since Ganymede has no ocean track (Leo, 2026-12-01).
  */
 export class Glaciers {
   /** True when the game's board has glaciers. */
@@ -47,7 +53,7 @@ export class Glaciers {
     }
     let raises = 0;
     for (let step = 1; step <= steps; step++) {
-      if (from + step * game.max.temperatureStep >= meltTemperature) {
+      if (temperatureAfterSteps(game.max, from, step) >= meltTemperature) {
         raises++;
       }
     }
@@ -63,14 +69,40 @@ export class Glaciers {
     for (let i = 0; i < raises; i++) {
       game.meltCount++;
       if (game.meltCount % 2 === 1) {
-        game.defer(new SimpleDeferredAction(player, () => Glaciers.selectGlacier(player), Priority.PLACE_OCEAN_TILE));
+        game.defer(new SimpleDeferredAction(player, () => Glaciers.selectMelt(player), Priority.PLACE_OCEAN_TILE));
       }
     }
   }
 
   /** True when raising the maxed temperature would still melt a glacier now or on the next raise. */
   public static canStillMelt(game: IGame): boolean {
-    return Glaciers.inPlay(game) && Glaciers.glaciers(game).length > 0;
+    if (!Glaciers.inPlay(game)) {
+      return false;
+    }
+    if (game.board.meltsAnywhere) {
+      return game.board.getSpaces(SpaceType.LAND).some((space) => space.tile === undefined);
+    }
+    return Glaciers.glaciers(game).length > 0;
+  }
+
+  /** The choice of what to melt: a glacier, or on Ganymede any empty land space. */
+  public static selectMelt(player: IPlayer, title?: string, then?: (space: Space) => void): SelectSpace | undefined {
+    return player.game.board.meltsAnywhere ? Glaciers.selectIceToMelt(player, title, then) : Glaciers.selectGlacier(player);
+  }
+
+  /** Ganymede: melt an empty land space into water. */
+  private static selectIceToMelt(player: IPlayer, title: string = 'Select a space of ice to melt into water', then?: (space: Space) => void): SelectSpace | undefined {
+    const game = player.game;
+    const spaces = game.board.getAvailableSpacesOnLand(player, undefined, false);
+    if (spaces.length === 0) {
+      return undefined;
+    }
+    return new SelectSpace(title, spaces).andThen((space) => {
+      game.simpleAddTile(player, space, {tileType: TileType.OCEAN});
+      Glaciers.giveMeltPlants(player, space);
+      then?.(space);
+      return undefined;
+    });
   }
 
   private static selectGlacier(player: IPlayer): SelectSpace | undefined {
@@ -93,6 +125,12 @@ export class Glaciers {
     space.tile = {...space.tile};
     delete space.tile.frozen;
     game.log('${0} melted a glacier', (b) => b.player(player));
+    Glaciers.giveMeltPlants(player, space);
+  }
+
+  /** The melter gains 1 plant, and each tile next to the melted space gives its owner 1 plant. */
+  private static giveMeltPlants(player: IPlayer, space: Space): void {
+    const game = player.game;
     player.stock.add(Resource.PLANTS, 1, {log: true});
     for (const adjacent of game.board.getAdjacentSpaces(space)) {
       const owner = adjacent.player;

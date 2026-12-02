@@ -1,3 +1,4 @@
+import {OrbitPlanet} from '../common/boards/orbit';
 import {PostludesState} from './postludes/Postludes';
 import {HighOrbitState} from './highOrbit/HighOrbit';
 import {MercuryState} from './mercury/Mercury';
@@ -140,6 +141,8 @@ export interface IGame extends Logger {
   contamination: number;
   /** Legacy of Mars: how many temperature raises have counted towards melting glaciers. */
   meltCount: number;
+  /** Legacy of Mars: which player visited each planet in orbit this generation. */
+  orbitVisits: Partial<Record<OrbitPlanet, PlayerId>>;
   /** True when Behold The Emperor is in effect this coming Turmoil phase */
   beholdTheEmperor: boolean;
   /** Double Down: tracking when an action is due to double down. Does not need to be serialized. */

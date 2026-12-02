@@ -39,3 +39,18 @@ describe('Board, Legacy of Mars Mission 1', () => {
     expect(wrapper.find('.global-numbers-oceans').text()).eq('4/15');
   });
 });
+
+describe('Board, Legacy of Mars Mission 2 (Ganymede)', () => {
+  const props = {boardName: BoardName.LEGACY_GANYMEDE, spaces, expansions: DEFAULT_EXPANSIONS, venusScaleLevel: 0, temperature: -57, oxygen_level: 3, oceans_count: 0};
+
+  it('draws its uneven temperature track and no ocean count', () => {
+    const wrapper = shallowMount(Board, {...globalConfig, props});
+    expect(wrapper.classes()).contains('board-cont--legacy-ganymede');
+    const temperature = wrapper.find('.global-numbers-temperature').findAll('.global-numbers-value');
+    expect(temperature).has.length(47);
+    expect(temperature[0].text()).eq('+2');
+    expect(temperature[46].text()).eq('-150');
+    expect(wrapper.find('.global-numbers-temperature .val-is-active').text()).eq('-57');
+    expect(wrapper.find('.global-numbers-oceans').exists()).is.false;
+  });
+});

@@ -4,7 +4,7 @@ import {MAX_OCEAN_TILES} from '../../../common/constants';
 import {GlobalParameter} from '../../../common/GlobalParameter';
 import {RequirementType} from '../../../common/cards/RequirementType';
 import {Options} from './CardRequirement';
-import {oceansInTharsisUnits} from '../../../common/boards/requirementScale';
+import {oceansInTharsisUnits, trackMissing} from '../../../common/boards/requirementScale';
 
 /**
  * Evaluate whether the game's ocean tile count is at least (or at most) a given value.
@@ -21,7 +21,14 @@ export class OceanRequirement extends GlobalParameterRequirement {
     super(options);
   }
 
+  protected override trackMissing(player: IPlayer): boolean {
+    return trackMissing('oceans', player.game.max);
+  }
+
   public getGlobalValue(player: IPlayer) {
+    if (trackMissing('oceans', player.game.max)) {
+      return 0;
+    }
     // The GIGA board doubles card ocean requirements, which is the same as counting half the oceans.
     // The Legacy of Mars boards read it as a fraction of the board's oceans (see requirementScale.ts).
     const oceans = player.game.board.getOceanSpaces({upgradedOceans: true, wetlands: true}).length;

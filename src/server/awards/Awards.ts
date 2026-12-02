@@ -151,6 +151,7 @@ export const awardManifest: MAManifest<AwardName, IAward> = {
     [BoardName.GIGA]: [],
     // The Legacy of Mars boards draw theirs at random for now (Leo, 2026-12-01).
     [BoardName.LEGACY_MARS]: [],
+    [BoardName.LEGACY_GANYMEDE]: [],
   },
   expansions: {
     venus: ['Venuphile'],

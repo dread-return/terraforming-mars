@@ -1,4 +1,5 @@
 import * as constants from '../../common/constants';
+import {temperatureAfterSteps, temperatureStepsLeft} from '../../common/boards/temperatureTrack';
 import {ICard} from '../cards/ICard';
 import {IProjectCard} from '../cards/IProjectCard';
 import {GlobalParameter} from '../../common/GlobalParameter';
@@ -134,12 +135,11 @@ export class TurmoilHandler {
 
     if (tr.temperature !== undefined) {
       const temperature = game.getTemperature();
-      const temperatureStep = game.max.temperatureStep;
-      const availableSteps = Math.floor((game.max.temperature - temperature) / temperatureStep);
+      const availableSteps = temperatureStepsLeft(game.max, temperature);
       const steps = Math.min(availableSteps, tr.temperature);
       total = total + steps;
       for (const {value, bonus} of globalParameterTracks.temperature) {
-        if (bonus === 'ocean' && temperature < value && temperature + (steps * temperatureStep) >= value) {
+        if (bonus === 'ocean' && temperature < value && temperatureAfterSteps(game.max, temperature, steps) >= value) {
           tr.oceans = (tr.oceans ?? 0) + 1;
         }
       }

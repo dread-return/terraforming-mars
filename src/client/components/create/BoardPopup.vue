@@ -73,6 +73,7 @@ const WIKI_ANCHORS: Record<BoardName, string> = {
   [BoardName.AMAZONIS_PLANITIA]: 'amazonis-planitia',
   [BoardName.GIGA]: 'giga',
   [BoardName.LEGACY_MARS]: 'legacy-mars',
+  [BoardName.LEGACY_GANYMEDE]: 'legacy-ganymede',
 };
 
 const props = defineProps<{

@@ -53,7 +53,7 @@
         <div :class="getScaleCSS(lvl)" v-for="(lvl, idx) in getValuesForParameter('venus')" :key="idx">{{ lvl.strValue }}</div>
       </div>
 
-      <div class="global-numbers-oceans">
+      <div v-if="globalParameterMaximums.oceans > 0" class="global-numbers-oceans">
         <span v-if="oceans_count === globalParameterMaximums.oceans">
           <img width="26" src="assets/misc/circle-checkmark.png" class="board-ocean-checkmark" :alt="$t('Completed!')">
         </span>
@@ -387,6 +387,7 @@ import {spacesById} from '@/client/utils/spacesById';
 import {TileView} from '@/client/components/board/TileView';
 import {BoardName} from '@/common/boards/BoardName';
 import {LEGACY_MARS_OCEAN_BONUS_COSTS} from '@/common/boards/legacyMaps';
+import {temperatureValues} from '@/common/boards/temperatureTrack';
 import {SpaceBonus} from '@/common/boards/SpaceBonus';
 import {LEGENDS} from '@/client/components/Legends';
 import {Expansion} from '@/common/cards/GameModule';
@@ -394,6 +395,7 @@ import {SpaceName} from '@/common/boards/SpaceName';
 
 const LEGACY_SLUGS: Partial<Record<BoardName, string>> = {
   [BoardName.LEGACY_MARS]: 'mars',
+  [BoardName.LEGACY_GANYMEDE]: 'ganymede',
 };
 
 class GlobalParamLevel {
@@ -487,7 +489,6 @@ export default defineComponent({
       let endValue: number;
       let step: number;
       let curValue: number;
-      let strValue: string;
 
       switch (targetParameter) {
       case 'oxygen':
@@ -514,6 +515,11 @@ export default defineComponent({
         throw new Error('Wrong parameter to get values from: ' + targetParameter);
       }
 
+      // The temperature track can be uneven (Ganymede, Legacy of Mars), so it comes from its list of values.
+      if (targetParameter === 'temperature') {
+        return temperatureValues(this.globalParameterMaximums).toReversed().map((value) =>
+          new GlobalParamLevel(value, value === curValue, value > 0 ? '+' + value : value.toString()));
+      }
       // Above 30%, the Venus scale moves 1% per step (Amazonis Planitia goes to 33%, unless Venus Phase 2 replaces its track).
       if (targetParameter === 'venus') {
         for (let value = this.globalParameterMaximums.venus; value > endValue; value--) {
@@ -521,10 +527,7 @@ export default defineComponent({
         }
       }
       for (let value = endValue; value >= startValue; value -= step) {
-        strValue = (targetParameter === 'temperature' && value > 0) ? '+'+value : value.toString();
-        values.push(
-          new GlobalParamLevel(value, value === curValue, strValue),
-        );
+        values.push(new GlobalParamLevel(value, value === curValue, value.toString()));
       }
       return values;
     },

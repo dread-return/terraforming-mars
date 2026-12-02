@@ -26,9 +26,17 @@ const LEGACY_MARS_SLOTS: LegacySlots = [
   MC4, [SpaceBonus.ASTEROID],
 ];
 
+// Mission 2, Ganymede: a card, 2 titanium, 4 M€, a wild resource, 2 M€, a rocket (not used here),
+// an asteroid.
+const LEGACY_GANYMEDE_SLOTS: LegacySlots = [
+  [SpaceBonus.DRAW_CARD], [SpaceBonus.TITANIUM, SpaceBonus.TITANIUM], MC4, [SpaceBonus.STANDARD_RESOURCE],
+  [SpaceBonus.MEGACREDITS, SpaceBonus.MEGACREDITS], [], [SpaceBonus.ASTEROID],
+];
+
 /** The space areas of the Legacy boards. */
 export const LEGACY_SLOTS: Partial<Record<BoardName, LegacySlots>> = {
   [BoardName.LEGACY_MARS]: LEGACY_MARS_SLOTS,
+  [BoardName.LEGACY_GANYMEDE]: LEGACY_GANYMEDE_SLOTS,
 };
 
 /** The off-Mars spaces that can get a space-area bonus. Mercury's two spaces are on Mercury, so they don't. */

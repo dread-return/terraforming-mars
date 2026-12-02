@@ -4,7 +4,7 @@ import {GlobalParameter} from '../../../common/GlobalParameter';
 import {RequirementType} from '../../../common/cards/RequirementType';
 import {MAX_TEMPERATURE, MIN_TEMPERATURE} from '../../../common/constants';
 import {Options} from './CardRequirement';
-import {temperatureInTharsisUnits} from '../../../common/boards/requirementScale';
+import {temperatureInTharsisUnits, trackMissing} from '../../../common/boards/requirementScale';
 
 /**
  * Evaluate whether the game's temperature is at least (or at most) a given value.
@@ -23,6 +23,10 @@ export class TemperatureRequirement extends GlobalParameterRequirement {
       throw new Error('Temperature must be even');
     }
     super(options);
+  }
+
+  protected override trackMissing(player: IPlayer): boolean {
+    return trackMissing('temperature', player.game.max);
   }
 
   public getGlobalValue(player: IPlayer) {

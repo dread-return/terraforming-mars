@@ -15,6 +15,7 @@ const COLOR_CLASSES: Partial<Record<BoardName, string>> = {
   [BoardName.TERRA_CIMMERIA_NOVA]: 'create-game-terra-cimmeria-nova',
   [BoardName.GIGA]: 'create-game-giga',
   [BoardName.LEGACY_MARS]: 'create-game-legacy',
+  [BoardName.LEGACY_GANYMEDE]: 'create-game-legacy',
 };
 
 /** CSS class coloring `boardName`'s hexagon, or empty for an uncolored one. */

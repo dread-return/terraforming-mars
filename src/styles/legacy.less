@@ -33,3 +33,104 @@
 .board-cont--legacy .board-outer-spaces .board-space-c72 {
   margin: 128px 0 0 624px;
 }
+
+// Orbit (Legacy of Mars): the planets to visit, beside the board as on the printed boards.
+.orbit-panel {
+  display: inline-block;
+  vertical-align: top;
+  margin: 20px 0 0 10px;
+  padding: 8px 10px;
+  width: 170px;
+  box-sizing: border-box;
+  background: rgba(8, 24, 48, 0.75);
+  border: 2px solid #3d79b8;
+  border-radius: 12px;
+  color: #fff;
+  font-family: Prototype, sans-serif;
+
+  .orbit-panel-title {
+    font-size: 18px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #9fd0ff;
+  }
+
+  .orbit-panel-help {
+    margin: 2px 0 6px;
+    font-family: Ubuntu, sans-serif;
+    font-size: 11px;
+    color: #c8d8ea;
+  }
+
+  .orbit-planet {
+    margin-top: 6px;
+    padding: 5px 7px;
+    border-radius: 8px;
+    background: linear-gradient(90deg, rgba(60, 110, 170, 0.55), rgba(20, 40, 70, 0.55));
+    border: 1px solid rgba(160, 205, 255, 0.35);
+  }
+
+  .orbit-planet-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .orbit-planet-name {
+    font-size: 14px;
+    text-transform: uppercase;
+  }
+
+  .orbit-planet-visitor {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    border: 1px solid #000;
+  }
+
+  .orbit-planet-trade {
+    margin-top: 2px;
+    font-family: Ubuntu, sans-serif;
+    font-size: 11px;
+    line-height: 1.25;
+    color: #e4eef8;
+  }
+}
+
+// Mission 2, Ganymede: the ice moon under its own dial, whose longer temperature track and bonuses
+// need a little more room than the standard image.
+.board-cont--legacy-ganymede {
+  min-height: 625px;
+  // Room on the right for the off-Mars spaces moved clear of the longer temperature track.
+  width: 740px;
+
+  // The longer temperature track and its bonuses fill the bottom right, where Venera Base, Ceres
+  // Spaceport, Dyson Screens, Lunar Embassy and Sideralis usually sit: they line up to its right.
+  // Ganymede Colony makes way for the 12% oxygen bonus and heads the column.
+  .board-outer-spaces {
+    .board-space-c01 { margin: 187px 0 0 688px; }
+    .board-space-c78 { margin: 262px 0 0 688px; }
+    .board-space-c75 { margin: 337px 0 0 688px; }
+    .board-space-c76 { margin: 412px 0 0 688px; }
+    .board-space-c77 { margin: 487px 0 0 688px; }
+    .board-space-c79 { margin: 562px 0 0 688px; }
+  }
+
+  &.board-with-venus {
+    background: url(./assets/board/legacy-dial-ganymede-venus.png) no-repeat, url(./assets/board/legacy-ganymede.png) @legacy-planet;
+  }
+  &.board-without-venus {
+    background: url(./assets/board/legacy-dial-ganymede-no-venus.png) no-repeat, url(./assets/board/legacy-ganymede.png) @legacy-planet;
+  }
+  &.board-cont--no-venus-track {
+    background: url(./assets/board/legacy-dial-ganymede-no-venus-track.png) no-repeat, url(./assets/board/legacy-ganymede.png) @legacy-planet;
+  }
+  &.board-cont--venus2 {
+    background: url(./assets/board/legacy-dial-ganymede-venus2.png) no-repeat, url(./assets/board/legacy-ganymede.png) @legacy-planet;
+  }
+
+  // A cold blue tinge over the land, as on the printed board.
+  .board-space-type-land {
+    filter: hue-rotate(185deg) saturate(0.6) brightness(1.15);
+  }
+}

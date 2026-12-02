@@ -1,4 +1,5 @@
 import {IProjectCard} from '../IProjectCard';
+import {temperatureIndex} from '../../../common/boards/temperatureTrack';
 import {Card} from '../Card';
 import {CardType} from '../../../common/cards/CardType';
 import {CardName} from '../../../common/cards/CardName';
@@ -8,7 +9,6 @@ import {CardRenderer} from '../render/CardRenderer';
 import {IPlayer} from '../../IPlayer';
 import {Resource} from '../../../common/Resource';
 import {all, digit} from '../Options';
-import {MIN_TEMPERATURE} from '../../../common/constants';
 
 export class AtomicTest extends Card implements IProjectCard {
   constructor() {
@@ -34,7 +34,7 @@ export class AtomicTest extends Card implements IProjectCard {
   }
 
   public override bespokePlay(player: IPlayer) {
-    const steps = (player.game.getTemperature() - MIN_TEMPERATURE) / player.game.max.temperatureStep;
+    const steps = temperatureIndex(player.game.max, player.game.getTemperature());
     player.stock.add(Resource.HEAT, steps, {log: true});
     return undefined;
   }

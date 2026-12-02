@@ -108,6 +108,9 @@ import {IdesOfMars} from './cards/idesofmars/IdesOfMars';
 import {Nuclear} from './cards/nuclear/Nuclear';
 import {IndividualTracks} from './individualTracks/IndividualTracks';
 import {Eternity} from './cards/eternity/Eternity';
+import {temperatureAfterSteps, temperatureStepsLeft} from '../common/boards/temperatureTrack';
+import {Orbit} from './boards/Orbit';
+import {OrbitPlanet} from '../common/boards/orbit';
 import {Glaciers} from './boards/Glaciers';
 import {Scavenger} from './cards/epic/Scavenger';
 import {EpicHooks} from './cards/epic/EpicHooks';
@@ -210,6 +213,8 @@ export class Game implements IGame, Logger {
   public contamination: number = 0;
   // Legacy of Mars: how many temperature raises have counted towards melting glaciers (see Glaciers.ts).
   public meltCount: number = 0;
+  // Legacy of Mars: which player visited each planet in orbit this generation (see Orbit.ts).
+  public orbitVisits: Partial<Record<OrbitPlanet, PlayerId>> = {};
   // Behold The Emperor
   public beholdTheEmperor: boolean = false;
   // Double Down
@@ -642,6 +647,7 @@ export class Game implements IGame, Logger {
       tradeEmbargo: this.tradeEmbargo,
       contamination: this.contamination,
       meltCount: this.meltCount,
+      orbitVisits: this.orbitVisits,
       underworldData: this.underworldData,
       undoCount: this.undoCount,
       venusScaleLevel: this.venusScaleLevel,
@@ -1044,6 +1050,7 @@ export class Game implements IGame, Logger {
     this.updateGlobalsForTheGeneration();
 
     this.generation++;
+    Orbit.onNewGeneration(this);
     this.log('Generation ${0}', (b) => b.forNewGeneration().number(this.generation));
     this.setNextFirstPlayer();
     Postludes.onGenerationStart(this);
@@ -1479,17 +1486,15 @@ export class Game implements IGame, Logger {
       return undefined;
     }
 
-    // Each step is 2 °C, or 1 °C on the GIGA board.
-    const temperatureStep = this.max.temperatureStep;
-
+    // Each step is 2 °C, or 1 °C on the GIGA board; Ganymede (Legacy of Mars) has uneven steps.
     if (increments === -2 || increments === -1) {
-      this.temperature = Math.max(this.max.temperatureMin, this.temperature + increments * temperatureStep);
+      this.temperature = temperatureAfterSteps(this.max, this.temperature, increments);
       return undefined;
     }
 
     // Literal typing makes |increments| a const
-    const steps = Math.min(increments, (this.max.temperature - this.temperature) / temperatureStep);
-    const newTemperature = this.temperature + steps * temperatureStep;
+    const steps = Math.min(increments, temperatureStepsLeft(this.max, this.temperature));
+    const newTemperature = temperatureAfterSteps(this.max, this.temperature, steps);
 
     if (this.phase !== Phase.SOLAR) {
       for (const card of player.playedCards) {
@@ -2126,6 +2131,7 @@ export class Game implements IGame, Logger {
     game.tradeEmbargo = d.tradeEmbargo ?? false;
     game.contamination = d.contamination ?? 0;
     game.meltCount = d.meltCount ?? 0;
+    game.orbitVisits = d.orbitVisits ?? {};
     game.beholdTheEmperor = d.beholdTheEmperor ?? false;
     game.globalsPerGeneration = d.globalsPerGeneration;
     game.verminInEffect = d.verminInEffect;

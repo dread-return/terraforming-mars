@@ -61,6 +61,16 @@ describe('LegacyProximaBoard', () => {
     }
   });
 
+  it('keeps ocean areas out of the Furnace Zone when the map is randomized', () => {
+    for (const seed of [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]) {
+      const shuffled = LegacyProximaBoard.newInstance({...DEFAULT_GAME_OPTIONS, shuffleMapOption: true}, new SeededRandom(seed));
+      const oceans = shuffled.getSpaces(SpaceType.OCEAN);
+      expect(oceans).has.length(16);
+      expect(oceans.some((s) => proximaZone(s.id) === 'furnace')).is.false;
+      expect(shuffled.volcanicSpaceIds).has.length(6);
+    }
+  });
+
   it('puts every space in its zone', () => {
     expect(proximaZone('03')).eq('furnace');
     expect(proximaZone('15')).eq('furnace');

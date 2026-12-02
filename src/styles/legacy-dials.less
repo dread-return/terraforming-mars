@@ -97,25 +97,60 @@
     .val-36 { position: absolute; margin: 536.1px 0 0 186.3px; transform: rotate(22.6deg); }
   }
 }
-// Proxima (Legacy of Mars): radiation protection 0 to 32 µT on the large dial, where its temperature
-// track usually is. Oxygen uses the large positions.
-.board-cont--legacy-proxima .global-numbers .global-numbers-radiation {
+// Proxima (Legacy of Mars), on the large dial: oxygen 0 to 14% and radiation protection 0 to 32 µT
+// placed symmetrically, and Venus 0 to 30% spread along the whole Venus band (not with Venus Phase 2).
+.board-cont--legacy-proxima .global-numbers.global-numbers--large .global-numbers-oxygen {
+  .val-0 { position: absolute; margin: 533.6px 0 0 94.3px; transform: rotate(-38.5deg); }
+  .val-1 { position: absolute; margin: 511.5px 0 0 78.2px; transform: rotate(-33.5deg); }
+  .val-2 { position: absolute; margin: 488.0px 0 0 64.1px; transform: rotate(-28.5deg); }
+  .val-3 { position: absolute; margin: 463.4px 0 0 52.1px; transform: rotate(-23.5deg); }
+  .val-4 { position: absolute; margin: 437.8px 0 0 42.3px; transform: rotate(-18.5deg); }
+  .val-5 { position: absolute; margin: 411.5px 0 0 34.8px; transform: rotate(-13.5deg); }
+  .val-6 { position: absolute; margin: 384.6px 0 0 29.5px; transform: rotate(-8.5deg); }
+  .val-7 { position: absolute; margin: 357.4px 0 0 26.7px; transform: rotate(-3.5deg); }
+  .val-8 { position: absolute; margin: 330.0px 0 0 26.2px; transform: rotate(1.5deg); }
+  .val-9 { position: absolute; margin: 302.7px 0 0 28.1px; transform: rotate(6.5deg); }
+  .val-10 { position: absolute; margin: 275.6px 0 0 32.4px; transform: rotate(11.5deg); }
+  .val-11 { position: absolute; margin: 249.0px 0 0 39.0px; transform: rotate(16.5deg); }
+  .val-12 { position: absolute; margin: 223.2px 0 0 47.9px; transform: rotate(21.5deg); }
+  .val-13 { position: absolute; margin: 198.1px 0 0 59.1px; transform: rotate(26.5deg); }
+  .val-14 { position: absolute; margin: 174.2px 0 0 72.4px; transform: rotate(31.5deg); }
+}
+.board-cont--legacy-proxima .global-numbers.global-numbers--large .global-numbers-radiation {
   position: absolute;
-  .val-0 { position: absolute; margin: 633.4px 0 0 446.8px; transform: rotate(70.1deg); }
-  .val-2 { position: absolute; margin: 622.9px 0 0 472.2px; transform: rotate(65.1deg); }
-  .val-4 { position: absolute; margin: 610.6px 0 0 496.0px; transform: rotate(60.2deg); }
-  .val-6 { position: absolute; margin: 596.0px 0 0 519.1px; transform: rotate(55.2deg); }
-  .val-8 { position: absolute; margin: 580.1px 0 0 540.1px; transform: rotate(50.4deg); }
-  .val-10 { position: absolute; margin: 562.1px 0 0 560.0px; transform: rotate(45.5deg); }
-  .val-12 { position: absolute; margin: 542.1px 0 0 578.7px; transform: rotate(40.5deg); }
-  .val-14 { position: absolute; margin: 520.9px 0 0 595.2px; transform: rotate(35.6deg); }
-  .val-16 { position: absolute; margin: 498.0px 0 0 610.2px; transform: rotate(30.6deg); }
-  .val-18 { position: absolute; margin: 474.8px 0 0 622.6px; transform: rotate(25.8deg); }
-  .val-20 { position: absolute; margin: 450.2px 0 0 633.2px; transform: rotate(20.9deg); }
-  .val-22 { position: absolute; margin: 424.7px 0 0 641.7px; transform: rotate(16deg); }
-  .val-24 { position: absolute; margin: 398.1px 0 0 648.1px; transform: rotate(11deg); }
-  .val-26 { position: absolute; margin: 372.1px 0 0 652.1px; transform: rotate(6.2deg); }
-  .val-28 { position: absolute; margin: 344.8px 0 0 653.8px; transform: rotate(1.2deg); }
-  .val-30 { position: absolute; margin: 317.9px 0 0 653.2px; transform: rotate(-3.7deg); }
-  .val-32 { position: absolute; margin: 291.3px 0 0 650.4px; transform: rotate(-8.6deg); }
+  .val-0 { position: absolute; margin: 573.3px 0 0 548.0px; transform: rotate(48.5deg); }
+  .val-2 { position: absolute; margin: 554.3px 0 0 567.7px; transform: rotate(43.5deg); }
+  .val-4 { position: absolute; margin: 533.6px 0 0 585.7px; transform: rotate(38.5deg); }
+  .val-6 { position: absolute; margin: 511.5px 0 0 601.8px; transform: rotate(33.5deg); }
+  .val-8 { position: absolute; margin: 488.0px 0 0 615.9px; transform: rotate(28.5deg); }
+  .val-10 { position: absolute; margin: 463.4px 0 0 627.9px; transform: rotate(23.5deg); }
+  .val-12 { position: absolute; margin: 437.8px 0 0 637.7px; transform: rotate(18.5deg); }
+  .val-14 { position: absolute; margin: 411.5px 0 0 645.2px; transform: rotate(13.5deg); }
+  .val-16 { position: absolute; margin: 384.6px 0 0 650.5px; transform: rotate(8.5deg); }
+  .val-18 { position: absolute; margin: 357.4px 0 0 653.3px; transform: rotate(3.5deg); }
+  .val-20 { position: absolute; margin: 330.0px 0 0 653.8px; transform: rotate(-1.5deg); }
+  .val-22 { position: absolute; margin: 302.7px 0 0 651.9px; transform: rotate(-6.5deg); }
+  .val-24 { position: absolute; margin: 275.6px 0 0 647.6px; transform: rotate(-11.5deg); }
+  .val-26 { position: absolute; margin: 249.0px 0 0 641.0px; transform: rotate(-16.5deg); }
+  .val-28 { position: absolute; margin: 223.2px 0 0 632.1px; transform: rotate(-21.5deg); }
+  .val-30 { position: absolute; margin: 198.1px 0 0 620.9px; transform: rotate(-26.5deg); }
+  .val-32 { position: absolute; margin: 174.2px 0 0 607.6px; transform: rotate(-31.5deg); }
+}
+.board-cont--legacy-proxima:not(.board-cont--venus2) .global-numbers.global-numbers--large .global-numbers-venus {
+  .val-0 { position: absolute; margin: 104.9px 0 0 130.0px; transform: rotate(-42.1deg); }
+  .val-2 { position: absolute; margin: 85.5px 0 0 153.7px; transform: rotate(-36.5deg); }
+  .val-4 { position: absolute; margin: 68.6px 0 0 179.3px; transform: rotate(-30.9deg); }
+  .val-6 { position: absolute; margin: 54.2px 0 0 206.3px; transform: rotate(-25.3deg); }
+  .val-8 { position: absolute; margin: 42.5px 0 0 234.7px; transform: rotate(-19.7deg); }
+  .val-10 { position: absolute; margin: 33.6px 0 0 264.1px; transform: rotate(-14.1deg); }
+  .val-12 { position: absolute; margin: 27.7px 0 0 294.1px; transform: rotate(-8.5deg); }
+  .val-14 { position: absolute; margin: 24.7px 0 0 324.7px; transform: rotate(-2.9deg); }
+  .val-16 { position: absolute; margin: 24.7px 0 0 355.3px; transform: rotate(2.7deg); }
+  .val-18 { position: absolute; margin: 27.7px 0 0 385.9px; transform: rotate(8.3deg); }
+  .val-20 { position: absolute; margin: 33.6px 0 0 415.9px; transform: rotate(13.9deg); }
+  .val-22 { position: absolute; margin: 42.5px 0 0 445.3px; transform: rotate(19.5deg); }
+  .val-24 { position: absolute; margin: 54.2px 0 0 473.7px; transform: rotate(25.1deg); }
+  .val-26 { position: absolute; margin: 68.6px 0 0 500.7px; transform: rotate(30.7deg); }
+  .val-28 { position: absolute; margin: 85.5px 0 0 526.3px; transform: rotate(36.3deg); }
+  .val-30 { position: absolute; margin: 104.9px 0 0 550.0px; transform: rotate(41.9deg); }
 }

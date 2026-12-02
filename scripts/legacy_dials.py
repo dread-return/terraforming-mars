@@ -688,47 +688,150 @@ def recolour_radiation(im, a_from, a_to):
             px[x, y] = (int(nr * 255), int(ng * 255), int(nb * 255), alpha)
 
 
-def build_proxima(source):
-    im = Image.open('assets/board/' + source).convert('RGBA')
+# Proxima's own tracks on the large dial, drawn fresh so they end exactly at their last steps, and
+# placed symmetrically: oxygen's top end mirrors radiation's (5° steps, 27 px cells). The Venus track
+# keeps the large dial's band, with 0 to 30% spread along the whole of it (Amazonis Planitia's goes
+# on to 33%).
+PROXIMA_STEP = 5.0
+PROXIMA_OXYGEN_TOP = 214.0  # oxygen's top edge; radiation's is its mirror, 180 - 214 = -34
+PROXIMA_OXYGEN_ANGLES = [PROXIMA_OXYGEN_TOP - PROXIMA_STEP / 2 - PROXIMA_STEP * (14 - i) for i in range(15)]  # 0..14
+PROXIMA_RADIATION_ANGLES = [180 - PROXIMA_OXYGEN_TOP + PROXIMA_STEP / 2 + PROXIMA_STEP * (16 - i) for i in range(17)]  # 0..32
+LARGE_VENUS_FROM, LARGE_VENUS_TO = 228.0, 312.0
+PROXIMA_VENUS = list(range(0, 31, 2))
+PROXIMA_VENUS_ANGLES = [LARGE_VENUS_FROM + (LARGE_VENUS_TO - LARGE_VENUS_FROM) * i / (len(PROXIMA_VENUS) - 1) for i in range(len(PROXIMA_VENUS))]
+# The large dial's Venus bonus icons (with their pointers): boxes in the image, and the angle each is at.
+LARGE_VENUS_CARD = ((205, 14, 251, 63), 246.7)
+LARGE_VENUS_COLONY = ((324, 0, 358, 37), 265.3)
+LARGE_VENUS_TR = ((409, 0, 448, 39), 279.3)
+
+
+def move_icon(im, source, box, from_angle, to_angle):
+    """Moves an icon (cut from `source`, outside the track only) round the dial from one angle to another, keeping its distance."""
+    outside = source.copy()
+    clear_ring(outside, 0, DIAL_R + 29, -180, 180)
+    clear_ring(outside, 0, DIAL_R + 29, 180, 540)
+    crop = outside.crop(box)
+    cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
+    r = math.hypot(cx - DIAL_CX, cy - DIAL_CY)
+    tx = DIAL_CX + r * math.cos(math.radians(to_angle))
+    ty = DIAL_CY + r * math.sin(math.radians(to_angle))
+    im.alpha_composite(crop, (int(round(tx - crop.width / 2)), int(round(ty - crop.height / 2))))
+
+
+def clear_grey_pointers(im, a_from, a_to):
+    """Removes the grey pointer triangles just outside the track, between two angles."""
+    px = im.load()
+    for y in range(im.height):
+        for x in range(im.width):
+            r, g, b, a = px[x, y]
+            if a == 0:
+                continue
+            dist = math.hypot(x + 0.5 - DIAL_CX, y + 0.5 - DIAL_CY)
+            if not DIAL_R + 20.5 <= dist <= DIAL_R + 31:
+                continue
+            phi = math.degrees(math.atan2(y + 0.5 - DIAL_CY, x + 0.5 - DIAL_CX)) % 360
+            if not a_from <= phi <= a_to:
+                continue
+            # The pointers are grey, and their antialiased edges darker grey; the band's outline is near white.
+            if abs(r - g) < 14 and abs(g - b) < 14 and 20 < r < 205:
+                px[x, y] = (0, 0, 0, 0)
+
+
+def large_band(im, a_from, a_to, colour_at):
+    """A large-dial track: a ring segment shaded by `colour_at(t)` (t from 0 at a_from to 1 at a_to), outlined in white."""
+    s = SUPERSAMPLE
+    layer = Image.new('RGBA', (im.width * s, im.height * s), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    r_in, r_out = DIAL_R - 15, DIAL_R + 15
+    steps = max(8, int(abs(a_to - a_from) * 4))
+    for i in range(steps):
+        a0 = a_from + (a_to - a_from) * i / steps
+        a1 = a_from + (a_to - a_from) * (i + 1.15) / steps
+        ring_polygon(d, r_in, r_out, a0, a1, colour_at((i + 0.5) / steps))
+    white = (235, 235, 235, 255)
+    lo, hi = min(a_from, a_to), max(a_from, a_to)
+    for r in (r_in, r_out):
+        ring_polygon(d, r - 1, r + 1, lo, hi, white)
+    for a in (lo, hi):
+        rad = math.radians(a)
+        d.line([((DIAL_CX + (r_in - 1) * math.cos(rad)) * s, (DIAL_CY + (r_in - 1) * math.sin(rad)) * s),
+                ((DIAL_CX + (r_out + 1) * math.cos(rad)) * s, (DIAL_CY + (r_out + 1) * math.sin(rad)) * s)], fill=white, width=2 * s)
+    im.alpha_composite(layer.resize(im.size, Image.LANCZOS))
+
+
+def place_plant_pyramid(im, angle, radius, size=15):
+    """Three plants as a little pyramid: one above two."""
+    icon = medea_icon('plant', size)
+    cx = DIAL_CX + radius * math.cos(math.radians(angle))
+    cy = DIAL_CY + radius * math.sin(math.radians(angle))
+    gap = size / 2 + 1
+    for dx, dy in ((0, -gap), (-gap, gap * 0.9), (gap, gap * 0.9)):
+        im.alpha_composite(icon, (int(round(cx + dx - icon.width / 2)), int(round(cy + dy - icon.height / 2))))
+
+
+def build_proxima(source, venus2=False):
+    base = Image.open('assets/board/' + source).convert('RGBA')
+    im = base.copy()
     with large_dial():
         cut_planet(im)
-        oxygen_end = LARGE_OXYGEN_ANGLES[-1] + 3.0
-        radiation_start = LARGE_TEMPERATURE_ANGLES[0] + 2.5
-        radiation_end = LARGE_TEMPERATURE_ANGLES[-1] - 2.45
-        # The large dial's own bonuses beside its oxygen and temperature tracks.
-        clear_ring(im, DIAL_R + 16, DIAL_R + 80, 100, 223)
-        clear_ring(im, DIAL_R + 16, DIAL_R + 80, -50, 80)
-        # Oxygen past 14%, and temperature past the 17 radiation steps.
-        clear_ring(im, DIAL_R - 20, DIAL_R + 20, oxygen_end, 223)
-        clear_ring(im, DIAL_R - 20, DIAL_R + 20, -50, radiation_end)
-        band_cap(im, oxygen_end)
-        recolour_radiation(im, radiation_start + 8, radiation_end)  # past the first step, to the track's rounded end
-        band_cap(im, radiation_end)
+        # The large dial's oxygen and temperature tracks and their bonuses all go.
+        clear_ring(im, DIAL_R - 22, DIAL_R + 80, 100, 223.5)
+        clear_ring(im, DIAL_R - 22, DIAL_R + 80, -45.5, 80)
+        # Oxygen: sampled from the large oxygen track's own colours, dark at the bottom to blue at the top.
+        oxygen_colours = [sample_colour(base, 112 + (215 - 112) * t / 20) for t in range(21)]
+
+        def oxygen_at(t):
+            return oxygen_colours[min(20, int(round(t * 20)))]
+        half = PROXIMA_STEP / 2
+        large_band(im, PROXIMA_OXYGEN_ANGLES[0] - half, PROXIMA_OXYGEN_ANGLES[-1] + half, oxygen_at)
+
+        def radiation_at(t):
+            import colorsys
+            r, g, b = colorsys.hls_to_rgb(0.79 - 0.04 * t, 0.2 + 0.3 * t, 0.62)
+            return (int(r * 255), int(g * 255), int(b * 255), 255)
+        large_band(im, PROXIMA_RADIATION_ANGLES[0] + half, PROXIMA_RADIATION_ANGLES[-1] - half, radiation_at)
+        # Venus (not with Venus Phase 2, whose own track is drawn): 0 to 30% along the whole band, with
+        # the standard bonuses (a card at 8%, TR at 16%) instead of Amazonis Planitia's.
+        if not venus2 and source != 'mars-large-without-venus-track.png':
+            clear_ring(im, DIAL_R + 29, DIAL_R + 80, 238, 288)
+            clear_grey_pointers(im, 238, 288)
+            for (box, angle), value in ((LARGE_VENUS_CARD, 8), (LARGE_VENUS_TR, 16)):
+                to_angle = PROXIMA_VENUS_ANGLES[PROXIMA_VENUS.index(value)]
+                move_icon(im, base, box, angle, to_angle)
+                pointer(im, to_angle, DIAL_R + 25)
         for value, icon in PROXIMA_OXYGEN_BONUSES.items():
-            a = LARGE_OXYGEN_ANGLES[value]
+            a = PROXIMA_OXYGEN_ANGLES[value]
             pointer(im, a, DIAL_R + 23)
             place_medea_icon(im, icon, a, DIAL_R + 41)
         for value, (icon, count) in PROXIMA_RADIATION_BONUSES.items():
-            a = LARGE_TEMPERATURE_ANGLES[PROXIMA_RADIATION.index(value)]
-            pointer(im, a, DIAL_R + 23)
-            for i in range(count):
-                place_medea_icon(im, icon, a + (i - (count - 1) / 2) * 3.6, DIAL_R + 40, 16 if count > 1 else 20)
-        text_label(im, 'µT', LARGE_TEMPERATURE_ANGLES[0] + 4, DIAL_R - 32, 16, (178, 110, 220, 255))
+            a = PROXIMA_RADIATION_ANGLES[PROXIMA_RADIATION.index(value)]
+            pointer(im, a, DIAL_R + 21 if count == 3 else DIAL_R + 23)
+            if count == 3:
+                place_plant_pyramid(im, a, DIAL_R + 40, 14)
+            else:
+                place_medea_icon(im, icon, a, DIAL_R + 41)
+        text_label(im, 'µT', PROXIMA_RADIATION_ANGLES[0] + 4, DIAL_R - 32, 16, (178, 110, 220, 255))
     return im
 
 
 def proxima_less():
     cx, cy, r = LARGE_DIAL[0] - 17, LARGE_DIAL[1] - 14, LARGE_DIAL[2]
-    lines = [
-        '// Proxima (Legacy of Mars): radiation protection 0 to 32 µT on the large dial, where its temperature',
-        '// track usually is. Oxygen uses the large positions.',
-        '.board-cont--legacy-proxima .global-numbers .global-numbers-radiation {',
-        '  position: absolute;',
-    ]
-    for value, a in zip(PROXIMA_RADIATION, LARGE_TEMPERATURE_ANGLES):
-        top = round(cy + r * math.sin(math.radians(a)) - 13, 1)
-        left = round(cx + r * math.cos(math.radians(a)) - 13, 1)
-        lines.append(f'  .val-{value} {{ position: absolute; margin: {top}px 0 0 {left}px; transform: rotate({round(a, 1)}deg); }}')
+
+    def pins(values, angles, rotation):
+        out = []
+        for value, a in zip(values, angles):
+            top = round(cy + r * math.sin(math.radians(a)) - 13, 1)
+            left = round(cx + r * math.cos(math.radians(a)) - 13, 1)
+            out.append(f'  .val-{value} {{ position: absolute; margin: {top}px 0 0 {left}px; transform: rotate({round(a - rotation, 1)}deg); }}')
+        return out
+    lines = ['// Proxima (Legacy of Mars), on the large dial: oxygen 0 to 14% and radiation protection 0 to 32 µT',
+             '// placed symmetrically, and Venus 0 to 30% spread along the whole Venus band (not with Venus Phase 2).',
+             '.board-cont--legacy-proxima .global-numbers.global-numbers--large .global-numbers-oxygen {']
+    lines += pins(range(15), PROXIMA_OXYGEN_ANGLES, 180)
+    lines += ['}', '.board-cont--legacy-proxima .global-numbers.global-numbers--large .global-numbers-radiation {', '  position: absolute;']
+    lines += pins(PROXIMA_RADIATION, PROXIMA_RADIATION_ANGLES, 0)
+    lines += ['}', '.board-cont--legacy-proxima:not(.board-cont--venus2) .global-numbers.global-numbers--large .global-numbers-venus {']
+    lines += pins(PROXIMA_VENUS, PROXIMA_VENUS_ANGLES, 270.1)
     lines.append('}')
     return '\n'.join(lines) + '\n'
 
@@ -806,7 +909,7 @@ if __name__ == '__main__':
     for variant, source in VARIANTS.items():
         build_medea(source).save(f'assets/board/legacy-dial-medea-{variant}.png', optimize=True)
     for variant, source in PROXIMA_VARIANTS.items():
-        build_proxima(source).save(f'assets/board/legacy-dial-proxima-{variant}.png', optimize=True)
+        build_proxima(source, venus2=variant == 'venus2').save(f'assets/board/legacy-dial-proxima-{variant}.png', optimize=True)
     with open('src/styles/legacy-dials.less', 'w') as f:
         f.write(ganymede_less())
         f.write(medea_less())

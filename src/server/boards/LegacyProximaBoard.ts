@@ -10,6 +10,7 @@ import {Space} from './Space';
 import {assignSlotBonuses} from './LegacyMarsBoard';
 import {AMAZONIS_PLANITIA_A9} from './AmazonisPlanitiaBoard';
 import {CanAffordOptions, IPlayer} from '../IPlayer';
+import {SpaceType} from '../../common/boards/SpaceType';
 
 /**
  * The Legacy of Mars, Mission 4: Proxima, a tidally locked planet. 78 spaces in rows of 6 to 11 and
@@ -67,6 +68,9 @@ export class LegacyProximaBoard extends MarsBoard {
     builder.row((r) => r.land(CARD, STEEL).land(STEEL).ocean().land(CARD).land().land(STEEL, STEEL, STEEL).land(STEEL).land());
 
     const spaces = builder.build();
+    if (gameOptions.shuffleMapOption) {
+      keepOceansOutOfTheFurnace(spaces, rng);
+    }
     assignSlotBonuses(BoardName.LEGACY_PROXIMA, spaces, rng);
     return new LegacyProximaBoard(spaces);
   }
@@ -101,5 +105,24 @@ export class LegacyProximaBoard extends MarsBoard {
   /** The spaces the Protection standard project can reserve: any free land space outside the Twilight Zone. */
   public getProtectableSpaces(): ReadonlyArray<Space> {
     return this.getNonReservedLandSpaces().filter((space) => proximaZone(space.id) !== 'twilight');
+  }
+}
+
+/**
+ * With the map randomized, ocean areas and bonuses move around as on any map (the zones stay by row),
+ * but no ocean area may end up in the Furnace Zone (Leo, 2026-12-02). Each one that does swaps its
+ * area type with a random land space below the Furnace Zone; the bonuses stay where the shuffle put
+ * them.
+ */
+function keepOceansOutOfTheFurnace(spaces: ReadonlyArray<Space>, rng: Random): void {
+  for (const space of spaces) {
+    if (space.spaceType !== SpaceType.OCEAN || proximaZone(space.id) !== 'furnace') {
+      continue;
+    }
+    const land = spaces.filter((s) => s.spaceType === SpaceType.LAND && s.volcanic !== true &&
+      proximaZone(s.id) !== undefined && proximaZone(s.id) !== 'furnace');
+    const swap = land[rng.nextInt(land.length)];
+    space.spaceType = SpaceType.LAND;
+    swap.spaceType = SpaceType.OCEAN;
   }
 }

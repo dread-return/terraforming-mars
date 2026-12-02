@@ -30,7 +30,7 @@ import {IStandardProjectCard} from '../cards/IStandardProjectCard';
 import {INDUSTRY_STANDARD_PROJECTS} from '../../common/industries/Industries';
 import {StandardProjectCanPayWith} from '../../common/cards/Types';
 import {Payment} from '../../common/inputs/Payment';
-import {POSTLUDE_ADJACENCY} from './PostludeAdjacency';
+import {POSTLUDE_ADJACENCY} from '../../common/postludes/PostludeAdjacency';
 
 /** Postludes: the postlude deck, and the silver cubes left on each of the seven spaces where one can be gained. */
 export type PostludesState = {

@@ -1,6 +1,6 @@
-import {CardName} from '../../common/cards/CardName';
-import {CardResource} from '../../common/CardResource';
-import {Resource} from '../../common/Resource';
+import {CardName} from '../cards/CardName';
+import {CardResource} from '../CardResource';
+import {Resource} from '../Resource';
 
 /** What a placing player gets for putting a tile next to an ocean postlude. */
 export type PostludeAdjacencyBonus =

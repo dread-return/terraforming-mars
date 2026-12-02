@@ -1,6 +1,6 @@
 <template>
   <div :class="klass" :title="$t(description)" data-test="tile">
-    <AdjacencyBonus v-if="aresExtension && tileType !== undefined" :tileType="tileType" />
+    <AdjacencyBonus v-if="showAdjacency" :tileType="tileType" :postlude="postludeName" />
   </div>
 </template>
 
@@ -14,6 +14,7 @@ import {TileView} from '@/client/components/board/TileView';
 import AdjacencyBonus from '@/client/components/AdjacencyBonus.vue';
 import {CardName} from '@/common/cards/CardName';
 import {postludeSlug} from '@/common/postludes/Postludes';
+import {ALWAYS_SHOWN_ADJACENCY_TILES, postludeAdjacencyIcons, tileAdjacencyIcons} from '@/common/boards/AdjacencyIcons';
 
 const tileTypeToCssClass: Record<TileType, string> = {
   [TileType.OCEAN]: 'ocean',
@@ -225,6 +226,27 @@ export default defineComponent({
     postludeName(): CardName | undefined {
       return this.space.postlude;
     },
+    // The adjacency bonus at the bottom of the hex, Ares style: for every tile whose bonus counts in this game.
+    showAdjacency(): boolean {
+      if (this.tileType === undefined || this.isSpaceCity || this.upgradeTileType !== undefined || this.tileView !== 'show') {
+        return false;
+      }
+      if (this.postludeName !== undefined) {
+        return postludeAdjacencyIcons(this.postludeName) !== undefined;
+      }
+      if (tileAdjacencyIcons(this.tileType) === undefined) {
+        return false;
+      }
+      return this.aresExtension || ALWAYS_SHOWN_ADJACENCY_TILES.has(this.tileType);
+    },
+    // Tiles whose bonus counts in every game use their Ares look (yellow or red hexagon) in every game too.
+    usesAresLook(): boolean {
+      if (this.tileType === undefined) {
+        return false;
+      }
+      return this.aresExtension || this.nuclearExpansion && this.tileType === TileType.NUCLEAR_ZONE ||
+        ALWAYS_SHOWN_ADJACENCY_TILES.has(this.tileType);
+    },
     description(): string {
       if (this.tileType === undefined) {
         return '';
@@ -247,7 +269,7 @@ export default defineComponent({
       let css = 'board-space';
       if (this.tileType !== undefined) {
         let cssClass: string | undefined = tileTypeToCssClass[this.tileType];
-        if ((this.aresExtension || (this.nuclearExpansion && this.tileType === TileType.NUCLEAR_ZONE)) && tileTypeToCssClassAresOverride.has(this.tileType)) {
+        if (this.usesAresLook && tileTypeToCssClassAresOverride.has(this.tileType)) {
           cssClass = tileTypeToCssClassAresOverride.get(this.tileType);
         }
         if (this.isSpaceCity) {

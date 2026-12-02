@@ -337,6 +337,14 @@
   margin: 25px 0 0 30px;
 }
 
+// A tile with an adjacency bonus shows it at the bottom of the hex (AdjacencyBonus.vue),
+// so the owner's cube sits higher up to leave it visible.
+.board-space-selectable:has(> .board-space > .adjacency-bonuses) {
+  > .board-cube {
+    margin-top: 8px;
+  }
+}
+
 // for The Moon
 .board-cube-coOwner {
   position: absolute;

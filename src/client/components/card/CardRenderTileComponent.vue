@@ -2,7 +2,7 @@
   <div :class="tiles">
     <div v-if="symbols.length > 0" :class="symbols">
     </div>
-    <AdjacencyBonus v-if="item.isAres" :tileType="item.tile" />
+    <AdjacencyBonus v-if="showAdjacency" :tileType="item.tile" :postlude="item.postlude" />
   </div>
 </template>
 
@@ -12,6 +12,7 @@ import {defineComponent} from 'vue';
 import {ICardRenderTile} from '@/common/cards/render/Types';
 import {TileType} from '@/common/TileType';
 import AdjacencyBonus from '@/client/components/AdjacencyBonus.vue';
+import {ALWAYS_SHOWN_ADJACENCY_TILES, postludeAdjacencyIcons, tileAdjacencyIcons} from '@/common/boards/AdjacencyIcons';
 
 type Classes = {
   // The tile div is used to display a full tile. If distinct version
@@ -270,12 +271,30 @@ export default defineComponent({
     AdjacencyBonus,
   },
   computed: {
+    // The tile's adjacency bonus goes at the bottom of the hex, Ares style. Ares-only tiles show it on their
+    // Ares cards; every other tile with a bonus (or a cost) shows it everywhere, since it counts in every game.
+    showAdjacency(): boolean {
+      if (this.item.postlude !== undefined) {
+        return postludeAdjacencyIcons(this.item.postlude) !== undefined;
+      }
+      if (tileAdjacencyIcons(this.item.tile) === undefined) {
+        return false;
+      }
+      return this.item.isAres === true || ALWAYS_SHOWN_ADJACENCY_TILES.has(this.item.tile);
+    },
     tiles(): ReadonlyArray<string> {
       // A postlude's card shows the postlude's own board tile.
       if (this.item.postlude !== undefined) {
-        return ['card-tile', 'card-tile-postlude', 'board-space-tile--postlude-' + this.item.postlude];
+        const classes = ['card-tile', 'card-tile-postlude', 'board-space-tile--postlude-' + this.item.postlude];
+        if (this.showAdjacency) {
+          classes.push('card-tile--adjacency');
+        }
+        return classes;
       }
       const classes: string[] = ['card-tile'];
+      if (this.showAdjacency) {
+        classes.push('card-tile--adjacency');
+      }
       if (this.item.hasSymbol) {
         classes.push('card-tile-canvas');
       }

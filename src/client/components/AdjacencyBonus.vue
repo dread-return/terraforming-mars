@@ -1,117 +1,92 @@
 <template>
-  <div :class="positionClass">
-    <i v-for="(suffix, idx) in bonus" :key="idx" :class="['adjacency-bonus', iconClass(suffix)]"></i>
+  <div v-if="icons !== undefined" :class="boxClass" data-test="adjacency-bonus">
+    <i v-for="(icon, idx) in icons.icons" :key="idx" :class="['adjacency-bonus', 'adjacency-bonus--' + icon]"></i>
   </div>
 </template>
 
 <script setup lang="ts">
-import {computed, ComputedRef} from 'vue';
+import {computed} from 'vue';
 import {TileType} from '@/common/TileType';
+import {AdjacencyIcons, postludeAdjacencyIcons, tileAdjacencyIcons} from '@/common/boards/AdjacencyIcons';
 
-const tileToSuffix: Partial<Record<TileType, Array<string>>> = {
-  [TileType.BIOFERTILIZER_FACILITY]: ['plant', 'microbe'],
-  [TileType.CAPITAL]: ['2mc'],
-  [TileType.COMMERCIAL_DISTRICT]: ['2mc'],
-  [TileType.DEIMOS_DOWN]: ['asteroid', 'steel'],
-  [TileType.ECOLOGICAL_ZONE]: ['animal'],
-  [TileType.GREAT_DAM]: ['energy', 'energy'],
-  [TileType.INDUSTRIAL_CENTER]: ['steel'],
-  [TileType.LAVA_FLOWS]: ['heat', 'heat'],
-  [TileType.MAGNETIC_FIELD_GENERATORS]: ['plant', 'microbe'],
-  [TileType.METALLIC_ASTEROID]: ['titanium'],
-  [TileType.MINING_STEEL_BONUS]: ['steel'],
-  [TileType.MINING_TITANIUM_BONUS]: ['titanium'],
-  [TileType.MOHOLE_AREA]: ['heat', 'heat'],
-  [TileType.NATURAL_PRESERVE]: ['megacredit'],
-  [TileType.NUCLEAR_ZONE]: ['lose2mc'],
-  [TileType.OCEAN_FARM]: ['plant'],
-  [TileType.OCEAN_SANCTUARY]: ['animal'],
-  [TileType.OCEAN_CITY]: ['city'],
-  [TileType.RESTRICTED_AREA]: ['card'],
-  [TileType.SOLAR_FARM]: ['energy', 'energy'],
-};
-
-// These icons only appear as adjacency bonuses, never as board space bonuses.
-const adjacencyOnlyIcons = ['megacredit', '2mc', 'lose2mc'];
-
-function iconClass(suffix: string): string {
-  return adjacencyOnlyIcons.includes(suffix) ? `adjacency-bonus--${suffix}` : `board-space-bonus--${suffix}`;
-}
-
+/**
+ * A tile's adjacency bonus (yellow) or adjacency cost (red), drawn small at the bottom of the hex
+ * the way the Ares tiles print it. Used on cards and on the board, for every tile that has one.
+ */
 const props = defineProps<{
-  tileType: TileType;
+  tileType?: TileType;
+  /** A postlude's card name or slug: its own bonus replaces the tile's. */
+  postlude?: string;
 }>();
 
-const bonus: ComputedRef<Array<string>> = computed(() => {
-  return tileToSuffix[props.tileType] ?? [];
+const icons = computed((): AdjacencyIcons | undefined => {
+  if (props.postlude !== undefined) {
+    return postludeAdjacencyIcons(props.postlude);
+  }
+  return props.tileType === undefined ? undefined : tileAdjacencyIcons(props.tileType);
 });
 
-const positionClass = computed(() => {
-  let modifier = '';
-  if (bonus.value.includes('lose2mc')) {
-    modifier = ' lose2mc';
-  } else if (bonus.value.includes('city')) {
-    modifier = ' city';
+const boxClass = computed(() => {
+  const classes = ['adjacency-bonuses'];
+  if (icons.value?.cost === true) {
+    classes.push('adjacency-bonuses--cost');
   }
-  return `adjacency-bonuses width--${bonus.value.length}${modifier}`;
+  return classes;
 });
 </script>
 
 <style scoped lang="less">
+@icon: 11px;
+
 .adjacency-bonuses {
   position: absolute;
+  left: 50%;
+  bottom: 9px;
+  transform: translateX(-50%);
   display: flex;
+  gap: 1px;
+  padding: 1px;
   border: 1px solid @adjacency-bonus;
+  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  z-index: 1;
 
-  &.lose2mc {
+  &--cost {
     border-color: @adjacency-cost;
-  }
-
-  &.city {
-    border: none;
-  }
-
-  &.width--1 {
-    margin: 7px 0 0 14px;
-  }
-
-
-  &.width--2 {
-    margin: 7px 0 0 6px;
   }
 }
 
 .adjacency-bonus {
-  pointer-events: none;
-  width: 16px;
-  height: 16px;
-  background-size: 16px;
-  border-radius: 1px;
+  display: block;
+  width: @icon;
+  height: @icon;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: @icon;
 
-  &--megacredit {
-    background: url(./assets/misc/1mc.png) no-repeat;
-    background-size: 16px;
-  }
-
-  &--2mc {
-    background: url(./assets/misc/2mc.png) no-repeat;
-    background-size: 16px;
-  }
-
-  &--lose2mc {
-    background: url(./assets/misc/lose2mc.png) no-repeat;
-    background-size: 16px;
-  }
-
-  &.board-space-bonus--city {
-    background: url(./assets/tiles/city.png) no-repeat;
-    background-size: 16px;
-  }
-  // A card is portrait, so keep it 16px tall but narrower than it is square.
-  &.board-space-bonus--card {
-    width: 11px;
-    height: 16px;
-    background-size: auto 16px;
+  &--megacredit { background-image: url(./assets/misc/1mc.png); }
+  &--2mc { background-image: url(./assets/misc/2mc.png); }
+  &--lose2mc { background-image: url(./assets/misc/lose2mc.png); }
+  &--steel { background-image: url(./assets/resources/steel.png); }
+  &--titanium { background-image: url(./assets/resources/titanium.png); }
+  &--plant { background-image: url(./assets/resources/plant.png); }
+  &--energy { background-image: url(./assets/resources/power.png); }
+  &--heat { background-image: url(./assets/resources/heat.png); }
+  &--animal { background-image: url(./assets/resources/animal.png); }
+  &--microbe { background-image: url(./assets/resources/microbe.png); }
+  &--science { background-image: url(./assets/resources/science.png); }
+  &--data { background-image: url(./assets/resources/data.png); }
+  &--floater { background-image: url(./assets/resources/floater.png); }
+  &--ore { background-image: url(./assets/resources/ore.png); }
+  &--asteroid { background-image: url(./assets/resources/asteroid.png); }
+  &--asset { background-image: url(./assets/mercury/asset.png); }
+  &--standard-resource { background-image: url(./assets/resources/wild.png); }
+  // A card is portrait: as tall as the other icons, but narrower.
+  &--card {
+    width: 8px;
+    background-image: url(./assets/resources/card.png);
+    background-size: auto @icon;
   }
 }
 </style>

@@ -17,12 +17,14 @@ import {temperatureAfterSteps} from '../../common/boards/temperatureTrack';
  *
  * Raising the temperature melts glaciers: the player who raised it flips a glacier of their choice to
  * its water side, gains 1 plant (no placement bonus), and each tile next to the glacier gives its owner
- * 1 plant. In the rulebook every raise to 0 °C or higher melts a glacier; this fork melts one every
+ * 1 plant. A melt counts as that player placing an ocean, for the cards and corporations that react to
+ * one (Arctic Algae, Lakefront Resorts…) (Leo, 2026-12-02). In the rulebook every raise to 0 °C or higher melts a glacier; this fork melts one every
  * second such raise (Leo's house rule, 2026-12-01): the raise that reaches the melting point melts
  * one, then every second raise after it. Raising the temperature when it is maxed still counts (no TR).
  *
  * On Ganymede the whole surface is ice (board.meltsAnywhere): a melt turns any empty land space into
- * water, an ocean tile with no owner, with the same plants. Placing an ocean there melts a space
+ * water, an ocean tile with no owner, with the same plants. There are no glaciers there: the water
+ * never freezes. Placing an ocean there melts a space
  * instead, with no TR, since Ganymede has no ocean track (Leo, 2026-12-01).
  *
  * Medea has no ocean track either (board.oceansOnLand): it starts with glaciers placed at random, and
@@ -54,6 +56,7 @@ export class Glaciers {
       game.simpleAddTile(player, space, {tileType: TileType.OCEAN});
       game.log('${0} melted ice into water', (b) => b.player(player));
       Glaciers.giveMeltPlants(player, space);
+      game.triggerTilePlaced(player, space);
     } else {
       game.addTile(player, space, {tileType: TileType.OCEAN});
     }
@@ -64,10 +67,10 @@ export class Glaciers {
     return game.board.meltTemperature !== undefined;
   }
 
-  /** True when an ocean placed on `space` now goes on its glacier side. */
+  /** True when an ocean placed on `space` now goes on its glacier side. Never on Ganymede, where melts make water. */
   public static placesFrozen(game: IGame, _space: Space): boolean {
     const meltTemperature = game.board.meltTemperature;
-    return meltTemperature !== undefined && game.getTemperature() < meltTemperature;
+    return meltTemperature !== undefined && !game.board.meltsAnywhere && game.getTemperature() < meltTemperature;
   }
 
   /** The glaciers on the board. */
@@ -158,6 +161,7 @@ export class Glaciers {
     delete space.tile.frozen;
     game.log('${0} melted a glacier', (b) => b.player(player));
     Glaciers.giveMeltPlants(player, space);
+    game.triggerTilePlaced(player, space);
   }
 
   /** The melter gains 1 plant, and each tile next to the melted space gives its owner 1 plant. */

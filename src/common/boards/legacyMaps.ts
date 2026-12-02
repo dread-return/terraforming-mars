@@ -80,3 +80,6 @@ export const LEGACY_MEDEA_STARTING_GLACIERS = 11;
 
 /** The temperature at which glaciers start to melt. */
 export const GLACIER_MELT_TEMPERATURE = 0;
+
+/** The boards with glaciers or melting ice; the client shows them a glacier rules tile. */
+export const GLACIER_BOARDS: ReadonlyArray<BoardName> = [BoardName.LEGACY_MARS, BoardName.LEGACY_GANYMEDE, BoardName.LEGACY_MEDEA];

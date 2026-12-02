@@ -75,6 +75,11 @@ describe('Board, Legacy of Mars Mission 3 (Medea)', () => {
     expect(wrapper.find('.global-numbers-oceans').exists()).is.false;
   });
 
+  it('has the glacier rules tile', () => {
+    const wrapper = shallowMount(Board, {...globalConfig, props});
+    expect(wrapper.findComponent({name: 'GlacierInfo'}).exists()).is.true;
+  });
+
   it('has no radiation track on the other boards', () => {
     const wrapper = shallowMount(Board, {...globalConfig, props: {...props, boardName: BoardName.LEGACY_GANYMEDE}});
     expect(wrapper.find('.global-numbers-radiation').exists()).is.false;

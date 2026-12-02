@@ -239,7 +239,7 @@ export default defineComponent({
         return 'City in space.';
       }
       if (this.space.frozen === true) {
-        return 'Glacier: counts as an ocean. Glaciers melt as the temperature rises past 0 °C.';
+        return 'Glacier: an ocean in every way. One melts every second temperature raise from 0 °C (see the glacier tile beside the board).';
       }
       return descriptions[this.tileType];
     },

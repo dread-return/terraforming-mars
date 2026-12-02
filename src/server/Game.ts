@@ -1632,12 +1632,7 @@ export class Game implements IGame, Logger {
     // Clear out underworld components.
     UnderworldExpansion.onTilePlaced(this, space);
 
-    this.triggerForAllCards((p, c) => {
-      // French Open: Thieves' Guild doubles the effect of the card it holds.
-      for (let i = 0; i < FrenchOpen.effectMultiplier(p, c); i++) {
-        c.onTilePlaced?.(p, player, space, BoardType.MARS);
-      }
-    });
+    this.triggerTilePlaced(player, space);
 
     // Sedimentary Rocks (Rob Antilles): 3 M€ for placing a city on a Sediment tile.
     if (initialTileType === TileType.SEDIMENT && CITY_TILES.has(tile.tileType)) {
@@ -1649,6 +1644,16 @@ export class Game implements IGame, Logger {
         AresHandler.grantBonusForRemovingHazard(player, initialTileType);
       });
     }
+  }
+
+  /** Runs every card's "when a tile is placed" effect for a tile `player` placed on `space`. */
+  public triggerTilePlaced(player: IPlayer, space: Space): void {
+    this.triggerForAllCards((p, c) => {
+      // French Open: Thieves' Guild doubles the effect of the card it holds.
+      for (let i = 0; i < FrenchOpen.effectMultiplier(p, c); i++) {
+        c.onTilePlaced?.(p, player, space, BoardType.MARS);
+      }
+    });
   }
 
   public triggerForAllCards(f: (cardOwner: IPlayer, card: ICard) => void) {

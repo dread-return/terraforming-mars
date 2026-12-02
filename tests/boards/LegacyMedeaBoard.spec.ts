@@ -20,6 +20,7 @@ import {Orbit} from '@/server/boards/Orbit';
 import {Game} from '@/server/Game';
 import {Lichen} from '@/server/cards/base/Lichen';
 import {Algae} from '@/server/cards/base/Algae';
+import {ArcticAlgae} from '@/server/cards/base/ArcticAlgae';
 import {MagneticFieldGenerators} from '@/server/cards/base/MagneticFieldGenerators';
 import {RadiationShielding} from '@/server/cards/nuclear/RadiationShielding';
 import {Nuclear} from '@/server/cards/nuclear/Nuclear';
@@ -115,6 +116,32 @@ describe('LegacyMedeaBoard', () => {
       game.increaseTemperature(player2, 1);
       runAllActions(game);
       expect(player2.popWaitingFor()).is.undefined;
+    });
+
+    it('counts a melt as placing an ocean', () => {
+      player2.playedCards.push(new ArcticAlgae());
+      player2.plants = 0;
+      setTemperature(game, -2);
+      game.increaseTemperature(player, 1);
+      runAllActions(game);
+      const selectSpace = cast(player.popWaitingFor(), SelectSpace);
+      selectSpace.cb(selectSpace.spaces[0]);
+      runAllActions(game);
+      expect(player2.plants).eq(2);
+    });
+
+    it('gives the ocean adjacency bonus for glaciers', () => {
+      const next = Glaciers.glaciers(game)
+        .flatMap((glacier) => game.board.getAdjacentSpaces(glacier))
+        .find((s) => s.tile === undefined && s.spaceType === SpaceType.LAND);
+      if (next === undefined) {
+        throw new Error('no empty space next to a glacier');
+      }
+      player.megaCredits = 0;
+      const oceans = game.board.getAdjacentSpaces(next).filter((s) => s.tile?.tileType === TileType.OCEAN).length;
+      game.addTile(player, next, {tileType: TileType.GREENERY});
+      expect(oceans).is.greaterThan(0);
+      expect(player.megaCredits).eq(2 * oceans);
     });
 
     it('only ends when radiation protection is maxed', () => {

@@ -17,6 +17,8 @@
         {{ tileView }} tiles
       </div>
     </div>
+    <!-- Legacy of Mars: how glaciers work, beside the board. -->
+    <GlacierInfo v-if="hasGlaciers" :boardName="boardName" />
     <div class="board-outer-spaces" id="colony_spaces">
       <BoardSpace v-if="hasSpace(SpaceName.GANYMEDE_COLONY)" :space="getSpace(SpaceName.GANYMEDE_COLONY)" text="Ganymede Colony" :tileView="tileView" />
       <BoardSpace v-if="hasSpace(SpaceName.PHOBOS_SPACE_HAVEN)" :space="getSpace(SpaceName.PHOBOS_SPACE_HAVEN)" text="Phobos Space Haven" :tileView="tileView" />
@@ -391,7 +393,8 @@ import {SpaceId} from '@/common/Types';
 import {spacesById} from '@/client/utils/spacesById';
 import {TileView} from '@/client/components/board/TileView';
 import {BoardName} from '@/common/boards/BoardName';
-import {LEGACY_MARS_OCEAN_BONUS_COSTS} from '@/common/boards/legacyMaps';
+import {GLACIER_BOARDS, LEGACY_MARS_OCEAN_BONUS_COSTS} from '@/common/boards/legacyMaps';
+import GlacierInfo from '@/client/components/legacy/GlacierInfo.vue';
 import {temperatureValues} from '@/common/boards/temperatureTrack';
 import {SpaceBonus} from '@/common/boards/SpaceBonus';
 import {LEGENDS} from '@/client/components/Legends';
@@ -471,6 +474,7 @@ export default defineComponent({
   components: {
     BoardSpace,
     GigaMarsBoard,
+    GlacierInfo,
   },
   methods: {
     hasSpace(spaceId: SpaceId): boolean {
@@ -578,6 +582,9 @@ export default defineComponent({
         levels.push(new GlobalParamLevel(value, value === current, value.toString()));
       }
       return levels;
+    },
+    hasGlaciers(): boolean {
+      return GLACIER_BOARDS.includes(this.boardName);
     },
     // The Legacy of Mars boards draw their own planet under a copy of the dial (see legacy.less).
     legacySlug(): string | undefined {

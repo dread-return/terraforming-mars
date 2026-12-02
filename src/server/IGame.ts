@@ -267,6 +267,8 @@ export interface IGame extends Logger {
    * Calls f(cardOwner, card) for every card in every player's tableau,
    * in generation order.
    */
+  /** Runs every card's "when a tile is placed" effect for a tile `player` placed on `space`. */
+  triggerTilePlaced(player: IPlayer, space: Space): void;
   triggerForAllCards(f: (cardOwner: IPlayer, card: ICard) => void): void;
 
   /**

@@ -209,16 +209,17 @@ def icon_image(name, size):
     return out
 
 
-def pointer(im, angle, radius):
-    """A small grey triangle pointing at the track, like the standard dial's."""
+def pointer(im, angle, radius, outward=False):
+    """A small grey triangle pointing at the track, like the standard dial's. Outward ones sit inside the ring."""
     s = SUPERSAMPLE
     layer = Image.new('RGBA', (im.width * s, im.height * s), (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
     a = math.radians(angle)
-    tip = ((DIAL_CX + (radius - 5) * math.cos(a)) * s, (DIAL_CY + (radius - 5) * math.sin(a)) * s)
-    side = 5
+    sign = -1 if outward else 1
+    tip = ((DIAL_CX + (radius - 5 * sign) * math.cos(a)) * s, (DIAL_CY + (radius - 5 * sign) * math.sin(a)) * s)
+    side = 4 if outward else 5
     ta = a + math.pi / 2
-    base_c = (DIAL_CX + (radius + 4) * math.cos(a), DIAL_CY + (radius + 4) * math.sin(a))
+    base_c = (DIAL_CX + (radius + 4 * sign) * math.cos(a), DIAL_CY + (radius + 4 * sign) * math.sin(a))
     b1 = ((base_c[0] + side * math.cos(ta)) * s, (base_c[1] + side * math.sin(ta)) * s)
     b2 = ((base_c[0] - side * math.cos(ta)) * s, (base_c[1] - side * math.sin(ta)) * s)
     d.polygon([tip, b1, b2], fill=(154, 154, 154, 255))
@@ -366,9 +367,10 @@ def ganymede_less():
 STD_OXYGEN_ANGLES = [127.3, 133.2, 139.9, 146.5, 152.5, 159, 165.3, 171.9, 178.3, 184.8, 191.1, 197.5, 203.9, 210.2, 216.5]
 STD_TEMPERATURE_ANGLES = [55.6, 50.3, 45.6, 40.6, 35.7, 30.6, 25.7, 20.6, 15.8, 10.8, 5.7, 0.8, -4.1, -9.3, -14.1, -19.2, -24.3, -29.3, -34.1, -39.4]
 MEDEA_OXYGEN = list(range(7, 24))
-MEDEA_OXYGEN_FROM, MEDEA_OXYGEN_TO = 121.0, 216.5
+MEDEA_OXYGEN_FROM, MEDEA_OXYGEN_TO = 121.5, 216.5
 MEDEA_RADIATION = list(range(10, 37, 2))
-MEDEA_RADIATION_FROM, MEDEA_RADIATION_TO = 43.0, 112.0  # 10 µT at the right, 36 µT at the left
+# 14 cells of 5.64° (26 px, the size of a marker) between 36.4° and 115.4°: 10 µT at the right, 36 µT at the left.
+MEDEA_RADIATION_FROM, MEDEA_RADIATION_TO = 39.22, 112.58
 MEDEA_OXYGEN_BONUSES = {10: 'temperature', 16: 'radiation', 21: 'animal'}
 MEDEA_TEMPERATURE_BONUSES = {-12: 'plant-production', -6: 'orbit'}
 MEDEA_RADIATION_BONUSES = {14: 1, 18: 1, 20: 1, 22: 1, 28: 2, 34: 3}
@@ -378,47 +380,77 @@ def spread(a_from, a_to, n):
     return [a_from + (a_to - a_from) * i / (n - 1) for i in range(n)]
 
 
-def resample_cells(dest, source, src_angles, dst_angles, r_in, r_out, recolour=None):
-    """Copies the source track's cells to new cell positions, stretching each one to fit."""
-    src = source.load()
-    ws = abs(src_angles[-1] - src_angles[0]) / (len(src_angles) - 1)
-    wd = abs(dst_angles[-1] - dst_angles[0]) / (len(dst_angles) - 1)
+def sample_colour(source, angle):
+    """The average colour of the source track around `angle`, away from its edges and separators."""
+    px = source.load()
+    total, count = [0, 0, 0], 0
+    for r in (DIAL_R + dr for dr in range(-8, 9, 2)):
+        for da in (-0.8, -0.4, 0, 0.4, 0.8):
+            a = math.radians(angle + da)
+            x, y = int(DIAL_CX + r * math.cos(a)), int(DIAL_CY + r * math.sin(a))
+            c = px[x, y]
+            if c[3] > 200:
+                for i in range(3):
+                    total[i] += c[i]
+                count += 1
+    return tuple(int(t / max(count, 1)) for t in total) + (255,)
+
+
+def ring_polygon(d, r_in, r_out, a0, a1, fill):
+    """Draws an annular segment on a supersampled ImageDraw."""
+    s = SUPERSAMPLE
+    steps = max(4, int(abs(a1 - a0) * 3))
+    pts = []
+    for i in range(steps + 1):
+        a = math.radians(a0 + (a1 - a0) * i / steps)
+        pts.append(((DIAL_CX + r_out * math.cos(a)) * s, (DIAL_CY + r_out * math.sin(a)) * s))
+    for i in range(steps, -1, -1):
+        a = math.radians(a0 + (a1 - a0) * i / steps)
+        pts.append(((DIAL_CX + r_in * math.cos(a)) * s, (DIAL_CY + r_in * math.sin(a)) * s))
+    d.polygon(pts, fill=fill)
+
+
+def shade(colour, factor):
+    return tuple(max(0, min(255, int(c * factor))) for c in colour[:3]) + (colour[3],)
+
+
+def cell_width(angles):
+    return (angles[-1] - angles[0]) / (len(angles) - 1)
+
+
+def draw_cells(im, source, src_angles, dst_angles, recolour=None, ticks=None, lift=None):
+    """
+    Draws a track of evenly spaced cells, centred on `dst_angles`, so they line up exactly with the
+    value markers. Each cell takes its colour from the matching cell of the standard track, with a
+    soft inner-to-outer shading, dark separators, and (oxygen) the small ticks at its inner edge.
+    """
+    s = SUPERSAMPLE
+    layer = Image.new('RGBA', (im.width * s, im.height * s), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    r_in, r_out = DIAL_R - 16, DIAL_R + 16
+    w = cell_width(dst_angles)
     m, n = len(src_angles), len(dst_angles)
-    layer = Image.new('RGBA', dest.size, (0, 0, 0, 0))
-    out = layer.load()
-    cos, sin, atan2, hypot, degrees = math.cos, math.sin, math.atan2, math.hypot, math.degrees
-    x0 = int(DIAL_CX - r_out - 2)
-    x1 = int(DIAL_CX + r_out + 2)
-    y0 = int(DIAL_CY - r_out - 2)
-    y1 = int(DIAL_CY + r_out + 2)
-    for y in range(max(0, y0), min(dest.height, y1)):
-        for x in range(max(0, x0), min(dest.width, x1)):
-            dx, dy = x + 0.5 - DIAL_CX, y + 0.5 - DIAL_CY
-            r = hypot(dx, dy)
-            if r < r_in or r > r_out:
-                continue
-            phi = degrees(atan2(dy, dx))
-            # Find the destination cell this angle falls in.
-            best = None
-            for k, a in enumerate(dst_angles):
-                diff = (phi - a + 540) % 360 - 180
-                if abs(diff) <= wd / 2 + 1e-6:
-                    best = (k, diff)
-                    break
-            if best is None:
-                continue
-            k, diff = best
-            j = round(k * (m - 1) / (n - 1))
-            sa = src_angles[j] + diff * ws / wd
-            sx = DIAL_CX + r * cos(math.radians(sa))
-            sy = DIAL_CY + r * sin(math.radians(sa))
-            ix, iy = int(sx), int(sy)
-            if 0 <= ix < source.width and 0 <= iy < source.height:
-                px = src[ix, iy]
-                if recolour is not None:
-                    px = recolour(px)
-                out[x, y] = px
-    dest.alpha_composite(layer)
+    bands = 8
+    for k, a in enumerate(dst_angles):
+        colour = sample_colour(source, src_angles[round(k * (m - 1) / (n - 1))])
+        if recolour is not None:
+            colour = recolour(colour)
+        if lift is not None:
+            colour = tuple(int(c * 0.75 + l * 0.25) for c, l in zip(colour[:3], lift)) + (255,)
+        for b in range(bands):
+            r0 = r_in + (r_out - r_in) * b / bands
+            r1 = r_in + (r_out - r_in) * (b + 1) / bands + 0.3
+            ring_polygon(d, r0, r1, a - w / 2, a + w / 2, shade(colour, 0.78 + 0.34 * b / (bands - 1)))
+    sep = 0.75 * 57.3 / DIAL_R  # a 1.5px separator
+    for k in range(n + 1):
+        b = dst_angles[0] - w / 2 + k * w
+        ring_polygon(d, r_in, r_out, b - sep, b + sep, (8, 14, 24, 235))
+        if ticks is not None and 0 < k < n:
+            ring_polygon(d, r_in + 1.5, r_in + 7, b - sep * 0.9, b + sep * 0.9, ticks)
+    a0, a1 = dst_angles[0] - w / 2, dst_angles[-1] + w / 2
+    ring_polygon(d, r_in, r_in + 1.4, a0, a1, (8, 14, 24, 200))
+    ring_polygon(d, r_out - 1.4, r_out, a0, a1, (8, 14, 24, 200))
+    im.alpha_composite(layer.resize(im.size, Image.LANCZOS))
 
 
 def to_purple(px):
@@ -470,10 +502,12 @@ def place_medea_icon(im, name, angle, radius, size=20):
     im.alpha_composite(icon, (int(round(DIAL_CX + radius * math.cos(a) - icon.width / 2)), int(round(DIAL_CY + radius * math.sin(a) - icon.height / 2))))
 
 
-def track_ends(im, a_from, a_to):
-    """Dark rounded ends, so a track doesn't stop abruptly."""
-    for a, d in ((a_from, -1 if a_to > a_from else 1), (a_to, 1 if a_to > a_from else -1)):
-        im.alpha_composite(arc_band(im.size, DIAL_CX, DIAL_CY, DIAL_R - 16, DIAL_R + 16, a + d * 2.2, a + d * 3.6, (12, 20, 32, 230)))
+def track_ends(im, angles):
+    """Dark rounded ends just outside the first and last cells, so a track doesn't stop abruptly."""
+    w = cell_width(angles)
+    lo, hi = angles[0] - w / 2, angles[-1] + w / 2
+    im.alpha_composite(arc_band(im.size, DIAL_CX, DIAL_CY, DIAL_R - 16, DIAL_R + 16, lo - 1.4, lo, (12, 20, 32, 230)))
+    im.alpha_composite(arc_band(im.size, DIAL_CX, DIAL_CY, DIAL_R - 16, DIAL_R + 16, hi, hi + 1.4, (12, 20, 32, 230)))
 
 
 def text_label(im, text, angle, radius, size=18, colour=(40, 150, 210, 255)):
@@ -497,13 +531,13 @@ def build_medea(source):
     clear_box(im, (150, 520, 480, 625))
     clear_box(im, (98, 120, 135, 150))  # the standard oxygen track's end tag
     clear_ring(im, DIAL_R + 17, DIAL_R + 62, 22, 33.2)  # the heat production bonus at -20 °C
-    # Oxygen 7..23 and radiation 10..36, resampled from the standard cells.
+    # Oxygen 7..23 and radiation 10..36, coloured from the standard cells.
     oxygen_angles = spread(MEDEA_OXYGEN_FROM, MEDEA_OXYGEN_TO, len(MEDEA_OXYGEN))
-    resample_cells(im, base, STD_OXYGEN_ANGLES, oxygen_angles, DIAL_R - 16, DIAL_R + 16)
-    track_ends(im, oxygen_angles[0], oxygen_angles[-1])
+    draw_cells(im, base, STD_OXYGEN_ANGLES, oxygen_angles, ticks=(226, 120, 64, 255), lift=(40, 120, 160))
+    track_ends(im, oxygen_angles)
     radiation_angles = spread(MEDEA_RADIATION_FROM, MEDEA_RADIATION_TO, len(MEDEA_RADIATION))
-    resample_cells(im, base, STD_TEMPERATURE_ANGLES, radiation_angles, DIAL_R - 16, DIAL_R + 16, to_purple)
-    track_ends(im, radiation_angles[0], radiation_angles[-1])
+    draw_cells(im, base, STD_TEMPERATURE_ANGLES, radiation_angles, to_purple)
+    track_ends(im, radiation_angles)
     # The temperature track now starts at -20 °C.
     im.alpha_composite(arc_band(im.size, DIAL_CX, DIAL_CY, DIAL_R - 16, DIAL_R + 16, 33.1, 34.5, (12, 20, 32, 230)))
     melt_haze(im)
@@ -517,11 +551,13 @@ def build_medea(source):
         a = STD_TEMPERATURE_ANGLES[list(range(-30, 9, 2)).index(value)]
         pointer(im, a, DIAL_R + 22)
         place_medea_icon(im, icon, a, DIAL_R + 40)
-    # The radiation bonuses sit inside the ring: there is no room below the dial.
+    # The radiation bonuses sit inside the ring (there is no room below the dial), each with a pointer
+    # at the step that gives it.
     for value, count in MEDEA_RADIATION_BONUSES.items():
         a = radiation_angles[MEDEA_RADIATION.index(value)]
+        pointer(im, a, DIAL_R - 23, outward=True)
         for i in range(count):
-            place_medea_icon(im, 'plant', a + (i - (count - 1) / 2) * 4.2, DIAL_R - 30, 13)
+            place_medea_icon(im, 'plant', a + (i - (count - 1) / 2) * 4.0, DIAL_R - 36, 13)
     text_label(im, 'µT', 90, DIAL_R + 30, 20, (178, 110, 220, 255))
     text_label(im, 'O', 121, DIAL_R + 30, 20)
     text_label(im, '2', 119.2, DIAL_R + 34, 12)
@@ -535,16 +571,18 @@ def medea_less():
         '// the standard positions.',
         '.board-cont--legacy-medea .global-numbers {',
     ]
-    for name, values, angles, rot in (
-        ('oxygen', MEDEA_OXYGEN, spread(MEDEA_OXYGEN_FROM, MEDEA_OXYGEN_TO, len(MEDEA_OXYGEN)), 180.6),
-        ('radiation', MEDEA_RADIATION, spread(MEDEA_RADIATION_FROM, MEDEA_RADIATION_TO, len(MEDEA_RADIATION)), 90),
+    # The radiation cells are 26 px wide, so its markers are a little smaller than the standard 26 px.
+    for name, values, angles, rot, size in (
+        ('oxygen', MEDEA_OXYGEN, spread(MEDEA_OXYGEN_FROM, MEDEA_OXYGEN_TO, len(MEDEA_OXYGEN)), 180.6, 26),
+        ('radiation', MEDEA_RADIATION, spread(MEDEA_RADIATION_FROM, MEDEA_RADIATION_TO, len(MEDEA_RADIATION)), 90, 22),
     ):
         lines.append(f'  .global-numbers-{name} {{')
         if name == 'radiation':
             lines.append('    position: absolute;')
+            lines.append(f'    .global-numbers-value {{ width: {size}px; height: {size}px; line-height: {size}px; font-size: 13px; }}')
         for value, a in zip(values, angles):
-            top = round(cy + DIAL_R * math.sin(math.radians(a)) - 13)
-            left = round(cx + DIAL_R * math.cos(math.radians(a)) - 13)
+            top = round(cy + DIAL_R * math.sin(math.radians(a)) - size / 2, 1)
+            left = round(cx + DIAL_R * math.cos(math.radians(a)) - size / 2, 1)
             lines.append(f'    .val-{value} {{ position: absolute; margin: {top}px 0 0 {left}px; transform: rotate({round(a - rot, 1)}deg); }}')
         lines.append('  }')
     lines.append('}')

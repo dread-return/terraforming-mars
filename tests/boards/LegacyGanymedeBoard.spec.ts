@@ -17,6 +17,7 @@ import {Lichen} from '@/server/cards/base/Lichen';
 import {PlaceOceanTile} from '@/server/deferredActions/PlaceOceanTile';
 import {temperatureValues} from '@/common/boards/temperatureTrack';
 import {Game} from '@/server/Game';
+import {ArcticAlgae} from '@/server/cards/base/ArcticAlgae';
 
 describe('LegacyGanymedeBoard', () => {
   const board = LegacyGanymedeBoard.newInstance(DEFAULT_GAME_OPTIONS, new SeededRandom(0));
@@ -107,8 +108,21 @@ describe('LegacyGanymedeBoard', () => {
       selectSpace.cb(space);
       runAllActions(game);
       expect(space.tile?.tileType).eq(TileType.OCEAN);
+      // Ganymede's melts are water, never glaciers, even far below 0 °C.
+      expect(space.tile?.frozen).is.undefined;
       expect(player.terraformRating).eq(tr);
       expect(player.plants).eq(1);
+    });
+
+    it('counts a melt as placing an ocean', () => {
+      player2.playedCards.push(new ArcticAlgae());
+      player2.plants = 0;
+      game.defer(new PlaceOceanTile(player));
+      runAllActions(game);
+      const selectSpace = cast(player.popWaitingFor(), SelectSpace);
+      selectSpace.cb(selectSpace.spaces[0]);
+      runAllActions(game);
+      expect(player2.plants).eq(2);
     });
 
     it('keeps melting after the track is maxed', () => {

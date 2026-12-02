@@ -45,7 +45,9 @@ export const WIKI_URLS = {
   worldGovernmentTerraforming: `${WIKI}/Variants#world-government-terraforming`,
   trSoloMode: `${WIKI}/Variants#tr-solo-mode`,
   allowUndo: `${WIKI}/Variants#allow-undo`,
-  merger: `${WIKI}/Variants#Merger`,
+  // Our page covers the official Merger variant too, plus Merger+2P (and links to the wiki).
+  merger: rulesUrl('merger-and-trade-fleet'),
+  tradeFleetProject: `${rulesUrl('merger-and-trade-fleet')}#trade-fleet-standard-project`,
   randomizeBoardTiles: `${WIKI}/Variants#randomize-board-tiles`,
   setPredefinedGame: `${WIKI}/Variants#set-predefined-game`,
   removeNegativeGlobalEvents: `${WIKI}/Variants#remove-negative-global-events`,

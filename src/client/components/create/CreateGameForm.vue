@@ -62,7 +62,7 @@
                 <template v-if="expansions.colonies">
                   <input type="checkbox" v-model="coloniesTradeFleetProject" id="coloniesTradeFleetProject-checkbox">
                   <label for="coloniesTradeFleetProject-checkbox">
-                    <span v-i18n>Trade Fleet Standard Project</span>
+                    <span v-i18n>Trade Fleet Standard Project</span>&nbsp;<a :href="wikiUrls.tradeFleetProject" class="tooltip" v-i18n data-tooltip="Buy trade fleets for 20, 25 and 30 M€. Link opens the rules page in a new tab/window" target="_blank">&#9432;</a>
                   </label>
                 </template>
 
@@ -368,12 +368,12 @@
               <input type="checkbox" v-model="twoCorpsVariant" id="twoCorps-checkbox">
               <label for="twoCorps-checkbox" title="Always gain the Merger Prelude card (will be given post-draft)">
                 <div class="create-game-expansion-icon expansion-icon-prelude"></div>
-                <span v-i18n>Merger</span>&nbsp;<a :href="wikiUrls.merger" class="tooltip" v-i18n data-tooltip="Link opens in a new tab/window" target="_blank">&#9432;</a>
+                <span v-i18n>Merger</span>&nbsp;<a :href="wikiUrls.merger" class="tooltip" v-i18n data-tooltip="Link opens the rules page in a new tab/window" target="_blank">&#9432;</a>
               </label>
               <input type="checkbox" v-model="mergerPlus2P" id="mergerPlus2P-checkbox">
               <label for="mergerPlus2P-checkbox" title="Always gain the Merger Prelude card on top of 2 chosen preludes">
                 <div class="create-game-expansion-icon expansion-icon-prelude"></div>
-                <span v-i18n>Merger+2P</span>&nbsp;<a :href="wikiUrls.merger" class="tooltip" v-i18n data-tooltip="Link opens in a new tab/window" target="_blank">&#9432;</a>
+                <span v-i18n>Merger+2P</span>&nbsp;<a :href="wikiUrls.merger" class="tooltip" v-i18n data-tooltip="Link opens the rules page in a new tab/window" target="_blank">&#9432;</a>
               </label>
             </template>
             <input type="checkbox" v-model="undoOption" id="undo-checkbox">

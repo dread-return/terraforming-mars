@@ -23,6 +23,7 @@ export const RULES_PAGES: ReadonlyArray<RulesPage> = [
   {slug: 'high-orbit', title: 'High Orbit', icon: 'highorbit'},
   {slug: 'industries', title: 'Industries', icon: 'industries'},
   {slug: 'domes-wilderness', title: 'Domes and Wilderness', icon: 'domeswilderness'},
+  {slug: 'merger-and-trade-fleet', title: 'Merger and Trade Fleet'},
 ];
 
 export function rulesUrl(slug: string): string {

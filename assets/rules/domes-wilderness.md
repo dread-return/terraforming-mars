@@ -28,9 +28,9 @@ Put a dome on one of your cities on Mars that doesn't have one yet. Raise your *
 - From then on, a domed city **counts as two cities** for cards and effects (requirements, milestones like Mayor, awards, "per city" effects), **but it scores like one city**.
 - Your domed city, and your tiles placed next to it, lose no production to adjacent hazards (Ares, Nuclear).
 
-![Domed cities on the board](/assets/rules/images/domes-board.png)
+![Domes and a wilderness on the board](/assets/rules/images/domes-board.png)
 
-*Two domed cities on the board. The owner's cube stays on top.*
+*Two domed cities (top) and a wilderness (bottom) on the board. The owner's cube stays on top.*
 
 ## Wilderness (23 M€)
 

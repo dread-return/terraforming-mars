@@ -52,7 +52,7 @@ Industry tiles aren't special tiles and give no adjacency bonus. As standard pro
 
 Your number of industries is your place on the industry track. It never gives TR. The **4th** industry you own draws you a project card, and the **9th** (GIGA board only) gives you a prelude to play.
 
-There's no track drawn on screen yet; count your industry tiles on the board.
+There's no track drawn on screen; count your industry tiles on the board. Hover over the industry tile with the question mark, next to **Show tiles** at the bottom left of the board, to see the limit.
 
 ## How this differs from the printed rules
 

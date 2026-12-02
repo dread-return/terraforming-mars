@@ -9,6 +9,8 @@
         {{ tileView }} tiles
       </div>
     </div>
+    <!-- Industries: the most industries each player may own. -->
+    <IndustryInfo v-if="expansions.industries" :max="maxIndustries" />
 
     <div class="board board--giga" :class="{'board--giga-venus': showVenus}" id="main_board">
       <div class="global-numbers giga-dial">
@@ -75,6 +77,8 @@ import {MERCURY_SPACE_IDS} from '@/common/mercury/Mercury';
 import {defineComponent} from 'vue';
 import * as constants from '@/common/constants';
 import BoardSpace from '@/client/components/BoardSpace.vue';
+import IndustryInfo from '@/client/components/industries/IndustryInfo.vue';
+import {GIGA_BOARD_MAX_INDUSTRIES} from '@/common/industries/Industries';
 import {SpaceModel} from '@/common/models/SpaceModel';
 import {SpaceType} from '@/common/boards/SpaceType';
 import {SpaceId} from '@/common/Types';
@@ -164,6 +168,7 @@ export default defineComponent({
   emits: ['toggleTileView'],
   components: {
     BoardSpace,
+    IndustryInfo,
   },
   props: {
     spaces: {
@@ -223,6 +228,9 @@ export default defineComponent({
     },
   },
   computed: {
+    maxIndustries(): number {
+      return GIGA_BOARD_MAX_INDUSTRIES;
+    },
     offMarsSlotMap(): Map<SpaceId, {left: number, top: number}> {
       return offMarsSlots(this.spaces.filter((s) => s.spaceType === SpaceType.COLONY).map((s) => s.id));
     },

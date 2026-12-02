@@ -157,3 +157,86 @@
   display: inline-block;
   width: 1em;
 }
+
+// The industry limit tile, right of the "show tiles" button (IndustryInfo.vue): the random industry
+// tile, which shows the most industries each player may own when hovered (or clicked, which keeps it open).
+.industry-info {
+  position: absolute;
+  margin: 536px 0 0 58px;
+  z-index: 20;
+
+  // Next to the Legacy of Mars glacier tile.
+  &.industry-info--shifted {
+    margin-left: 110px;
+  }
+
+  .industry-info-tile {
+    display: block;
+    width: 40px;
+    height: 46px;
+    padding: 0;
+    border: 0;
+    cursor: help;
+    background: url(./assets/industries/tile_random.png) center / contain no-repeat;
+    filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.35));
+  }
+
+  &.industry-info--open .industry-info-tile {
+    filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.8));
+  }
+
+  .industry-info-panel {
+    position: absolute;
+    bottom: 58px;
+    left: 0;
+    width: 280px;
+    padding: 10px 12px;
+    border: 1px solid rgba(200, 200, 200, 0.5);
+    border-radius: 8px;
+    background: rgba(18, 18, 22, 0.96);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.7);
+    color: #e6e6e6;
+    font-size: 12px;
+    line-height: 1.4;
+    text-align: left;
+
+    ul {
+      margin: 6px 0 0;
+      padding-left: 16px;
+    }
+
+    li + li {
+      margin-top: 4px;
+    }
+  }
+
+  .industry-info-title {
+    color: #c9c9c9;
+    font-family: Prototype, sans-serif;
+    font-size: 16px;
+  }
+
+  .industry-info-limit {
+    margin-top: 2px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+  }
+
+  .industry-info-link {
+    display: inline-block;
+    margin-top: 6px;
+    color: #9fc6ff;
+    font-size: 11px;
+  }
+}
+
+// Larger maps put the "show tiles" button lower.
+.board-cont--large .industry-info {
+  margin-top: 646px;
+}
+
+// The GIGA board puts the "show tiles" button at its bottom left.
+.board-cont--giga .industry-info {
+  margin: 682px 0 0 72px;
+}

@@ -19,6 +19,8 @@
     </div>
     <!-- Legacy of Mars: how glaciers work, beside the board. -->
     <GlacierInfo v-if="hasGlaciers" :boardName="boardName" />
+    <!-- Industries: the most industries each player may own. -->
+    <IndustryInfo v-if="expansions.industries" :max="maxIndustries" :shifted="hasGlaciers" />
     <div class="board-outer-spaces" id="colony_spaces">
       <BoardSpace v-if="hasSpace(SpaceName.GANYMEDE_COLONY)" :space="getSpace(SpaceName.GANYMEDE_COLONY)" text="Ganymede Colony" :tileView="tileView" />
       <BoardSpace v-if="hasSpace(SpaceName.PHOBOS_SPACE_HAVEN)" :space="getSpace(SpaceName.PHOBOS_SPACE_HAVEN)" text="Phobos Space Haven" :tileView="tileView" />
@@ -397,6 +399,8 @@ import {GLACIER_BOARDS, LEGACY_MARS_OCEAN_BONUS_COSTS} from '@/common/boards/leg
 import {proximaZone} from '@/common/boards/proxima';
 import {trackMissing} from '@/common/boards/requirementScale';
 import GlacierInfo from '@/client/components/legacy/GlacierInfo.vue';
+import IndustryInfo from '@/client/components/industries/IndustryInfo.vue';
+import {MAX_INDUSTRIES} from '@/common/industries/Industries';
 import {temperatureValues} from '@/common/boards/temperatureTrack';
 import {SpaceBonus} from '@/common/boards/SpaceBonus';
 import {LEGENDS} from '@/client/components/Legends';
@@ -478,6 +482,7 @@ export default defineComponent({
     BoardSpace,
     GigaMarsBoard,
     GlacierInfo,
+    IndustryInfo,
   },
   methods: {
     hasSpace(spaceId: SpaceId): boolean {
@@ -590,6 +595,9 @@ export default defineComponent({
         levels.push(new GlobalParamLevel(value, value === current, value.toString()));
       }
       return levels;
+    },
+    maxIndustries(): number {
+      return MAX_INDUSTRIES;
     },
     hasGlaciers(): boolean {
       return GLACIER_BOARDS.includes(this.boardName);

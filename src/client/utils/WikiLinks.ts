@@ -24,7 +24,7 @@ export const RULEBOOK_URLS: Record<GameModule, string> = {
   robantilles: 'https://boardgamegeek.com/thread/2293920/terraforming-mars-giga-expansion-ares-pathfinder-b',
   solaris: 'https://boardgamegeek.com/thread/2293920/terraforming-mars-giga-expansion-ares-pathfinder-b',
   idesofmars: 'https://boardgamegeek.com/thread/2293920/terraforming-mars-giga-expansion-ares-pathfinder-b',
-  nuclear: 'https://boardgamegeek.com/thread/2293920/terraforming-mars-giga-expansion-ares-pathfinder-b',
+  nuclear: rulesUrl('nuclear'),
   venusphase2: rulesUrl('venus-phase-2'),
   eternity: 'https://boardgamegeek.com/thread/2680823/tm-eternity-cards-expansion',
   industries: rulesUrl('industries'),

@@ -231,7 +231,7 @@
               <input type="checkbox" name="nuclear" id="nuclear-checkbox" v-model="expansions.nuclear">
               <label for="nuclear-checkbox" class="expansion-button">
                 <div class="create-game-expansion-icon expansion-icon-nuclear"></div>
-                <span v-i18n>Nuclear</span><span></span>&nbsp;<a :href="wikiUrls.nuclear" class="tooltip" v-i18n data-tooltip="Link opens in a new tab/window" target="_blank">&#9432;</a>
+                <span v-i18n>Nuclear</span><span></span>&nbsp;<a :href="wikiUrls.nuclear" class="tooltip" v-i18n data-tooltip="The radioactive tag, radiation and the contamination track, which places Nuclear Zones, with 78 cards and 6 preludes. Link opens the rules page in a new tab/window" target="_blank">&#9432;</a>
               </label>
 
               <template v-if="expansions.nuclear">

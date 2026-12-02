@@ -19,6 +19,7 @@ export const RULES_PAGES: ReadonlyArray<RulesPage> = [
   {slug: 'postludes', title: 'Postludes', icon: 'postludes'},
   {slug: 'individual-tracks', title: 'Individual Tracks'},
   {slug: 'venus-phase-2', title: 'Venus Phase 2', icon: 'venusphase2'},
+  {slug: 'nuclear', title: 'Nuclear', icon: 'nuclear'},
   {slug: 'high-orbit', title: 'High Orbit', icon: 'highorbit'},
   {slug: 'industries', title: 'Industries', icon: 'industries'},
   {slug: 'domes-wilderness', title: 'Domes and Wilderness', icon: 'domeswilderness'},

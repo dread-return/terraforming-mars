@@ -57,6 +57,10 @@ The new chairman no longer simply gains 1 TR. Instead they choose one reward fro
 | :p:mc: M€ production | +2 | +5 |
 | :i:card: Cards | draw 2 | draw 5 |
 
+![Chairman rewards in the game](/assets/rules/images/giga-turmoil-chairman-rewards.png)
+
+*The table as it appears next to the parties.*
+
 Cards that give the chairman something extra (like Tempest Consultancy's +1 TR) still do.
 
 ## Global events

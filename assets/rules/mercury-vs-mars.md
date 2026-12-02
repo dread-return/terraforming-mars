@@ -21,6 +21,10 @@ Tick **Mercury vs Mars** in the Fan Expansions column of the create-game form. I
 
 The Mercury board sits with the other planets next to Mars. Acts being developed are shown under it, and your own Acts are in your hand under **Act Cards In Hand**. All Act cards are listed on the card list page under "Act cards".
 
+![The Mercury board](/assets/rules/images/mercury-board.png)
+
+*The Mercury board in a game: Market Colonies' rule boxes and the Act deck on the left, the market in the middle of the planet, New Pompeii and Shadow Forest on it, and the Mercury track round the right edge (\* everyone, ^ the player who raised it).*
+
 At the start, every player is dealt **2 Treaties and 1 Rivalry**.
 
 ## Act cards
@@ -38,6 +42,10 @@ An Act is played by two players together. Each Act card shows how many assets it
 **Limit:** every player can take part in at most **2 Acts** at a time, whether they started them or were asked to join.
 
 **Requirements** printed on an Act are checked when it is put into development, not when it resolves.
+
+![Two Rivalries in development](/assets/rules/images/mercury-acts.png)
+
+*Two Rivalries in development. Each player fills their own column of squares with assets, from the coloured cube up to the handshake.*
 
 **When an Act resolves**, its card goes to the played cards of the player who started the Treaty, or of the Rivalry's winner. Resolved Acts count for the Opportunist milestone and the Tycoonist award. The player who started the Act draws a new Act card.
 
@@ -81,6 +89,10 @@ Every Mercury tag you play raises the Mercury track one step (it goes from 0 to 
 Shadow Colonies and The Asteroid Belt join the normal random colony draw. Market Colonies is added on top of it.
 
 **The market.** If you gain microbes, floaters, data or another card resource (not animals) and you have no card that can hold them, they go onto Market Colonies instead, and you gain **1 asset for each one**. Resources from colony tiles never go to the market. Each column holds 6 resources. A player who trades with Market Colonies takes them from there onto their own cards.
+
+![Market Colonies](/assets/rules/images/mercury-market-colonies.png)
+
+*The Market Colonies tile. Its text lists how many microbes, floaters, data and other resources are on the market.*
 
 **Colonies "on Mercury".** Cards that place a colony on Mercury let you choose Market Colonies or, if it's in the game, Shadow Colonies. The fourth colony space there is only for Mercurial Shadow Colony.
 

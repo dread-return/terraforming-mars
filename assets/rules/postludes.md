@@ -40,6 +40,14 @@ Postludes sit in your hand with your project cards. You play one like a project 
 - **Greenery postludes:** one of your greeneries (not a wilderness).
 - **Ocean postludes:** any ocean, whoever placed it, as long as your oceans marker is further along than the number of ocean postludes you already have. For example, with your marker on step 2 you can have at most 2 ocean postludes.
 
+![Astro-University and Underwater Resort](/assets/rules/images/postlude-cards.png)
+
+*A city postlude and an ocean postlude. The hexagon on each card is the tile it puts on the board.*
+
+![Postlude tiles on the board](/assets/rules/images/postlude-board.png)
+
+*Postludes on the board: Aquatic Life Laboratory on an ocean (top) and National Green Park on a greenery (bottom). The yellow bars mark a postlude tile.*
+
 Each tile can only hold one postlude. The tile underneath keeps counting as what it was: a city with a postlude is still a city for scoring, adjacency, milestones and awards.
 
 Postludes score the VP printed on them. Ocean postludes also give a bonus, printed on the card, to whoever places a tile next to them.

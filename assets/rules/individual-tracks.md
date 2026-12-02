@@ -19,6 +19,10 @@ Tick **Individual global parameter tracks** in the Multiplayer Options of the cr
 
 The tracks are shown below the boards once the game has started. Hover over a reward spot to see what it gives.
 
+![The individual tracks](/assets/rules/images/individual-tracks-board.png)
+
+*The tracks in a 2-player game. Each cube is a player's marker; the pictures above the steps are the one-time rewards, and the end of each track shows the leader's resource and 3 VP.*
+
 ## Moving your markers
 
 - **Oxygen, temperature and oceans:** your marker moves one step for every step **you** raise that parameter. Raising it 2 steps moves your marker 2 steps. Raises by the World Government in the solar phase count for nobody.

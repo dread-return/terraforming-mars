@@ -256,7 +256,7 @@
               <input type="checkbox" name="mercury" id="mercury-checkbox" v-model="expansions.mercury">
               <label for="mercury-checkbox" class="expansion-button">
                 <div class="create-game-expansion-icon expansion-icon-mercury"></div>
-                <span v-i18n>Mercury vs Mars</span><span></span>&nbsp;<span class="tooltip" v-i18n data-tooltip="Fan expansion: the Mercury board (Market Colonies, Mercury track), Act cards (Treaties and Rivalries) developed with assets, 40 project cards, 4 corporations and 4 preludes. Needs Colonies and Turmoil, which are ticked with it.">&#9432;</span>
+                <span v-i18n>Mercury vs Mars</span><span></span>&nbsp;<a :href="wikiUrls.mercury" class="tooltip" v-i18n data-tooltip="Fan expansion: the Mercury board, Act cards (Treaties and Rivalries) developed with assets, and 48 new cards. Needs Colonies and Turmoil, which are ticked with it. Link opens the rules page in a new tab/window" target="_blank">&#9432;</a>
               </label>
 
               <input type="checkbox" name="frenchopen" id="frenchopen-checkbox" v-model="expansions.frenchopen">

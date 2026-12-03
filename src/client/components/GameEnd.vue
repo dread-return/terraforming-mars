@@ -205,7 +205,9 @@
                 :temperature="game.temperature"
                 :radiation="game.radiation"
                 :tileView="tileView"
-                @toggleTileView="cycleTileView()" />
+                :adjacencyView="adjacencyView"
+                @toggleTileView="cycleTileView()"
+                @toggleAdjacencyView="cycleAdjacencyView()" />
               <ContaminationTrack v-if="game.contamination !== undefined" :level="game.contamination" :alt="game.gameOptions.altContaminationTrack" />
             </div>
             <div v-if="game.venusMap !== undefined || game.moon !== undefined || game.mercury !== undefined" class="boards-row__planets">
@@ -245,6 +247,7 @@ import ContaminationTrack from '@/client/components/nuclear/ContaminationTrack.v
 import MoonBoard from '@/client/components/moon/MoonBoard.vue';
 import VenusMapBoard from '@/client/components/venus2/VenusMapBoard.vue';
 import {nextTileView, TileView} from '@/client/components/board/TileView';
+import {AdjacencyView, nextAdjacencyView} from '@/client/components/board/AdjacencyView';
 import PlanetaryTracks from '@/client/components/pathfinders/PlanetaryTracks.vue';
 import DeltaProjectBoard from '@/client/components/delta/DeltaProjectBoard.vue';
 import LogPanel from '@/client/components/logpanel/LogPanel.vue';
@@ -375,9 +378,10 @@ export default defineComponent({
       return constants;
     },
   },
-  data(): {tileView: TileView} {
+  data(): {tileView: TileView, adjacencyView: AdjacencyView} {
     return {
       tileView: 'show',
+      adjacencyView: 'show',
     };
   },
   components: {
@@ -403,6 +407,9 @@ export default defineComponent({
   methods: {
     cycleTileView(): void {
       this.tileView = nextTileView(this.tileView);
+    },
+    cycleAdjacencyView(): void {
+      this.adjacencyView = nextAdjacencyView(this.adjacencyView);
     },
     getEndGamePlayerRowColorClass(color: Color): string {
       return playerColorClass(color, 'bg_transparent');

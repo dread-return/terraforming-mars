@@ -339,7 +339,7 @@
 
 // A tile with an adjacency bonus shows it at the bottom of the hex (AdjacencyBonus.vue),
 // so the owner's cube sits higher up to leave it visible.
-.board-space-selectable:has(> .board-space > .adjacency-bonuses) {
+.board-cont:not(.board-adjacency--hide) .board-space-selectable:has(> .board-space > .adjacency-bonuses) {
   > .board-cube {
     margin-top: 8px;
   }
@@ -662,6 +662,43 @@
     padding-top: 14px;
     text-align: center;
   }
+
+  // The adjacency bonus button (AdjacencyViewButton.vue), stacked just above "show tiles".
+  .adjacency-view-button {
+    bottom: -536px;
+    padding-top: 11px;
+  }
+}
+
+.adjacency-view-button-icon {
+  display: block;
+  width: 11px;
+  height: 11px;
+  margin: 2px auto 0;
+  padding: 1px;
+  border: 1px solid @adjacency-bonus;
+  border-radius: 2px;
+  background: url(./assets/misc/1mc.png) center / 11px no-repeat, rgba(0, 0, 0, 0.45);
+  background-origin: content-box;
+
+  .adjacency-view-button--fade & {
+    opacity: 0.5;
+  }
+
+  .adjacency-view-button--hide & {
+    opacity: 0.15;
+  }
+}
+
+// How the board's adjacency bonuses show (AdjacencyView.ts): faded so the tile art shows through, or hidden.
+// Only the board: the cards keep showing them in full.
+// (.board-cont doubles the weight so these win over AdjacencyBonus.vue's own scoped styles.)
+.board-cont.board-adjacency--fade .adjacency-bonuses {
+  opacity: 0.5;
+}
+
+.board-cont.board-adjacency--hide .adjacency-bonuses {
+  display: none;
 }
 
 .gagarin {

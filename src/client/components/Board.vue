@@ -9,13 +9,16 @@
     :expansions="expansions"
     :hideVenusTrack="hideVenusTrack"
     :tileView="tileView"
+    :adjacencyView="adjacencyView"
     @toggleTileView="$emit('toggleTileView')"
+    @toggleAdjacencyView="$emit('toggleAdjacencyView')"
   />
-  <div v-else :class="gameBoardClassName">
+  <div v-else :class="[gameBoardClassName, 'board-adjacency--' + adjacencyView]">
     <div class="hide-tile-button-container">
       <div class="hide-tile-button" @click="$emit('toggleTileView')" data-test="hide-tiles-button" v-i18n>
         {{ tileView }} tiles
       </div>
+      <AdjacencyViewButton :adjacencyView="adjacencyView" @toggleAdjacencyView="$emit('toggleAdjacencyView')" />
     </div>
     <!-- Legacy of Mars: how glaciers work, beside the board. -->
     <GlacierInfo v-if="hasGlaciers" :boardName="boardName" />
@@ -394,6 +397,8 @@ import {SpaceType} from '@/common/boards/SpaceType';
 import {SpaceId} from '@/common/Types';
 import {spacesById} from '@/client/utils/spacesById';
 import {TileView} from '@/client/components/board/TileView';
+import {AdjacencyView} from '@/client/components/board/AdjacencyView';
+import AdjacencyViewButton from '@/client/components/board/AdjacencyViewButton.vue';
 import {BoardName} from '@/common/boards/BoardName';
 import {GLACIER_BOARDS, LEGACY_MARS_OCEAN_BONUS_COSTS} from '@/common/boards/legacyMaps';
 import {proximaZone} from '@/common/boards/proxima';
@@ -421,7 +426,7 @@ class GlobalParamLevel {
 
 export default defineComponent({
   name: 'Board',
-  emits: ['toggleTileView'],
+  emits: ['toggleTileView', 'toggleAdjacencyView'],
   props: {
     spaces: {
       type: Array as () => ReadonlyArray<SpaceModel>,
@@ -477,8 +482,13 @@ export default defineComponent({
       type: String as () => TileView,
       default: 'show',
     },
+    adjacencyView: {
+      type: String as () => AdjacencyView,
+      default: 'show',
+    },
   },
   components: {
+    AdjacencyViewButton,
     BoardSpace,
     GigaMarsBoard,
     GlacierInfo,

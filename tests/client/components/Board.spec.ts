@@ -2,6 +2,7 @@ import {shallowMount} from '@vue/test-utils';
 import {globalConfig} from './getLocalVue';
 import {expect} from 'chai';
 import Board from '@/client/components/Board.vue';
+import AdjacencyViewButton from '@/client/components/board/AdjacencyViewButton.vue';
 import BoardSpace from '@/client/components/BoardSpace.vue';
 import {SpaceModel} from '@/common/models/SpaceModel';
 import {SpaceType} from '@/common/boards/SpaceType';
@@ -103,6 +104,27 @@ describe('Board', () => {
     });
 
     expect(wrapper.find('[data-test=hide-tiles-button]').text()).to.be.eq('hide tiles');
+  });
+
+  it('passes the adjacency bonus button\'s click on, and marks the board with the setting', async () => {
+    const wrapper = shallowMount(Board, {
+      ...globalConfig,
+      props: {spaces, expansions: DEFAULT_EXPANSIONS, adjacencyView: 'fade', venusScaleLevel: 0, boardName: BoardName.THARSIS},
+    });
+
+    expect(wrapper.classes()).to.include('board-adjacency--fade');
+    const button = wrapper.findComponent(AdjacencyViewButton);
+    expect(button.props('adjacencyView')).eq('fade');
+    button.vm.$emit('toggleAdjacencyView');
+    expect(wrapper.emitted('toggleAdjacencyView')?.length).to.be.eq(1);
+  });
+
+  it('shows adjacency bonuses by default', () => {
+    const wrapper = shallowMount(Board, {
+      ...globalConfig,
+      props: {spaces, expansions: DEFAULT_EXPANSIONS, venusScaleLevel: 0, boardName: BoardName.THARSIS},
+    });
+    expect(wrapper.classes()).to.include('board-adjacency--show');
   });
 
   it('updates off-Mars spaces when the spaces change', async () => {

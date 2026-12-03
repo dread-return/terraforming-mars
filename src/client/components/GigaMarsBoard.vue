@@ -3,11 +3,12 @@
   parameter tracks, drawn around the planet like the dial of the other maps, and the off-Mars spaces.
 -->
 <template>
-  <div class="board-cont board-cont--giga">
+  <div class="board-cont board-cont--giga" :class="'board-adjacency--' + adjacencyView">
     <div class="hide-tile-button-container">
       <div class="hide-tile-button" @click="$emit('toggleTileView')" data-test="hide-tiles-button" v-i18n>
         {{ tileView }} tiles
       </div>
+      <AdjacencyViewButton :adjacencyView="adjacencyView" @toggleAdjacencyView="$emit('toggleAdjacencyView')" />
     </div>
     <!-- Industries: the most industries each player may own. -->
     <IndustryInfo v-if="expansions.industries" :max="maxIndustries" />
@@ -83,6 +84,8 @@ import {SpaceModel} from '@/common/models/SpaceModel';
 import {SpaceType} from '@/common/boards/SpaceType';
 import {SpaceId} from '@/common/Types';
 import {TileView} from '@/client/components/board/TileView';
+import {AdjacencyView} from '@/client/components/board/AdjacencyView';
+import AdjacencyViewButton from '@/client/components/board/AdjacencyViewButton.vue';
 import {BoardName} from '@/common/boards/BoardName';
 import {Expansion} from '@/common/cards/GameModule';
 import {SpaceName} from '@/common/boards/SpaceName';
@@ -165,8 +168,9 @@ type DialTrackView = {
 
 export default defineComponent({
   name: 'GigaMarsBoard',
-  emits: ['toggleTileView'],
+  emits: ['toggleTileView', 'toggleAdjacencyView'],
   components: {
+    AdjacencyViewButton,
     BoardSpace,
     IndustryInfo,
   },
@@ -202,6 +206,10 @@ export default defineComponent({
     },
     tileView: {
       type: String as () => TileView,
+      default: 'show',
+    },
+    adjacencyView: {
+      type: String as () => AdjacencyView,
       default: 'show',
     },
   },

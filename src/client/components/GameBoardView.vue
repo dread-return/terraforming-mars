@@ -31,7 +31,9 @@
           :hideVenusTrack="game.venusMap !== undefined"
           :aresData="game.aresData"
           :tileView="tileView"
+          :adjacencyView="adjacencyView"
           @toggleTileView="$emit('toggleTileView')"
+          @toggleAdjacencyView="$emit('toggleAdjacencyView')"
           id="shortkey-board"
         />
         <ContaminationTrack v-if="game.contamination !== undefined" :level="game.contamination" :alt="game.gameOptions.altContaminationTrack" />
@@ -95,6 +97,7 @@ import MoonBoard from '@/client/components/moon/MoonBoard.vue';
 import VenusMapBoard from '@/client/components/venus2/VenusMapBoard.vue';
 import PlanetaryTracks from '@/client/components/pathfinders/PlanetaryTracks.vue';
 import {TileView} from './board/TileView';
+import {AdjacencyView} from './board/AdjacencyView';
 import {scrollToSpace} from '@/client/utils/boardScroll';
 
 export default defineComponent({
@@ -108,12 +111,16 @@ export default defineComponent({
       type: String as () => TileView,
       required: true,
     },
+    adjacencyView: {
+      type: String as () => AdjacencyView,
+      required: true,
+    },
     players: {
       type: Array as PropType<ReadonlyArray<PublicPlayerModel>>,
       required: true,
     },
   },
-  emits: ['toggleTileView'],
+  emits: ['toggleTileView', 'toggleAdjacencyView'],
   computed: {
     hasPlanets(): boolean {
       return this.game.venusMap !== undefined || this.game.moon !== undefined || this.game.mercury !== undefined;

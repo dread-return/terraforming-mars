@@ -38,8 +38,10 @@
       ref="gameBoardView"
       :game="game"
       :tileView="tileView"
+      :adjacencyView="adjacencyView"
       :players="spectator.players"
       @toggleTileView="cycleTileView()"
+      @toggleAdjacencyView="cycleAdjacencyView()"
     />
 
     <div v-if="game.colonies.length > 0" class="player_home_block" ref="colonies" id="shortkey-colonies">

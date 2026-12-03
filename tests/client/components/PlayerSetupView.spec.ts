@@ -11,6 +11,7 @@ describe('PlayerSetupView', () => {
       props: {
         playerView: fakePlayerViewModel(),
         tileView: 'show',
+        adjacencyView: 'show',
       },
     });
     expect(wrapper.exists()).to.be.true;

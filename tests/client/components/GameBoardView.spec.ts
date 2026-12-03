@@ -11,6 +11,7 @@ describe('GameBoardView', () => {
       props: {
         game: fakeGameModel(),
         tileView: 'show',
+        adjacencyView: 'show',
         players: [],
       },
     });

@@ -89,7 +89,9 @@
               :venusPhase2Track="game.gameOptions.expansions.venusphase2 && game.gameOptions.expansions.venus"
               :hideVenusTrack="game.venusMap !== undefined"
               :tileView="tileView"
-              @toggleTileView="$emit('toggleTileView')" />
+              :adjacencyView="adjacencyView"
+              @toggleTileView="$emit('toggleTileView')"
+              @toggleAdjacencyView="$emit('toggleAdjacencyView')" />
             <ContaminationTrack v-if="game.contamination !== undefined" :level="game.contamination" :alt="game.gameOptions.altContaminationTrack" />
           </div>
           <div v-if="game.venusMap !== undefined || game.moon !== undefined || game.mercury !== undefined" class="boards-row__planets">
@@ -134,6 +136,7 @@ import {Phase} from '@/common/Phase';
 import {GameModel} from '@/common/models/GameModel';
 import {PlayerViewModel, PublicPlayerModel} from '@/common/models/PlayerModel';
 import {TileView} from './board/TileView';
+import {AdjacencyView} from './board/AdjacencyView';
 
 export default defineComponent({
   name: 'PlayerSetupView',
@@ -146,8 +149,12 @@ export default defineComponent({
       type: String as () => TileView,
       required: true,
     },
+    adjacencyView: {
+      type: String as () => AdjacencyView,
+      required: true,
+    },
   },
-  emits: ['toggleTileView'],
+  emits: ['toggleTileView', 'toggleAdjacencyView'],
   computed: {
     thisPlayer(): PublicPlayerModel {
       return this.playerView.thisPlayer;

@@ -6,10 +6,12 @@ import {GameModel} from '@/common/models/GameModel';
 import {SpaceId} from '@/common/Types';
 import {KeyboardNavigation} from '@/client/components/KeyboardNavigation';
 import {nextTileView, TileView} from '@/client/components/board/TileView';
+import {AdjacencyView, nextAdjacencyView} from '@/client/components/board/AdjacencyView';
 import {setDocumentTitle} from '@/client/utils/documentTitle';
 
 type DataModel = {
   tileView: TileView;
+  adjacencyView: AdjacencyView;
   keyboardShortcutOpened: boolean;
   hotkeyTargets: Array<Element>;
 }
@@ -19,6 +21,7 @@ export const HomeMixin = defineComponent({
   data(): DataModel {
     return {
       tileView: 'show',
+      adjacencyView: 'show',
       keyboardShortcutOpened: false,
       hotkeyTargets: [],
     };
@@ -69,6 +72,9 @@ export const HomeMixin = defineComponent({
     },
     cycleTileView(): void {
       this.tileView = nextTileView(this.tileView);
+    },
+    cycleAdjacencyView(): void {
+      this.adjacencyView = nextAdjacencyView(this.adjacencyView);
     },
     // Consumers must set `ref="gameBoardView"` on their <GameBoardView> for this to have any effect.
     onSpaceClicked(spaceId: SpaceId): void {

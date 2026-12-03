@@ -35,8 +35,10 @@
           ref="gameBoardView"
           :game="game"
           :tileView="tileView"
+          :adjacencyView="adjacencyView"
           :players="playerView.players"
           @toggleTileView="cycleTileView()"
+          @toggleAdjacencyView="cycleAdjacencyView()"
         />
       </div>
 
@@ -149,7 +151,7 @@
     </div>
 
     <template v-if="thisPlayer.tableau.length === 0">
-      <PlayerSetupView :playerView="playerView" :tileView="tileView" @toggleTileView="cycleTileView()" />
+      <PlayerSetupView :playerView="playerView" :tileView="tileView" :adjacencyView="adjacencyView" @toggleTileView="cycleTileView()" @toggleAdjacencyView="cycleAdjacencyView()" />
     </template>
 
     <div v-if="game.colonies.length > 0 && thisPlayer.tableau.length === 0" class="player_home_block" ref="colonies" id="shortkey-colonies">

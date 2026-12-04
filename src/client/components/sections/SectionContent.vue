@@ -8,11 +8,12 @@
     <Awards :awards="game.awards" :boardName="game.gameOptions.boardName" />
   </div>
   <DeltaProjectBoard v-else-if="sectionKey === 'delta'" :players="players" :showTitle="false" />
+  <ContaminationTrack v-else-if="sectionKey === 'contamination' && game.contamination !== undefined" :level="game.contamination" :alt="game.gameOptions.altContaminationTrack" />
   <div v-else-if="sectionKey === 'turmoil' && game.turmoil" class="game-board-view__turmoil">
     <Turmoil :turmoil="game.turmoil" />
     <ChairmanWheel v-if="game.gameOptions.gigaTurmoil" :generation="game.generation" :pathfinders="game.gameOptions.expansions.pathfinders" />
   </div>
-  <PlanetaryTracks v-else-if="sectionKey === 'pathfinders'" :tracks="game.pathfinders" :gameOptions="game.gameOptions" />
+  <PlanetaryTracks v-else-if="sectionKey === 'pathfinders'" :tracks="game.pathfinders" :gameOptions="game.gameOptions" :mercury="game.mercury?.track" />
   <IndividualTracksBoard v-else-if="sectionKey === 'individual-tracks'" :players="players" :showTitle="false" />
   <ColoniesSection v-else-if="sectionKey === 'colonies'" :colonies="game.colonies" :players="players" :market="game.mercury?.market" />
 </template>
@@ -24,6 +25,7 @@ import {SectionKey} from '@/client/components/sections/boardSections';
 import Milestones from '@/client/components/Milestones.vue';
 import Awards from '@/client/components/Awards.vue';
 import DeltaProjectBoard from '@/client/components/delta/DeltaProjectBoard.vue';
+import ContaminationTrack from '@/client/components/nuclear/ContaminationTrack.vue';
 import Turmoil from '@/client/components/turmoil/Turmoil.vue';
 import ChairmanWheel from '@/client/components/turmoil/ChairmanWheel.vue';
 import PlanetaryTracks from '@/client/components/pathfinders/PlanetaryTracks.vue';

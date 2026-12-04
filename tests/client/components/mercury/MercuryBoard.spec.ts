@@ -77,4 +77,11 @@ describe('MercuryBoard', () => {
     const wrapper = mount(MercuryBoard, {...globalConfig, props: {model: model({actDeckSize: 37})}});
     expect(wrapper.find('[data-test="act-deck-size"]').text()).eq('37');
   });
+
+  it('leaves the track to the planetary tracks board when asked', () => {
+    const wrapper = mount(MercuryBoard, {...globalConfig, props: {model: model({track: 5}), hideTrack: true}});
+    expect(wrapper.find('[data-test="mercury-track"]').exists()).is.false;
+    expect(wrapper.find('[data-test="mercury-board"]').classes()).to.include('mercury-board--no-track');
+    expect(wrapper.find('[data-test="mercury-market"]').exists()).is.true;
+  });
 });

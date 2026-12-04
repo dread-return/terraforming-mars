@@ -11,6 +11,7 @@
 import {defineComponent} from 'vue';
 import {range} from '@/common/utils/utils';
 import {PlanetaryTrack as Track} from '@/common/pathfinders/PlanetaryTrack';
+import {TrackReward} from '@/common/pathfinders/Reward';
 import {GameOptionsModel} from '@/common/models/GameOptionsModel';
 import PlanetaryTrackRewards from './PlanetaryTrackRewards.vue';
 
@@ -26,7 +27,7 @@ export default defineComponent({
       required: true,
     },
     rewards: {
-      type: Object as () => Track,
+      type: Object as () => Track<TrackReward>,
       required: true,
     },
     gameOptions: {

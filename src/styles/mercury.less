@@ -279,6 +279,11 @@
   position: relative;
   width: 660px;
   height: 370px;
+
+  // No track round the right side (it's on the planetary tracks board): the planet's right edge is at 510px.
+  .mercury-board--no-track & {
+    width: 525px;
+  }
 }
 
 .mercury-board__planet {

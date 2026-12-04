@@ -41,6 +41,7 @@ const JUMP_TARGETS: ReadonlyArray<JumpTarget> = [
   {id: 'shortkey-milestones-awards', label: 'Milestones and awards', icon: 'milestones'},
   {id: 'shortkey-deltaProject', label: 'Delta Project', icon: 'delta'},
   {id: 'shortkey-board', label: 'Mars', icon: 'mars'},
+  {id: 'shortkey-contamination', label: 'Contamination track', icon: 'contamination'},
   {id: 'shortkey-venusMapBoard', label: 'Venus', icon: 'venus'},
   {id: 'shortkey-moonBoard', label: 'The Moon', icon: 'moon'},
   {id: 'shortkey-mercury', label: 'Mercury', icon: 'mercury'},

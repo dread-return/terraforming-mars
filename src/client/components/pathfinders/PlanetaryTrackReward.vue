@@ -10,13 +10,13 @@
 
 import {defineComponent} from 'vue';
 import {GameOptionsModel} from '@/common/models/GameOptionsModel';
-import {Reward} from '@/common/pathfinders/Reward';
+import {TrackReward} from '@/common/pathfinders/Reward';
 
 export default defineComponent({
   name: 'PlanetaryTrackReward',
   props: {
     reward: {
-      type: String as () => Reward,
+      type: String as () => TrackReward,
       required: true,
     },
     gameOptions: {
@@ -70,6 +70,13 @@ export default defineComponent({
         return 'tag-tr tag-size-big tag-type-main';
       case 'venus_scale':
         return 'venus-scale';
+      // The Mercury track's own rewards.
+      case 'asset':
+        return 'reward-asset';
+      case 'act':
+        return 'reward-act';
+      case 'standard_resource':
+        return 'std-wild-resource';
       }
       return '';
     },

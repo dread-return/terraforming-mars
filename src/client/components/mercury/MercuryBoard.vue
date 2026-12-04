@@ -2,10 +2,11 @@
   Mercury vs Mars: the Mercury board, at the size of the Moon and Venus maps. Mercury (NASA MESSENGER
   enhanced-colour map) carries Market Colonies' stock and the New Pompeii and Shadow Forest areas; the
   Mercury track curves around its right side, and Market Colonies' rules and the Act deck sit to its left.
-  The Acts in development are drawn by MercuryActs.vue.
+  The Acts in development are drawn by MercuryActs.vue. With Pathfinders, the track is drawn on the planetary
+  tracks board instead (hideTrack), and the board is narrower.
 -->
 <template>
-  <div class="mercury-board" data-test="mercury-board">
+  <div class="mercury-board" :class="{'mercury-board--no-track': hideTrack}" data-test="mercury-board">
     <div class="planet-label mercury-board__label" v-i18n>Mercury</div>
     <div id="mercury_board" class="mercury-board__map">
       <!-- Market Colonies: rules on the left, stock on the planet -->
@@ -51,8 +52,8 @@
         <div class="mercury-area__name" v-i18n>{{ area.name }}</div>
       </div>
 
-      <!-- Mercury track -->
-      <div class="mercury-track" data-test="mercury-track">
+      <!-- Mercury track (with Pathfinders it's on the planetary tracks board instead) -->
+      <div v-if="!hideTrack" class="mercury-track" data-test="mercury-track">
         <svg class="mercury-track__arc" :viewBox="'0 0 ' + MAP_WIDTH + ' ' + MAP_HEIGHT" aria-hidden="true">
           <path :d="arcPath" class="mercury-track__rail" />
           <line v-for="tick in ticks" :key="tick.step" :x1="tick.x - tick.nx * 6" :y1="tick.y - tick.ny * 6" :x2="tick.x + tick.nx * 6" :y2="tick.y + tick.ny * 6" class="mercury-track__tick" />
@@ -101,8 +102,11 @@ import BoardSpace from '@/client/components/BoardSpace.vue';
 const props = withDefaults(defineProps<{
   model: MercuryModel,
   spaces?: ReadonlyArray<SpaceModel>,
+  /** With Pathfinders, the Mercury track is drawn with the other planetary tracks (PlanetaryTracks.vue). */
+  hideTrack?: boolean,
 }>(), {
   spaces: () => [],
+  hideTrack: false,
 });
 
 const MAP_WIDTH = 660;

@@ -99,4 +99,28 @@ describe('GameBoardView', () => {
     expect(wrapper.find('.game-board-view').classes()).to.include('game-board-view--side');
     expect(wrapper.find('.boards-flow').attributes('style')).to.include('--planets-width: 598px');
   });
+
+  it('puts Mercury under Mars when there are other planets, and with the planets when it\'s the only one', () => {
+    const mercury = {track: 0, market: {microbe: 0, floater: 0, data: 0, other: 0}, developments: [], actDeckSize: 0, actDiscardSize: 0};
+    const both = render({...withMoon, mercury});
+    expect(both.find('[data-test=mercury-under-mars] mercury-board-stub').exists()).is.true;
+    expect(both.find('[data-test=planets] mercury-board-stub').exists()).is.false;
+
+    const alone = render({...fakeGameModel(), mercury});
+    expect(alone.find('[data-test=mercury-under-mars]').exists()).is.false;
+    expect(alone.find('[data-test=planets] mercury-board-stub').exists()).is.true;
+  });
+
+  it('hides the Mercury board\'s own track when Pathfinders draws it', () => {
+    const mercury = {track: 0, market: {microbe: 0, floater: 0, data: 0, other: 0}, developments: [], actDeckSize: 0, actDiscardSize: 0};
+    const withPathfinders = {...withMoon, mercury, gameOptions: fakeGameOptionsModel({expansions: {...DEFAULT_EXPANSIONS, pathfinders: true}})};
+    expect(render(withPathfinders).find('mercury-board-stub').attributes('hidetrack')).eq('true');
+    expect(render({...withMoon, mercury}).find('mercury-board-stub').attributes('hidetrack')).eq('false');
+  });
+
+  it('lets the contamination track fold', () => {
+    const wrapper = render({...fakeGameModel(), contamination: 3});
+    expect(wrapper.find('contamination-track-stub').attributes('foldable')).eq('true');
+    expect(wrapper.find('contamination-track-stub').attributes('id')).eq('shortkey-contamination');
+  });
 });

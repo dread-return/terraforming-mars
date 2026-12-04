@@ -7,7 +7,7 @@ import {safeLocalStorage} from '@/client/utils/SafeLocalStorage';
  * visits) and opened over the page from the section dock (SectionDock.vue), wherever you have scrolled to.
  * In page order.
  */
-export const SECTION_KEYS = ['milestones-awards', 'delta', 'turmoil', 'pathfinders', 'individual-tracks', 'colonies'] as const;
+export const SECTION_KEYS = ['milestones-awards', 'delta', 'contamination', 'turmoil', 'pathfinders', 'individual-tracks', 'colonies'] as const;
 export type SectionKey = typeof SECTION_KEYS[number];
 
 export type SectionInfo = {
@@ -23,6 +23,7 @@ export type SectionInfo = {
 export const SECTIONS: Record<SectionKey, SectionInfo> = {
   'milestones-awards': {key: 'milestones-awards', label: 'Milestones and awards', icon: 'milestones', pageId: 'shortkey-milestones-awards'},
   'delta': {key: 'delta', label: 'Delta Project', icon: 'delta', pageId: 'shortkey-deltaProject'},
+  'contamination': {key: 'contamination', label: 'Contamination track', icon: 'contamination', pageId: 'shortkey-contamination'},
   'turmoil': {key: 'turmoil', label: 'Turmoil', icon: 'turmoil', pageId: 'shortkey-turmoil'},
   'pathfinders': {key: 'pathfinders', label: 'Planetary tracks', icon: 'pathfinders', pageId: 'shortkey-planetaryTracks'},
   'individual-tracks': {key: 'individual-tracks', label: 'Individual global parameter tracks', icon: 'individual', pageId: 'shortkey-individualTracks'},
@@ -34,6 +35,7 @@ export function sectionsInGame(game: GameModel, playerCount: number): Array<Sect
   const present: Record<SectionKey, boolean> = {
     'milestones-awards': playerCount > 1,
     'delta': game.gameOptions.expansions.deltaProject === true,
+    'contamination': game.contamination !== undefined,
     'turmoil': game.turmoil !== undefined,
     'pathfinders': game.gameOptions.expansions.pathfinders === true && game.pathfinders !== undefined,
     'individual-tracks': game.gameOptions.individualTracks === true,

@@ -17,6 +17,7 @@
 }
 
 .section-icon--milestones { background-image: url(/assets/individual-tracks/extra-milestone-award.png); }
+.section-icon--contamination { background-image: url(/assets/tags/radioactive.png); }
 .section-icon--delta { background-image: url(/assets/expansion_icons/expansion_icon_deltaProject.png); }
 .section-icon--mars { background-image: url(/assets/tags/mars.png); }
 .section-icon--venus { background-image: url(/assets/tags/venus.png); }
@@ -144,13 +145,31 @@
     flex: none;
   }
 
-  > .boards-row--lower {
+  > .boards-flow__mercury {
     order: 2;
+  }
+
+  > .boards-row--lower {
+    order: 3;
     align-self: stretch;
   }
 
   > .board-section {
-    order: 3;
+    order: 4;
+  }
+}
+
+// Mercury under Mars: the board, with the Acts in development beside it when they fit, else under it.
+.boards-flow__mercury {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0 30px;
+  // Clear of the off-Mars spaces that hang below the Mars board.
+  margin: 24px 0 12px;
+
+  > .mercury-acts {
+    margin-top: 20px;
   }
 }
 
@@ -189,6 +208,68 @@
   .board-section {
     display: flow-root;
     min-width: min-content;
+  }
+
+  > .boards-flow__mercury {
+    min-width: min-content;
+  }
+}
+
+// ---- The contamination track beside Mars, foldable (ContaminationTrack.vue) ----
+
+.contamination-track--foldable .contamination-track-header {
+  display: block;
+  box-sizing: content-box;
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid #4a4a4a;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .contamination-track-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+}
+
+// Folded: just the symbol and the level, with a small triangle to open it again.
+.contamination-track--folded {
+  width: auto;
+  padding: 6px 4px;
+
+  .contamination-track-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    width: auto;
+    margin: 0;
+    padding: 2px 4px;
+    border-bottom: 0;
+    border-radius: 8px;
+  }
+
+  .contamination-track-summary {
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+  }
+
+  .contamination-track-level {
+    font-size: 15px;
+  }
+
+  .board-section__chevron {
+    transform: rotate(-90deg);
   }
 }
 

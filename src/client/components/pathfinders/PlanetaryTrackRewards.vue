@@ -11,13 +11,13 @@ import {defineComponent} from 'vue';
 import {GameOptionsModel} from '@/common/models/GameOptionsModel';
 import {PlanetaryTrackSpace} from '@/common/pathfinders/PlanetaryTrack';
 import PlanetaryTrackReward from './PlanetaryTrackReward.vue';
-import {Reward} from '@/common/pathfinders/Reward';
+import {TrackReward} from '@/common/pathfinders/Reward';
 
 export default defineComponent({
   name: 'PlanetaryTrackRewards',
   props: {
     rewards: {
-      type: Object as () => PlanetaryTrackSpace,
+      type: Object as () => PlanetaryTrackSpace<TrackReward>,
       required: true,
     },
     type: {
@@ -32,7 +32,7 @@ export default defineComponent({
     PlanetaryTrackReward,
   },
   computed: {
-    myReward(): ReadonlyArray<Reward> {
+    myReward(): ReadonlyArray<TrackReward> {
       switch (this.type) {
       case 'risingPlayer':
         return this.rewards.risingPlayer;

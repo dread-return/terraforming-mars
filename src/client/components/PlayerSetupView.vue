@@ -99,7 +99,7 @@
             <VenusMapBoard v-if="game.venusMap !== undefined" :model="game.venusMap" :tileView="tileView" :venusScaleLevel="game.venusScaleLevel" :boardName="game.gameOptions.boardName" :venusPhase2Track="game.gameOptions.expansions.venusphase2 && game.gameOptions.expansions.venus" :altVenusBoard="game.gameOptions.altVenusBoard" />
             <a name="moonBoard" class="player_home_anchor"></a>
             <MoonBoard v-if="game.moon !== undefined" :model="game.moon" :tileView="tileView" />
-            <MercuryBoard v-if="game.mercury !== undefined" :model="game.mercury" :spaces="game.spaces" />
+            <MercuryBoard v-if="game.mercury !== undefined" :model="game.mercury" :spaces="game.spaces" :hideTrack="game.gameOptions.expansions.pathfinders" />
           </div>
         </div>
 
@@ -108,7 +108,7 @@
             <Turmoil :turmoil="game.turmoil" />
             <ChairmanWheel v-if="game.gameOptions.gigaTurmoil" :generation="game.generation" :pathfinders="game.gameOptions.expansions.pathfinders" />
           </div>
-          <PlanetaryTracks v-if="game.gameOptions.expansions.pathfinders" :tracks="game.pathfinders" :gameOptions="game.gameOptions" />
+          <PlanetaryTracks v-if="game.gameOptions.expansions.pathfinders" :tracks="game.pathfinders" :gameOptions="game.gameOptions" :mercury="game.mercury?.track" />
         </div>
       </div>
     </details>

@@ -40,6 +40,15 @@
       </table>
     </div>
 
+    <!-- Mercury vs Mars: the Mercury track works like the others, so it's drawn with them (and not on the Mercury board). -->
+    <div class="track track-background-mercury" v-if="mercury !== undefined" data-test="mercury-planetary-track">
+      <div class="track-tag track-tag-mercury"></div>
+      <table class="track-mercury">
+        <PlanetaryTrack type="risingPlayer" :val="mercury" :rewards="MERCURY_PLANETARY_TRACK" :gameOptions="gameOptions" />
+        <PlanetaryTrack type="everyone" :val="mercury" :rewards="MERCURY_PLANETARY_TRACK" :gameOptions="gameOptions" />
+      </table>
+    </div>
+
   </div>
 </template>
 
@@ -52,6 +61,7 @@ import {Tag} from '@/common/cards/Tag';
 import {range} from '@/common/utils/utils';
 import PlanetaryTrack from '@/client/components/pathfinders/PlanetaryTrack.vue';
 import {PLANETARY_TRACKS} from '@/common/pathfinders/PlanetaryTracks';
+import {MERCURY_PLANETARY_TRACK} from '@/common/mercury/MercuryPlanetaryTrack';
 
 export default defineComponent({
   name: 'PlanetaryTracks',
@@ -62,6 +72,11 @@ export default defineComponent({
     gameOptions: {
       type: Object as () => GameOptionsModel,
       required: true,
+    },
+    /** Mercury vs Mars: where the Mercury track is. Leave out when Mercury isn't in the game. */
+    mercury: {
+      type: Number,
+      required: false,
     },
   },
   components: {
@@ -80,6 +95,9 @@ export default defineComponent({
   computed: {
     PLANETARY_TRACKS(): typeof PLANETARY_TRACKS {
       return PLANETARY_TRACKS;
+    },
+    MERCURY_PLANETARY_TRACK(): typeof MERCURY_PLANETARY_TRACK {
+      return MERCURY_PLANETARY_TRACK;
     },
   },
 });

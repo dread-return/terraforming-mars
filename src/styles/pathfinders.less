@@ -54,6 +54,7 @@
   .track-tag-mars {background-image: url(./assets/tags/mars.png);}
   .track-tag-jovian {background-image: url(./assets/tags/jovian.png);}
   .track-tag-moon {background-image: url(./assets/tags/moon.png);}
+  .track-tag-mercury {background-image: url(./assets/tags/mercury.png);}
 
   .track-background-venus {
     background: linear-gradient(to right, transparent 20%,@grey_850 40%,@grey_850), url("assets/buttons-homepage/planet8.png");
@@ -69,6 +70,10 @@
   }
   .track-background-moon {
     background: linear-gradient(to right, transparent 20%,@grey_850 40%,@grey_850), url("assets/buttons-homepage/planet9.png");
+  }
+  // Mercury vs Mars (planet-mercury.png is cut from assets/mercury/mercury_planet.png, like the others).
+  .track-background-mercury {
+    background: linear-gradient(to right, transparent 20%,@grey_850 40%,@grey_850), url("assets/buttons-homepage/planet-mercury.png");
   }
 
   .highlight {
@@ -131,6 +136,22 @@
     :after {
       content: "3";
     }
+  }
+
+  // The Mercury track's rewards.
+  .reward-asset {
+    background: url(./assets/mercury/asset.png) no-repeat center / contain;
+    width: 36px;
+    height: 31px;
+    filter: drop-shadow(0 0 1px #000);
+  }
+
+  .reward-act {
+    background: url(./assets/mercury/act_back.jpg) no-repeat center / cover;
+    width: 36px;
+    height: 28px;
+    border-radius: 3px;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.6);
   }
 
   .floater {

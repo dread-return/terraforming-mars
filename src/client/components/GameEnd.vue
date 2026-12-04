@@ -213,11 +213,11 @@
             <div v-if="game.venusMap !== undefined || game.moon !== undefined || game.mercury !== undefined" class="boards-row__planets">
               <VenusMapBoard v-if="game.venusMap !== undefined" :model="game.venusMap" :tileView="tileView" :venusScaleLevel="game.venusScaleLevel" :boardName="game.gameOptions.boardName" :venusPhase2Track="game.gameOptions.expansions.venusphase2 && game.gameOptions.expansions.venus" :altVenusBoard="game.gameOptions.altVenusBoard" />
               <MoonBoard v-if="game.moon !== undefined" :model="game.moon" :tileView="tileView" />
-              <MercuryBoard v-if="game.mercury !== undefined" :model="game.mercury" :spaces="game.spaces" />
+              <MercuryBoard v-if="game.mercury !== undefined" :model="game.mercury" :spaces="game.spaces" :hideTrack="game.gameOptions.expansions.pathfinders" />
             </div>
           </div>
           <div v-if="game.gameOptions.expansions.pathfinders">
-            <PlanetaryTracks :tracks="game.pathfinders" :gameOptions="game.gameOptions" />
+            <PlanetaryTracks :tracks="game.pathfinders" :gameOptions="game.gameOptions" :mercury="game.mercury?.track" />
           </div>
           <IndividualTracksBoard v-if="game.gameOptions.individualTracks" :players="participant.players" />
         </div>

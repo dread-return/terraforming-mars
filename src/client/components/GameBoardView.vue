@@ -2,12 +2,12 @@
 <template>
   <!--
     Top to bottom: milestones and awards, the Delta Project, Mars (with the contamination track at its side)
-    and the other planets next to it (Venus, the Moon, Mercury and its Acts), Turmoil, the planetary tracks
+    and the other planets next to it (Venus, the Moon), Mercury and its Acts, Turmoil, the planetary tracks
     and the individual global parameter tracks. Colonies come after this component, in the home views.
     Everything but the maps can be folded away (BoardSection.vue) and opened from the section dock.
 
     When the planets fit beside Mars, they float to its right ('game-board-view--side'), and what comes after
-    Mars (Turmoil, the tracks) fills the space under Mars wherever it fits, instead of leaving it empty
+    Mars (Mercury, Turmoil, the tracks) fills the space under Mars wherever it fits, instead of leaving it empty
     until the planets end. Otherwise the planets go under Mars, as one more row.
   -->
   <div class="game-board-view" :class="{'game-board-view--side': side}">
@@ -29,8 +29,8 @@
           <a class="hotkey-target"></a>
           <MoonBoard :model="game.moon" :tileView="tileView" id="shortkey-moonBoard" />
         </template>
-        <template v-if="game.mercury !== undefined">
-          <MercuryBoard :model="game.mercury" :spaces="game.spaces" id="shortkey-mercury" />
+        <template v-if="game.mercury !== undefined && !mercuryUnderMars">
+          <MercuryBoard :model="game.mercury" :spaces="game.spaces" :hideTrack="mercuryTrackOnPathfinders" id="shortkey-mercury" />
           <MercuryActs :model="game.mercury" :players="players" id="shortkey-acts" />
         </template>
       </div>
@@ -57,8 +57,17 @@
           @toggleAdjacencyView="$emit('toggleAdjacencyView')"
           id="shortkey-board"
         />
-        <ContaminationTrack v-if="game.contamination !== undefined" :level="game.contamination" :alt="game.gameOptions.altContaminationTrack" />
+        <ContaminationTrack v-if="game.contamination !== undefined" :level="game.contamination" :alt="game.gameOptions.altContaminationTrack" :foldable="true" id="shortkey-contamination" />
         <OrbitPanel v-if="game.orbit !== undefined" :model="game.orbit" />
+      </div>
+
+      <!--
+        Mercury goes under Mars, with what comes after Mars, when there are other planets beside Mars: you don't place
+        tiles on it the way you do on the other maps, and it would make the column of planets much longer.
+      -->
+      <div v-if="game.mercury !== undefined && mercuryUnderMars" class="boards-flow__mercury" data-test="mercury-under-mars">
+        <MercuryBoard :model="game.mercury" :spaces="game.spaces" :hideTrack="mercuryTrackOnPathfinders" id="shortkey-mercury" />
+        <MercuryActs :model="game.mercury" :players="players" id="shortkey-acts" />
       </div>
 
       <!-- Turmoil and the planetary tracks: side by side when there is room, else one under the other. -->
@@ -155,7 +164,15 @@ export default defineComponent({
   },
   computed: {
     hasPlanets(): boolean {
-      return this.game.venusMap !== undefined || this.game.moon !== undefined || this.game.mercury !== undefined;
+      return this.game.venusMap !== undefined || this.game.moon !== undefined || (this.game.mercury !== undefined && !this.mercuryUnderMars);
+    },
+    /** Mercury sits under Mars rather than with the planets beside it, unless it's the only other planet. */
+    mercuryUnderMars(): boolean {
+      return this.game.venusMap !== undefined || this.game.moon !== undefined;
+    },
+    /** With Pathfinders, the Mercury track is drawn on the planetary tracks board. */
+    mercuryTrackOnPathfinders(): boolean {
+      return this.game.gameOptions.expansions.pathfinders === true;
     },
     /** Which sections are folded away; folding or opening one changes the room under Mars. */
     foldedSections(): string {
@@ -217,7 +234,7 @@ export default defineComponent({
       // Widths the column under Mars could have: Mars's own, or that of a section only a little wider. Only the
       // sections right after Mars count: the first one too wide goes below the planets, and so does all after it.
       const columns = [marsWidth];
-      for (const section of Array.from(flow.querySelectorAll<HTMLElement>('.board-section:not(.board-section--collapsed)'))) {
+      for (const section of Array.from(flow.querySelectorAll<HTMLElement>('.boards-flow__mercury, .board-section:not(.board-section--collapsed)'))) {
         const width = minContentWidth(section);
         if (width > marsWidth + UNDER_MARS_TOLERANCE) {
           break;

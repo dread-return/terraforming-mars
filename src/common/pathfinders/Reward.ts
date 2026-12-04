@@ -25,3 +25,10 @@ export type Reward =
 'titanium_production' |
 'tr' |
 'venus_scale';
+
+/**
+ * Rewards that can be drawn on a planetary track row. Besides Pathfinders' own, the Mercury track (Mercury vs Mars),
+ * which works the same way and is drawn with them, has assets, Act cards and standard resources. Those are granted
+ * by the Mercury code, not by PathfindersExpansion.
+ */
+export type TrackReward = Reward | 'asset' | 'act' | 'standard_resource';

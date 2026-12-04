@@ -10,20 +10,22 @@
     :hideVenusTrack="hideVenusTrack"
     :tileView="tileView"
     :adjacencyView="adjacencyView"
+    :toolsInDock="toolsInDock"
     @toggleTileView="$emit('toggleTileView')"
     @toggleAdjacencyView="$emit('toggleAdjacencyView')"
   />
   <div v-else :class="[gameBoardClassName, 'board-adjacency--' + adjacencyView]">
-    <div class="hide-tile-button-container">
+    <!-- On the game page these are in the section dock (SectionDock.vue) instead. -->
+    <div v-if="!toolsInDock" class="hide-tile-button-container">
       <div class="hide-tile-button" @click="$emit('toggleTileView')" data-test="hide-tiles-button" v-i18n>
         {{ tileView }} tiles
       </div>
       <AdjacencyViewButton :adjacencyView="adjacencyView" @toggleAdjacencyView="$emit('toggleAdjacencyView')" />
     </div>
     <!-- Legacy of Mars: how glaciers work, beside the board. -->
-    <GlacierInfo v-if="hasGlaciers" :boardName="boardName" />
+    <GlacierInfo v-if="hasGlaciers && !toolsInDock" :boardName="boardName" />
     <!-- Industries: the most industries each player may own. -->
-    <IndustryInfo v-if="expansions.industries" :max="maxIndustries" :shifted="hasGlaciers" />
+    <IndustryInfo v-if="expansions.industries && !toolsInDock" :max="maxIndustries" :shifted="hasGlaciers" />
     <div class="board-outer-spaces" id="colony_spaces">
       <BoardSpace v-if="hasSpace(SpaceName.GANYMEDE_COLONY)" :space="getSpace(SpaceName.GANYMEDE_COLONY)" text="Ganymede Colony" :tileView="tileView" />
       <BoardSpace v-if="hasSpace(SpaceName.PHOBOS_SPACE_HAVEN)" :space="getSpace(SpaceName.PHOBOS_SPACE_HAVEN)" text="Phobos Space Haven" :tileView="tileView" />
@@ -485,6 +487,11 @@ export default defineComponent({
     adjacencyView: {
       type: String as () => AdjacencyView,
       default: 'show',
+    },
+    /** The game page shows "show tiles", the adjacency button and the rules tiles in the section dock instead. */
+    toolsInDock: {
+      type: Boolean,
+      default: false,
     },
   },
   components: {

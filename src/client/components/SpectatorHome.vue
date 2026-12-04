@@ -28,6 +28,14 @@
       :discardPileSize="game.discardPileSize"
       :otherDeckSizes="game.otherDeckSizes" />
 
+    <SectionDock
+      :game="game"
+      :players="spectator.players"
+      :tileView="tileView"
+      :adjacencyView="adjacencyView"
+      @toggleTileView="cycleTileView()"
+      @toggleAdjacencyView="cycleAdjacencyView()" />
+
     <div class="player_home_block nofloat">
       <LogPanel :viewModel="spectator" :step="game.step" @spaceClicked="onSpaceClicked" />
     </div>
@@ -40,23 +48,16 @@
       :tileView="tileView"
       :adjacencyView="adjacencyView"
       :players="spectator.players"
+      :toolsInDock="true"
       @toggleTileView="cycleTileView()"
       @toggleAdjacencyView="cycleAdjacencyView()"
     />
 
-    <div v-if="game.colonies.length > 0" class="player_home_block" ref="colonies" id="shortkey-colonies">
+    <div v-if="game.colonies.length > 0" class="player_home_block" ref="colonies">
       <a name="colonies" class="player_home_anchor"></a>
-      <DynamicTitle title="Colonies" :color="spectator.color" />
-      <div class="colonies-fleets-cont">
-        <div class="colonies-player-fleets" v-for="player in spectator.players" :key="player.color">
-          <div :class="'colonies-fleet colonies-fleet-'+ player.color" v-for="idx in range(Math.max(0, player.fleetSize - player.tradesThisGeneration))" :key="idx"></div>
-        </div>
-      </div>
-      <div class="player_home_colony_cont">
-        <div class="player_home_colony" v-for="colony in spectator.game.colonies" :key="colony.name">
-          <Colony :colony="colony" :active="colony.isActive" :market="game.mercury?.market" />
-        </div>
-      </div>
+      <BoardSection sectionKey="colonies">
+        <ColoniesSection :colonies="game.colonies" :players="spectator.players" :market="game.mercury?.market" />
+      </BoardSection>
     </div>
     <WaitingFor v-show="false" v-if="game.phase !== 'end'" :playerView="spectator" :waitingfor="undefined" />
     <div>
@@ -72,7 +73,9 @@ import {defineComponent} from 'vue';
 
 import {GameModel} from '@/common/models/GameModel';
 import {SpectatorModel} from '@/common/models/SpectatorModel';
-import Colony from '@/client/components/colonies/Colony.vue';
+import ColoniesSection from '@/client/components/colonies/ColoniesSection.vue';
+import BoardSection from '@/client/components/sections/BoardSection.vue';
+import SectionDock from '@/client/components/sections/SectionDock.vue';
 import DynamicTitle from '@/client/components/common/DynamicTitle.vue';
 import GameBoardView from '@/client/components/GameBoardView.vue';
 import LogPanel from '@/client/components/logpanel/LogPanel.vue';
@@ -81,7 +84,6 @@ import WaitingFor from '@/client/components/WaitingFor.vue';
 import PlayersOverview from '@/client/components/overview/PlayersOverview.vue';
 import PurgeWarning from '@/client/components/common/PurgeWarning.vue';
 import KeyboardShortcuts from '@/client/components/KeyboardShortcuts.vue';
-import {range} from '@/common/utils/utils';
 import {HomeMixin} from '@/client/mixins/HomeMixin';
 
 export default defineComponent({
@@ -99,7 +101,9 @@ export default defineComponent({
     },
   },
   components: {
-    Colony,
+    BoardSection,
+    ColoniesSection,
+    SectionDock,
     DynamicTitle,
     GameBoardView,
     KeyboardShortcuts,
@@ -108,11 +112,6 @@ export default defineComponent({
     PurgeWarning,
     Sidebar,
     WaitingFor,
-  },
-  methods: {
-    range(n: number): Array<number> {
-      return range(n);
-    },
   },
 });
 </script>

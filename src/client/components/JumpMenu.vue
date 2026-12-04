@@ -22,7 +22,7 @@
           :data-target="target.id"
           @click.prevent="jump(target.id)"
         >
-          <i class="jump-menu__icon" :class="'jump-menu__icon--' + target.icon"></i>
+          <i class="jump-menu__icon section-icon" :class="'section-icon--' + target.icon"></i>
           <span v-i18n>{{ target.label }}</span>
         </a>
       </div>
@@ -32,6 +32,7 @@
 
 <script setup lang="ts">
 import {nextTick, onBeforeUnmount, onMounted, ref} from 'vue';
+import {sectionForPageId, setCollapsed} from '@/client/components/sections/boardSections';
 
 type JumpTarget = {id: string, label: string, icon: string};
 
@@ -96,6 +97,11 @@ function jump(id: string) {
   if (el === null) {
     return;
   }
+  // Jumping to a folded section opens it.
+  const section = sectionForPageId(id);
+  if (section !== undefined) {
+    setCollapsed(section, false);
+  }
   const top = el.getBoundingClientRect().top + window.scrollY - SCROLL_MARGIN;
   window.scrollTo({top: Math.max(0, top), behavior: 'smooth'});
 }
@@ -155,20 +161,6 @@ onBeforeUnmount(() => document.removeEventListener('click', closeOnOutsideClick)
   width: 28px;
   height: 28px;
   flex-shrink: 0;
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: contain;
 }
 
-.jump-menu__icon--milestones { background-image: url(/assets/individual-tracks/extra-milestone-award.png); }
-.jump-menu__icon--delta { background-image: url(/assets/expansion_icons/expansion_icon_deltaProject.png); }
-.jump-menu__icon--mars { background-image: url(/assets/tags/mars.png); }
-.jump-menu__icon--venus { background-image: url(/assets/tags/venus.png); }
-.jump-menu__icon--moon { background-image: url(/assets/tags/moon.png); }
-.jump-menu__icon--mercury { background-image: url(/assets/tags/mercury.png); }
-.jump-menu__icon--acts { background-image: url(/assets/mercury/act_back.jpg); background-size: 20px 28px; border-radius: 2px; }
-.jump-menu__icon--turmoil { background-image: url(/assets/expansion_icons/expansion_icon_turmoil.png); }
-.jump-menu__icon--pathfinders { background-image: url(/assets/expansion_icons/expansion_icon_pathfinders.png); }
-.jump-menu__icon--individual { background-image: url(/assets/global-parameters/oxygen.png); }
-.jump-menu__icon--colonies { background-image: url(/assets/sidebar/preferences_colony.png); background-size: 22px; }
 </style>

@@ -5,7 +5,7 @@
     place) under it. The last two steps score 2 and 5 VP.
   -->
   <div class="delta-project-board">
-    <div class="delta-project-board__title" v-i18n>Delta Project</div>
+    <div v-if="showTitle" class="delta-project-board__title" v-i18n>Delta Project</div>
     <div class="delta-project-board__row">
       <div class="delta-project-board__badge"></div>
       <div class="delta-project-board__step delta-project-board__step--start">
@@ -161,6 +161,11 @@ const STEPS: ReadonlyArray<DeltaBoardStep> = [
 export default defineComponent({
   name: 'DeltaProjectBoard',
   props: {
+    /** Off inside a foldable section of the game page, whose header names it. */
+    showTitle: {
+      type: Boolean,
+      default: true,
+    },
     players: {
       type: Array as PropType<ReadonlyArray<PublicPlayerModel>>,
       required: true,

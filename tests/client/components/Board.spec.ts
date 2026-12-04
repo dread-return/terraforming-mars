@@ -177,4 +177,15 @@ describe('Board', () => {
     // The Alt. Venus board's bonuses are replaced.
     expect(wrapper.find('.global-alt-venus').exists()).is.false;
   });
+
+  it('leaves its controls to the section dock when asked', () => {
+    const wrapper = shallowMount(Board, {
+      ...globalConfig,
+      props: {spaces, expansions: {...DEFAULT_EXPANSIONS, industries: true}, venusScaleLevel: 0, boardName: BoardName.THARSIS, toolsInDock: true},
+    });
+
+    expect(wrapper.find('[data-test=hide-tiles-button]').exists()).is.false;
+    expect(wrapper.findComponent(AdjacencyViewButton).exists()).is.false;
+    expect(wrapper.find('industry-info-stub').exists()).is.false;
+  });
 });

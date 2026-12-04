@@ -1,0 +1,374 @@
+// The foldable sections of the game page (BoardSection.vue), the section dock (SectionDock.vue) and the
+// layout that lets Turmoil and the tracks fill the space under Mars (GameBoardView.vue).
+
+@section-title-color: #f3d9a4;
+@section-dock-left: 60px; // Right of the main sidebar.
+@section-dock-width: 52px;
+
+// Each section's symbol: in the header bars, the dock and the jump menu.
+.section-icon {
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+.section-icon--milestones { background-image: url(/assets/individual-tracks/extra-milestone-award.png); }
+.section-icon--delta { background-image: url(/assets/expansion_icons/expansion_icon_deltaProject.png); }
+.section-icon--mars { background-image: url(/assets/tags/mars.png); }
+.section-icon--venus { background-image: url(/assets/tags/venus.png); }
+.section-icon--moon { background-image: url(/assets/tags/moon.png); }
+.section-icon--mercury { background-image: url(/assets/tags/mercury.png); }
+.section-icon--acts { background-image: url(/assets/mercury/act_back.jpg); background-size: 20px 28px; border-radius: 2px; }
+.section-icon--turmoil { background-image: url(/assets/expansion_icons/expansion_icon_turmoil.png); }
+.section-icon--pathfinders { background-image: url(/assets/expansion_icons/expansion_icon_pathfinders.png); }
+.section-icon--individual { background-image: url(/assets/global-parameters/oxygen.png); }
+.section-icon--colonies { background-image: url(/assets/sidebar/preferences_colony.png); background-size: 22px; }
+
+// ---- Foldable sections ----
+
+.board-section {
+  margin: 0 0 12px;
+}
+
+.board-section__header {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 4px 10px 4px 2px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: @section-title-color;
+  font-family: Prototype, sans-serif;
+  font-size: 18px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-shadow: 0 0 3px #000;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+  }
+
+  .section-icon {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+// A small triangle: pointing down when open, right when folded.
+.board-section__chevron {
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 8px solid currentcolor;
+  transition: transform 0.15s;
+
+  .board-section--collapsed & {
+    transform: rotate(-90deg);
+  }
+}
+
+.board-section__hint {
+  font-family: Ubuntu, sans-serif;
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #999;
+}
+
+.board-section--collapsed {
+  margin-bottom: 4px;
+
+  .board-section__header {
+    opacity: 0.75;
+  }
+}
+
+// The section headers name each part, so the parts' own spacing above can go.
+.board-section__body,
+.section-dock__panel-body {
+  .game-board-view__turmoil {
+    margin-top: 6px;
+
+    // Turmoil is drawn at 88% (turmoil.less); without this its layout box would stay 61px wider than what
+    // shows, and it wouldn't fit under Mars. The chairman rewards table used to make up for that gap.
+    > .turmoil {
+      margin-right: -61px;
+    }
+
+    > .chairman-wheel {
+      margin-left: 15px;
+    }
+  }
+
+  .pathfinders_cont {
+    margin-top: 6px;
+  }
+}
+
+// Colonies: the free trade fleets sit beside the section header, as they did beside the old title.
+.colonies-section__fleets {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.board-section__body .colonies-section__fleets {
+  position: absolute;
+  margin: -60px 0 0 170px;
+}
+
+// ---- Turmoil and the tracks under Mars (GameBoardView.vue) ----
+
+// Narrow windows: Mars, then the planets under it, then the rest.
+.boards-flow {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  > .boards-row__mars {
+    order: 0;
+  }
+
+  > .boards-row__planets {
+    order: 1;
+    flex: none;
+  }
+
+  > .boards-row--lower {
+    order: 2;
+    align-self: stretch;
+  }
+
+  > .board-section {
+    order: 3;
+  }
+}
+
+// The keyboard shortcut anchors among the planets would otherwise each take a 30px gap.
+.boards-row__planets > a.hotkey-target {
+  position: absolute;
+}
+
+// The chairman rewards table goes under the party boards when they don't fit side by side.
+.game-board-view__turmoil {
+  flex-wrap: wrap;
+}
+
+// Wide windows: the planets float to the right of Mars, and each section after Mars goes under it if it fits
+// there (the browser moves it below the planets otherwise), so the space under Mars doesn't stay empty.
+.game-board-view--side .boards-flow {
+  display: flow-root;
+
+  > .boards-row__planets {
+    float: right;
+    width: var(--planets-width);
+    max-width: none;
+    margin-left: 30px;
+  }
+
+  > .boards-row__mars {
+    width: fit-content;
+  }
+
+  // Its sections take part in the flow around the planets one by one.
+  > .boards-row--lower {
+    display: contents;
+  }
+
+  // min-width: a section that would overflow the room under Mars goes below the planets instead.
+  .board-section {
+    display: flow-root;
+    min-width: min-content;
+  }
+}
+
+// ---- The section dock ----
+
+.section-dock {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: @section-dock-left;
+  z-index: 98;
+  width: @section-dock-width;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.45);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.main-container:has(.section-dock) {
+  margin-left: @section-dock-left + @section-dock-width + 8px;
+}
+
+.section-dock__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.section-dock__button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  margin: 3px 0;
+  padding: 0;
+  border: 1px solid #3a3a3a;
+  border-radius: 6px;
+  background: #111;
+  cursor: pointer;
+
+  .section-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background: #262626;
+    border-color: #777;
+  }
+
+  // Folded away on the page.
+  &.section-dock__button--folded {
+    border-style: dashed;
+    border-color: #666;
+  }
+
+  &.section-dock__button--active {
+    background: #3a3220;
+    border: 1px solid @section-title-color;
+    box-shadow: 0 0 6px rgba(243, 217, 164, 0.6);
+  }
+}
+
+.section-dock__divider {
+  width: 30px;
+  height: 1px;
+  margin: 10px 0;
+  background: #555;
+}
+
+.section-dock__tools {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+
+  // "show tiles" and the adjacency button: the same hexagons as on the board.
+  .hide-tile-button {
+    box-sizing: border-box;
+    width: 46px;
+    height: 50px;
+    padding-top: 14px;
+    background: url(./assets/hex_white.png) no-repeat;
+    background-color: #444;
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+    color: #e6e1e1;
+    font-size: 12px;
+    line-height: 12px;
+    text-align: center;
+    text-transform: uppercase;
+    cursor: pointer;
+
+    &:hover {
+      background-color: #5a5a5a;
+    }
+  }
+
+  .adjacency-view-button {
+    padding-top: 11px;
+  }
+
+  // The rules tiles: in the dock, their rules open to the right.
+  .glacier-info,
+  .industry-info {
+    position: relative;
+    margin: 0;
+    z-index: 2;
+  }
+
+  .glacier-info-panel,
+  .industry-info-panel {
+    bottom: 0;
+    left: 52px;
+  }
+}
+
+// A section opened from the dock, over the page.
+.section-dock__panel {
+  position: fixed;
+  top: 100px;
+  left: @section-dock-left + @section-dock-width + 6px;
+  z-index: 104;
+  box-sizing: border-box;
+  max-width: calc(100vw - @section-dock-left - @section-dock-width - 24px);
+  max-height: calc(100vh - 116px);
+  overflow: auto;
+  padding: 0 16px 14px;
+  border: 1px solid rgba(243, 217, 164, 0.55);
+  border-radius: 8px;
+  background: rgba(10, 10, 14, 0.97);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.85);
+}
+
+.section-dock__panel-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0 6px;
+  background: rgba(10, 10, 14, 0.97);
+}
+
+.section-dock__panel-title {
+  flex: 1;
+  color: @section-title-color;
+  font-family: Prototype, sans-serif;
+  font-size: 18px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.section-dock__close {
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: #ccc;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    color: #fff;
+  }
+}
+
+// Touch screens in portrait: the sidebar doubles in size (preferences.less), and so does the dock.
+@media (hover: none) and (pointer: coarse) and (orientation: portrait) {
+  .section-dock {
+    zoom: 2;
+  }
+
+  .main-container:has(.section-dock) {
+    margin-left: (@section-dock-left + @section-dock-width) * 2;
+  }
+}

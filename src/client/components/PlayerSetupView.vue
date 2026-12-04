@@ -90,6 +90,7 @@
               :hideVenusTrack="game.venusMap !== undefined"
               :tileView="tileView"
               :adjacencyView="adjacencyView"
+              :toolsInDock="toolsInDock"
               @toggleTileView="$emit('toggleTileView')"
               @toggleAdjacencyView="$emit('toggleAdjacencyView')" />
             <ContaminationTrack v-if="game.contamination !== undefined" :level="game.contamination" :alt="game.gameOptions.altContaminationTrack" />
@@ -152,6 +153,11 @@ export default defineComponent({
     adjacencyView: {
       type: String as () => AdjacencyView,
       required: true,
+    },
+    /** The board's own controls are in the section dock, not on the board. */
+    toolsInDock: {
+      type: Boolean,
+      default: false,
     },
   },
   emits: ['toggleTileView', 'toggleAdjacencyView'],

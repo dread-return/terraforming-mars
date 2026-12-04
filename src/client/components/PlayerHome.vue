@@ -29,6 +29,14 @@
       :discardPileSize="game.discardPileSize"
       :otherDeckSizes="game.otherDeckSizes" />
 
+    <SectionDock
+      :game="game"
+      :players="playerView.players"
+      :tileView="tileView"
+      :adjacencyView="adjacencyView"
+      @toggleTileView="cycleTileView()"
+      @toggleAdjacencyView="cycleAdjacencyView()" />
+
     <div v-if="thisPlayer.tableau.length > 0">
       <div class="player_home_block">
         <GameBoardView
@@ -37,24 +45,17 @@
           :tileView="tileView"
           :adjacencyView="adjacencyView"
           :players="playerView.players"
+          :toolsInDock="true"
           @toggleTileView="cycleTileView()"
           @toggleAdjacencyView="cycleAdjacencyView()"
         />
       </div>
 
-      <div v-if="game.colonies.length > 0" class="player_home_block" ref="colonies" id="shortkey-colonies">
-        <a name="colonies" class="player_home_anchor hotkey-target"></a>
-        <DynamicTitle title="Colonies" :color="thisPlayer.color" />
-        <div class="colonies-fleets-cont">
-          <div class="colonies-player-fleets" v-for="colonyPlayer in playerView.players" :key="colonyPlayer.color">
-            <div :class="'colonies-fleet colonies-fleet-'+ colonyPlayer.color" v-for="idx in getFleetsCountRange(colonyPlayer)" :key="idx"></div>
-          </div>
-        </div>
-        <div class="player_home_colony_cont">
-          <div class="player_home_colony" v-for="colony in game.colonies" :key="colony.name">
-            <Colony :colony="colony" :active="colony.isActive" :market="game.mercury?.market" />
-          </div>
-        </div>
+      <div v-if="game.colonies.length > 0" class="player_home_block" ref="colonies">
+        <a name="colonies" class="player_home_anchor"></a>
+        <BoardSection sectionKey="colonies">
+          <ColoniesSection :colonies="game.colonies" :players="playerView.players" :market="game.mercury?.market" />
+        </BoardSection>
       </div>
 
       <a class="hotkey-target"></a>
@@ -151,22 +152,14 @@
     </div>
 
     <template v-if="thisPlayer.tableau.length === 0">
-      <PlayerSetupView :playerView="playerView" :tileView="tileView" :adjacencyView="adjacencyView" @toggleTileView="cycleTileView()" @toggleAdjacencyView="cycleAdjacencyView()" />
+      <PlayerSetupView :playerView="playerView" :tileView="tileView" :adjacencyView="adjacencyView" :toolsInDock="true" @toggleTileView="cycleTileView()" @toggleAdjacencyView="cycleAdjacencyView()" />
     </template>
 
-    <div v-if="game.colonies.length > 0 && thisPlayer.tableau.length === 0" class="player_home_block" ref="colonies" id="shortkey-colonies">
-      <a name="colonies" class="player_home_anchor hotkey-target"></a>
-      <DynamicTitle title="Colonies" :color="thisPlayer.color" />
-      <div class="colonies-fleets-cont">
-        <div class="colonies-player-fleets" v-for="colonyPlayer in playerView.players" :key="colonyPlayer.color">
-          <div :class="'colonies-fleet colonies-fleet-'+ colonyPlayer.color" v-for="idx in getFleetsCountRange(colonyPlayer)" :key="idx"></div>
-        </div>
-      </div>
-      <div class="player_home_colony_cont">
-        <div class="player_home_colony" v-for="colony in game.colonies" :key="colony.name">
-          <Colony :colony="colony" :active="colony.isActive" :market="game.mercury?.market" />
-        </div>
-      </div>
+    <div v-if="game.colonies.length > 0 && thisPlayer.tableau.length === 0" class="player_home_block" ref="colonies">
+      <a name="colonies" class="player_home_anchor"></a>
+      <BoardSection sectionKey="colonies">
+        <ColoniesSection :colonies="game.colonies" :players="playerView.players" :market="game.mercury?.market" />
+      </BoardSection>
     </div>
 
     <div>
@@ -184,7 +177,9 @@ import Card from '@/client/components/card/Card.vue';
 import PlayersOverview from '@/client/components/overview/PlayersOverview.vue';
 import WaitingFor from '@/client/components/WaitingFor.vue';
 import Sidebar from '@/client/components/Sidebar.vue';
-import Colony from '@/client/components/colonies/Colony.vue';
+import ColoniesSection from '@/client/components/colonies/ColoniesSection.vue';
+import BoardSection from '@/client/components/sections/BoardSection.vue';
+import SectionDock from '@/client/components/sections/SectionDock.vue';
 import LogPanel from '@/client/components/logpanel/LogPanel.vue';
 import GameBoardView from '@/client/components/GameBoardView.vue';
 import PlayerSetupView from '@/client/components/PlayerSetupView.vue';
@@ -316,7 +311,9 @@ export default defineComponent({
     PlayersOverview,
     WaitingFor,
     Sidebar,
-    Colony,
+    SectionDock,
+    BoardSection,
+    ColoniesSection,
     LogPanel,
     SortableCards,
     CardSortButtons,
@@ -331,13 +328,6 @@ export default defineComponent({
   methods: {
     isPlayerActing(playerView: PlayerViewModel) : boolean {
       return playerView.players.length > 1 && playerView.waitingFor !== undefined && !playerView.waitingFor.optional;
-    },
-    getFleetsCountRange(player: PublicPlayerModel): Array<number> {
-      const fleetsRange = [];
-      for (let i = 0; i < player.fleetSize - player.tradesThisGeneration; i++) {
-        fleetsRange.push(i);
-      }
-      return fleetsRange;
     },
     toggle(type: ToggleableCardType): void {
       this[typeToDataModel[type].key] = !this[typeToDataModel[type].key];

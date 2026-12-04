@@ -7,7 +7,7 @@
 -->
 <template>
   <div class="individual-tracks" data-test="individual-tracks">
-    <div class="individual-tracks__title" v-i18n>Individual global parameter tracks</div>
+    <div v-if="showTitle" class="individual-tracks__title" v-i18n>Individual global parameter tracks</div>
     <div
       v-for="track in tracks"
       :key="track.name"
@@ -154,6 +154,11 @@ const TRACKS: ReadonlyArray<TrackView> = INDIVIDUAL_TRACK_NAMES.map((name) => {
 export default defineComponent({
   name: 'IndividualTracksBoard',
   props: {
+    /** Off inside a foldable section of the game page, whose header names it. */
+    showTitle: {
+      type: Boolean,
+      default: true,
+    },
     players: {
       type: Array as PropType<ReadonlyArray<PublicPlayerModel>>,
       required: true,

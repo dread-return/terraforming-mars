@@ -4,14 +4,15 @@
 -->
 <template>
   <div class="board-cont board-cont--giga" :class="'board-adjacency--' + adjacencyView">
-    <div class="hide-tile-button-container">
+    <!-- On the game page these are in the section dock (SectionDock.vue) instead. -->
+    <div v-if="!toolsInDock" class="hide-tile-button-container">
       <div class="hide-tile-button" @click="$emit('toggleTileView')" data-test="hide-tiles-button" v-i18n>
         {{ tileView }} tiles
       </div>
       <AdjacencyViewButton :adjacencyView="adjacencyView" @toggleAdjacencyView="$emit('toggleAdjacencyView')" />
     </div>
     <!-- Industries: the most industries each player may own. -->
-    <IndustryInfo v-if="expansions.industries" :max="maxIndustries" />
+    <IndustryInfo v-if="expansions.industries && !toolsInDock" :max="maxIndustries" />
 
     <div class="board board--giga" :class="{'board--giga-venus': showVenus}" id="main_board">
       <div class="global-numbers giga-dial">
@@ -211,6 +212,11 @@ export default defineComponent({
     adjacencyView: {
       type: String as () => AdjacencyView,
       default: 'show',
+    },
+    /** The game page shows "show tiles", the adjacency button and the rules tiles in the section dock instead. */
+    toolsInDock: {
+      type: Boolean,
+      default: false,
     },
   },
   methods: {

@@ -6,7 +6,7 @@
  * Options: --games N (default 10), --players N (default as many as --seats), --seats LIST (comma separated difficulties,
  * default easy,medium; the list repeats to fill the table), --seed N (default 1), --max-gen N (default 14),
  * --board NAME (default Tharsis), --expansions LIST (comma separated expansion keys to tick on top of the defaults,
- * e.g. prelude,venus,colonies,turmoil).
+ * e.g. prelude,venus,colonies,turmoil), --ares-extreme (Ares with its extreme variant).
  *
  * Besides the difficulties, a seat can be `medium-v1` (the medium bot with the first value model, StateValueV1, to
  * check that a change to the value model is an improvement) or `random` (the random bot easy used to be).
@@ -78,6 +78,10 @@ async function main() {
       levels.push(seats[(i + g) % seats.length]);
     }
     const config = baseConfig(playerCount);
+    if (process.argv.includes('--ares-extreme')) {
+      config.expansions.ares = true;
+      config.aresExtremeVariant = true;
+    }
     for (const expansion of expansions) {
       if (!(expansion in config.expansions)) {
         throw new Error(`Unknown expansion '${expansion}'.`);

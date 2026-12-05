@@ -147,9 +147,10 @@ function sweepJobs(): Array<{label: string, config: NewGameConfig}> {
 }
 
 /**
- * Does a bot-only game get to the end? Ten 2-player games with every expansion on except Underworld, Ares and Epic:
+ * Does a bot-only game get to the end? Twelve 2-player games with every expansion on except Underworld, Ares and Epic:
  * Tharsis, Venus required (with and without Venus Phase 2), Moon required, the four Legacy boards, GIGA, and GIGA with
- * Venus and Moon required. Run with --bots medium; the report's generation column is when each game ended.
+ * Venus and Moon required; then Tharsis and Hellas with Ares in its extreme variant added. Run with --bots medium; the
+ * report's generation column is when each game ended.
  */
 function endgameJobs(): Array<{label: string, config: NewGameConfig}> {
   const all = EXPANSION_LIST.filter((e) => e !== 'underworld' && e !== 'ares' && e !== 'epic' && e !== 'venusphase2');
@@ -163,6 +164,8 @@ function endgameJobs(): Array<{label: string, config: NewGameConfig}> {
     ...LEGACY_BOARDS.map((board) => ({label: `endgame ${board}`, config: base(board)})),
     {label: 'endgame giga', config: base(BoardName.GIGA)},
     {label: 'endgame giga + venus + moon required', config: base(BoardName.GIGA, {requiresVenusTrackCompletion: true, requiresMoonTrackCompletion: true})},
+    {label: 'endgame ares extreme tharsis', config: withExpansions({...base(BoardName.THARSIS), aresExtremeVariant: true}, 'ares')},
+    {label: 'endgame ares extreme hellas', config: withExpansions({...base(BoardName.HELLAS), aresExtremeVariant: true}, 'ares')},
   ];
 }
 

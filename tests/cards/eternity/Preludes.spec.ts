@@ -28,6 +28,7 @@ import {CrediCor} from '../../../src/server/cards/corporation/CrediCor';
 import {Helion} from '../../../src/server/cards/corporation/Helion';
 import {AddResourcesToCard} from '../../../src/server/deferredActions/AddResourcesToCard';
 import {CardName} from '../../../src/common/cards/CardName';
+import {Game} from '../../../src/server/Game';
 
 describe('Eternity preludes (second batch)', () => {
   let game: IGame;
@@ -140,6 +141,13 @@ describe('Eternity preludes (second batch)', () => {
     runAllActions(game);
     expect(player.terraformRating).eq(tr + 2);
     expect(player.titanium).eq(2);
+  });
+
+  it('Relativistic Reverberation\'s first action survives saving and loading the game', () => {
+    new RelativisticReverberation().play(player);
+    const loaded = Game.deserialize(JSON.parse(JSON.stringify(game.serialize())));
+    const pending = loaded.getPlayerById(player.id).pendingInitialActions;
+    expect(pending.map((c) => c.name)).deep.eq([CardName.RELATIVISTIC_REVERBERATION]);
   });
 
   it('Sunken City places an ocean city', () => {

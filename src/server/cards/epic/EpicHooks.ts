@@ -78,7 +78,7 @@ function permutations<T>(items: ReadonlyArray<T>): Array<Array<T>> {
  * so they are cheap no-ops otherwise.
  */
 /** Epic corporations whose own resources can pay for some cards (see EpicHooks.epicPayment). */
-const EPIC_PAYMENT_CORPS: ReadonlyArray<CardName> = [
+export const EPIC_PAYMENT_CORPS: ReadonlyArray<CardName> = [
   CardName.PEGASUS_GROUP, CardName.OMNIDRONE_LABS, CardName.STELLAR_ROBOTICS, CardName.TECHNONAUTS,
   CardName.XANTHUM, CardName.OCEANUS, CardName.SAGA_BIOENGINEERING, CardName.MICROFAC, CardName.TRON,
   CardName.UN_VENUS_INITIATIVE,

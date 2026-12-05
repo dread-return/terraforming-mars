@@ -1,4 +1,8 @@
 import {CardType} from '../../common/cards/CardType';
+import {CardName} from '../../common/cards/CardName';
+import {CARD_FOR_SPENDABLE_RESOURCE, SpendableCardResource} from '../../common/inputs/Spendable';
+import {DEFAULT_PAYMENT_VALUES} from '../../common/inputs/Payment';
+import {EPIC_PAYMENT_CORPS} from '../cards/epic/EpicHooks';
 import {temperatureIndex, temperatureValues} from '../../common/boards/temperatureTrack';
 import {IGame} from '../IGame';
 import {IPlayer} from '../IPlayer';
@@ -86,6 +90,19 @@ export const WEIGHTS = {
   /** M€ a player keeps in hand on top of what their cards will cost, before the rest counts as spare. */
   cashReserve: 10,
 };
+
+/**
+ * Cards whose resources pay for things, and what each resource pays: Kuiper Cooperative's asteroids, Spire's science,
+ * Aurorai's data, Dirigibles' floaters, the Epic corporations' own resources and so on.
+ */
+const PAYING_RESOURCES: ReadonlyMap<CardName, number> = new Map([
+  ...(Object.entries(CARD_FOR_SPENDABLE_RESOURCE) as Array<[SpendableCardResource, CardName]>)
+    .filter(([resource]) => resource !== 'epicResources')
+    .map(([resource, card]) => [card, DEFAULT_PAYMENT_VALUES[resource]] as [CardName, number]),
+  ...EPIC_PAYMENT_CORPS.map((card) => [card, DEFAULT_PAYMENT_VALUES.epicResources] as [CardName, number]),
+]);
+/** Stormcraft's floaters count as 2 heat each. */
+const STORMCRAFT_HEAT_PER_FLOATER = 2;
 
 /** Generations a game usually lasts with preludes, by player count (strategy guides: 2p mostly 9-12, 5p 6-9). */
 const TYPICAL_LENGTH: Record<number, number> = {1: 12, 2: 11, 3: 10, 4: 8.5, 5: 7.5, 6: 7};
@@ -245,7 +262,7 @@ export function playerValue(game: IGame, player: IPlayer, left: number = generat
   value += handValue(game, player, left);
 
   for (const card of player.tableau) {
-    value += (card.resourceCount ?? 0) * WEIGHTS.cardResource;
+    value += (card.resourceCount ?? 0) * resourceValue(card.name, heat, stock);
     if (card.type === CardType.CORPORATION || card.type === CardType.PRELUDE || card.type === CardType.CEO) {
       continue;
     }
@@ -293,6 +310,22 @@ export function moneyValue(player: IPlayer, left: number, tr: number, stock: num
   const spare = Math.max(0, Math.min(money, coming - handCost - WEIGHTS.cashReserve));
   const spareRate = Math.min(stock, Math.max(WEIGHTS.stockAtEnd, tr / WEIGHTS.standardProjectPerTR));
   return (money - spare) * stock + spare * spareRate;
+}
+
+/**
+ * One resource on a card, on top of any VP it scores (those are counted with the VP). A resource that pays for things is
+ * worth what it pays, like M€ in stock (so less near the end, which makes the bot spend it); Stormcraft's floaters are
+ * worth 2 heat. Anything else gets a small flat value for what it tends to lead to, which fades the same way.
+ */
+function resourceValue(card: CardName, heat: number, stock: number): number {
+  const pays = PAYING_RESOURCES.get(card);
+  if (pays !== undefined) {
+    return pays * stock;
+  }
+  if (card === CardName.STORMCRAFT_INCORPORATED) {
+    return STORMCRAFT_HEAT_PER_FLOATER * heat;
+  }
+  return WEIGHTS.cardResource * stock;
 }
 
 /** Roughly what a space's placement bonus is worth, in M€. */

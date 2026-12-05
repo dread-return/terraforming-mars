@@ -7,6 +7,7 @@ import {
 import {Capital} from '../../src/server/cards/base/Capital';
 import {SpaceElevator} from '../../src/server/cards/base/SpaceElevator';
 import {Tardigrades} from '../../src/server/cards/base/Tardigrades';
+import {KuiperCooperative} from '../../src/server/cards/promo/KuiperCooperative';
 import * as StateValueV1 from '../../src/server/bots/StateValueV1';
 import {setOxygenLevel, setTemperature, maxOutOceans} from '../TestingUtils';
 
@@ -116,6 +117,25 @@ describe('StateValue', () => {
     setTemperature(game, 8);
     expect(generationsLeft(game)).lt(start);
     expect(generationsLeft(game)).gte(1);
+  });
+
+  it('resources that pay for things are worth what they pay, and little in the last generation', () => {
+    const [game, player] = testGame(2);
+    const kuiper = new KuiperCooperative();
+    player.playCorporationCard(kuiper);
+    kuiper.resourceCount = 0;
+    const before = playerValue(game, player);
+    kuiper.resourceCount = 10;
+    // A Kuiper asteroid pays 1 M€ towards an asteroid or aquifer project.
+    expect(playerValue(game, player) - before).closeTo(10, 1e-9);
+
+    setOxygenLevel(game, 13);
+    setTemperature(game, 8);
+    maxOutOceans(player);
+    kuiper.resourceCount = 0;
+    const lateBefore = playerValue(game, player);
+    kuiper.resourceCount = 10;
+    expect(playerValue(game, player) - lateBefore).closeTo(10 * WEIGHTS.stockAtEnd, 1e-9);
   });
 
   it('a slow table never expects a game much longer than usual', () => {

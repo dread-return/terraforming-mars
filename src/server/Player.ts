@@ -5,7 +5,7 @@ import * as constants from '../common/constants';
 import {convertEnergyToHeat, energyStorageCapacity, onProductionWithEnergyStorage} from './cards/robantilles/EnergyStorage';
 import {PlayerId} from '../common/Types';
 import {MILESTONE_COST, PRODUCTION_MINIMUMS, REDS_RULING_POLICY_COST} from '../common/constants';
-import {cardsFromJSON, ceosFromJSON, corporationCardsFromJSON, newCorporationCard, preludesFromJSON} from './createCard';
+import {cardsFromJSON, ceosFromJSON, corporationCardsFromJSON, newCorporationCard, newPrelude, preludesFromJSON} from './createCard';
 import {CardName} from '../common/cards/CardName';
 import {CardType} from '../common/cards/CardType';
 import {Color} from '../common/Color';
@@ -2314,7 +2314,16 @@ export class Player implements IPlayer {
       player.pickedCorporationCard = newCorporationCard(d.pickedCorporationCard);
     }
 
-    player.pendingInitialActions = corporationCardsFromJSON(d.pendingInitialActions ?? []);
+    // Mostly corporations, but Eternity's Relativistic Reverberation queues itself as a first action too.
+    player.pendingInitialActions = [];
+    for (const name of d.pendingInitialActions ?? []) {
+      const card = newCorporationCard(name) ?? newPrelude(name) as unknown as ICorporationCard | undefined;
+      if (card !== undefined) {
+        player.pendingInitialActions.push(card);
+      } else {
+        console.warn(`card ${name} not found while loading game.`);
+      }
+    }
     player.dealtCorporationCards = corporationCardsFromJSON(d.dealtCorporationCards);
     player.dealtPreludeCards = preludesFromJSON(d.dealtPreludeCards);
     player.dealtCeoCards = ceosFromJSON(d.dealtCeoCards);

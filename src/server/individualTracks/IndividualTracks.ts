@@ -144,7 +144,8 @@ export class IndividualTracks {
     }
     for (const track of INDIVIDUAL_TRACK_NAMES) {
       if (IndividualTracks.leaders(player.game, track).includes(player)) {
-        builder.setVictoryPoints('victoryPoints', LEADER_VICTORY_POINTS, 'Leads the ${0} track', [track]);
+        // The results page lists these by name only (no message arguments), so the track goes in the text.
+        builder.setVictoryPoints('victoryPoints', LEADER_VICTORY_POINTS, `Leads the ${track} track`);
       }
     }
   }

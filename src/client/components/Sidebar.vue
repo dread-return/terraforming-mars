@@ -96,6 +96,7 @@ import LanguageIcon from '@/client/components/LanguageIcon.vue';
 import JumpMenu from '@/client/components/JumpMenu.vue';
 
 const MIN_TOP_ZOOM = 0.6;
+const MIN_TOP_ZOOM_TOUCH = 0.35;
 
 export default defineComponent({
   name: 'Sidebar',
@@ -203,7 +204,7 @@ export default defineComponent({
     trackMissing,
     /**
      * With many expansions the global parameters, ruling party and shortcuts can be taller than a short window
-     * leaves above the pinned buttons. Shrinks that part (down to 60%) so nothing overlaps.
+     * leaves above the pinned buttons. Shrinks that part (down to 60%, 35% on touch screens) so nothing overlaps.
      */
     fitTop(): void {
       const top = this.$refs.top as HTMLElement | undefined;
@@ -217,7 +218,9 @@ export default defineComponent({
       if (natural.height <= 0 || natural.height <= room) {
         return;
       }
-      top.style.setProperty('zoom', String(Math.max(MIN_TOP_ZOOM, room / natural.height)));
+      // Phones held sideways are much shorter than any desktop window: there, shrink further rather than overlap.
+      const coarse = typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches;
+      top.style.setProperty('zoom', String(Math.max(coarse ? MIN_TOP_ZOOM_TOUCH : MIN_TOP_ZOOM, room / natural.height)));
     },
   },
   computed: {

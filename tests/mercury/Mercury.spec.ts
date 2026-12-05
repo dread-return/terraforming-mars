@@ -198,6 +198,26 @@ describe('Mercury vs Mars', () => {
     expect(player2.getVictoryPoints().victoryPoints).eq(vp2);
   });
 
+  it('scores 2 VP for the most Mercury tags once the track is finished, ties all score', () => {
+    const detail = (p: TestPlayer) => p.getVictoryPoints().detailsCards.find((d) => d.cardName === 'Most Mercury tags (Mercury track)');
+    player.playedCards.push(newProjectCard(CardName.MERCURY_ADMINISTRATOR)!);
+    // Not finished yet: nobody scores.
+    Mercury.raiseTrack(player, MERCURY_TRACK_MAX - 1);
+    runAllActions(game);
+    expect(detail(player)).is.undefined;
+
+    Mercury.raiseTrack(player, 1);
+    runAllActions(game);
+    expect(detail(player)?.victoryPoint).eq(2);
+    expect(detail(player2)).is.undefined;
+    const before = player2.getVictoryPoints().total;
+
+    player2.playedCards.push(newProjectCard(CardName.MERCURY_ADMINISTRATOR)!);
+    expect(detail(player)?.victoryPoint).eq(2);
+    expect(detail(player2)?.victoryPoint).eq(2);
+    expect(player2.getVictoryPoints().total).eq(before + 2 + (newProjectCard(CardName.MERCURY_ADMINISTRATOR)!.getVictoryPoints(player2) ?? 0));
+  });
+
   it('playing a Mercury tag raises the track', () => {
     player.playCard(newProjectCard(CardName.MERCURY_ADMINISTRATOR)!);
     runAllActions(game);

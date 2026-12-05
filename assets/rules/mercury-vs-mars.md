@@ -10,7 +10,7 @@ Mercury is being settled too, and the corporations on Mars have to deal with eac
 
 - **Act cards**: 55 Treaties and Rivalries in their own deck (53 are dealt)
 - **Assets**: a new resource that is never kept; it goes straight into your Acts
-- The **Mercury board**: the Mercury track, Market Colonies, and two reserved areas (New Pompeii and Shadow Forest)
+- The **Mercury board**: the Mercury track (on the planetary tracks board instead when Pathfinders is in the game), Market Colonies, and two reserved areas (New Pompeii and Shadow Forest)
 - 3 new colonies: **Market Colonies** (always in play), **Shadow Colonies** and **The Asteroid Belt**
 - 40 project cards, 4 corporations (Athena Shipyards, Hephaestus Works, Hermes, Veles) and 4 preludes, many with the :tag:mercury: Mercury tag
 - 3 milestones (Opportunist, Starman, Solarist) and 3 awards (Tycoonist, Daedalus, Colonist)
@@ -77,6 +77,8 @@ Every Mercury tag you play raises the Mercury track one step (it goes from 0 to 
 | 13 | 1 asset | – |
 
 **Finishing the track:** if the track reaches 13, the player with the most Mercury tags scores **2 VP** at the end of the game (tied players all score).
+
+**With Pathfinders:** the Mercury track works just like a Pathfinders planetary track, so in those games it's drawn on the planetary tracks board, as a sixth row under the Moon (the top row is the rising player's rewards, the bottom row everyone's, and the crown at 13 is the 2 VP). The Mercury board then leaves its track out.
 
 ## Mercury colonies
 

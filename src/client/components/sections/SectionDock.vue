@@ -6,6 +6,7 @@
     Folding a section on the page (its header bar) doesn't take it out of the dock.
   - Bottom: the board's own controls, which used to sit in the corner of the Mars board over the space areas:
     "show tiles", the adjacency bonus button, and the rules tiles (Legacy of Mars glaciers, Industries).
+  On phones held upright it's a bar along the bottom of the screen instead (sections.less).
 -->
 <template>
   <nav ref="dock" class="section-dock" data-test="section-dock">
@@ -104,10 +105,12 @@ function fit() {
     return;
   }
   el.style.removeProperty('zoom');
-  const room = outer.clientHeight - 16;
-  const height = el.scrollHeight;
-  if (height > room && room > 0) {
-    el.style.setProperty('zoom', String(Math.max(MIN_ZOOM, room / height)));
+  // A column beside the sidebar, or (phones held upright) a bar along the bottom of the screen.
+  const across = getComputedStyle(outer).flexDirection === 'row';
+  const room = across ? outer.clientWidth - 16 : outer.clientHeight - 16;
+  const size = across ? el.scrollWidth : el.scrollHeight;
+  if (size > room && room > 0) {
+    el.style.setProperty('zoom', String(Math.max(MIN_ZOOM, room / size)));
   }
 }
 

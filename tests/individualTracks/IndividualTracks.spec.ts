@@ -309,6 +309,8 @@ describe('IndividualTracks', () => {
       expect(calculateVictoryPoints(player).total).eq(base + 6);
       expect(calculateVictoryPoints(player2).total).eq(calculateVictoryPoints(player2).total);
       expect(calculateVictoryPoints(player2).victoryPoints).eq(3);
+      // The results page shows these lines as they are, so they name the track.
+      expect(calculateVictoryPoints(player).detailsCards.map((d) => d.cardName)).to.include.members(['Leads the oxygen track', 'Leads the cities track']);
     });
   });
 

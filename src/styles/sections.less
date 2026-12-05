@@ -4,6 +4,7 @@
 @section-title-color: #f3d9a4;
 @section-dock-left: 60px; // Right of the main sidebar.
 @section-dock-width: 52px;
+@phone-dock-zoom: 2.4;
 
 // Each section's symbol: in the header bars, the dock and the jump menu.
 .section-icon {
@@ -443,13 +444,85 @@
   }
 }
 
-// Touch screens in portrait: the sidebar doubles in size (preferences.less), and so does the dock.
+// Touch screens in portrait (phones): the page is laid out 1260px wide and shrunk to fit, and the sidebar doubles in
+// size to stay tappable (preferences.less). A second column would shrink the page further, so the dock becomes a bar
+// along the bottom of the screen instead, doubled like the sidebar, within thumb's reach. Its rules tiles open
+// upwards, and a section it opens fills the screen above it.
 @media (hover: none) and (pointer: coarse) and (orientation: portrait) {
   .section-dock {
-    zoom: 2;
+    // A little bigger than the sidebar's doubling: these are the buttons you reach for most on a phone.
+    zoom: @phone-dock-zoom;
+    top: auto;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    height: @section-dock-width;
+    flex-direction: row;
+    border-right: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(0, 0, 0, 0.85);
   }
 
+  .section-dock__inner {
+    flex-direction: row;
+  }
+
+  .section-dock__button {
+    margin: 0 3px;
+  }
+
+  .section-dock__divider {
+    width: 1px;
+    height: 30px;
+    margin: 0 10px;
+  }
+
+  .section-dock__tools {
+    flex-direction: row;
+
+    .glacier-info-panel,
+    .industry-info-panel {
+      bottom: 56px;
+      left: auto;
+      right: 0;
+    }
+  }
+
+  // Room for the bar under the last things on the page.
   .main-container:has(.section-dock) {
-    margin-left: (@section-dock-left + @section-dock-width) * 2;
+    margin-left: 120px;
+    padding-bottom: @section-dock-width * @phone-dock-zoom + 20px;
+  }
+
+  .section-dock__panel {
+    top: 110px;
+    left: 130px;
+    right: 10px;
+    max-width: none;
+    max-height: calc(100vh - 110px - @section-dock-width * @phone-dock-zoom - 20px);
+  }
+
+  // The planetary tracks are wider than the room beside the sidebar: they scroll sideways rather than making the
+  // whole page wider (and so smaller on the screen).
+  // The Moon map's inner board reaches past its box (empty space, but it widens the page), and the players' rows run
+  // a few pixels over in tag-heavy games. (Not Mars: the GIGA board really is wider than a phone's page, and the
+  // page grows for it rather than hide part of it.)
+  .boards-row__planets,
+  .players-overview {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  // The contamination track goes under Mars when it doesn't fit beside it.
+  .boards-flow > .boards-row__mars {
+    flex-wrap: wrap;
+  }
+
+  .board-section--pathfinders {
+    max-width: 100%;
+
+    .board-section__body {
+      overflow-x: auto;
+    }
   }
 }

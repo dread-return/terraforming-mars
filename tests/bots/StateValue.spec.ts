@@ -1,8 +1,12 @@
 import {expect} from 'chai';
 import {testGame} from '../TestGame';
 import {
-  annuity, cardValue, expectedLength, generationsLeft, playerValue, relativeValue, trValue, vpValue,
+  WEIGHTS, annuity, cardValue, expectedLength, generationsLeft, handValue, playableCards, playerValue, relativeValue,
+  stockFactor, trValue, vpValue,
 } from '../../src/server/bots/StateValue';
+import {Capital} from '../../src/server/cards/base/Capital';
+import {SpaceElevator} from '../../src/server/cards/base/SpaceElevator';
+import {Tardigrades} from '../../src/server/cards/base/Tardigrades';
 import * as StateValueV1 from '../../src/server/bots/StateValueV1';
 import {setOxygenLevel, setTemperature, maxOutOceans} from '../TestingUtils';
 
@@ -35,11 +39,47 @@ describe('StateValue', () => {
     expect(trValue(game, 1)).eq(8);
   });
 
-  it('more M€ is worth exactly that', () => {
+  it('M€ the cards in hand will need is worth exactly that', () => {
     const [game, player] = testGame(2);
+    // A hand that costs more than all the money still to come.
+    for (let i = 0; i < 8; i++) {
+      player.cardsInHand.push(new Capital(), new SpaceElevator());
+    }
     const before = playerValue(game, player);
     player.megaCredits += 10;
     expect(playerValue(game, player)).closeTo(before + 10, 1e-9);
+  });
+
+  it('spare M€ that the hand cannot use is worth what a standard project turns it into', () => {
+    const [game, player] = testGame(2);
+    const before = playerValue(game, player);
+    player.megaCredits += 15;
+    const gain = playerValue(game, player) - before;
+    // About a TR (a standard project's worth), less than face value.
+    expect(gain).closeTo(trValue(game), 1e-9);
+    expect(gain).lt(15);
+    expect(gain).gt(15 * WEIGHTS.stockAtEnd);
+  });
+
+  it('M€ left in the last generation is worth little, so a standard project beats keeping it', () => {
+    expect(stockFactor(5)).eq(1);
+    expect(stockFactor(1)).eq(WEIGHTS.stockAtEnd);
+    expect(stockFactor(2)).within(WEIGHTS.stockAtEnd, 1);
+
+    const [game, player] = testGame(2);
+    setOxygenLevel(game, 13);
+    setTemperature(game, 8);
+    maxOutOceans(player);
+    expect(generationsLeft(game)).eq(1);
+    for (let i = 0; i < 4; i++) {
+      player.cardsInHand.push(new Capital());
+    }
+    player.megaCredits = 30;
+    const before = playerValue(game, player);
+    // The asteroid standard project: 14 M€ for a TR.
+    player.megaCredits -= 14;
+    player.increaseTerraformRating();
+    expect(playerValue(game, player)).gt(before);
   });
 
   it('heat stops counting as terraforming once the temperature is maxed', () => {
@@ -78,6 +118,42 @@ describe('StateValue', () => {
     expect(generationsLeft(game)).gte(1);
   });
 
+  it('a slow table never expects a game much longer than usual', () => {
+    const [game] = testGame(2);
+    const length = expectedLength(game);
+    game.generation = 4;
+    setOxygenLevel(game, 1);
+    // Barely any progress: the pace alone would predict dozens of generations.
+    expect(generationsLeft(game)).lte(length + WEIGHTS.lengthSlack - 3);
+    game.generation = 20;
+    expect(generationsLeft(game)).eq(1);
+  });
+
+  it('counts the Moon rates when the Moon has to be finished', () => {
+    const [moon, moonPlayer] = testGame(2, {moonExpansion: true, requiresMoonTrackCompletion: true});
+    const [plain] = testGame(2, {moonExpansion: true});
+    expect(expectedLength(moon)).gt(expectedLength(plain));
+
+    setOxygenLevel(moon, 14);
+    setTemperature(moon, 8);
+    maxOutOceans(moonPlayer);
+    // Mars is done but the Moon isn't: this is not the last generation.
+    expect(generationsLeft(moon)).gt(1);
+  });
+
+  it('cards beyond what the player can afford to play are worth only selling them', () => {
+    const [game, player] = testGame(2);
+    const left = generationsLeft(game);
+    const playable = playableCards(player, left);
+    for (let i = 0; i < Math.ceil(playable) + 5; i++) {
+      player.cardsInHand.push(new Tardigrades());
+    }
+    const before = handValue(game, player, left);
+    player.cardsInHand.push(new Tardigrades());
+    expect(handValue(game, player, left) - before).closeTo(WEIGHTS.cardFloor, 1e-9);
+    expect(before).lt(player.cardsInHand.length * cardValue(game, left));
+  });
+
   it('games with more players are expected to be shorter', () => {
     const [twoPlayers] = testGame(2);
     const [fivePlayers] = testGame(5);
@@ -89,8 +165,9 @@ describe('StateValue', () => {
     const [slow] = testGame(2);
     fast.generation = 4;
     slow.generation = 4;
-    setOxygenLevel(fast, 8);
-    setOxygenLevel(slow, 2);
+    setOxygenLevel(fast, 14);
+    setTemperature(fast, -10);
+    setOxygenLevel(slow, 6);
     expect(generationsLeft(fast)).lt(generationsLeft(slow));
   });
 

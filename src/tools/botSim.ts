@@ -1,6 +1,7 @@
 /**
  * Plays whole games with bots in every seat, across many combinations of expansions, boards and options, to find bugs.
  *
+ *   npx tsx src/tools/botSim.ts --mode endgame --bots medium  do bot-only games finish? (10 boards and options)
  *   npx tsx src/tools/botSim.ts --mode sweep                  every board, expansion and option on its own, plus player counts
  *   npx tsx src/tools/botSim.ts --mode random --games 200     random combinations
  *   npx tsx src/tools/botSim.ts --mode sink --games 30        everything switched on
@@ -22,7 +23,7 @@
  */
 import {fork} from 'node:child_process';
 import * as fs from 'node:fs';
-import {BoardName} from '../common/boards/BoardName';
+import {BoardName, LEGACY_BOARDS} from '../common/boards/BoardName';
 import {DEFAULT_EXPANSIONS, EPIC_CORPORATIONS_NEEDS, Expansion} from '../common/cards/GameModule';
 import {BOT_DIFFICULTIES, BotDifficulty, NewGameConfig} from '../common/game/NewGameConfig';
 import {RandomMAOptionType} from '../common/ma/RandomMAOptionType';
@@ -143,6 +144,26 @@ function sweepJobs(): Array<{label: string, config: NewGameConfig}> {
   jobs.push({label: 'postludes + highorbit + industries', config: withExpansions(baseConfig(2), 'postludes', 'highorbit', 'industries')});
   jobs.push({label: 'giga board', config: {...withExpansions(baseConfig(3), 'postludes', 'industries'), boards: [BoardName.GIGA], individualTracks: true}});
   return jobs;
+}
+
+/**
+ * Does a bot-only game get to the end? Ten 2-player games with every expansion on except Underworld, Ares and Epic:
+ * Tharsis, Venus required (with and without Venus Phase 2), Moon required, the four Legacy boards, GIGA, and GIGA with
+ * Venus and Moon required. Run with --bots medium; the report's generation column is when each game ended.
+ */
+function endgameJobs(): Array<{label: string, config: NewGameConfig}> {
+  const all = EXPANSION_LIST.filter((e) => e !== 'underworld' && e !== 'ares' && e !== 'epic' && e !== 'venusphase2');
+  const base = (board: BoardName, extra: Partial<NewGameConfig> = {}, phase2 = false) =>
+    ({...withExpansions(baseConfig(2), ...all, ...(phase2 ? ['venusphase2' as Expansion] : [])), boards: [board], ...extra});
+  return [
+    {label: 'endgame tharsis', config: base(BoardName.THARSIS)},
+    {label: 'endgame venus required', config: base(BoardName.THARSIS, {requiresVenusTrackCompletion: true})},
+    {label: 'endgame venus required + phase 2', config: base(BoardName.THARSIS, {requiresVenusTrackCompletion: true}, true)},
+    {label: 'endgame moon required', config: base(BoardName.THARSIS, {requiresMoonTrackCompletion: true})},
+    ...LEGACY_BOARDS.map((board) => ({label: `endgame ${board}`, config: base(board)})),
+    {label: 'endgame giga', config: base(BoardName.GIGA)},
+    {label: 'endgame giga + venus + moon required', config: base(BoardName.GIGA, {requiresVenusTrackCompletion: true, requiresMoonTrackCompletion: true})},
+  ];
 }
 
 function randomJobs(count: number, rng: SeededRandom, allOn: boolean): Array<{label: string, config: NewGameConfig}> {
@@ -497,6 +518,7 @@ async function main() {
   case 'sweep': configs = sweepJobs(); break;
   case 'random': configs = randomJobs(games, rng, false); break;
   case 'sink': configs = randomJobs(games, rng, true); break;
+  case 'endgame': configs = endgameJobs(); break;
   default: throw new Error(`Unknown --mode ${mode}`);
   }
   const only = arg('only');

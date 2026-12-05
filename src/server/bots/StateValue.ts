@@ -8,6 +8,7 @@ import {SpaceBonus} from '../../common/boards/SpaceBonus';
 import {SpaceType} from '../../common/boards/SpaceType';
 import {Orbit} from '../boards/Orbit';
 import {Space} from '../boards/Space';
+import {MAXIMUM_HABITAT_RATE, MAXIMUM_LOGISTIC_RATE, MAXIMUM_MINING_RATE} from '../../common/constants';
 
 /**
  * How much a position is worth to one player, in M€. The medium bot compares the value before and after each option
@@ -21,7 +22,12 @@ import {Space} from '../boards/Space';
  *  - A TR is a VP plus 1 M€ production, which comes to about 8 M€ all game.
  *  - A VP is worth about 4 M€ at the start and 8 M€ in the last generation.
  *  - Heat and plants are worth what they convert into, and stop counting as terraforming once their parameter is done.
- *  - How long the game will last is read from the player count and from how fast the table is terraforming.
+ *  - How long the game will last is read from the player count and from how fast the table is terraforming, but never
+ *    longer than a normal game of this kind plus a little: a slow table doesn't make the bots expect an endless game.
+ *  - Money, steel and titanium left at the end score nothing. In the last generations they count only for what they
+ *    can still buy, so the bots spend them on standard projects to finish the game.
+ *  - Money a player will have beyond what the cards in their hand cost will end up in standard projects anyway, so that
+ *    spare money is only worth what standard projects give for it.
  */
 
 /** Tunable numbers, in one place so a tuning run can change them. */
@@ -61,6 +67,24 @@ export const WEIGHTS = {
   orbitVisit: 3,
   /** Share of a reserved space's placement bonus that the reservation is worth (Land Claim, Proxima's Protection). */
   reservedSpaceShare: 0.6,
+  /** Generations a game may run past its usual length before the bots treat every generation as the last. */
+  lengthSlack: 1,
+  /** Generations without preludes add to the usual length (the strategy guides' lengths assume preludes). */
+  noPreludeLength: 1.5,
+  /** What 1 M€ (or a steel or titanium's worth) left in stock counts for in the last generation: only what a standard
+   *  project still turns it into, at a poor rate. Kept below the worst standard project's rate (an asteroid: 8 M€ of
+   *  TR for 14 M€, about 0.57) so that the bots spend their money rather than keep it. */
+  stockAtEnd: 0.3,
+  /** Over how many generations before the last stock loses its value. */
+  stockFade: 2,
+  /** Income a player spends per card they play, counting the 3 M€ to buy it and what goes to standard projects,
+   *  milestones, awards and trades: for how many cards in hand they can still use. */
+  cardPlayCost: 25,
+  /** M€ per TR from standard projects, roughly (asteroid 14, aquifer 18 less its bonuses, greenery 23 for a TR and a
+   *  VP). Money a player can't spend on their own cards before the end ends up there. */
+  standardProjectPerTR: 15,
+  /** M€ a player keeps in hand on top of what their cards will cost, before the rest counts as spare. */
+  cashReserve: 10,
 };
 
 /** Generations a game usually lasts with preludes, by player count (strategy guides: 2p mostly 9-12, 5p 6-9). */
@@ -81,8 +105,15 @@ function tracks(game: IGame): Array<Track> {
     },
     {done: game.board.getOceanSpaces().length, total: max.oceans},
   ];
-  if (game.gameOptions.requiresVenusTrackCompletion) {
+  if (game.gameOptions.venusNextExtension && game.gameOptions.requiresVenusTrackCompletion) {
     result.push({done: game.getVenusScaleLevel() / max.venusStep, total: max.venus / max.venusStep});
+  }
+  // The Moon's three rates, when the game only ends once they are maxed too.
+  const moon = game.moonData;
+  if (moon !== undefined && game.gameOptions.requiresMoonTrackCompletion) {
+    result.push({done: moon.habitatRate, total: MAXIMUM_HABITAT_RATE});
+    result.push({done: moon.miningRate, total: MAXIMUM_MINING_RATE});
+    result.push({done: moon.logisticRate, total: MAXIMUM_LOGISTIC_RATE});
   }
   // Legacy of Mars (Medea, Proxima): radiation protection has to be finished too.
   if (max.radiation !== undefined) {
@@ -100,9 +131,13 @@ export function expectedLength(game: IGame): number {
   // Longer tracks (the GIGA board) make longer games, though cards that move them further also come along.
   length *= Math.pow(steps / STANDARD_STEPS, 0.75);
   const options = game.gameOptions;
-  if (options.expansions.venus && !options.solarPhaseOption) {
-    // Venus is one more thing to spend on that doesn't end the game.
+  if (options.expansions.venus && !options.solarPhaseOption && !options.requiresVenusTrackCompletion) {
+    // Venus is one more thing to spend on that doesn't end the game. (When it has to be finished, its steps already
+    // count above.)
     length += 1;
+  }
+  if (!options.expansions.prelude) {
+    length += WEIGHTS.noPreludeLength;
   }
   if (options.expansions.colonies) {
     length += 0.5;
@@ -116,6 +151,10 @@ export function expectedLength(game: IGame): number {
  * At first it follows the usual length for this many players. From the second generation on it leans more and more on
  * the table's own pace: the steps still needed divided by the steps taken per generation so far. A table of heat and
  * plant players closes fast; a table of engine builders drags on.
+ *
+ * It never runs past the usual length plus `lengthSlack`: real players close a game that drags, and a bot that
+ * expected an endless game would keep building its engine and never close it. Past that point every generation is
+ * treated as the last.
  */
 export function generationsLeft(game: IGame): number {
   const all = tracks(game);
@@ -131,7 +170,18 @@ export function generationsLeft(game: IGame): number {
   const pace = done / played;
   const observed = pace > 0 ? remaining / pace + 0.5 : prior;
   const trust = Math.min(0.8, (game.generation - 1) / 4);
-  return Math.max(1, (1 - trust) * prior + trust * observed);
+  const estimate = (1 - trust) * prior + trust * observed;
+  const deadline = length + WEIGHTS.lengthSlack - (game.generation - 1);
+  return Math.max(1, Math.min(estimate, deadline));
+}
+
+/**
+ * What 1 M€ in stock is worth: its face value while there is time to spend it well, falling to `stockAtEnd` in the last
+ * generation, when only standard projects are left to spend it on and anything still in stock after that scores nothing.
+ */
+export function stockFactor(left: number): number {
+  const time = Math.max(0, Math.min(1, (left - 1) / WEIGHTS.stockFade));
+  return WEIGHTS.stockAtEnd + (1 - WEIGHTS.stockAtEnd) * time;
 }
 
 /** What 1 M€ of income for each of the next `n` generations is worth now. */
@@ -171,7 +221,9 @@ export function playerValue(game: IGame, player: IPlayer, left: number = generat
   const heatAsTR = temperatureOpen ? WEIGHTS.conversionShare * tr / 8 : 0;
   // Legacy of Mars, Proxima: no temperature track, but Twilight farming turns 4 heat into 2 plants.
   const heatAsPlants = trackMissing('temperature', game.max) ? plant / 2 : 0;
-  const heat = Math.max(heatAsTR, heatAsPlants, player.canUseHeatAsMegaCredits ? 1 : WEIGHTS.spentHeat);
+  // Helion spends heat as M€, so it is worth what M€ in stock is worth (less near the end).
+  const stock = stockFactor(left);
+  const heat = Math.max(heatAsTR, heatAsPlants, player.canUseHeatAsMegaCredits ? stock : WEIGHTS.spentHeat);
 
   let value = 0;
   value += p.megacredits * income;
@@ -183,14 +235,14 @@ export function playerValue(game: IGame, player: IPlayer, left: number = generat
   // Plants from the last production phase can still become a greenery, so they count one generation more.
   value += p.plants * plant * annuity(Math.min(left, WEIGHTS.plantHorizon));
 
-  value += player.megaCredits;
-  value += player.steel * WEIGHTS.steel;
-  value += player.titanium * WEIGHTS.titanium;
+  value += moneyValue(player, left, tr, stock);
+  value += player.steel * WEIGHTS.steel * stock;
+  value += player.titanium * WEIGHTS.titanium * stock;
   value += player.energy * WEIGHTS.energy;
   value += player.heat * heat;
   value += player.plants * plant;
 
-  value += player.cardsInHand.length * cardValue(game, left);
+  value += handValue(game, player, left);
 
   for (const card of player.tableau) {
     value += (card.resourceCount ?? 0) * WEIGHTS.cardResource;
@@ -224,6 +276,25 @@ export function playerValue(game: IGame, player: IPlayer, left: number = generat
   return value;
 }
 
+/**
+ * The M€ in stock. All of it is worth face value (`stock`, less near the end) while the player's cards in hand can use
+ * it. Money beyond that, counting the income still to come, will go into standard projects sooner or later, so the
+ * spare part of what they hold is only worth what a standard project turns it into. That makes a bot with money to
+ * spare and little to play terraform with it, as a player would, instead of saving it all game.
+ */
+export function moneyValue(player: IPlayer, left: number, tr: number, stock: number = stockFactor(left)): number {
+  const money = player.megaCredits;
+  if (money <= 0) {
+    return money * stock;
+  }
+  const income = player.production.megacredits + player.terraformRating;
+  const coming = money + Math.max(0, income) * Math.max(0, left - 1);
+  const handCost = player.cardsInHand.reduce((sum, card) => sum + (card.cost ?? 0), 0);
+  const spare = Math.max(0, Math.min(money, coming - handCost - WEIGHTS.cashReserve));
+  const spareRate = Math.min(stock, Math.max(WEIGHTS.stockAtEnd, tr / WEIGHTS.standardProjectPerTR));
+  return (money - spare) * stock + spare * spareRate;
+}
+
 /** Roughly what a space's placement bonus is worth, in M€. */
 function bonusValue(space: Space, v: {plant: number, heat: number, income: number, left: number, game: IGame}): number {
   let total = 0;
@@ -244,6 +315,23 @@ function bonusValue(space: Space, v: {plant: number, heat: number, income: numbe
   return total;
 }
 
+/**
+ * About how many cards `player` can still afford to play before the game ends: two, plus their income for the
+ * productions left at about `cardPlayCost` a card. Money in stock is left out on purpose, so that spending it on
+ * something else doesn't look like it makes the hand worth less.
+ */
+export function playableCards(player: IPlayer, left: number): number {
+  const income = Math.max(0, player.production.megacredits + player.terraformRating);
+  return 2 + income * Math.max(1, left - 1) / WEIGHTS.cardPlayCost;
+}
+
+/** The cards in hand: the ones there is money and time to play are worth `cardValue`, the rest only selling them. */
+export function handValue(game: IGame, player: IPlayer, left: number = generationsLeft(game)): number {
+  const count = player.cardsInHand.length;
+  const useful = Math.min(count, playableCards(player, left));
+  return useful * cardValue(game, left) + (count - useful) * WEIGHTS.cardFloor;
+}
+
 /** A card in hand: worth its buying price while there is time to play it, then only what selling it brings. */
 export function cardValue(game: IGame, left: number = generationsLeft(game)): number {
   const full = game.players.length === 2 ? WEIGHTS.cardInHandTwoPlayers : WEIGHTS.cardInHand;
@@ -255,9 +343,10 @@ export function cardValue(game: IGame, left: number = generationsLeft(game)): nu
  * The gain for `player` of going from one position to another, as the sum over players. The player's own change counts
  * fully, the others' counts against it. With one opponent, what it gains is nearly as bad as losing that much; with
  * four, each one matters a quarter as much.
+ *
+ * `left` lets the bot value every option it tries against the same game length (see HeuristicBot.decideAction).
  */
-export function relativeValue(game: IGame, player: IPlayer): number {
-  const left = generationsLeft(game);
+export function relativeValue(game: IGame, player: IPlayer, left: number = generationsLeft(game)): number {
   const opponents = game.players.filter((p) => p !== player);
   if (opponents.length === 0) {
     return playerValue(game, player, left);

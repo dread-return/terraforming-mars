@@ -32,7 +32,8 @@ import * as StateValue from './StateValue';
 /** How the bot values a position. StateValue is the current model; StateValueV1 is kept to compare against. */
 export type ValueModel = {
   generationsLeft(game: IGame): number;
-  relativeValue(game: IGame, player: IPlayer): number;
+  /** `left` is the game length to value against; models that don't take it work it out themselves. */
+  relativeValue(game: IGame, player: IPlayer, left?: number): number;
 };
 
 const PASS = 'Pass for this generation';
@@ -171,7 +172,11 @@ export class HeuristicBot implements IBot {
 
     // One copy of the game's state, parsed afresh for every trial.
     const saved = JSON.stringify(trimDecks(game.serialize()));
-    const baseline = this.values.relativeValue(game, player);
+    // Every option is valued against the same game length as doing nothing. Otherwise a step on a global parameter
+    // would look like a loss: it shortens the expected game, which makes the bot's own production and hand worth less,
+    // and the bots would never finish a game. Whether ending sooner suits the bot is for a stronger bot to weigh.
+    const left = this.values.generationsLeft(game);
+    const baseline = this.values.relativeValue(game, player, left);
     const started = Date.now();
     // Cheap options first, so that a time limit cuts the expensive ones.
     const style = this.style;
@@ -187,11 +192,15 @@ export class HeuristicBot implements IBot {
         break;
       }
       const trial = ordered[i];
-      const outcome = this.tryOut(saved, player, trial.response);
+      const outcome = this.tryOut(saved, player, trial.response, left);
       if (outcome === undefined) {
         continue;
       }
       const value = outcome.value + (this.rng.next() * 2 - 1) * style.noise;
+      if (process.env.BOT_DEBUG) {
+        const sub = JSON.stringify(trial.response).slice(0, 90);
+        console.log(`  [${player.name} g${game.generation}] ${(value - baseline).toFixed(1).padStart(6)}  ${trial.label} ${sub}`);
+      }
       if (best === undefined || value > best.outcome.value) {
         best = {trial, outcome: {...outcome, value}};
       }
@@ -256,11 +265,22 @@ export class HeuristicBot implements IBot {
         if (option.enabled?.[i] === false) {
           return;
         }
-        try {
-          responses.push(this.random.cardToPlay(option, player, card, 0, true));
-        } catch (e) {
-          if (!(e instanceof InputError)) {
-            throw e;
+        // Two ways to pay: spending steel, titanium, heat and card resources first, or M€ first. Usually the first is
+        // right, but those resources can be worth keeping (Helion's heat for the Thermalist award or the temperature,
+        // microbes and floaters that score). Both are tried when they differ, and the better one wins.
+        const seen = new Set<string>();
+        for (const othersFirst of [true, false]) {
+          try {
+            const response = this.random.cardToPlay(option, player, card, 0, othersFirst);
+            const key = JSON.stringify(response);
+            if (!seen.has(key)) {
+              seen.add(key);
+              responses.push(response);
+            }
+          } catch (e) {
+            if (!(e instanceof InputError)) {
+              throw e;
+            }
           }
         }
       });
@@ -312,7 +332,7 @@ export class HeuristicBot implements IBot {
    * Takes `response` on a copy of the game and plays out the rest of that action. Returns the value of what's left and
    * the answers given, or undefined when the engine would not take it.
    */
-  private tryOut(saved: string, player: IPlayer, response: InputResponse): Outcome | undefined {
+  private tryOut(saved: string, player: IPlayer, response: InputResponse, left: number): Outcome | undefined {
     return Simulation.run(() => {
       let copy;
       try {
@@ -343,7 +363,7 @@ export class HeuristicBot implements IBot {
         // The engine refused this option on the copy (or it broke on it). Either way, don't take it.
         return undefined;
       }
-      return {value: this.values.relativeValue(copy, me), trail};
+      return {value: this.values.relativeValue(copy, me, left), trail};
     });
   }
 
@@ -458,7 +478,9 @@ export class HeuristicBot implements IBot {
     if (title.includes('to buy')) {
       const left = this.values.generationsLeft(player.game);
       const affordable = Math.floor(Math.max(0, player.megaCredits - 8) / 3);
-      const count = Math.max(input.config.min, Math.min(input.config.max, affordable, left > 3 ? 4 : 1));
+      // Don't buy past what there's money and time to play: a card still in hand at the end was a wasted 3 M€.
+      const room = Math.floor(StateValue.playableCards(player, left) - player.cardsInHand.length);
+      const count = Math.max(input.config.min, Math.min(input.config.max, affordable, left > 3 ? 4 : 1, Math.max(0, room)));
       return ranked.slice(0, count).map((c) => c.name);
     }
     if (input.config.min === 1 && input.config.max === 1 && title.toLowerCase().includes('pass')) {

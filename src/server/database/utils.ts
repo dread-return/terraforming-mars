@@ -41,3 +41,11 @@ export function daysAgoToSeconds(dayString: string | undefined, defaultValue: nu
   const date = addDays(new Date(), -days);
   return dateToSeconds(date);
 }
+
+/**
+ * The Postgres database to use: POSTGRES_HOST if set, otherwise DATABASE_URL, which Heroku Postgres sets and keeps
+ * up to date when it rotates the database password (a copy in POSTGRES_HOST would go stale).
+ */
+export function postgresUrl(env: Record<string, string | undefined> = process.env): string | undefined {
+  return env.POSTGRES_HOST || env.DATABASE_URL || undefined;
+}

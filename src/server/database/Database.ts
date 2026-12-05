@@ -3,6 +3,7 @@ import {SQLite} from './SQLite';
 import {IDatabase} from './IDatabase';
 import {LocalFilesystem} from './LocalFilesystem';
 import {MetricsDelegate} from './MetricsDelegate';
+import {postgresUrl} from './utils';
 
 export class Database {
   private static instance: IDatabase;
@@ -17,7 +18,7 @@ export class Database {
   }
 
   private static createInstance(): IDatabase {
-    if (process.env.POSTGRES_HOST !== undefined) {
+    if (postgresUrl() !== undefined) {
       console.log('Connecting to Postgres database.');
       return new PostgreSQL();
     }

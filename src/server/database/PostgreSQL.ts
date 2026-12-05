@@ -5,7 +5,7 @@ import {IGame, Score} from '../IGame';
 import {GameOptions} from '../game/GameOptions';
 import {GameId, ParticipantId, isGameId, safeCast} from '../../common/Types';
 import {SerializedGame} from '../SerializedGame';
-import {daysAgoToSeconds, stringToBoolean, stringToNumber} from './utils';
+import {daysAgoToSeconds, postgresUrl, stringToBoolean, stringToNumber} from './utils';
 import {GameIdLedger} from './IDatabase';
 import {Session, SessionId} from '../auth/Session';
 import {toID} from '../../common/utils/utils';
@@ -81,7 +81,7 @@ export class PostgreSQL implements IDatabase {
 
   constructor(
     private config: pg.ClientConfig = {
-      connectionString: process.env.POSTGRES_HOST,
+      connectionString: postgresUrl(),
     }) {
     if (config.connectionString?.startsWith('postgres')) {
       config.ssl = {

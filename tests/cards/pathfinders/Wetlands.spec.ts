@@ -117,6 +117,20 @@ describe('Wetlands', () => {
     expect(player.terraformRating).eq(22);
   });
 
+  it('asks again if its space was taken before the tile is placed', () => {
+    player.plants = 4;
+    addOcean(player2, '15');
+    addOcean(player2, '16');
+    const selectSpace = cast(card.play(player), SelectSpace);
+    expect(selectSpace.spaces.map(toID)).deep.eq(['09', '23']);
+    // Something else resolves first and builds on 09 (seen on the GIGA board).
+    addGreenery(player2, '09');
+    const again = cast(selectSpace.cb(game.board.getSpaceOrThrow('09')), SelectSpace);
+    expect(again.spaces.map(toID)).deep.eq(['23']);
+    again.cb(again.spaces[0]);
+    expect(game.board.getSpaceOrThrow('23').tile?.tileType).eq(TileType.WETLANDS);
+  });
+
   it('Wetlands does not count toward global parameters', () => {
     const spaces = game.board.getAvailableSpacesOnLand(player);
     // this is an awkward hack, but because this is using emptyboard, no spaces are dedicated for ocean.

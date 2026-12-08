@@ -20,6 +20,8 @@ import {Player} from '../../src/server/Player';
 import {generateRandomId} from '../../src/server/utils/server-ids';
 import {baseConfig} from '../../src/tools/botGameConfig';
 import {BotDifficulty} from '../../src/common/game/NewGameConfig';
+import {testGame} from '../TestGame';
+import {RelativisticReverberation} from '../../src/server/cards/eternity/RelativisticReverberation';
 
 function newBotGame(levels: ReadonlyArray<BotDifficulty>): IGame {
   const config = baseConfig(levels.length);
@@ -58,6 +60,32 @@ function gameAtAMediumMenu(): {game: IGame, player: IPlayer, driver: BotDriver} 
 }
 
 describe('HeuristicBot', () => {
+  it('tries every menu entry before a second variant of any, so one entry with many free variants cannot crowd out the rest', () => {
+    const or = (index: number, card: string) => ({type: 'or', index, response: {type: 'card', cards: [card]}} as any);
+    // 30 free ways to take entry 8 (one per card to discard), and one standard project that costs 14.
+    const trials = [
+      ...Array.from({length: 30}, (_, i) => ({response: or(8, `card ${i}`), cost: 0})),
+      {response: or(7, 'Asteroid:SP'), cost: 14},
+    ];
+    const ordered = HeuristicBot.roundRobin(trials).slice(0, 24);
+    expect(ordered.map((t) => (t.response as {index: number}).index)).includes(7);
+    expect(ordered[0].cost).eq(0);
+    expect(ordered[1].response.index).eq(7);
+  });
+
+  it('takes a pending first action even when it gains nothing, instead of passing every generation', () => {
+    const [game, player] = testGame(2, {eternityExpansion: true, preludeExtension: true});
+    game.phase = Phase.ACTION;
+    // Nothing for Relativistic Reverberation to copy, so its first action is worth nothing.
+    player.pendingInitialActions.push(new RelativisticReverberation() as any);
+    player.takeAction();
+    const menu = player.getWaitingFor() as OrOptions;
+    const first = menu.options.findIndex((o) => o instanceof SelectOption && typeof o.title !== 'string' && o.title.message.startsWith('Take first action'));
+    expect(first).gte(0);
+    const response = new HeuristicBot(new SeededRandom(0.5)).decide(menu, player, 0);
+    expect((response as {index: number}).index).eq(first);
+  });
+
   it('plays a few generations against a random bot without the engine rejecting anything', () => {
     const game = newBotGame(['medium', 'easy']);
     const driver = new BotDriver({easy: new RandomBot(new SeededRandom(0.3)), medium: new HeuristicBot(new SeededRandom(0.4))});

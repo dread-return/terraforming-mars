@@ -6,14 +6,17 @@
  * Options: --games N (default 10), --players N (default as many as --seats), --seats LIST (comma separated difficulties,
  * default easy,medium; the list repeats to fill the table), --seed N (default 1), --max-gen N (default 14),
  * --board NAME (default Tharsis), --expansions LIST (comma separated expansion keys to tick on top of the defaults,
- * e.g. prelude,venus,colonies,turmoil), --ares-extreme (Ares with its extreme variant).
+ * e.g. prelude,venus,colonies,turmoil), --ares-extreme (Ares with its extreme variant), --draft (draft the opening hand,
+ * preludes, CEOs and every research phase), --giga-turmoil (Giga Turmoil, with its party draft).
  *
- * Besides the difficulties, a seat can be `medium-v1` (the medium bot with the first value model, StateValueV1, to
+ * Besides the difficulties, a seat can be `medium-face` (the medium bot choosing cards by their face, as before it
+ * priced them), `medium-v1` (the medium bot with the first value model, StateValueV1, to
  * check that a change to the value model is an improvement) or `random` (the random bot easy used to be).
  *
  * The seats rotate between games so that no difficulty always has the first move. A game that reaches --max-gen is
  * scored as it stands.
  */
+import {CardType} from '../common/cards/CardType';
 import {BoardName} from '../common/boards/BoardName';
 import {BOT_DIFFICULTIES, BotDifficulty} from '../common/game/NewGameConfig';
 import {SeededRandom} from '../common/utils/Random';
@@ -36,7 +39,7 @@ async function main() {
   const {calculateVictoryPoints} = await import('../server/game/calculateVictoryPoints');
   const {BotDriver} = await import('../server/bots/BotDriver');
   const {RandomBot} = await import('../server/bots/RandomBot');
-  const {HeuristicBot, EASY_STYLE} = await import('../server/bots/HeuristicBot');
+  const {HeuristicBot, EASY_STYLE, MEDIUM_STYLE} = await import('../server/bots/HeuristicBot');
   const StateValue = await import('../server/bots/StateValue');
 
   globalInitialize();
@@ -47,7 +50,7 @@ async function main() {
   });
 
   const StateValueV1 = await import('../server/bots/StateValueV1');
-  const VARIANTS: Record<string, BotDifficulty> = {'medium-v1': 'medium', 'random': 'easy'};
+  const VARIANTS: Record<string, BotDifficulty> = {'medium-v1': 'medium', 'medium-face': 'medium', 'random': 'easy'};
   const seats = arg('seats', 'easy,medium').split(',').map((s) => s.trim());
   for (const seat of seats) {
     if (!(BOT_DIFFICULTIES as ReadonlyArray<string>).includes(seat) && VARIANTS[seat] === undefined) {
@@ -78,6 +81,17 @@ async function main() {
       levels.push(seats[(i + g) % seats.length]);
     }
     const config = baseConfig(playerCount);
+    if (process.argv.includes('--draft')) {
+      // Leo's table drafts everything: the opening hand, preludes, CEOs and every research phase.
+      config.draftVariant = true;
+      config.initialDraft = true;
+      config.preludeDraftVariant = true;
+      config.ceosDraftVariant = true;
+    }
+    if (process.argv.includes('--giga-turmoil')) {
+      config.expansions.turmoil = true;
+      config.gigaTurmoil = true;
+    }
     if (process.argv.includes('--ares-extreme')) {
       config.expansions.ares = true;
       config.aresExtremeVariant = true;
@@ -100,6 +114,7 @@ async function main() {
       'random': new RandomBot(rng),
       'medium': new HeuristicBot(rng, Infinity),
       'medium-v1': new HeuristicBot(rng, Infinity, StateValueV1),
+      'medium-face': new HeuristicBot(rng, Infinity, StateValue, {...MEDIUM_STYLE, priceCards: false}),
     };
     const driver = new BotDriver((player) => bots[levels[players.indexOf(player as typeof players[number])]]);
     const isOver = () => game.phase === Phase.END;
@@ -108,6 +123,16 @@ async function main() {
     }
 
     const scores = players.map((p) => calculateVictoryPoints(p).total);
+    if (process.argv.includes('--verbose')) {
+      // Who played what, and anything the engine turned down.
+      players.forEach((p, i) => {
+        const corps = [...p.tableau].filter((c) => c.type === CardType.CORPORATION).map((c) => c.name).join(' + ') || 'no corporation';
+        console.log(`  ${levels[i]}: ${corps}, TR ${p.terraformRating}, ${scores[i]} VP, ${p.tableau.length} cards played`);
+      });
+      for (const [kind, count] of driver.rejections) {
+        console.log(`  rejected: ${kind} ×${count}`);
+      }
+    }
     const top = Math.max(...scores);
     const winners = players.filter((_, i) => scores[i] === top);
     for (const w of winners) {

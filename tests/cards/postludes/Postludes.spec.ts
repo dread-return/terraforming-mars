@@ -33,6 +33,7 @@ import {Board} from '../../../src/server/boards/Board';
 import {FlightAcademy} from '../../../src/server/cards/postludes/FlightAcademy';
 import {CityProjectLibrary} from '../../../src/server/cards/postludes/CityProjectLibrary';
 import {Asteroid} from '../../../src/server/cards/base/Asteroid';
+import {ProjectInspection} from '../../../src/server/cards/promo/ProjectInspection';
 import {SteelIndustryStandardProject} from '../../../src/server/cards/industries/IndustryStandardProjects';
 import {AmusementPark} from '../../../src/server/cards/postludes/AmusementPark';
 import {AnimalFarm} from '../../../src/server/cards/postludes/AnimalFarm';
@@ -415,6 +416,17 @@ describe('Postlude cards', () => {
       expect(player.titanium).eq(titanium + 2);
       expect(player.playedCards.asArray()).does.not.include(event);
       expect(game.projectDeck.discardPile).includes(event);
+    });
+
+    it('City Project Library with Project Inspection played does not loop forever', () => {
+      // Project Inspection repeats a used action, so asking whether it can be replayed asks the Library whether it can
+      // act, which used to ask about Project Inspection again until the stack ran out.
+      const card = cityWith(new CityProjectLibrary(), [G, G, G]);
+      player.playedCards.push(new ProjectInspection());
+      player.actionsThisGeneration.add(card.name);
+      player.megaCredits = 20;
+      expect(() => card.canAct(player)).does.not.throw();
+      expect(() => new ProjectInspection().canPlay(player)).does.not.throw();
     });
 
     it('City Project Library does not count tiles of other players', () => {

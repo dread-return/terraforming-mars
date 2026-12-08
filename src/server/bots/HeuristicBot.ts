@@ -25,6 +25,8 @@ import {SelectPayment} from '../inputs/SelectPayment';
 import {SelectSpace} from '../inputs/SelectSpace';
 import {UndoActionOption} from '../inputs/UndoActionOption';
 import {autoPayment} from './AutoPayment';
+import {CARD_BUY_COST, CardPricer, moneyRate} from './CardPricer';
+import {PartyName} from '../../common/turmoil/PartyName';
 import {IBot} from './IBot';
 import {RandomBot} from './RandomBot';
 import * as StateValue from './StateValue';
@@ -64,10 +66,17 @@ export type BotStyle = {
   minGain: number;
   /** Time limit per decision, in ms. Overrides the constructor's when it is shorter. */
   thinkMs: number;
+  /**
+   * Choose cards (drafts, research, the opening hand, the corporation) by pricing each one on a copy of the game. When
+   * false, cards are ranked by their face alone, as before December 2026 (the arena's `medium-face` seat).
+   */
+  priceCards: boolean;
+  /** How much a card is worth taking in a draft only so the next players don't get it, against what it's worth to them. */
+  denial: number;
 };
 
-export const MEDIUM_STYLE: BotStyle = {maxTrials: MAX_TRIALS, minTrials: MIN_TRIALS, noise: 0, minGain: MIN_GAIN, thinkMs: Infinity};
-export const EASY_STYLE: BotStyle = {maxTrials: 8, minTrials: 3, noise: 4, minGain: 1, thinkMs: 400};
+export const MEDIUM_STYLE: BotStyle = {maxTrials: MAX_TRIALS, minTrials: MIN_TRIALS, noise: 0, minGain: MIN_GAIN, thinkMs: Infinity, priceCards: true, denial: 0.5};
+export const EASY_STYLE: BotStyle = {maxTrials: 8, minTrials: 3, noise: 4, minGain: 1, thinkMs: 400, priceCards: false, denial: 0};
 
 type Step = {signature: string, response: InputResponse};
 
@@ -82,7 +91,7 @@ const TRIAL_DECK_CARDS = 40;
  * The saved game with short decks. Rebuilding every card in a full draw pile is most of the cost of copying a game,
  * and a trial draws nothing like that many. A trial that does run dry just fails and is not chosen.
  */
-function trimDecks(game: SerializedGame): SerializedGame {
+export function trimDecks(game: SerializedGame): SerializedGame {
   const shorten = (deck: SerializedDeck | undefined): SerializedDeck | undefined =>
     deck === undefined ? undefined : {...deck, drawPile: deck.drawPile.slice(-TRIAL_DECK_CARDS), discardPile: []};
   return {
@@ -121,6 +130,20 @@ export class HeuristicBot implements IBot {
   private readonly random: RandomBot;
   /** What to answer next in the action being carried out, per seat. */
   private readonly plans = new Map<PlayerId, Array<Step>>();
+  /** Prices cards by trying them on a copy of the game. */
+  public readonly pricer = new CardPricer((input, player) => {
+    this.nested++;
+    try {
+      return this.answerAndProcess(input, player) !== undefined;
+    } finally {
+      this.nested--;
+    }
+  });
+  /**
+   * Above 0 while the bot is working on a copy (trying an action or pricing a card). Card questions asked there get the
+   * quick face-value answer: pricing cards inside a copy would mean copies inside copies.
+   */
+  private nested = 0;
 
   /**
    * @param thinkMs how long to spend trying options per decision. Pass Infinity for repeatable play (only the cap on the
@@ -181,9 +204,9 @@ export class HeuristicBot implements IBot {
     // Cheap options first, so that a time limit cuts the expensive ones.
     const style = this.style;
     const thinkMs = Math.min(this.thinkMs, style.thinkMs);
-    let ordered = trials.sort((a, b) => a.cost - b.cost);
+    let ordered = HeuristicBot.roundRobin(trials);
     if (ordered.length > style.maxTrials) {
-      // Medium keeps the cheapest; easy picks a random handful, so it overlooks good options now and then.
+      // Medium keeps the first ones; easy picks a random handful, so it overlooks good options now and then.
       ordered = style.noise > 0 ? this.sample(ordered, style.maxTrials) : ordered.slice(0, style.maxTrials);
     }
     let best: {trial: Trial, outcome: Outcome} | undefined;
@@ -206,11 +229,48 @@ export class HeuristicBot implements IBot {
       }
     }
     if (best === undefined || best.outcome.value < baseline + style.minGain) {
+      // A corporation's (or Relativistic Reverberation's) first action has to be taken before anything else, so passing
+      // on it would mean passing every generation. Take it, however little it scores.
+      const firstAction = menu.options.findIndex((o) => o instanceof SelectOption && titleOf(o).startsWith('Take first action'));
+      if (firstAction >= 0) {
+        if (best !== undefined) {
+          this.plans.set(player.id, [...best.outcome.trail]);
+          return best.trial.response;
+        }
+        this.plans.delete(player.id);
+        return {type: 'or', index: firstAction, response: {type: 'option'}};
+      }
       this.plans.delete(player.id);
       return pass;
     }
     this.plans.set(player.id, [...best.outcome.trail]);
     return best.trial.response;
+  }
+
+  /**
+   * The order to try options in: the cheapest way of taking each menu entry first (play a card, a standard project, a
+   * card action, trade...), then the second cheapest of each, and so on. Sorting everything by cost alone let one entry
+   * with many free variants (Planetary Engineering Corps offers one per card in hand) fill every slot, so a bot holding
+   * 50 cards never tried a standard project and sat on its money for the rest of the game.
+   */
+  public static roundRobin<T extends {response: InputResponse, cost: number}>(trials: ReadonlyArray<T>): Array<T> {
+    const groups = new Map<number, Array<T>>();
+    for (const trial of trials) {
+      const key = trial.response.type === 'or' ? trial.response.index : -1;
+      const group = groups.get(key) ?? [];
+      group.push(trial);
+      groups.set(key, group);
+    }
+    for (const group of groups.values()) {
+      group.sort((a, b) => a.cost - b.cost);
+    }
+    const result: Array<T> = [];
+    for (let round = 0; result.length < trials.length; round++) {
+      // Within a round, cheaper first, so a time limit still cuts the expensive ones.
+      const layer = [...groups.values()].filter((g) => g.length > round).map((g) => g[round]).sort((a, b) => a.cost - b.cost);
+      result.push(...layer);
+    }
+    return result;
   }
 
   /** `count` of `items` picked at random, kept in their order. */
@@ -333,6 +393,15 @@ export class HeuristicBot implements IBot {
    * the answers given, or undefined when the engine would not take it.
    */
   private tryOut(saved: string, player: IPlayer, response: InputResponse, left: number): Outcome | undefined {
+    this.nested++;
+    try {
+      return this.tryOutNested(saved, player, response, left);
+    } finally {
+      this.nested--;
+    }
+  }
+
+  private tryOutNested(saved: string, player: IPlayer, response: InputResponse, left: number): Outcome | undefined {
     return Simulation.run(() => {
       let copy;
       try {
@@ -393,6 +462,9 @@ export class HeuristicBot implements IBot {
     }
     if (input instanceof AndOptions) {
       return this.random.decide(input, player, attempt);
+    }
+    if (input instanceof OrOptions && titleOf(input).startsWith('Choose a party to put into play')) {
+      return this.draftParty(input, player);
     }
     if (input instanceof SelectSpace) {
       return {type: 'space', spaceId: this.bestSpace(input.spaces, player).id};
@@ -469,10 +541,34 @@ export class HeuristicBot implements IBot {
 
   /** Cards to choose, for the kinds of choice where a rule beats a coin flip. Undefined leaves it to the random bot. */
   private chooseCards(input: SelectCard<any>, player: IPlayer): Array<string> | undefined {
-    const title = titleOf(input);
+    const title = titleOf(input).toLowerCase();
     const enabled = input.cards.filter((_, i) => input.config.enabled?.[i] !== false) as Array<ICard>;
     if (enabled.length === 0) {
       return undefined;
+    }
+    const pricing = this.style.priceCards && this.nested === 0;
+    const isDraft = input.config.min >= 1 && input.config.max >= 1 && title.includes('pass the rest');
+    if (pricing) {
+      if (input.config.max >= 1 && enabled.every((c) => c.type === CardType.CORPORATION) && !title.includes('discard')) {
+        // Merger, swaps: try each corporation.
+        const best = this.bestCorporation(enabled as Array<ICorporationCard>, player);
+        if (best !== undefined) {
+          return [best.name];
+        }
+      }
+      if (title.includes('to buy')) {
+        return this.cardsToBuy(input, enabled, player);
+      }
+      if (isDraft) {
+        const ranked = this.rankForDraft(enabled, player);
+        return ranked.slice(0, Math.max(1, input.config.min)).map((c) => c.name);
+      }
+      if (input.config.min === input.config.max && !title.includes('discard') &&
+        enabled.every((c) => c.type === CardType.PRELUDE || c.type === CardType.CEO)) {
+        // A prelude or CEO to play (New Partner and the like): the best ones.
+        const ranked = this.rankByPrice(enabled, player);
+        return ranked.slice(0, input.config.min).map((c) => c.name);
+      }
     }
     const ranked = [...enabled].sort((a, b) => this.cardScore(b) - this.cardScore(a));
     if (title.includes('to buy')) {
@@ -483,11 +579,113 @@ export class HeuristicBot implements IBot {
       const count = Math.max(input.config.min, Math.min(input.config.max, affordable, left > 3 ? 4 : 1, Math.max(0, room)));
       return ranked.slice(0, count).map((c) => c.name);
     }
-    if (input.config.min === 1 && input.config.max === 1 && title.toLowerCase().includes('pass')) {
+    if (isDraft || (input.config.min === 1 && input.config.max === 1 && title.includes('pass'))) {
       // Drafting: keep the best card.
       return [ranked[0].name];
     }
     return undefined;
+  }
+
+  /** A card's price for `player`, with the style's misjudgement. */
+  private netPrice(card: ICard, player: IPlayer, base?: string, baseKey?: string): number {
+    const price = this.pricer.price(player.game, player, card, base, baseKey);
+    return price.net + (this.rng.next() * 2 - 1) * this.style.noise;
+  }
+
+  private rankByPrice(cards: ReadonlyArray<ICard>, player: IPlayer): Array<ICard> {
+    const prices = new Map(cards.map((c) => [c, this.netPrice(c, player)]));
+    return [...cards].sort((a, b) => (prices.get(b) ?? 0) - (prices.get(a) ?? 0));
+  }
+
+  /**
+   * Draft order: what a card is worth to the bot, plus a share of what it's worth to the others, who would get it
+   * otherwise. With one opponent that share matters most; with four, each one matters a quarter as much.
+   */
+  private rankForDraft(cards: ReadonlyArray<ICard>, player: IPlayer): Array<ICard> {
+    if (cards.length === 1) {
+      return [...cards];
+    }
+    const others = player.game.players.filter((p) => p !== player);
+    const weight = others.length > 0 ? this.style.denial * 0.8 / others.length : 0;
+    const score = new Map<ICard, number>();
+    for (const card of cards) {
+      let value = this.netPrice(card, player);
+      if (weight > 0) {
+        for (const other of others) {
+          value += weight * Math.max(0, this.pricer.price(player.game, other, card).net);
+        }
+      }
+      score.set(card, value);
+    }
+    return [...cards].sort((a, b) => (score.get(b) ?? 0) - (score.get(a) ?? 0));
+  }
+
+  /**
+   * Research: buy the cards that are worth more than the 3 M€ to buy them, best first, as many as there's money for
+   * (keeping some to play them) and time to play.
+   */
+  private cardsToBuy(input: SelectCard<any>, cards: ReadonlyArray<ICard>, player: IPlayer): Array<string> {
+    const left = this.values.generationsLeft(player.game);
+    const buyCost = CARD_BUY_COST * moneyRate(player, CARD_BUY_COST, left);
+    const priced = cards.map((card) => ({card, net: this.netPrice(card, player)}))
+      .filter((c) => c.net > buyCost)
+      .sort((a, b) => b.net - a.net);
+    const affordable = Math.floor(Math.max(0, player.megaCredits - 4) / CARD_BUY_COST);
+    const room = Math.max(0, Math.floor(StateValue.playableCards(player, left) - player.cardsInHand.length));
+    const count = Math.max(input.config.min, Math.min(input.config.max, priced.length, affordable, room));
+    const chosen = priced.slice(0, count).map((c) => c.card.name);
+    // When the prompt insists on more (a minimum), top up with the next best.
+    for (const card of this.rankByPrice(cards, player)) {
+      if (chosen.length >= count) {
+        break;
+      }
+      if (!chosen.includes(card.name)) {
+        chosen.push(card.name);
+      }
+    }
+    return chosen;
+  }
+
+  /** The corporation worth most to `player`, tried on a copy. */
+  private bestCorporation(corps: ReadonlyArray<ICorporationCard>, player: IPlayer): ICorporationCard | undefined {
+    let best: ICorporationCard | undefined;
+    let bestValue = -Infinity;
+    for (const corp of corps) {
+      const tried = this.pricer.withCorporation(player.game, player, corp);
+      const value = (tried?.value ?? corp.startingMegaCredits) + (this.rng.next() * 2 - 1) * this.style.noise;
+      if (value > bestValue) {
+        bestValue = value;
+        best = corp;
+      }
+    }
+    return best;
+  }
+
+  /** Giga Turmoil's party draft: the party whose bonuses pay the bot most, against what they pay the others. */
+  private draftParty(input: OrOptions, player: IPlayer): InputResponse {
+    const turmoil = player.game.turmoil;
+    const others = player.game.players.filter((p) => p !== player);
+    let best = 0;
+    let bestScore = -Infinity;
+    input.options.forEach((option, i) => {
+      let score = this.rng.next() * 0.1;
+      try {
+        const party = turmoil?.getPartyByName(titleOf(option) as PartyName);
+        for (const bonus of party?.bonuses ?? []) {
+          score += bonus.getScore(player);
+          for (const other of others) {
+            score -= 0.8 / Math.max(1, others.length) * bonus.getScore(other);
+          }
+        }
+      } catch (e) {
+        // A party the bot can't score: leave it at about zero.
+      }
+      if (score > bestScore) {
+        bestScore = score;
+        best = i;
+      }
+    });
+    return {type: 'or', index: best, response: {type: 'option'}};
   }
 
   /** How good a card looks from its face alone. Only used to rank cards to keep or buy. */
@@ -504,6 +702,12 @@ export class HeuristicBot implements IBot {
   }
 
   private initialCards(input: SelectInitialCards, player: IPlayer, attempt: number): InputResponse {
+    if (this.style.priceCards && this.nested === 0) {
+      const priced = this.pricedOpening(input, player, attempt);
+      if (priced !== undefined) {
+        return priced;
+      }
+    }
     const responses = input.options.map((option) => {
       if (option instanceof SelectCard) {
         const title = titleOf(option);
@@ -518,6 +722,103 @@ export class HeuristicBot implements IBot {
         }
       }
       return this.random.decide(option, player, attempt);
+    });
+    return {type: 'initialCards', responses};
+  }
+
+  /**
+   * The opening choice, priced: each corporation is tried on a copy, and with it in play the preludes, CEOs and project
+   * cards on offer are priced (so a corporation's effects count through the cards that suit it). The corporation with
+   * the best total wins, with its best preludes and CEO and the project cards worth more than 3 M€ each.
+   */
+  private pricedOpening(input: SelectInitialCards, player: IPlayer, attempt: number): InputResponse | undefined {
+    const groups = input.options.map((option) => {
+      if (!(option instanceof SelectCard) || option.cards.length === 0) {
+        return 'other' as const;
+      }
+      const cards = option.cards as ReadonlyArray<ICard>;
+      if (cards.every((c) => c.type === CardType.CORPORATION)) {
+        return 'corporation' as const;
+      }
+      if (cards.every((c) => c.type === CardType.PRELUDE)) {
+        return 'prelude' as const;
+      }
+      if (cards.every((c) => c.type === CardType.CEO)) {
+        return 'ceo' as const;
+      }
+      return option.config.min === 0 ? 'project' as const : 'other' as const;
+    });
+    const cardsOf = (kind: string) => {
+      const i = groups.indexOf(kind as typeof groups[number]);
+      return i < 0 ? [] : (input.options[i] as SelectCard<ICard>).cards as ReadonlyArray<ICard>;
+    };
+    const configOf = (kind: string) => {
+      const i = groups.indexOf(kind as typeof groups[number]);
+      return i < 0 ? undefined : (input.options[i] as SelectCard<ICard>).config;
+    };
+    const corps = cardsOf('corporation') as ReadonlyArray<ICorporationCard>;
+    const game = player.game;
+    const left = this.values.generationsLeft(game);
+
+    type Plan = {score: number, corp?: ICorporationCard, preludes: Array<ICard>, ceos: Array<ICard>, projects: Array<ICard>};
+    let best: Plan | undefined;
+    for (const corp of corps.length > 0 ? corps : [undefined]) {
+      let base: string | undefined;
+      let value = 0;
+      let money = player.megaCredits;
+      if (corp !== undefined) {
+        const tried = this.pricer.withCorporation(game, player, corp);
+        if (tried === undefined) {
+          continue;
+        }
+        base = tried.base;
+        value = tried.value;
+        money = corp.startingMegaCredits;
+      }
+      const key = corp?.name ?? '';
+      const pick = (kind: string) => {
+        const config = configOf(kind);
+        if (config === undefined) {
+          return {cards: [] as Array<ICard>, value: 0};
+        }
+        const priced = cardsOf(kind).map((c) => ({c, net: this.netPrice(c, player, base, key)})).sort((a, b) => b.net - a.net);
+        const chosen = priced.slice(0, Math.max(config.min, Math.min(config.max, priced.length)));
+        return {cards: chosen.map((p) => p.c), value: chosen.reduce((sum, p) => sum + p.net, 0)};
+      };
+      const preludes = pick('prelude');
+      const ceos = pick('ceo');
+      const projectConfig = configOf('project');
+      const projects: Array<ICard> = [];
+      let projectValue = 0;
+      if (projectConfig !== undefined) {
+        const buyCost = CARD_BUY_COST;
+        const priced = cardsOf('project').map((c) => ({c, net: this.netPrice(c, player, base, key)}))
+          .filter((p) => p.net > buyCost)
+          .sort((a, b) => b.net - a.net);
+        const affordable = Math.floor(Math.max(0, money - 6) / CARD_BUY_COST);
+        const room = Math.max(2, Math.floor(StateValue.playableCards(player, left)));
+        for (const p of priced.slice(0, Math.min(projectConfig.max, affordable, room))) {
+          projects.push(p.c);
+          projectValue += p.net - buyCost;
+        }
+      }
+      const score = value + preludes.value + ceos.value + projectValue;
+      if (best === undefined || score > best.score) {
+        best = {score, corp, preludes: preludes.cards, ceos: ceos.cards, projects};
+      }
+    }
+    if (best === undefined) {
+      return undefined;
+    }
+    const plan = best;
+    const responses = input.options.map((option, i): InputResponse => {
+      switch (groups[i]) {
+      case 'corporation': return {type: 'card', cards: plan.corp !== undefined ? [plan.corp.name] : []};
+      case 'prelude': return {type: 'card', cards: plan.preludes.map((c) => c.name)};
+      case 'ceo': return {type: 'card', cards: plan.ceos.map((c) => c.name)};
+      case 'project': return {type: 'card', cards: plan.projects.map((c) => c.name)};
+      default: return this.random.decide(option, player, attempt);
+      }
     });
     return {type: 'initialCards', responses};
   }

@@ -89,6 +89,9 @@ export const WEIGHTS = {
   standardProjectPerTR: 15,
   /** M€ a player keeps in hand on top of what their cards will cost, before the rest counts as spare. */
   cashReserve: 10,
+  /** Once a game runs past its usual length + slack, each step on a track that ends the game is worth this much more
+   *  to everyone, so that the bots close it rather than raise Venus (when it isn't required) or hold back. */
+  overtimeStep: 3,
 };
 
 /**
@@ -190,6 +193,16 @@ export function generationsLeft(game: IGame): number {
   const estimate = (1 - trust) * prior + trust * observed;
   const deadline = length + WEIGHTS.lengthSlack - (game.generation - 1);
   return Math.max(1, Math.min(estimate, deadline));
+}
+
+/**
+ * How many steps a typical global parameter still rises per generation: the steps left on all tracks spread over the
+ * generations left and the tracks. For guessing when a card's requirement will be met.
+ */
+export function trackPace(game: IGame, left: number = generationsLeft(game)): number {
+  const all = tracks(game);
+  const remaining = all.reduce((sum, t) => sum + Math.max(0, t.total - t.done), 0);
+  return Math.max(0.5, remaining / Math.max(1, left) / Math.max(1, all.length));
 }
 
 /**
@@ -379,15 +392,26 @@ export function cardValue(game: IGame, left: number = generationsLeft(game)): nu
  *
  * `left` lets the bot value every option it tries against the same game length (see HeuristicBot.decideAction).
  */
+/** True once the game has run past its usual length plus the slack: every generation is then treated as the last. */
+export function inOvertime(game: IGame): boolean {
+  return game.generation >= expectedLength(game) + WEIGHTS.lengthSlack;
+}
+
+/** Steps already taken on the tracks that end the game. */
+export function stepsDone(game: IGame): number {
+  return tracks(game).reduce((sum, t) => sum + Math.min(t.done, t.total), 0);
+}
+
 export function relativeValue(game: IGame, player: IPlayer, left: number = generationsLeft(game)): number {
+  const closing = inOvertime(game) ? WEIGHTS.overtimeStep * stepsDone(game) : 0;
   const opponents = game.players.filter((p) => p !== player);
   if (opponents.length === 0) {
-    return playerValue(game, player, left);
+    return playerValue(game, player, left) + closing;
   }
   const weight = WEIGHTS.opponents / opponents.length;
   let others = 0;
   for (const other of opponents) {
     others += playerValue(game, other, left);
   }
-  return playerValue(game, player, left) - weight * others;
+  return playerValue(game, player, left) - weight * others + closing;
 }

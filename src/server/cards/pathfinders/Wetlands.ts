@@ -61,16 +61,33 @@ export class Wetlands extends Card implements IProjectCard {
   }
 
   public override bespokePlay(player: IPlayer) {
+    return this.selectSpace(player, this.availableSpaces(player));
+  }
+
+  /**
+   * Where the tile goes. The choice is offered when the card is played but answered later, after the card's other
+   * effects; if something else built on the chosen space meanwhile (seen on the GIGA board), ask again with the spaces
+   * still free rather than fail.
+   */
+  private selectSpace(player: IPlayer, spaces: ReadonlyArray<Space>): SelectSpace {
     return new SelectSpace(
       message('Select space for ${0}', (b) => b.card(this)),
-      this.availableSpaces(player))
+      spaces)
       .andThen((space) => {
         const tile = {
           tileType: TileType.WETLANDS,
           card: this.name,
           covers: space.tile,
         };
-        player.game.addTile(player, space, tile);
+        if (!this.availableSpaces(player).includes(space)) {
+          const stillFree = this.availableSpaces(player);
+          if (stillFree.length > 0) {
+            return this.selectSpace(player, stillFree);
+          }
+          player.game.log('${0} found no space left for ${1}', (b) => b.player(player).card(this));
+        } else {
+          player.game.addTile(player, space, tile);
+        }
         player.game.increaseOxygenLevel(player, 1);
         player.increaseTerraformRating(1);
         return undefined;

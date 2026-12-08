@@ -4,11 +4,14 @@
  *
  *   npx tsx src/tools/botDiag.ts --seed 1 --max-gen 25 --expansions prelude,venus,colonies,turmoil
  *   npx tsx src/tools/botDiag.ts --seed 2 --game 3 --expansions prelude   (game 3 of a botArena run with --seed 2)
+ *   --draft, --ares-extreme and --giga-turmoil as in botArena; --board NAME (default Tharsis); --everything turns on
+ *   every expansion but Underworld, Ares, Epic and Venus Phase 2, as botSim's endgame mode does.
  *
  * HANDS=1 also lists each hand (✗ = not playable now). BOT_DEBUG=1 prints every option the bots try with its score
  * against passing. The final lines list each bot's played cards.
  */
 import {BoardName} from '../common/boards/BoardName';
+import {DEFAULT_EXPANSIONS} from '../common/cards/GameModule';
 import {SeededRandom} from '../common/utils/Random';
 import {Phase} from '../common/Phase';
 import {isGameId, isPlayerId, isSpectatorId, safeCast} from '../common/Types';
@@ -44,6 +47,28 @@ async function main() {
   const engineRandom = new SeededRandom((base * 0.7548776662) % 1);
   Math.random = () => engineRandom.next();
   const config = baseConfig(2);
+  if (process.argv.includes('--everything')) {
+    // As botSim's endgame mode: every expansion but Underworld, Ares, Epic and Venus Phase 2.
+    for (const e of Object.keys(DEFAULT_EXPANSIONS)) {
+      if (e !== 'underworld' && e !== 'ares' && e !== 'epic' && e !== 'venusphase2') {
+        (config.expansions as Record<string, boolean>)[e] = true;
+      }
+    }
+  }
+  if (process.argv.includes('--draft')) {
+    config.draftVariant = true;
+    config.initialDraft = true;
+    config.preludeDraftVariant = true;
+    config.ceosDraftVariant = true;
+  }
+  if (process.argv.includes('--ares-extreme')) {
+    config.expansions.ares = true;
+    config.aresExtremeVariant = true;
+  }
+  if (process.argv.includes('--giga-turmoil')) {
+    config.expansions.turmoil = true;
+    config.gigaTurmoil = true;
+  }
   for (const e of arg('expansions', 'prelude').split(',').filter((x) => x.length > 0)) {
     (config.expansions as Record<string, boolean>)[e] = true;
   }
@@ -53,7 +78,7 @@ async function main() {
     return player;
   });
   const game = Game.newInstance(safeCast(generateRandomId('g'), isGameId), players, players[0],
-    safeCast(generateRandomId('s'), isSpectatorId), gameOptionsFromConfig(config, BoardName.THARSIS), rng.next());
+    safeCast(generateRandomId('s'), isSpectatorId), gameOptionsFromConfig(config, arg('board', BoardName.THARSIS) as BoardName), rng.next());
   const bot = new HeuristicBot(rng, Infinity);
   const driver = new BotDriver(() => bot);
 

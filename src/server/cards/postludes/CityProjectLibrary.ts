@@ -30,7 +30,24 @@ export class CityProjectLibrary extends PostludeCard implements IActionCard {
     });
   }
 
+  /** True while the replayable events are being worked out. */
+  private checking = false;
+
   private replayable(player: IPlayer): Array<IProjectCard> {
+    // Project Inspection can only be played to repeat a used action, so checking whether it can be replayed asks this
+    // card whether it can act, which would check Project Inspection again, and so on until the server crashes.
+    if (this.checking) {
+      return [];
+    }
+    this.checking = true;
+    try {
+      return this.replayableEvents(player);
+    } finally {
+      this.checking = false;
+    }
+  }
+
+  private replayableEvents(player: IPlayer): Array<IProjectCard> {
     const discount = this.ownAdjacentTiles(player).length;
     return player.playedCards.projects().filter((card) => {
       if (card.type !== CardType.EVENT || card.name === CardName.PRICE_WARS || card.name === CardName.SPECIAL_DESIGN || card.name === CardName.LAW_SUIT) {

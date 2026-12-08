@@ -1,8 +1,8 @@
 import {expect} from 'chai';
 import {testGame} from '../TestGame';
 import {
-  WEIGHTS, annuity, cardValue, expectedLength, generationsLeft, handValue, playableCards, playerValue, relativeValue,
-  stockFactor, trValue, vpValue,
+  WEIGHTS, annuity, cardValue, expectedLength, generationsLeft, handValue, inOvertime, playableCards, playerValue,
+  relativeValue, stockFactor, trValue, vpValue,
 } from '../../src/server/bots/StateValue';
 import {Capital} from '../../src/server/cards/base/Capital';
 import {SpaceElevator} from '../../src/server/cards/base/SpaceElevator';
@@ -136,6 +136,22 @@ describe('StateValue', () => {
     const lateBefore = playerValue(game, player);
     kuiper.resourceCount = 10;
     expect(playerValue(game, player) - lateBefore).closeTo(10 * WEIGHTS.stockAtEnd, 1e-9);
+  });
+
+  it('past its usual length, a step that ends the game is worth more to everyone', () => {
+    const [game, player] = testGame(2);
+    game.generation = Math.ceil(expectedLength(game) + WEIGHTS.lengthSlack);
+    expect(inOvertime(game)).is.true;
+    const before = relativeValue(game, player);
+    setOxygenLevel(game, 1);
+    expect(relativeValue(game, player) - before).closeTo(WEIGHTS.overtimeStep, 1e-9);
+
+    const [early, earlyPlayer] = testGame(2);
+    expect(inOvertime(early)).is.false;
+    const left = generationsLeft(early);
+    const earlyBefore = relativeValue(early, earlyPlayer, left);
+    setOxygenLevel(early, 1);
+    expect(relativeValue(early, earlyPlayer, left)).closeTo(earlyBefore, 1e-9);
   });
 
   it('a slow table never expects a game much longer than usual', () => {

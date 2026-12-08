@@ -45,8 +45,11 @@ const PASS = 'Pass for this generation';
 const MAX_SIMULATED_ANSWERS = 80;
 /** An option has to beat doing nothing by this much (M€) to be worth taking. */
 const MIN_GAIN = 0.25;
-/** The most options tried per decision, cheapest first. A big hand on a big table would otherwise take many seconds. */
-const MAX_TRIALS = 24;
+/**
+ * The most options tried per decision. On the live server the time limit (BOT_THINK_MS) usually stops it first; 24 was
+ * too few on big tables, where the pricier standard projects that end the game (greenery, the Moon's) never got a turn.
+ */
+const MAX_TRIALS = 40;
 /** At least this many options are tried however long they take. */
 const MIN_TRIALS = 6;
 /** How long, in ms, the bot spends trying options per decision unless told otherwise. It blocks the server while it thinks. */

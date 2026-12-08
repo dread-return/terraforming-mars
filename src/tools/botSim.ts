@@ -313,8 +313,9 @@ async function runJob(job: Job, index: number): Promise<JobResult> {
         generation = game.generation;
         if (process.env.BOTSIM_TRACE !== undefined) {
           console.error(`[trace] generation ${generation} after ${steps} answers, ${Date.now() - started} ms`);
-          const board = `O2 ${game.getOxygenLevel()} T ${game.getTemperature()} oceans ${game.board.getOceanSpaces().length} V ${game.getVenusScaleLevel()}`;
-          const who = game.players.map((p) => `${p.name}: M€ ${p.megaCredits} (+${p.production.megacredits}) TR ${p.terraformRating} heat ${p.heat} plants ${p.plants} hand ${p.cardsInHand.length}`);
+          const moon = game.moonData === undefined ? '' : ` moon ${game.moonData.habitatRate}/${game.moonData.miningRate}/${game.moonData.logisticRate}`;
+          const board = `O2 ${game.getOxygenLevel()} T ${game.getTemperature()} oceans ${game.board.getOceanSpaces().length} V ${game.getVenusScaleLevel()}${moon}`;
+          const who = game.players.map((p) => `${p.name}: M€ ${p.megaCredits} (+${p.production.megacredits}) TR ${p.terraformRating} ti ${p.titanium} heat ${p.heat} plants ${p.plants} hand ${p.cardsInHand.length}`);
           console.error(`[trace]   ${board} | ${who.join(' | ')}`);
         }
         try {

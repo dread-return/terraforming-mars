@@ -5,7 +5,7 @@ import {PLAYER_COLORS} from '../../src/common/Color';
 import {SeededRandom} from '../../src/common/utils/Random';
 import {isGameId, isPlayerId, isSpectatorId, safeCast} from '../../src/common/Types';
 import {BotDriver} from '../../src/server/bots/BotDriver';
-import {EASY_STYLE, HeuristicBot} from '../../src/server/bots/HeuristicBot';
+import {EASY_STYLE, HeuristicBot, trimDecks} from '../../src/server/bots/HeuristicBot';
 import * as StateValue from '../../src/server/bots/StateValue';
 import {RandomBot} from '../../src/server/bots/RandomBot';
 import {Database} from '../../src/server/database/Database';
@@ -71,6 +71,19 @@ describe('HeuristicBot', () => {
     expect(ordered.map((t) => (t.response as {index: number}).index)).includes(7);
     expect(ordered[0].cost).eq(0);
     expect(ordered[1].response.index).eq(7);
+  });
+
+  it('answers the copy\'s menu by entry name when the copy lists its entries differently', () => {
+    const real = ['Perform an action from a played card', 'Play project card', 'Standard projects'];
+    const copy = new OrOptions(new SelectOption('Play project card'), new SelectOption('Standard projects'));
+    const response = HeuristicBot.matchMenu({type: 'or', index: 2, response: {type: 'option'}}, real, copy);
+    expect((response as {index: number}).index).eq(1);
+  });
+
+  it('keeps the top of the discard pile on its copies (Black Hole Probe and Junk Ventures act on it)', () => {
+    const [game] = testGame(2);
+    game.projectDeck.discardPile.push(...game.projectDeck.drawPile.splice(0, 5));
+    expect(trimDecks(game.serialize()).projectDeck.discardPile).has.length(5);
   });
 
   it('takes a pending first action even when it gains nothing, instead of passing every generation', () => {

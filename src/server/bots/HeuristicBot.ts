@@ -14,6 +14,7 @@ import {ICard} from '../cards/ICard';
 import {ICorporationCard} from '../cards/corporation/ICorporationCard';
 import {Space} from '../boards/Space';
 import {Simulation} from '../game/Simulation';
+import {calculateVictoryPoints} from '../game/calculateVictoryPoints';
 import {AndOptions} from '../inputs/AndOptions';
 import {InputError} from '../inputs/InputError';
 import {OrOptions} from '../inputs/OrOptions';
@@ -93,7 +94,9 @@ const TRIAL_DECK_CARDS = 40;
  */
 export function trimDecks(game: SerializedGame): SerializedGame {
   const shorten = (deck: SerializedDeck | undefined): SerializedDeck | undefined =>
-    deck === undefined ? undefined : {...deck, drawPile: deck.drawPile.slice(-TRIAL_DECK_CARDS), discardPile: []};
+    // The discard pile is kept too (its top cards): Black Hole Probe and Junk Ventures can only act when it isn't empty,
+    // and with it emptied their action went missing from the copy's menu.
+    deck === undefined ? undefined : {...deck, drawPile: deck.drawPile.slice(-TRIAL_DECK_CARDS), discardPile: deck.discardPile.slice(-TRIAL_DECK_CARDS)};
   return {
     ...game,
     projectDeck: shorten(game.projectDeck) as SerializedDeck,
@@ -200,6 +203,44 @@ export class HeuristicBot implements IBot {
     // and the bots would never finish a game. Whether ending sooner suits the bot is for a stronger bot to weigh.
     const left = this.values.generationsLeft(game);
     const baseline = this.values.relativeValue(game, player, left);
+    const menuTitles = menu.options.map((o) => titleOf(o));
+    if (process.env.BOT_DEBUG) {
+      // A copy should be worth what the real game is; when it isn't, something doesn't survive saving and loading.
+      Simulation.run(() => {
+        const copy = Game.deserialize(JSON.parse(saved));
+        const copyValue = this.values.relativeValue(copy, copy.getPlayerById(player.id), left);
+        const copyMenu = copy.getPlayerById(player.id).getWaitingFor();
+        const titles = (m: PlayerInput | undefined) => m instanceof OrOptions ? m.options.map((o) => titleOf(o)).join(' | ') : String(m?.constructor.name);
+        if (titles(copyMenu) !== titles(menu)) {
+          console.log(`  [${player.name} g${game.generation}] MENU DIFFERS\n    real: ${titles(menu)}\n    copy: ${titles(copyMenu)}`);
+          const me = copy.getPlayerById(player.id);
+          for (const card of player.tableau) {
+            const twin = me.tableau.get(card.name);
+            const act = (c: unknown, p: IPlayer) => {
+              try {
+                return (c as {canAct?: (p: IPlayer) => boolean}).canAct?.(p);
+              } catch (e) {
+                return 'throws';
+              }
+            };
+            const a = act(card, player);
+            const b = act(twin, me);
+            if (a !== b) {
+              console.log(`    ${card.name}: real canAct ${a}, copy canAct ${b}, real resources ${card.resourceCount}, copy ${twin?.resourceCount}`);
+            }
+          }
+        }
+        if (Math.abs(copyValue - baseline) > 1) {
+          console.log(`  [${player.name} g${game.generation}] COPY DIFFERS: real ${baseline.toFixed(1)} copy ${copyValue.toFixed(1)}`);
+          for (const p of game.players) {
+            const real = calculateVictoryPoints(p);
+            const copied = calculateVictoryPoints(copy.getPlayerById(p.id));
+            console.log(`    ${p.name} real ${JSON.stringify(real)}`);
+            console.log(`    ${p.name} copy ${JSON.stringify(copied)}`);
+          }
+        }
+      });
+    }
     const started = Date.now();
     // Cheap options first, so that a time limit cuts the expensive ones.
     const style = this.style;
@@ -215,7 +256,7 @@ export class HeuristicBot implements IBot {
         break;
       }
       const trial = ordered[i];
-      const outcome = this.tryOut(saved, player, trial.response, left);
+      const outcome = this.tryOut(saved, player, trial.response, left, menuTitles);
       if (outcome === undefined) {
         continue;
       }
@@ -245,6 +286,20 @@ export class HeuristicBot implements IBot {
     }
     this.plans.set(player.id, [...best.outcome.trail]);
     return best.trial.response;
+  }
+
+  /**
+   * `response` (an answer to the real action menu, whose entries are `menuTitles`) for the copy's menu: the same entry
+   * by name, in case the copy lists its entries differently. A menu that differed by one entry used to shift every
+   * answer onto the wrong entry, so nearly every option failed on the copy and the bot stopped playing.
+   */
+  public static matchMenu(response: InputResponse, menuTitles: ReadonlyArray<string>, copyMenu: PlayerInput | undefined): InputResponse {
+    if (response.type !== 'or' || !(copyMenu instanceof OrOptions) || menuTitles.length === 0) {
+      return response;
+    }
+    const title = menuTitles[response.index];
+    const index = copyMenu.options.findIndex((o) => titleOf(o) === title);
+    return index < 0 || index === response.index ? response : {...response, index};
   }
 
   /**
@@ -392,16 +447,16 @@ export class HeuristicBot implements IBot {
    * Takes `response` on a copy of the game and plays out the rest of that action. Returns the value of what's left and
    * the answers given, or undefined when the engine would not take it.
    */
-  private tryOut(saved: string, player: IPlayer, response: InputResponse, left: number): Outcome | undefined {
+  private tryOut(saved: string, player: IPlayer, response: InputResponse, left: number, menuTitles: ReadonlyArray<string> = []): Outcome | undefined {
     this.nested++;
     try {
-      return this.tryOutNested(saved, player, response, left);
+      return this.tryOutNested(saved, player, response, left, menuTitles);
     } finally {
       this.nested--;
     }
   }
 
-  private tryOutNested(saved: string, player: IPlayer, response: InputResponse, left: number): Outcome | undefined {
+  private tryOutNested(saved: string, player: IPlayer, response: InputResponse, left: number, menuTitles: ReadonlyArray<string>): Outcome | undefined {
     return Simulation.run(() => {
       let copy;
       try {
@@ -412,7 +467,7 @@ export class HeuristicBot implements IBot {
       const me = copy.getPlayerById(player.id);
       const trail: Array<Step> = [];
       try {
-        me.process(response);
+        me.process(HeuristicBot.matchMenu(response, menuTitles, me.getWaitingFor()));
         for (let n = 0; n < MAX_SIMULATED_ANSWERS; n++) {
           const waiting = me.getWaitingFor();
           // Done when the action is over: the turn passed, the phase moved on, or the next action menu is up.
@@ -430,6 +485,9 @@ export class HeuristicBot implements IBot {
         }
       } catch (e) {
         // The engine refused this option on the copy (or it broke on it). Either way, don't take it.
+        if (process.env.BOT_DEBUG) {
+          console.log(`  [${player.name} g${copy.generation}] trial failed: ${e instanceof Error ? e.message : String(e)} ${JSON.stringify(response).slice(0, 80)}`);
+        }
         return undefined;
       }
       return {value: this.values.relativeValue(copy, me, left), trail};

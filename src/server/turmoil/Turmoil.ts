@@ -38,6 +38,7 @@ import {SelectParty} from '../inputs/SelectParty';
 import {IPolicy, policyDescription} from './Policy';
 import {PlayerId} from '../../common/Types';
 import {ChoosePolicyBonus} from '../deferredActions/ChoosePolicyBonus';
+import {Crises} from './crises/Crises';
 import {toID} from '../../common/utils/utils';
 import {IdesOfMars} from '../cards/idesofmars/IdesOfMars';
 
@@ -123,6 +124,8 @@ export class Turmoil {
   public distantGlobalEvent: IGlobalEvent | undefined;
   public comingGlobalEvent: IGlobalEvent | undefined;
   public currentGlobalEvent: IGlobalEvent | undefined;
+  /** Crises (Turmoil add-on): the crises hidden in the global event deck and those in play. */
+  public crises: Crises | undefined = undefined;
   public politicalAgendasData: PoliticalAgendasData = UNINITIALIZED_POLITICAL_AGENDAS_DATA;
 
   private constructor(
@@ -147,6 +150,9 @@ export class Turmoil {
 
     // The game begins with Greens in power and a Neutral chairman
     const turmoil = new Turmoil(PartyName.GREENS, 'NEUTRAL', PartyName.GREENS, dealer);
+    if (game.gameOptions.crises) {
+      turmoil.crises = Crises.newInstance(game);
+    }
 
     // Init parties
     if (gigaTurmoil) {
@@ -222,10 +228,18 @@ export class Turmoil {
 
   public initGlobalEvent(game: IGame) {
     // Draw the first global event to setup the game
-    this.comingGlobalEvent = this.globalEventDealer.draw();
+    this.comingGlobalEvent = this.drawGlobalEvent(game);
     this.addNeutralDelegate(this.comingGlobalEvent?.revealedDelegate, game);
-    this.distantGlobalEvent = this.globalEventDealer.draw();
+    this.distantGlobalEvent = this.drawGlobalEvent(game);
     this.addNeutralDelegate(this.distantGlobalEvent?.revealedDelegate, game);
+  }
+
+  /** Draws the next global event. With Crises, a crisis that comes up first is put into play and another event is drawn. */
+  private drawGlobalEvent(game: IGame): IGlobalEvent | undefined {
+    this.crises?.beforeGlobalEventDraw(game);
+    const event = this.globalEventDealer.draw();
+    this.crises?.afterGlobalEventDraw();
+    return event;
   }
 
   /** Sets which parties are in play. The rest become dormant. Call this during setup: it replaces the parties and their delegates. */
@@ -369,6 +383,9 @@ export class Turmoil {
    * starts. `cb` is called once the new government is in place.
    */
   public runTurmoilPhase(game: IGame, cb: () => void = () => {}): void {
+    // Crises: a silver cube on every crisis in play, before anything else.
+    this.crises?.onTurmoilPhase(game);
+
     // 1 - All player lose 1 TR
     game.log('All players lose 1:i:tr:.');
     game.players.forEach((player) => {
@@ -413,7 +430,7 @@ export class Turmoil {
     // 4.b - Distant Event is now Coming Event
     this.comingGlobalEvent = this.distantGlobalEvent;
     // 4.c - Draw the new distant event and add neutral delegate
-    this.distantGlobalEvent = this.globalEventDealer.draw();
+    this.distantGlobalEvent = this.drawGlobalEvent(game);
     this.addNeutralDelegate(this.distantGlobalEvent?.revealedDelegate, game);
 
     // Behold The Emperor hook
@@ -715,6 +732,9 @@ export class Turmoil {
     if (this.currentGlobalEvent !== undefined) {
       result.currentGlobalEvent = this.currentGlobalEvent.name;
     }
+    if (this.crises !== undefined) {
+      result.crises = this.crises.serialize();
+    }
     return result;
   }
 
@@ -759,6 +779,9 @@ export class Turmoil {
     }
     if (d.currentGlobalEvent) {
       turmoil.currentGlobalEvent = getGlobalEventByName(d.currentGlobalEvent);
+    }
+    if (d.crises !== undefined) {
+      turmoil.crises = Crises.deserialize(d.crises);
     }
 
     return turmoil;

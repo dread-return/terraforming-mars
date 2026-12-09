@@ -4,6 +4,7 @@ import {SerializedGlobalEventDealer} from './globalEvents/SerializedGlobalEventD
 import {SerializedPoliticalAgendasData} from './PoliticalAgendas';
 import {PlayerId} from '../../common/Types';
 import {PartyDraftState} from './giga/PartyDraft';
+import type {SerializedCrises} from './crises/Crises';
 
 export type SerializedParty = {
     name: PartyName;
@@ -29,4 +30,5 @@ export type SerializedTurmoil = {
     politicalAgendasData: SerializedPoliticalAgendasData;
     gigaTurmoil?: boolean;
     partyDraft?: PartyDraftState;
+    crises?: SerializedCrises;
 }

@@ -16,6 +16,8 @@ import {Space} from '../boards/Space';
 import {Simulation} from '../game/Simulation';
 import {calculateVictoryPoints} from '../game/calculateVictoryPoints';
 import {AndOptions} from '../inputs/AndOptions';
+import {SelectAmount} from '../inputs/SelectAmount';
+import {GainResources} from '../inputs/GainResources';
 import {InputError} from '../inputs/InputError';
 import {OrOptions} from '../inputs/OrOptions';
 import {SelectCard} from '../inputs/SelectCard';
@@ -415,6 +417,15 @@ export class HeuristicBot implements IBot {
         }
       });
       return responses;
+    }
+    // A list of amounts (Crises' trade-ins): try giving up one kind of asset at a time, as much as is useful, and let
+    // the value of each outcome decide. Random amounts would mostly waste assets.
+    if (option instanceof AndOptions && !(option instanceof GainResources) && option.options.length > 0 && option.options.every((o) => o instanceof SelectAmount)) {
+      const amounts = option.options as Array<SelectAmount>;
+      return amounts.map((chosen) => ({
+        type: 'and',
+        responses: amounts.map((a) => ({type: 'amount', amount: a === chosen ? a.max : a.min})),
+      }) as InputResponse);
     }
     if (option instanceof SelectOption) {
       // Passing is the baseline, and ending the turn early gives up an action.

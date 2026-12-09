@@ -5,6 +5,7 @@ import {Priority} from './Priority';
 import {PlacementType} from '../boards/PlacementType';
 import {Space} from '../boards/Space';
 import {DomesWilderness} from '../domesWilderness/DomesWilderness';
+import {Crises} from '../turmoil/crises/Crises';
 
 export class PlaceGreeneryTile extends DeferredAction<Space | undefined> {
   constructor(
@@ -17,6 +18,11 @@ export class PlaceGreeneryTile extends DeferredAction<Space | undefined> {
   }
 
   public execute() {
+    // Crises (Blight): no greenery tiles.
+    if (Crises.skipTile(this.player, ['greenery'])) {
+      this.cb(undefined);
+      return undefined;
+    }
     const board = this.player.game.board;
     const spacesForType = this.spaces ?? board.getAvailableSpacesForType(this.player, this.on);
     const filtered = board.filterSpacesAroundRedCity(spacesForType);

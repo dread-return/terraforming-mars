@@ -100,6 +100,7 @@ import {IActCard, isActCard} from './mercury/ActCard';
 import {EpicHooks} from './cards/epic/EpicHooks';
 import {FrenchOpen} from './cards/frenchopen/FrenchOpen';
 import {BotDifficulty} from '../common/game/NewGameConfig';
+import {Crises} from './turmoil/crises/Crises';
 
 const THROW_STATE_ERRORS = Boolean(process.env.THROW_STATE_ERRORS);
 const DEFAULT_GLOBAL_PARAMETER_STEPS = {
@@ -1565,6 +1566,10 @@ export class Player implements IPlayer {
     if (EpicHooks.cannotPlay(this, card)) {
       return false;
     }
+    // Crises: cards with a banned tag (or a banned tag requirement) can't be played.
+    if (Crises.cannotPlay(this, card)) {
+      return false;
+    }
     const options = this.affordOptionsForCard(card);
     const canAfford = this.canAffordInternal(options);
     if (!canAfford.canAfford) {
@@ -1895,13 +1900,15 @@ export class Player implements IPlayer {
     // Convert Plants
     const convertPlants = new ConvertPlants();
     // Epic Corporations: Kong.Inc also pays 1 plant for this action.
-    if (convertPlants.canAct(this) && this.plants >= this.plantsNeededForGreenery + EpicHooks.extraPlantsForGreenery(this)) {
+    if (convertPlants.canAct(this) && this.plants >= this.plantsNeededForGreenery + EpicHooks.extraPlantsForGreenery(this) && !Crises.bansTile(this.game, 'greenery')) {
       action.options.push(convertPlants.action(this));
     }
 
     // Convert Heat. Kelvinists kp03 swaps in a 6-heat variant in this slot.
     // Legacy of Mars, Proxima: no temperature track, so heat goes into Twilight farming instead.
-    if (trackMissing('temperature', this.game.max)) {
+    if (Crises.bansParameter(this.game, 'temperature')) {
+      // Crises (Global Cooling): the temperature can't rise, so heat can't be converted.
+    } else if (trackMissing('temperature', this.game.max)) {
       const twilightFarming = new TwilightFarming();
       if (twilightFarming.canAct(this)) {
         action.options.push(new SelectOption('Spend 4 heat to gain 2 plants (Twilight farming)', 'Farm').andThen(() => {
@@ -1974,6 +1981,12 @@ export class Player implements IPlayer {
     const developAct = Mercury.developAction(this);
     if (developAct !== undefined) {
       action.options.push(developAct);
+    }
+
+    // Crises: fight a crisis in play.
+    const fightCrisis = Crises.fightAction(this);
+    if (fightCrisis !== undefined) {
+      action.options.push(fightCrisis);
     }
 
     // Add delegates
@@ -2214,6 +2227,7 @@ export class Player implements IPlayer {
       scienceTagCount: this.tags.extraScienceTags,
       plantTagCount: this.tags.extraPlantTags,
       jovianTagCount: this.tags.extraJovianTags,
+      spentTags: Object.keys(this.tags.spent).length > 0 ? {...this.tags.spent} : undefined,
       // Ecoline
       plantsNeededForGreenery: this.plantsNeededForGreenery,
       // Lawsuit
@@ -2296,6 +2310,7 @@ export class Player implements IPlayer {
     player.tags.extraScienceTags = d.scienceTagCount;
     player.tags.extraPlantTags = d.plantTagCount;
     player.tags.extraJovianTags = d.jovianTagCount ?? 0;
+    player.tags.spent = {...(d.spentTags ?? {})};
     player.steel = d.steel;
     player.steelValue = d.steelValue;
     player.terraformRating = d.terraformRating;

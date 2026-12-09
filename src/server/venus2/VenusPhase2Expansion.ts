@@ -18,6 +18,7 @@ import {VenusMapData} from './VenusMapData';
 import {sum} from '../../common/utils/utils';
 import {GameOptions} from '../game/GameOptions';
 import {Random} from '../../common/utils/Random';
+import {Crises} from '../turmoil/crises/Crises';
 
 /** Tile types that can be placed on the Venus map, plus cities placed there by cards. */
 export type VenusTileType = TileType.VENUS_FLOATING_ARRAY | TileType.VENUS_GAS_MINE | TileType.VENUS_HABITAT;
@@ -64,6 +65,10 @@ export class VenusPhase2Expansion {
    * Places a tile on the Venus map. Venus tiles (Floating Array, Gas Mine, Venus Habitat) raise Venus 1 step.
    */
   public static addTile(player: IPlayer, spaceId: SpaceId, tile: Tile): void {
+    // Crises: no Venus tiles (Venus Lightning Storm), and no cities on Venus either during Dust Storms.
+    if (Crises.skipTile(player, tile.tileType === TileType.CITY ? ['venus', 'city'] : ['venus'])) {
+      return;
+    }
     const game = player.game;
     const board = this.board(game);
     const space = board.getSpaceOrThrow(spaceId);

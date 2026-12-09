@@ -2,6 +2,7 @@ import {Color} from '../../common/Color';
 import {IGame} from '../IGame';
 import {PoliticalAgendas} from '../turmoil/PoliticalAgendas';
 import {Delegate, Turmoil} from '../turmoil/Turmoil';
+import {Crises} from '../turmoil/crises/Crises';
 import {DelegatesModel, PARTY_AGENDA_KEYS, PartyModel, PoliticalAgendasModel, TurmoilModel} from '../../common/models/TurmoilModel';
 
 export function getTurmoilModel(game: IGame): TurmoilModel | undefined {
@@ -56,6 +57,7 @@ export function getTurmoilModel(game: IGame): TurmoilModel | undefined {
     parties,
     lobby,
     reserve,
+    crises: Crises.models(game),
     distant: turmoil.distantGlobalEvent?.name,
     coming: turmoil.comingGlobalEvent?.name,
     current: turmoil.currentGlobalEvent?.name,

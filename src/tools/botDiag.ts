@@ -4,7 +4,7 @@
  *
  *   npx tsx src/tools/botDiag.ts --seed 1 --max-gen 25 --expansions prelude,venus,colonies,turmoil
  *   npx tsx src/tools/botDiag.ts --seed 2 --game 3 --expansions prelude   (game 3 of a botArena run with --seed 2)
- *   --draft, --ares-extreme and --giga-turmoil as in botArena; --board NAME (default Tharsis); --everything turns on
+ *   --draft, --ares-extreme, --giga-turmoil and --crises as in botArena; --board NAME (default Tharsis); --everything turns on
  *   every expansion but Underworld, Ares, Epic and Venus Phase 2, as botSim's endgame mode does.
  *
  * HANDS=1 also lists each hand (✗ = not playable now). BOT_DEBUG=1 prints every option the bots try with its score
@@ -69,6 +69,10 @@ async function main() {
     config.expansions.turmoil = true;
     config.gigaTurmoil = true;
   }
+  if (process.argv.includes('--crises')) {
+    config.expansions.turmoil = true;
+    config.crises = true;
+  }
   for (const e of arg('expansions', 'prelude').split(',').filter((x) => x.length > 0)) {
     (config.expansions as Record<string, boolean>)[e] = true;
   }
@@ -92,7 +96,9 @@ async function main() {
         console.log(`   ${p.name} hand: ${p.cardsInHand.map((c) => `${c.name}(${c.cost})${playable.has(c.name) ? '' : '✗'}`).join(', ')}`);
       }
     }
-    console.log(`gen ${game.generation} O2 ${game.getOxygenLevel()}/14 T ${game.getTemperature()} oceans ${game.board.getOceanSpaces().length}/9 V ${game.getVenusScaleLevel()} ruling ${game.turmoil?.rulingParty?.name ?? '-'} left≈${left.toFixed(1)} tr€=${StateValue.trValue(game, left).toFixed(1)} vp€=${StateValue.vpValue(game, left).toFixed(1)} || ${ps}`);
+    const crises = game.turmoil?.crises;
+    const crisisNote = crises === undefined ? '' : ` crises [${crises.active.map((c) => `${c.name} ${c.playerCubes.length}+${c.silverCubes}`).join(', ')}]`;
+    console.log(`gen ${game.generation} O2 ${game.getOxygenLevel()}/14 T ${game.getTemperature()} oceans ${game.board.getOceanSpaces().length}/9 V ${game.getVenusScaleLevel()} ruling ${game.turmoil?.rulingParty?.name ?? '-'} left≈${left.toFixed(1)}${crisisNote} tr€=${StateValue.trValue(game, left).toFixed(1)} vp€=${StateValue.vpValue(game, left).toFixed(1)} || ${ps}`);
   };
   while (game.phase !== Phase.END && game.generation <= maxGen && driver.step(game) !== undefined) {
     if (game.phase === Phase.ACTION && game.generation !== lastGen) {
@@ -103,6 +109,10 @@ async function main() {
   report();
   for (const p of players) {
     console.log(`${p.name} tableau: ${[...p.tableau].map((c) => `${c.name}${c.resourceCount ? `[${c.resourceCount}]` : ''}`).join(', ')}`);
+  }
+  if (game.turmoil?.crises !== undefined) {
+    const fights = game.gameLog.filter((m) => m.message === '${0} placed a cube on ${1}').map((m) => m.data.map((d) => d.value).join(' on '));
+    console.log(`crises resolved: ${game.turmoil.crises.resolved.join(', ') || '-'}; fights: ${fights.join('; ') || '-'}`);
   }
   console.log(game.phase === Phase.END ? 'FINISHED' : 'capped');
 }

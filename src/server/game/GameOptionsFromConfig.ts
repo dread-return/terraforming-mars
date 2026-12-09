@@ -48,6 +48,8 @@ export function gameOptionsFromConfig(gameReq: NewGameConfig, boardName: BoardNa
     // With Giga Turmoil the chairman always chooses the bonus and policy.
     politicalAgendasExtension: gigaTurmoil ? 'Chairman' : gameReq.politicalAgendasExtension,
     gigaTurmoil: gigaTurmoil,
+    // Crises (fan mini-expansion): 12 crisis cards mixed into the global events. Needs Turmoil.
+    crises: gameReq.expansions.turmoil === true && gameReq.crises === true,
     domesWilderness: gameReq.domesWilderness === true,
     // Postludes are gained from the individual tracks, so they turn the tracks on.
     individualTracks: gameReq.individualTracks === true || gameReq.expansions.postludes === true,

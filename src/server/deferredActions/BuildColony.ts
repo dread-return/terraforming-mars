@@ -3,6 +3,7 @@ import {SelectColony} from '../inputs/SelectColony';
 import {IColony} from '../colonies/IColony';
 import {DeferredAction} from './DeferredAction';
 import {Priority} from './Priority';
+import {Crises} from '../turmoil/crises/Crises';
 
 export class BuildColony extends DeferredAction<IColony> {
   constructor(
@@ -18,6 +19,10 @@ export class BuildColony extends DeferredAction<IColony> {
   }
 
   public execute() {
+    // Crises (Solar Wind Surge): no colonies.
+    if (Crises.skipTile(this.player, ['colony'])) {
+      return undefined;
+    }
     const colonies = this.options?.colonies || this.player.colonies.getPlayableColonies(this.options?.allowDuplicate);
 
     if (colonies.length === 0) {

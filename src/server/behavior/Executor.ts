@@ -54,6 +54,7 @@ import {BaseStock} from '../player/StockBase';
 import {AddResourcesToAnyCardExecutor} from './AddResourcesToAnyCardExecutor';
 import {IdesOfMars} from '../cards/idesofmars/IdesOfMars';
 import {Eternity} from '../cards/eternity/Eternity';
+import {Crises} from '../turmoil/crises/Crises';
 
 /**
  * Caps each count at what `lose` is allowed to take: never below zero, so a countable that
@@ -242,13 +243,14 @@ export class Executor implements BehaviorExecutor {
       }
     }
 
-    if (behavior.colonies?.buildColony !== undefined) {
+    // Crises: a card whose tile or colony is banned can still be played; it just doesn't place it.
+    if (behavior.colonies?.buildColony !== undefined && !Crises.bansTile(game, 'colony')) {
       if (player.colonies.getPlayableColonies(behavior.colonies.buildColony.allowDuplicates).length === 0) {
         return false;
       }
     }
 
-    if (behavior.city !== undefined) {
+    if (behavior.city !== undefined && !Crises.bansTile(game, 'city')) {
       if (behavior.city.space === undefined) {
         if (game.board.getAvailableSpacesForType(player, behavior.city.on ?? 'city', canAffordOptions).length === 0) {
           return false;
@@ -270,7 +272,7 @@ export class Executor implements BehaviorExecutor {
       }
     }
 
-    if (behavior.greenery !== undefined) {
+    if (behavior.greenery !== undefined && !Crises.bansTile(game, 'greenery')) {
       const spaces = game.board.getAvailableSpacesForType(player, behavior.greenery.on ?? 'greenery', canAffordOptions);
       const filtered = game.board.filterSpacesAroundRedCity(spaces);
       if (filtered.length === 0) {
@@ -278,7 +280,7 @@ export class Executor implements BehaviorExecutor {
       }
     }
 
-    if (behavior.tile !== undefined) {
+    if (behavior.tile !== undefined && !Crises.marsTileKinds({tileType: behavior.tile.type}).some((kind) => Crises.bansTile(game, kind))) {
       if (game.board.getAvailableSpacesForType(player, behavior.tile.on, canAffordOptions).length === 0) {
         return false;
       }
@@ -304,17 +306,18 @@ export class Executor implements BehaviorExecutor {
     if (behavior.moon !== undefined) {
       const moon = behavior.moon;
       const moonData = MoonExpansion.moonData(game);
-      if (moon.habitatTile !== undefined && moon.habitatTile.space === undefined) {
+      const moonTilesBanned = Crises.bansTile(game, 'moon');
+      if (moon.habitatTile !== undefined && moon.habitatTile.space === undefined && !moonTilesBanned) {
         if (moonData.moon.getAvailableSpacesOnLand(player).length === 0) {
           return false;
         }
       }
-      if (moon.mineTile !== undefined && moon.mineTile.space === undefined) {
+      if (moon.mineTile !== undefined && moon.mineTile.space === undefined && !moonTilesBanned) {
         if (moonData.moon.getAvailableSpacesForMine(player).length === 0) {
           return false;
         }
       }
-      if (moon.roadTile !== undefined && moon.roadTile.space === undefined) {
+      if (moon.roadTile !== undefined && moon.roadTile.space === undefined && !moonTilesBanned) {
         if (moonData.moon.getAvailableSpacesOnLand(player).length === 0) {
           return false;
         }
@@ -335,11 +338,12 @@ export class Executor implements BehaviorExecutor {
         return false;
       }
       const v = behavior.venusMap;
-      const land = (v.floatingArray ?? 0) + (v.habitat ?? 0) + (v.city ?? 0);
+      const venusBanned = Crises.bansTile(game, 'venus');
+      const land = venusBanned ? 0 : (v.floatingArray ?? 0) + (v.habitat ?? 0) + (v.city ?? 0);
       if (land > 0 && VenusPhase2Expansion.availableSpaces(player, TileType.VENUS_FLOATING_ARRAY).length < land) {
         return false;
       }
-      if ((v.gasMine ?? 0) > 0 && VenusPhase2Expansion.availableSpaces(player, TileType.VENUS_GAS_MINE).length < (v.gasMine ?? 0)) {
+      if (!venusBanned && (v.gasMine ?? 0) > 0 && VenusPhase2Expansion.availableSpaces(player, TileType.VENUS_GAS_MINE).length < (v.gasMine ?? 0)) {
         return false;
       }
     }

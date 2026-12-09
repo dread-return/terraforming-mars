@@ -22,6 +22,7 @@ import {Random} from '../../common/utils/Random';
 import {GameOptions} from '../game/GameOptions';
 import {Board} from '../boards/Board';
 import {GlobalParameter} from '../../common/GlobalParameter';
+import {Crises} from '../turmoil/crises/Crises';
 
 export class MoonExpansion {
   public static readonly MOON_TILES: Set<TileType> = new Set([
@@ -82,6 +83,10 @@ export class MoonExpansion {
 
   // Update: I think this is going to have to merge with addTile. It won't be bad.
   public static addTile(player: IPlayer, spaceId: SpaceId, tile: Tile): void {
+    // Crises (Moonquakes): no Moon tiles.
+    if (Crises.skipTile(player, ['moon'])) {
+      return;
+    }
     const game = player.game;
     const moonData = MoonExpansion.getMoonData(game);
     const space = moonData.moon.getSpaceOrThrow(spaceId);

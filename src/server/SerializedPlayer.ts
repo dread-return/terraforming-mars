@@ -1,3 +1,4 @@
+import {Tag} from '../common/cards/Tag';
 import {PlayerId} from '../common/Types';
 import {CardName} from '../common/cards/CardName';
 import {Color} from '../common/Color';
@@ -57,6 +58,8 @@ export interface SerializedPlayer extends DeprecatedFields{
   heatProduction: number;
   id: PlayerId;
   jovianTagCount: number;
+  /** Crises: tags given up to fight crises. */
+  spentTags?: Partial<Record<Tag, number>>;
   lastCardPlayed?: CardName;
   megaCreditProduction: number;
   megaCredits: number;

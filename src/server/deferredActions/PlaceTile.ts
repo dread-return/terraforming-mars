@@ -7,6 +7,7 @@ import {PlacementType} from '../boards/PlacementType';
 import {Tile} from '../Tile';
 import {AdjacencyBonus} from '../ares/AdjacencyBonus';
 import {Message} from '../../common/logs/Message';
+import {Crises} from '../turmoil/crises/Crises';
 
 export class PlaceTile extends DeferredAction<Space> {
   constructor(
@@ -21,6 +22,10 @@ export class PlaceTile extends DeferredAction<Space> {
   }
 
   public execute() {
+    // Crises: a banned kind of tile (a city, greenery or ocean tile) is not placed.
+    if (Crises.skipTile(this.player, Crises.marsTileKinds(this.options.tile))) {
+      return undefined;
+    }
     const game = this.player.game;
     const on = this.options.on;
     const availableSpaces =

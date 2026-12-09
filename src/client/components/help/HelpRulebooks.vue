@@ -59,6 +59,7 @@ const fanExpansions: ReadonlyArray<RulebookEntry> = [
   {module: 'venusphase2', name: 'Venus Phase 2', iconClass: 'venusphase2', url: RULEBOOK_URLS.venusphase2},
   {module: 'eternity', name: 'Eternity', iconClass: 'eternity', url: RULEBOOK_URLS.eternity},
   {module: 'gigaTurmoil', name: 'Giga Turmoil', iconClass: 'turmoil', url: WIKI_URLS.gigaTurmoil},
+  {module: 'crises', name: 'Crises', iconClass: 'turmoil', url: WIKI_URLS.crises},
   {module: 'industries', name: 'Industries', iconClass: 'industries', url: RULEBOOK_URLS.industries},
   {module: 'postludes', name: 'Postludes', iconClass: 'postludes', url: RULEBOOK_URLS.postludes},
   {module: 'individualTracks', name: 'Individual Tracks', iconClass: '', url: WIKI_URLS.individualTracks},

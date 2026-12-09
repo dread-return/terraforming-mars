@@ -8,6 +8,7 @@ import {PlacementType} from '../boards/PlacementType';
 import {Space} from '../boards/Space';
 import {CardName} from '../../common/cards/CardName';
 import {Message} from '../../common/logs/Message';
+import {Crises} from '../turmoil/crises/Crises';
 
 type Options = {
   title?: string | Message,
@@ -27,6 +28,11 @@ export class PlaceOceanTile extends DeferredAction<Space | undefined> {
   }
 
   public execute() {
+    // Crises (Global Cooling): no ocean tiles.
+    if (Crises.skipTile(this.creditedPlayer, ['ocean'])) {
+      this.player.defer(this.cb(undefined));
+      return undefined;
+    }
     // Legacy of Mars, Ganymede and Medea: no ocean track; the ocean's substitute goes on any empty
     // land space (Game.addOcean handles it).
     if (Glaciers.replacesOceans(this.player.game)) {

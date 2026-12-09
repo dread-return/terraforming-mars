@@ -1000,3 +1000,89 @@ input[type="radio"]:checked + .party-container::after {
     color: #a39e94;
   }
 }
+
+// Crises (Turmoil add-on): the crises in play, under the global events.
+.crises-in-play {
+  width: 1010px;
+  margin: 12px 0 0 0;
+  text-align: left;
+}
+
+.crises-in-play-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #ff6b4a;
+  margin-bottom: 6px;
+}
+
+.crises-in-play-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.crisis-card {
+  display: flex;
+  gap: 8px;
+  width: 325px;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid #c0392b;
+  border-radius: 8px;
+  padding: 6px;
+  box-sizing: border-box;
+}
+
+.crisis-card-image {
+  width: 130px;
+  height: auto;
+  flex: none;
+}
+
+.crisis-card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.crisis-card-cubes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+
+  .board-cube {
+    position: static;
+    margin: 0;
+  }
+}
+
+.crisis-silver-cube,
+.crisis-empty-cube {
+  width: 21px;
+  height: 21px;
+  border-radius: 3px;
+  box-sizing: border-box;
+}
+
+.crisis-silver-cube {
+  background: linear-gradient(135deg, #f4f4f4, #9ea4aa);
+  border: 1px solid #5b6066;
+}
+
+.crisis-empty-cube {
+  border: 1px dashed #aaa;
+}
+
+.crisis-card-cost {
+  font-weight: bold;
+  color: #fff;
+}
+
+.crisis-card-bans {
+  color: #ffb3a7;
+}
+
+.crisis-card-tradeins {
+  color: #ddd;
+}

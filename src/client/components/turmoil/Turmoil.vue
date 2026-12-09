@@ -119,6 +119,9 @@
         </div>
       </template>
     </div>
+
+    <!-- Crises (Turmoil add-on): the crises in play, below the party board. -->
+    <CrisesInPlay v-if="turmoil.crises !== undefined && turmoil.crises.length > 0" :crises="turmoil.crises" />
   </div>
 </template>
 
@@ -130,6 +133,7 @@ import {PartyName} from '@/common/turmoil/PartyName';
 import {PARTY_AGENDA_KEYS, TurmoilModel} from '@/common/models/TurmoilModel';
 import TurmoilAgenda from '@/client/components/turmoil/TurmoilAgenda.vue';
 import GlobalEvent from '@/client/components/turmoil/GlobalEvent.vue';
+import CrisesInPlay from '@/client/components/turmoil/CrisesInPlay.vue';
 import {Agenda, BonusId, PolicyId} from '@/common/turmoil/Types';
 import {getPreferences, PreferencesManager} from '@/client/utils/PreferencesManager';
 
@@ -188,6 +192,7 @@ export default defineComponent({
     },
   },
   components: {
+    CrisesInPlay,
     GlobalEvent,
     TurmoilAgenda,
   },

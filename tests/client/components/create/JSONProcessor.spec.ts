@@ -169,6 +169,7 @@ const TEMPLATE_EXPECTED: CreateGameModel = {
   aresExtremeVariant: false,
   politicalAgendasExtension: 'Standard',
   gigaTurmoil: false,
+  crises: false,
   domesWilderness: false,
   individualTracks: false,
   undoOption: false,

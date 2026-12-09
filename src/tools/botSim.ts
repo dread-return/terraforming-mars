@@ -103,6 +103,7 @@ const OPTION_TOGGLES: Array<{name: string, needs?: Array<Expansion>, apply: (c: 
   {name: 'fanMA', apply: (c) => ({...c, includeFanMA: true})},
   {name: 'aresExtreme', needs: ['ares'], apply: (c) => ({...c, aresExtremeVariant: true})},
   {name: 'gigaTurmoil', needs: ['turmoil'], apply: (c) => ({...c, gigaTurmoil: true})},
+  {name: 'crises', needs: ['turmoil'], apply: (c) => ({...c, crises: true})},
   {name: 'agendas-random', needs: ['turmoil'], apply: (c) => ({...c, politicalAgendasExtension: 'Random'})},
   {name: 'agendas-chairman', needs: ['turmoil'], apply: (c) => ({...c, politicalAgendasExtension: 'Chairman'})},
   {name: 'noNegativeEvents', needs: ['turmoil'], apply: (c) => ({...c, removeNegativeGlobalEventsOption: true})},

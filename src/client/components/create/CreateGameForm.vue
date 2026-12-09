@@ -79,6 +79,12 @@
                     <span v-i18n>Giga Turmoil</span>&nbsp;<a :href="wikiUrls.gigaTurmoil" class="tooltip" v-i18n data-tooltip="Link opens in a new tab/window" target="_blank">&#9432;</a>
                   </label>
 
+                  <input type="checkbox" v-model="crises" id="crises-checkbox">
+                  <label for="crises-checkbox">
+                    <div class="create-game-expansion-icon expansion-icon-turmoil"></div>
+                    <span v-i18n>Crises</span>&nbsp;<a :href="wikiUrls.crises" class="tooltip" v-i18n data-tooltip="Three crises hidden in the global events. Link opens the rules page in a new tab/window" target="_blank">&#9432;</a>
+                  </label>
+
                   <input type="checkbox" name="politicalAgendas" id="politicalAgendas-checkbox" :checked="isPoliticalAgendasExtensionEnabled === true" :disabled="gigaTurmoil" @change="politicalAgendasExtensionToggle()">
                   <label for="politicalAgendas-checkbox" :title="gigaTurmoil ? 'Giga Turmoil comes with its own agendas, so they are always on' : undefined">
                     <div class="create-game-expansion-icon expansion-icon-agendas"></div>
@@ -831,6 +837,7 @@ export default defineComponent({
       if (value === false) {
         this.politicalAgendasExtension = 'Standard';
         this.gigaTurmoil = false;
+        this.crises = false;
         // Mercury vs Mars needs Turmoil.
         this.expansions.mercury = false;
       }
@@ -986,6 +993,7 @@ export default defineComponent({
         aresExtremeVariant: this.aresExtremeVariant,
         politicalAgendasExtension: this.politicalAgendasExtension,
         gigaTurmoil: this.gigaTurmoil,
+        crises: this.crises,
         domesWilderness: this.domesWilderness,
         individualTracks: this.individualTracks,
         undoOption: this.undoOption,

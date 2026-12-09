@@ -47,6 +47,7 @@ export function defaultCreateGameModel(): CreateGameModel {
     aresExtremeVariant: false,
     politicalAgendasExtension: 'Standard',
     gigaTurmoil: false,
+    crises: false,
     domesWilderness: false,
     individualTracks: false,
     undoOption: false,

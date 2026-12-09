@@ -2,6 +2,7 @@ import {Color} from '../Color';
 import {PartyName} from '../turmoil/PartyName';
 import {GlobalEventName} from '../turmoil/globalEvents/GlobalEventName';
 import {Agenda} from '../turmoil/Types';
+import {CrisisModel} from '../turmoil/Crises';
 export type TurmoilModel = {
   dominant: PartyName | undefined;
   ruling: PartyName | undefined;
@@ -14,6 +15,8 @@ export type TurmoilModel = {
   current: GlobalEventName | undefined;
   politicalAgendas: PoliticalAgendasModel | undefined;
   policyActionUsers: Array<PolicyUser>;
+  /** Crises in play (only in games with the Crises option). */
+  crises?: Array<CrisisModel>;
 }
 
 export type PolicyUser = {

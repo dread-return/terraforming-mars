@@ -61,6 +61,7 @@ export const WIKI_URLS = {
   customPreludes: `${WIKI}/FAQ#custom-prelude-lists`,
   // Fan expansion rules pages of this fork (assets/rules).
   gigaTurmoil: rulesUrl('giga-turmoil'),
+  crises: rulesUrl('crises'),
   individualTracks: rulesUrl('individual-tracks'),
   domesWilderness: rulesUrl('domes-wilderness'),
   frenchOpen: rulesUrl('french-open'),

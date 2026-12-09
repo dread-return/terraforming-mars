@@ -34,6 +34,8 @@ export type GameOptions = {
   politicalAgendasExtension: AgendaStyle;
   // Turmoil add-on: the six GIGA parties (6 of the 12 parties are drafted), two bonuses and policies per GIGA party, and the chairman reward wheel.
   gigaTurmoil: boolean;
+  /** Crises (fan mini-expansion, Turmoil add-on): three crisis cards hidden in the global event deck, see src/server/turmoil/crises/Crises.ts. */
+  crises: boolean;
   /** Domes and Wilderness (Epic): Dome and Wilderness standard projects, plus the option to upgrade a city or greenery instead of placing a new one. */
   domesWilderness: boolean;
   /** Individual global parameter tracks (Epic): each player's markers on the oxygen, temperature, oceans and cities tracks, with rewards along the way. */
@@ -182,6 +184,7 @@ export const DEFAULT_GAME_OPTIONS: GameOptions = {
   pathfindersExpansion: false,
   politicalAgendasExtension: 'Standard',
   gigaTurmoil: false,
+  crises: false,
   domesWilderness: false,
   individualTracks: false,
   officialMilestoneAwardCount: false,

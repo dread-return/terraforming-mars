@@ -100,6 +100,7 @@ describe('ApiGame', () => {
           'ceosDraftVariant': false,
           'politicalAgendasExtension': 'Standard',
           'gigaTurmoil': false,
+          'crises': false,
           'domesWilderness': false,
           'individualTracks': false,
           'preludeDraftVariant': false,

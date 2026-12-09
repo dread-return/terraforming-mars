@@ -587,6 +587,7 @@ export class Server {
       ceosDraftVariant: options.ceosDraftVariant,
       politicalAgendasExtension: options.politicalAgendasExtension,
       gigaTurmoil: options.gigaTurmoil,
+      crises: options.crises,
       domesWilderness: options.domesWilderness,
       individualTracks: options.individualTracks,
       removeNegativeGlobalEvents: options.removeNegativeGlobalEventsOption,

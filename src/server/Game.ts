@@ -116,6 +116,7 @@ import {Glaciers} from './boards/Glaciers';
 import {Scavenger} from './cards/epic/Scavenger';
 import {EpicHooks} from './cards/epic/EpicHooks';
 import {FrenchOpen} from './cards/frenchopen/FrenchOpen';
+import {Crises} from './turmoil/crises/Crises';
 
 // Can be overridden by tests
 let createGameLog: () => Array<LogMessage> = () => [];
@@ -1344,6 +1345,10 @@ export class Game implements IGame, Logger {
 
   // Part of final greenery placement.
   public canPlaceGreenery(player: IPlayer): boolean {
+    // Crises (Blight): no greenery tiles, including the final ones.
+    if (Crises.bansTile(this, 'greenery')) {
+      return false;
+    }
     return !this.donePlayers.has(player.id) &&
             IdesOfMars.affordableGreenerySpaces(player).length > 0;
   }
@@ -1397,6 +1402,7 @@ export class Game implements IGame, Logger {
     this.activePlayer = player;
     player.actionsTakenThisGame++;
     player.actionsTakenThisRound = 0;
+    Crises.onStartTurn(player);
 
     player.takeAction();
   }
@@ -1412,6 +1418,11 @@ export class Game implements IGame, Logger {
     // PoliticalAgendas Reds P3 && Magnetic Field Stimulation Delays hook
     if (increments < 0) {
       this.oxygenLevel = Math.max(this.max.oxygenMin, this.oxygenLevel + increments * oxygenStep);
+      return undefined;
+    }
+
+    // Crises (Atmosphere Thinning): the oxygen can't rise.
+    if (Crises.skipParameter(player, 'oxygen')) {
       return undefined;
     }
 
@@ -1517,6 +1528,11 @@ export class Game implements IGame, Logger {
       return undefined;
     }
 
+    // Crises (Global Cooling): the temperature can't rise.
+    if (Crises.skipParameter(player, 'temperature')) {
+      return undefined;
+    }
+
     // Literal typing makes |increments| a const
     const steps = Math.min(increments, temperatureStepsLeft(this.max, this.temperature));
     const newTemperature = temperatureAfterSteps(this.max, this.temperature, steps);
@@ -1572,6 +1588,11 @@ export class Game implements IGame, Logger {
   public addTile(player: IPlayer, space: Space, tile: Tile): void {
     // Epic Corporations: a city or greenery on an ocean tile (Atlantis, Bolson Construction, Babylonia).
     tile = EpicHooks.convertTile(player, space, tile);
+
+    // Crises: a banned kind of tile is not placed (the rest of the card or project still happens).
+    if (Crises.skipTile(player, Crises.marsTileKinds(tile))) {
+      return;
+    }
 
     // Part 1, basic validation checks.
 
@@ -1876,6 +1897,10 @@ export class Game implements IGame, Logger {
   public addGreenery(
     player: IPlayer, space: Space,
     shouldRaiseOxygen: boolean = true): undefined {
+    // Crises (Blight): no greenery, and so no oxygen from it.
+    if (Crises.skipTile(player, ['greenery'])) {
+      return undefined;
+    }
     this.addTile(player, space, {
       tileType: TileType.GREENERY,
     });
@@ -1907,6 +1932,10 @@ export class Game implements IGame, Logger {
   }
 
   public addOcean(player: IPlayer, space: Space): void {
+    // Crises (Global Cooling): no ocean tile, and so no TR from it.
+    if (Crises.skipTile(player, ['ocean'])) {
+      return;
+    }
     // Legacy of Mars, Ganymede and Medea: no ocean track; the ocean's substitute goes there instead.
     if (Glaciers.replacesOceans(this)) {
       Glaciers.placeSubstituteOcean(player, space);

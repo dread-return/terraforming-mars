@@ -18,6 +18,7 @@ import {Space} from '../boards/Space';
 import {Eternity} from './eternity/Eternity';
 import {EpicHooks} from './epic/EpicHooks';
 import {FrenchOpen} from './frenchopen/FrenchOpen';
+import {Crises} from '../turmoil/crises/Crises';
 
 type StaticStandardProjectCardProperties = {
   name: CardName,
@@ -87,6 +88,10 @@ export abstract class StandardProjectCard extends Card implements IStandardProje
   public canAct(player: IPlayer): boolean {
     // Warnings reflect the current game state, so recompute them every time.
     this.clearWarnings();
+    // Crises: projects whose tile or parameter is banned are not offered.
+    if (Crises.blocksStandardProject(player, this.name)) {
+      return false;
+    }
     return this.bespokeCanAct(player) && player.canAfford(this.canPlayOptions(player));
   }
 

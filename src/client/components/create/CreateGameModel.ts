@@ -43,6 +43,7 @@ export type CreateGameModel = {
   playersCount: number;
   politicalAgendasExtension: AgendaStyle;
   gigaTurmoil: boolean;
+  crises: boolean;
   domesWilderness: boolean;
   individualTracks: boolean;
   preludeDraftVariant: boolean | undefined;

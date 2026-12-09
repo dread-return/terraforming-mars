@@ -6,6 +6,7 @@ import {IPlayer} from '../IPlayer';
 import {MoonExpansion} from './MoonExpansion';
 import {Message} from '../../common/logs/Message';
 import {message} from '../logs/MessageBuilder';
+import {Crises} from '../turmoil/crises/Crises';
 
 export class PlaceSpecialMoonTile extends DeferredAction {
   constructor(
@@ -17,6 +18,10 @@ export class PlaceSpecialMoonTile extends DeferredAction {
   }
 
   public execute() {
+    // Crises (Moonquakes): no Moon tiles.
+    if (Crises.skipTile(this.player, ['moon'])) {
+      return undefined;
+    }
     const moonData = MoonExpansion.moonData(this.player.game);
     const spaces = moonData.moon.getAvailableSpacesOnLand(this.player);
 

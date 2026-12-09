@@ -7,7 +7,7 @@
  * default easy,medium; the list repeats to fill the table), --seed N (default 1), --max-gen N (default 14),
  * --board NAME (default Tharsis), --expansions LIST (comma separated expansion keys to tick on top of the defaults,
  * e.g. prelude,venus,colonies,turmoil), --ares-extreme (Ares with its extreme variant), --draft (draft the opening hand,
- * preludes, CEOs and every research phase), --giga-turmoil (Giga Turmoil, with its party draft).
+ * preludes, CEOs and every research phase), --giga-turmoil (Giga Turmoil, with its party draft), --crises (Crises).
  *
  * Besides the difficulties, a seat can be `medium-face` (the medium bot choosing cards by their face, as before it
  * priced them), `medium-v1` (the medium bot with the first value model, StateValueV1, to
@@ -91,6 +91,10 @@ async function main() {
     if (process.argv.includes('--giga-turmoil')) {
       config.expansions.turmoil = true;
       config.gigaTurmoil = true;
+    }
+    if (process.argv.includes('--crises')) {
+      config.expansions.turmoil = true;
+      config.crises = true;
     }
     if (process.argv.includes('--ares-extreme')) {
       config.expansions.ares = true;

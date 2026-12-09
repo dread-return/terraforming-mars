@@ -58,6 +58,7 @@ export type NewGameConfig = {
   aresExtremeVariant: boolean;
   politicalAgendasExtension: AgendaStyle;
   gigaTurmoil: boolean;
+  crises?: boolean;
   domesWilderness: boolean;
   individualTracks: boolean;
   solarPhaseOption: boolean;

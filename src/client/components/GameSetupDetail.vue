@@ -43,9 +43,10 @@
         <div v-if="gameOptions.solarPhaseOption" class="game-config generic" v-i18n>On</div>
         <div v-else class="game-config generic" v-i18n>Off</div>
       </li>
-      <li v-if="gameOptions.expansions.turmoil && (gameOptions.gigaTurmoil || isPoliticalAgendasOn)">
+      <li v-if="gameOptions.expansions.turmoil && (gameOptions.gigaTurmoil || gameOptions.crises || isPoliticalAgendasOn)">
         <div class="setup-item" v-i18n>Turmoil:</div>
         <a v-if="gameOptions.gigaTurmoil" :href="gigaTurmoilRules" class="game-config generic tooltip" data-tooltip="Giga Turmoil rules" target="_blank" v-i18n>Giga Turmoil</a>
+        <a v-if="gameOptions.crises" :href="crisesRules" class="game-config generic tooltip" data-tooltip="Crises rules" target="_blank" v-i18n>Crises</a>
         <div v-if="gameOptions.politicalAgendasExtension === 'Chairman'" class="game-config generic" v-i18n>Agendas: Chairman</div>
         <div v-else-if="gameOptions.politicalAgendasExtension === 'Random'" class="game-config generic" v-i18n>Agendas: Random</div>
       </li>
@@ -161,6 +162,9 @@ export default defineComponent({
     },
     gigaTurmoilRules(): string {
       return WIKI_URLS.gigaTurmoil;
+    },
+    crisesRules(): string {
+      return WIKI_URLS.crises;
     },
     domesWildernessRules(): string {
       return WIKI_URLS.domesWilderness;

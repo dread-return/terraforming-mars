@@ -6,6 +6,7 @@ import {Priority} from './Priority';
 import {PlacementType} from '../boards/PlacementType';
 import {Message} from '../../common/logs/Message';
 import {DomesWilderness} from '../domesWilderness/DomesWilderness';
+import {Crises} from '../turmoil/crises/Crises';
 
 export class PlaceCityTile extends DeferredAction<Space | undefined> {
   constructor(
@@ -19,6 +20,11 @@ export class PlaceCityTile extends DeferredAction<Space | undefined> {
   }
 
   public execute() {
+    // Crises (Dust Storms): no city tiles.
+    if (Crises.skipTile(this.player, ['city'])) {
+      this.cb(undefined);
+      return undefined;
+    }
     const type = this.options?.on || 'city';
     const spaces = this.options?.spaces || this.player.game.board.getAvailableSpacesForType(this.player, type);
     const title = this.options?.title ?? this.getTitle(type);

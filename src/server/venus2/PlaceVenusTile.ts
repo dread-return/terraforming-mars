@@ -6,6 +6,7 @@ import {IPlayer} from '../IPlayer';
 import {TileType} from '../../common/TileType';
 import {CardName} from '../../common/cards/CardName';
 import {VenusPhase2Expansion, VenusTileType} from './VenusPhase2Expansion';
+import {Crises} from '../turmoil/crises/Crises';
 
 const TITLES: Record<VenusTileType | TileType.CITY, string> = {
   [TileType.VENUS_FLOATING_ARRAY]: 'Select a space on Venus for a Floating Array',
@@ -26,6 +27,10 @@ export class PlaceVenusTile extends DeferredAction<Space> {
 
   public execute() {
     if (!VenusPhase2Expansion.isActive(this.player.game)) {
+      return undefined;
+    }
+    // Crises: no Venus tiles (Venus Lightning Storm), and no cities on Venus either during Dust Storms.
+    if (Crises.skipTile(this.player, this.tileType === TileType.CITY ? ['venus', 'city'] : ['venus'])) {
       return undefined;
     }
     const spaces = VenusPhase2Expansion.availableSpaces(this.player, this.tileType);

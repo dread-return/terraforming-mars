@@ -42,6 +42,7 @@ import {SimpleDeferredAction} from '../deferredActions/DeferredAction';
 import {Priority} from '../deferredActions/Priority';
 import {SelectAmount} from '../inputs/SelectAmount';
 import {StandardProjectCanPayWith} from '../../common/cards/Types';
+import {Crises} from '../turmoil/crises/Crises';
 
 /** Which six stacks are in the game, and which sections already have a player cube this generation. */
 export type HighOrbitState = {
@@ -214,6 +215,10 @@ export class HighOrbit {
       return 'You need more space tags than infrastructure tags';
     }
     const card = newProjectCard(remaining[0]);
+    // Crises (Meteor Storm): no cards with an infrastructure (or space) tag.
+    if (card !== undefined && Crises.blockingCard(game, card) !== undefined) {
+      return 'Banned by ' + Crises.blockingCard(game, card);
+    }
     if (card === undefined || !card.canPlay(player, {cost: 0})) {
       return 'Requirements not met';
     }

@@ -49,6 +49,11 @@ export class Tags {
   public extraPlantTags: number;
   // Delta Project
   public extraJovianTags: number;
+  /**
+   * Crises: tags given up to fight a crisis (Epic tag boards). They no longer count for anything: requirements,
+   * VP, milestones, awards and effects all see fewer tags.
+   */
+  public spent: Partial<Record<Tag, number>> = {};
 
   constructor(player: IPlayer) {
     this.player = player;
@@ -207,7 +212,22 @@ export class Tags {
       tagCount += this.player.playedCards.eventTags[tag];
     }
 
+    // Crises: spent tags no longer count.
+    const spent = this.spent[tag] ?? 0;
+    if (spent > 0) {
+      tagCount = Math.max(0, tagCount - spent);
+    }
+
     return tagCount;
+  }
+
+  /** Crises: give up `count` printed tags of this kind (they stop counting for the rest of the game). */
+  public spend(tag: Tag, count: number): void {
+    const available = this.count(tag, 'raw');
+    if (count > available) {
+      throw new Error(`Cannot spend ${count} ${tag} tags, only ${available}`);
+    }
+    this.spent[tag] = (this.spent[tag] ?? 0) + count;
   }
 
   /**

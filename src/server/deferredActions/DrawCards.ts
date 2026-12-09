@@ -6,6 +6,7 @@ import {Priority} from './Priority';
 import {CardResource} from '../../common/CardResource';
 import {CardType} from '../../common/cards/CardType';
 import {ChooseCards, ChooseOptions, LogType, keep} from './ChooseCards';
+import {Crises} from '../turmoil/crises/Crises';
 
 export type DrawOptions = {
   tag?: Tag,
@@ -27,6 +28,11 @@ export class DrawCards extends DeferredAction<ReadonlyArray<IProjectCard>> {
   }
 
   public execute(): undefined {
+    // Crises (Cybervirus on Earth): no drawing project cards outside the research phase. Nothing is drawn, so
+    // whatever was to be done with the cards doesn't happen.
+    if (Crises.skipCardDraw(this.player)) {
+      return undefined;
+    }
     this.player.game.resettable = false;
     const game = this.player.game;
     const cards = game.projectDeck.drawByConditionOrThrow(game, this.count, (card) => {

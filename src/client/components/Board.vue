@@ -68,8 +68,9 @@
       </div>
 
       <div v-if="globalParameterMaximums.oceans > 0" class="global-numbers-oceans">
-        <span v-if="oceans_count === globalParameterMaximums.oceans">
+        <span v-if="oceans_count >= globalParameterMaximums.oceans">
           <img width="26" src="assets/misc/circle-checkmark.png" class="board-ocean-checkmark" :alt="$t('Completed!')">
+          <span v-if="oceans_count > globalParameterMaximums.oceans" class="board-extra-oceans" :title="$t('Extra oceans past the required number (no TR)')" data-test="extra-oceans">+{{ oceans_count - globalParameterMaximums.oceans }}</span>
         </span>
         <span v-else>
           {{ oceans_count }}/{{ globalParameterMaximums.oceans }}
@@ -586,7 +587,7 @@ export default defineComponent({
     oceansValue() {
       const oceans_count = this.oceans_count || 0;
       const leftover = this.globalParameterMaximums.oceans - oceans_count;
-      if (leftover === 0) {
+      if (leftover <= 0) {
         return '<img width="26" src="assets/misc/circle-checkmark.png" class="board-ocean-checkmark" :alt="$t(\'Completed!\')">';
       } else {
         return `${oceans_count}/${this.globalParameterMaximums.oceans}`;

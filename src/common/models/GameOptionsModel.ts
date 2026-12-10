@@ -25,6 +25,7 @@ export type GameOptionsModel = {
   politicalAgendasExtension: AgendaStyle,
   gigaTurmoil: boolean,
   crises: boolean,
+  extendedGlobalParameters: boolean,
   domesWilderness: boolean,
   individualTracks: boolean,
   removeNegativeGlobalEvents: boolean,

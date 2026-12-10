@@ -188,4 +188,22 @@ describe('Board', () => {
     expect(wrapper.findComponent(AdjacencyViewButton).exists()).is.false;
     expect(wrapper.find('industry-info-stub').exists()).is.false;
   });
+
+  it('shows the checkmark and the extra oceans past the maximum', () => {
+    const wrapper = shallowMount(Board, {
+      ...globalConfig,
+      props: {spaces, expansions: DEFAULT_EXPANSIONS, tileView: 'hide', venusScaleLevel: 0, boardName: BoardName.THARSIS, oceans_count: 11},
+    });
+    expect(wrapper.find('.board-ocean-checkmark').exists()).is.true;
+    expect(wrapper.find('[data-test=extra-oceans]').text()).eq('+2');
+  });
+
+  it('shows no extra count at exactly the maximum', () => {
+    const wrapper = shallowMount(Board, {
+      ...globalConfig,
+      props: {spaces, expansions: DEFAULT_EXPANSIONS, tileView: 'hide', venusScaleLevel: 0, boardName: BoardName.THARSIS, oceans_count: 9},
+    });
+    expect(wrapper.find('.board-ocean-checkmark').exists()).is.true;
+    expect(wrapper.find('[data-test=extra-oceans]').exists()).is.false;
+  });
 });

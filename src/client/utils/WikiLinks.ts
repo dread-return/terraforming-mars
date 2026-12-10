@@ -65,4 +65,6 @@ export const WIKI_URLS = {
   individualTracks: rulesUrl('individual-tracks'),
   domesWilderness: rulesUrl('domes-wilderness'),
   frenchOpen: rulesUrl('french-open'),
+  epicVariants: rulesUrl('epic-variants'),
+  extendedGlobalParameters: `${rulesUrl('epic-variants')}#extended-global-parameters`,
 } as const;

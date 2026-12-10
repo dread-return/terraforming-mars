@@ -41,4 +41,30 @@ describe('GlobalParameterValue', () => {
       expect(wrapper.vm.isMax).eq(run.isMax);
     });
   }
+
+  it('shows extra oceans past the maximum next to the checkmark', () => {
+    const wrapper = shallowMount(GlobalParameterValue, {
+      ...globalConfig,
+      props: {
+        param: GlobalParameter.OCEANS,
+        value: 11,
+        boardName: BoardName.THARSIS,
+      },
+    });
+    expect(wrapper.vm.isMax).is.true;
+    expect(wrapper.find('.checkmark').exists()).is.true;
+    expect(wrapper.find('.global_params_extra').text()).eq('+2');
+  });
+
+  it('shows no extra count at exactly the maximum', () => {
+    const wrapper = shallowMount(GlobalParameterValue, {
+      ...globalConfig,
+      props: {
+        param: GlobalParameter.OCEANS,
+        value: 9,
+        boardName: BoardName.THARSIS,
+      },
+    });
+    expect(wrapper.find('.global_params_extra').exists()).is.false;
+  });
 });

@@ -59,6 +59,8 @@ export type NewGameConfig = {
   politicalAgendasExtension: AgendaStyle;
   gigaTurmoil: boolean;
   crises?: boolean;
+  /** Extended global parameters (Epic variant): oceans past the maximum, heat as M€ at max temperature. */
+  extendedGlobalParameters?: boolean;
   domesWilderness: boolean;
   individualTracks: boolean;
   solarPhaseOption: boolean;

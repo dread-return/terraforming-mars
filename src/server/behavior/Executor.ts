@@ -8,6 +8,7 @@ import {DecreaseAnyProduction} from '../deferredActions/DecreaseAnyProduction';
 import {PlaceCityTile} from '../deferredActions/PlaceCityTile';
 import {PlaceGreeneryTile} from '../deferredActions/PlaceGreeneryTile';
 import {PlaceOceanTile} from '../deferredActions/PlaceOceanTile';
+import {ExtendedGlobalParameters} from '../variants/ExtendedGlobalParameters';
 import {RemoveAnyPlants} from '../deferredActions/RemoveAnyPlants';
 import {MoonExpansion} from '../moon/MoonExpansion';
 import {VenusPhase2Expansion, VenusTileType} from '../venus2/VenusPhase2Expansion';
@@ -133,7 +134,7 @@ export class Executor implements BehaviorExecutor {
     }
 
     if (behavior.ocean !== undefined && game.board.getOceanSpaces().length >= game.max.oceans && !Glaciers.replacesOceans(game)) {
-      card.addWarning('maxoceans');
+      card.addWarning(ExtendedGlobalParameters.maxOceansWarning(player));
     }
 
     if (behavior.stock !== undefined) {

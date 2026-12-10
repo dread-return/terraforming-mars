@@ -36,6 +36,12 @@ export type GameOptions = {
   gigaTurmoil: boolean;
   /** Crises (fan mini-expansion, Turmoil add-on): three crisis cards hidden in the global event deck, see src/server/turmoil/crises/Crises.ts. */
   crises: boolean;
+  /**
+   * Extended global parameters (Epic variant): oceans can still be placed after the ocean maximum (no TR, everything
+   * else as usual), and once the temperature is maxed every player may use heat as M€, like Helion.
+   * See src/server/variants/ExtendedGlobalParameters.ts.
+   */
+  extendedGlobalParameters: boolean;
   /** Domes and Wilderness (Epic): Dome and Wilderness standard projects, plus the option to upgrade a city or greenery instead of placing a new one. */
   domesWilderness: boolean;
   /** Individual global parameter tracks (Epic): each player's markers on the oxygen, temperature, oceans and cities tracks, with rewards along the way. */
@@ -185,6 +191,7 @@ export const DEFAULT_GAME_OPTIONS: GameOptions = {
   politicalAgendasExtension: 'Standard',
   gigaTurmoil: false,
   crises: false,
+  extendedGlobalParameters: false,
   domesWilderness: false,
   individualTracks: false,
   officialMilestoneAwardCount: false,

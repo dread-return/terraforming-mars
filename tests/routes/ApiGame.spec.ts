@@ -101,6 +101,7 @@ describe('ApiGame', () => {
           'politicalAgendasExtension': 'Standard',
           'gigaTurmoil': false,
           'crises': false,
+          'extendedGlobalParameters': false,
           'domesWilderness': false,
           'individualTracks': false,
           'preludeDraftVariant': false,

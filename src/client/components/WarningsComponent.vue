@@ -17,6 +17,7 @@ const descriptions: Record<Warning, string> = {
   'maxoxygen': 'Note: the oxygen level is already at its goal.',
   'maxoxygen-reduce': 'Note: the oxygen level cannot be reduced once it\'s already at its goal.',
   'maxoceans': 'Note: all oceans are already on the board.',
+  'extraoceans': 'Note: the required oceans are all on the board. This ocean is an extra one: no TR, everything else as usual.',
   'maxvenus': 'Note: Venus scale is already at its goal.',
   'maxHabitatRate': 'Note: Moon habitat rate is already at its goal.',
   'maxMiningRate': 'Note: Moon mining rate is already at its goal.',

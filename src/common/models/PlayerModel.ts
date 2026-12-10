@@ -78,6 +78,8 @@ export type PublicPlayerModel = {
   steelValue: number;
   /** M€ value of one energy when spent as M€ (Giga Turmoil, Empower). Defaults to 1. */
   energyValue?: number;
+  /** Heat may be spent as M€ (Helion, or the Extended global parameters option once the temperature is maxed). */
+  heatAsMegacredits?: boolean;
   tags: Record<Tag, number>
   terraformRating: number;
   timer: TimerModel;

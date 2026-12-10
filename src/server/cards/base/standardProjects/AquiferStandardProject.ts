@@ -1,6 +1,7 @@
 import {IPlayer} from '../../../IPlayer';
 import {CardName} from '../../../../common/cards/CardName';
 import {CardRenderer} from '../../render/CardRenderer';
+import {ExtendedGlobalParameters} from '../../../variants/ExtendedGlobalParameters';
 import {PlaceOceanTile} from '../../../deferredActions/PlaceOceanTile';
 import {StandardProjectCard} from '../../StandardProjectCard';
 
@@ -30,7 +31,7 @@ export class AquiferStandardProject extends StandardProjectCard {
 
   protected override bespokeCanAct(player: IPlayer): boolean {
     if (!player.game.canAddOcean()) {
-      this.addWarning('maxoceans');
+      this.addWarning(ExtendedGlobalParameters.maxOceansWarning(player));
     }
     return true;
   }

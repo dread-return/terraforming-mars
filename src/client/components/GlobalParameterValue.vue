@@ -4,6 +4,7 @@
     <div class="global_params_value">
       <div v-if="isMax">
         <img src="assets/misc/checkmark.png" class="checkmark" :alt="$t('Completed!')">
+        <span v-if="extra > 0" class="global_params_extra" :title="$t('Extra oceans past the required number (no TR)')">+{{ extra }}</span>
       </div>
       <div v-else>
         {{ value }}{{ suffix }}
@@ -62,7 +63,11 @@ export default defineComponent({
       return byParam[this.param];
     },
     isMax(): boolean {
-      return this.value === this.max;
+      return this.value >= this.max;
+    },
+    // Oceans placed past the maximum (Extended global parameters option, Aquarin Ent.).
+    extra(): number {
+      return this.param === GlobalParameter.OCEANS ? Math.max(0, this.value - this.max) : 0;
     },
     title(): string {
       return attributes[this.param].title;

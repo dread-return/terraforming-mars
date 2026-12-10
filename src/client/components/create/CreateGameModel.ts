@@ -44,6 +44,7 @@ export type CreateGameModel = {
   politicalAgendasExtension: AgendaStyle;
   gigaTurmoil: boolean;
   crises: boolean;
+  extendedGlobalParameters: boolean;
   domesWilderness: boolean;
   individualTracks: boolean;
   preludeDraftVariant: boolean | undefined;

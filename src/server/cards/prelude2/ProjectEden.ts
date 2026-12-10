@@ -1,3 +1,4 @@
+import {ExtendedGlobalParameters} from '../../variants/ExtendedGlobalParameters';
 import {PreludeCard} from '../prelude/PreludeCard';
 import {CardName} from '../../../common/cards/CardName';
 import {CardRenderer} from '../render/CardRenderer';
@@ -30,7 +31,7 @@ export class ProjectEden extends PreludeCard {
   public override bespokeCanPlay(player: IPlayer): boolean {
     if (player.cardsInHand.length >= 3 && player.canAfford({cost: 0, tr: {oceans: 1, oxygen: 1}})) {
       if (!player.game.canAddOcean()) {
-        this.addWarning('maxoceans');
+        this.addWarning(ExtendedGlobalParameters.maxOceansWarning(player));
       }
       return true;
     }
@@ -41,7 +42,7 @@ export class ProjectEden extends PreludeCard {
   private selectNextAction(player: IPlayer): void {
     const options: Array<SelectOption> = [];
 
-    if (!player.game.canAddOcean() && !player.playedCards.has(CardName.WHALES)) {
+    if (!player.game.canAddOcean() && !player.playedCards.has(CardName.WHALES) && !ExtendedGlobalParameters.canPlaceExtraOcean(player)) {
       this.selected.push('ocean');
     }
     if (!this.selected.includes('ocean')) {

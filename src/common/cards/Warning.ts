@@ -5,6 +5,7 @@ export type Warning =
  'maxoxygen' |
  'maxoxygen-reduce' |
  'maxoceans' |
+ 'extraoceans' |
  'maxvenus' |
  'maxHabitatRate' |
  'maxMiningRate' |

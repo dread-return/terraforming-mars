@@ -51,6 +51,7 @@ export function gameOptionsFromConfig(gameReq: NewGameConfig, boardName: BoardNa
     // Crises (fan mini-expansion): 12 crisis cards mixed into the global events. Needs Turmoil.
     crises: gameReq.expansions.turmoil === true && gameReq.crises === true,
     domesWilderness: gameReq.domesWilderness === true,
+    extendedGlobalParameters: gameReq.extendedGlobalParameters === true,
     // Postludes are gained from the individual tracks, so they turn the tracks on.
     individualTracks: gameReq.individualTracks === true || gameReq.expansions.postludes === true,
     // 5 milestones and 5 awards (6 with Venus Next), like the official game.

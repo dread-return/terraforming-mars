@@ -114,6 +114,7 @@ import {Orbit} from './boards/Orbit';
 import {OrbitPlanet} from '../common/boards/orbit';
 import {Glaciers} from './boards/Glaciers';
 import {Scavenger} from './cards/epic/Scavenger';
+import {ExtendedGlobalParameters} from './variants/ExtendedGlobalParameters';
 import {EpicHooks} from './cards/epic/EpicHooks';
 import {FrenchOpen} from './cards/frenchopen/FrenchOpen';
 import {Crises} from './turmoil/crises/Crises';
@@ -1942,9 +1943,11 @@ export class Game implements IGame, Logger {
       return;
     }
     if (this.canAddOcean() === false) {
-      // Epic Corporations: Aquarin Ent. may keep placing oceans, with no global parameter or TR gain.
-      if (EpicHooks.oceansPastMax(player)) {
+      // Extended global parameters option, or Aquarin Ent. (Epic Corporations): oceans past the maximum
+      // still go on the board, with no global parameter or TR gain.
+      if (ExtendedGlobalParameters.oceansPastMax(player)) {
         this.addTile(player, space, {tileType: TileType.OCEAN});
+        this.log('${0} placed an extra ocean (the required oceans are all on the board, so no TR)', (b) => b.player(player));
       }
       return;
     }

@@ -1,3 +1,4 @@
+import {ExtendedGlobalParameters} from './variants/ExtendedGlobalParameters';
 import {antiFraudActive} from './cards/solaris/antiFraud';
 import {HighOrbit} from './highOrbit/HighOrbit';
 import {Postludes} from './postludes/Postludes';
@@ -137,7 +138,17 @@ export class Player implements IPlayer {
   private titaniumValue: number = 3;
   private steelValue: number = 2;
   // Helion
-  public canUseHeatAsMegaCredits: boolean = false;
+  private heatAsMegaCreditsFromCards: boolean = false;
+  /**
+   * Heat may be spent as M€: Helion and similar cards set this, and with the Extended global parameters
+   * option everyone may once the temperature is maxed.
+   */
+  public get canUseHeatAsMegaCredits(): boolean {
+    return this.heatAsMegaCreditsFromCards || (this.game !== undefined && ExtendedGlobalParameters.heatAsMegacredits(this.game));
+  }
+  public set canUseHeatAsMegaCredits(value: boolean) {
+    this.heatAsMegaCreditsFromCards = value;
+  }
   // Martian Lumber Corp
   public canUsePlantsAsMegacredits: boolean = false;
   // Luna Trade Federation
@@ -2184,7 +2195,7 @@ export class Player implements IPlayer {
       titaniumValue: this.titaniumValue,
       steelValue: this.steelValue,
       // Helion
-      canUseHeatAsMegaCredits: this.canUseHeatAsMegaCredits,
+      canUseHeatAsMegaCredits: this.heatAsMegaCreditsFromCards,
       // Martian Lumber Corp
       canUsePlantsAsMegaCredits: this.canUsePlantsAsMegacredits,
       // Luna Trade Federation

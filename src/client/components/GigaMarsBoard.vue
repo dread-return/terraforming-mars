@@ -34,7 +34,10 @@
 
         <div class="global-numbers-oceans giga-dial-oceans" :style="oceansStyle" data-test="giga-oceans">
           <div class="giga-dial-ocean-icon"></div>
-          <img v-if="oceans_count === maximums.oceans" width="26" src="assets/misc/circle-checkmark.png" class="board-ocean-checkmark" :alt="$t('Completed!')">
+          <template v-if="oceans_count >= maximums.oceans">
+            <img width="26" src="assets/misc/circle-checkmark.png" class="board-ocean-checkmark" :alt="$t('Completed!')">
+            <span v-if="oceans_count > maximums.oceans" class="board-extra-oceans" :title="$t('Extra oceans past the required number (no TR)')" data-test="extra-oceans">+{{ oceans_count - maximums.oceans }}</span>
+          </template>
           <span v-else>{{ oceans_count }}/{{ maximums.oceans }}</span>
         </div>
       </div>

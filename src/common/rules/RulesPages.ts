@@ -27,6 +27,7 @@ export const RULES_PAGES: ReadonlyArray<RulesPage> = [
   {slug: 'industries', title: 'Industries', icon: 'industries'},
   {slug: 'domes-wilderness', title: 'Domes and Wilderness', icon: 'domeswilderness'},
   {slug: 'merger-and-trade-fleet', title: 'Merger and Trade Fleet'},
+  {slug: 'epic-variants', title: 'Epic Variants'},
   {slug: 'giga-board', title: 'GIGA Board'},
   {slug: 'legacy-of-mars', title: 'Legacy of Mars Boards'},
 ];

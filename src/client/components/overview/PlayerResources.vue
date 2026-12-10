@@ -62,7 +62,7 @@ export default defineComponent({
       return Resource;
     },
     canUseHeatAsMegaCredits(): boolean {
-      return this.player.tableau.some((card) => card.name === CardName.HELION);
+      return this.player.heatAsMegacredits === true || this.player.tableau.some((card) => card.name === CardName.HELION);
     },
   },
   components: {

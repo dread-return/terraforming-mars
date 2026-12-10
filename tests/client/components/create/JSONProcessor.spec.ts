@@ -170,6 +170,7 @@ const TEMPLATE_EXPECTED: CreateGameModel = {
   politicalAgendasExtension: 'Standard',
   gigaTurmoil: false,
   crises: false,
+  extendedGlobalParameters: false,
   domesWilderness: false,
   individualTracks: false,
   undoOption: false,

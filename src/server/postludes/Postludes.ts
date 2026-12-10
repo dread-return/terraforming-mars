@@ -1,3 +1,4 @@
+import {ExtendedGlobalParameters} from '../variants/ExtendedGlobalParameters';
 import {CardName} from '../../common/cards/CardName';
 import {CardResource} from '../../common/CardResource';
 import {Resource} from '../../common/Resource';
@@ -365,7 +366,7 @@ export class Postludes {
     case CardName.GREENERY_STANDARD_PROJECT:
       return board.getAvailableSpacesForGreenery(player);
     case CardName.AQUIFER_STANDARD_PROJECT:
-      return player.game.canAddOcean() ? board.getAvailableSpacesForOcean(player) : [];
+      return player.game.canAddOcean() || ExtendedGlobalParameters.canPlaceExtraOcean(player) ? board.getAvailableSpacesForOcean(player) : [];
     default:
       // Industry tiles go on any free land.
       return INDUSTRY_STANDARD_PROJECTS.has(project) ? board.getAvailableSpacesOnLand(player) : [];

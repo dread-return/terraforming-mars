@@ -52,6 +52,7 @@ export function gameOptionsFromConfig(gameReq: NewGameConfig, boardName: BoardNa
     crises: gameReq.expansions.turmoil === true && gameReq.crises === true,
     domesWilderness: gameReq.domesWilderness === true,
     extendedGlobalParameters: gameReq.extendedGlobalParameters === true,
+    passOrder: gameReq.passOrder === true,
     // Postludes are gained from the individual tracks, so they turn the tracks on.
     individualTracks: gameReq.individualTracks === true || gameReq.expansions.postludes === true,
     // 5 milestones and 5 awards (6 with Venus Next), like the official game.

@@ -12,7 +12,7 @@
         </div>
         <div>
           <div class="icon-first-player" v-if="firstForGen && playerView.players.length > 1" v-i18n>1st</div>
-          <PlayerStatus :timer="player.timer" :showTimer="playerView.game.gameOptions.showTimers" :liveTimer="playerView.game.phase !== Phase.END" :firstForGen="firstForGen" :actionLabel="actionLabel" />
+          <PlayerStatus :timer="player.timer" :showTimer="playerView.game.gameOptions.showTimers" :liveTimer="playerView.game.phase !== Phase.END" :firstForGen="firstForGen" :actionLabel="actionLabel" :nextTurnOrder="nextTurnOrder" />
         </div>
       </div>
       <PlayerResources :player="player" />
@@ -75,6 +75,11 @@ export default defineComponent({
     actionLabel: {
       type: String as () => ActionLabel,
       required: true,
+    },
+    // Players' order variant: place in next generation's turn order once this player has passed (0: not shown).
+    nextTurnOrder: {
+      type: Number,
+      default: 0,
     },
     playerIndex: {
       type: Number,

@@ -26,6 +26,7 @@ export type GameOptionsModel = {
   gigaTurmoil: boolean,
   crises: boolean,
   extendedGlobalParameters: boolean,
+  passOrder: boolean,
   domesWilderness: boolean,
   individualTracks: boolean,
   removeNegativeGlobalEvents: boolean,

@@ -67,4 +67,5 @@ export const WIKI_URLS = {
   frenchOpen: rulesUrl('french-open'),
   epicVariants: rulesUrl('epic-variants'),
   extendedGlobalParameters: `${rulesUrl('epic-variants')}#extended-global-parameters`,
+  passOrder: `${rulesUrl('epic-variants')}#players-order`,
 } as const;

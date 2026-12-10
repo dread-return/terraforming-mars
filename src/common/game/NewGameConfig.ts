@@ -61,6 +61,8 @@ export type NewGameConfig = {
   crises?: boolean;
   /** Extended global parameters (Epic variant): oceans past the maximum, heat as M€ at max temperature. */
   extendedGlobalParameters?: boolean;
+  /** Players' order (Epic variant): turn order follows the order players passed last generation. */
+  passOrder?: boolean;
   domesWilderness: boolean;
   individualTracks: boolean;
   solarPhaseOption: boolean;

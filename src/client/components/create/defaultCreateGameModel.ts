@@ -49,6 +49,7 @@ export function defaultCreateGameModel(): CreateGameModel {
     gigaTurmoil: false,
     crises: false,
     extendedGlobalParameters: false,
+    passOrder: false,
     domesWilderness: false,
     individualTracks: false,
     undoOption: false,

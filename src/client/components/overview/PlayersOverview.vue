@@ -12,6 +12,7 @@
       :playerView="playerView"
       :firstForGen="getIsFirstForGen(p)"
       :actionLabel="getActionLabel(p)"
+      :nextTurnOrder="getNextTurnOrder(p)"
       :playerIndex="index" />
     <div v-if="playerView.players.length > 1 && thisPlayer !== undefined" class="player-divider"></div>
     <PlayerInfo
@@ -21,6 +22,7 @@
       :playerView="playerView"
       :firstForGen="getIsFirstForGen(thisPlayer)"
       :actionLabel="getActionLabel(thisPlayer)"
+      :nextTurnOrder="getNextTurnOrder(thisPlayer)"
       :playerIndex="-1" />
   </div>
 </template>
@@ -95,6 +97,14 @@ export default defineComponent({
     OtherPlayer,
   },
   methods: {
+    // Players' order variant: passing order is next generation's turn order (1 = first to pass).
+    getNextTurnOrder(player: PublicPlayerModel): number {
+      const game = this.playerView.game;
+      if (game.gameOptions.passOrder !== true || game.phase !== Phase.ACTION) {
+        return 0;
+      }
+      return game.passedPlayers.indexOf(player.color) + 1;
+    },
     getIsFirstForGen(player: PublicPlayerModel): boolean {
       return playerIndex(player.color, this.players) === 0;
     },

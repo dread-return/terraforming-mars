@@ -590,6 +590,7 @@ export class Server {
       gigaTurmoil: options.gigaTurmoil,
       crises: options.crises,
       extendedGlobalParameters: options.extendedGlobalParameters,
+      passOrder: options.passOrder,
       domesWilderness: options.domesWilderness,
       individualTracks: options.individualTracks,
       removeNegativeGlobalEvents: options.removeNegativeGlobalEventsOption,

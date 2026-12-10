@@ -45,6 +45,10 @@ export type SerializedGame = {
     draftRound: number;
     exploitationOfVenusInEffect: boolean;
     first: PlayerId;
+    /** Players' order variant: the order players passed in the last action phase. */
+    lastPassOrder?: Array<PlayerId>;
+    /** Players' order variant: the pass order this generation's turn order is built from. */
+    turnOrderBase?: Array<PlayerId>;
     fundedAwards: Array<SerializedFundedAward>;
     gagarinBase: Array<SpaceId>;
     gameAge: number;

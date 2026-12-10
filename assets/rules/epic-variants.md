@@ -29,3 +29,18 @@ Notes on how this copy plays it:
 - On the Legacy of Mars boards without an ocean track (Ganymede and Medea), only the heat part applies.
 
 **Example:** On Tharsis, the ninth ocean is placed in generation 9. In generation 10, Ann plays Ice Asteroid: she places 2 extra oceans and gains the space bonuses and 2 M€ for each ocean next to them, but no TR. The board's ocean counter now reads ✓ +2. The temperature is also maxed, so Bob pays for his next card with 6 M€ and 8 heat.
+
+## Players' order
+
+The first player marker doesn't move one seat each generation. Instead, **players take their turns in the order they passed in the generation before**: whoever passed first goes first, whoever passed second goes second, and so on. In the rulebook's words, this helps against snowballing: the players with the most to do are usually the ones in the lead, and they now act last.
+
+Tick **Players' order by passing** in the Options column of the create-game form.
+
+- **Generation 1** uses the normal order, starting from the first player.
+- From generation 2 on, the turn order for the whole generation is the passing order of the generation before. Turns go round in that order, not round the table, and production and other "in turn order" steps follow it too. The player list at the side of the screen is shown in that order.
+- While you play, each player who has passed shows their place in next generation's turn order on their status label, for example **passed · 1st**.
+- At the start of each generation, the log lists that generation's turn order.
+- **Cards that make you first player win.** Space Wargames, DGT Mars Crew, Initiative Manipulator and The New Space Race still put their owner first. Everyone else keeps their passing order behind them.
+- With 2 players, this simply means the player who passed first goes first next generation.
+
+**Example:** Ann, Bob and Cleo sit in that order. In generation 4 Cleo passes first, then Ann, then Bob. In generation 5 the turns go Cleo, Ann, Bob. If Bob had used Space Wargames in generation 4, the order would be Bob, Cleo, Ann.

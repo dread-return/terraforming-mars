@@ -102,6 +102,7 @@ describe('ApiGame', () => {
           'gigaTurmoil': false,
           'crises': false,
           'extendedGlobalParameters': false,
+          'passOrder': false,
           'domesWilderness': false,
           'individualTracks': false,
           'preludeDraftVariant': false,

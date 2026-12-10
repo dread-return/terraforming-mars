@@ -172,6 +172,13 @@ export class Game implements IGame, Logger {
   /** Players that are done with the game after final greenery placement. */
   private donePlayers = new Set<PlayerId>();
   private passedPlayers = new Set<PlayerId>();
+  /**
+   * Players' order variant (gameOptions.passOrder): the order players passed in the last action phase,
+   * kept from the production phase on, since passedPlayers is cleared there. It sets this generation's turn order.
+   */
+  private lastPassOrder: Array<PlayerId> = [];
+  /** Players' order variant: the pass order this generation's turn order is built from (lastPassOrder at its start). */
+  private turnOrderBase: Array<PlayerId> = [];
   private researchedPlayers = new Set<PlayerId>();
   /** The first player of this generation. */
   public first: IPlayer;
@@ -310,9 +317,37 @@ export class Game implements IGame, Logger {
       this.log('First player this generation is ${0}', (b) => b.player(first));
     }
     this.first = first;
+    this.computeGenerationOrder();
+  }
+
+  /**
+   * Sets playersInGenerationOrder from the first player: the seats from the first player on, or with the
+   * Players' order variant, the order players passed last generation (with `first` moved to the front when a
+   * card made someone else first player).
+   */
+  private computeGenerationOrder(): void {
+    const passOrder = this.passOrderPlayers(this.turnOrderBase);
+    if (passOrder !== undefined) {
+      this.playersInGenerationOrder = [this.first, ...passOrder.filter((p) => p.id !== this.first.id)];
+      return;
+    }
     const e = [...this.players, ...this.players];
     const idx = e.findIndex((p) => p.id === this.first.id);
     this.playersInGenerationOrder = e.slice(idx, idx + this.players.length);
+  }
+
+  /** Players' order variant: everyone, in the order they passed last generation. Undefined when it doesn't apply. */
+  private passOrderPlayers(ids: ReadonlyArray<PlayerId>): Array<IPlayer> | undefined {
+    if (this.gameOptions.passOrder !== true || this.players.length < 2) {
+      return undefined;
+    }
+    const order = ids
+      .map((id) => this.players.find((p) => p.id === id))
+      .filter((p): p is IPlayer => p !== undefined);
+    if (order.length !== this.players.length || new Set(order).size !== order.length) {
+      return undefined;
+    }
+    return order;
   }
 
   public static newInstance(id: GameId,
@@ -640,6 +675,8 @@ export class Game implements IGame, Logger {
       name: this.name,
       oxygenLevel: this.oxygenLevel,
       passedPlayers: Array.from(this.passedPlayers),
+      lastPassOrder: this.lastPassOrder,
+      turnOrderBase: this.turnOrderBase,
       pathfindersData: PathfindersData.serialize(this.pathfindersData),
       phase: this.phase,
       players: this.players.map((p) => p.serialize()),
@@ -863,6 +900,8 @@ export class Game implements IGame, Logger {
   }
 
   private setNextFirstPlayer() {
+    // Players' order variant: this generation's turn order comes from last generation's passing.
+    this.turnOrderBase = [...this.lastPassOrder];
     // Eternity: Initiative Manipulator lets its passer keep the first player marker.
     const kept = Eternity.keptFirstPlayer(this);
     if (kept !== undefined) {
@@ -884,7 +923,23 @@ export class Game implements IGame, Logger {
         return;
       }
     }
+    // Players' order variant: whoever passed first last generation goes first.
+    const passOrder = this.passOrderPlayers(this.turnOrderBase);
+    if (passOrder !== undefined) {
+      this.setFirstPlayer(passOrder[0]);
+      return;
+    }
     this.incrementFirstPlayer();
+  }
+
+  /** Players' order variant: logs the turn order at the start of a generation. */
+  private logTurnOrder(): void {
+    if (this.passOrderPlayers(this.turnOrderBase) === undefined) {
+      return;
+    }
+    const order = this.playersInGenerationOrder;
+    const text = 'Turn order this generation (by last generation\'s passing): ' + order.map((_p, i) => '${' + i + '}').join(', ');
+    this.log(text, (b) => order.forEach((p) => b.player(p)));
   }
 
   // Public for testing.
@@ -951,6 +1006,7 @@ export class Game implements IGame, Logger {
 
   private gotoProductionPhase(): void {
     this.phase = Phase.PRODUCTION;
+    this.lastPassOrder = Array.from(this.passedPlayers);
     this.passedPlayers.clear();
     this.someoneHasRemovedOtherPlayersPlants = false;
     // Mercury vs Mars: Crop Exchange.
@@ -1064,6 +1120,7 @@ export class Game implements IGame, Logger {
     Orbit.onNewGeneration(this);
     this.log('Generation ${0}', (b) => b.forNewGeneration().number(this.generation));
     this.setNextFirstPlayer();
+    this.logTurnOrder();
     Postludes.onGenerationStart(this);
     HighOrbit.onGenerationStart(this);
     Mercury.onGenerationStart(this);
@@ -1287,6 +1344,19 @@ export class Game implements IGame, Logger {
     return this.players[(playerIndex + 1 >= this.players.length) ? 0 : playerIndex + 1];
   }
 
+  /**
+   * The player who takes the next turn after `player` in this generation's turn order. That's the next seat,
+   * except with the Players' order variant, where the turn order follows last generation's passing.
+   */
+  private getPlayerAfterInTurnOrder(player: IPlayer): IPlayer {
+    const order = this.playersInGenerationOrder;
+    const idx = order.findIndex((p) => p.id === player.id);
+    if (idx === -1) {
+      return this.getPlayerAfter(player);
+    }
+    return order[(idx + 1) % order.length];
+  }
+
   public playerIsFinishedTakingActions(): void {
     this.drainQueue(() => {
       this.inputsThisRound = 0;
@@ -1305,7 +1375,7 @@ export class Game implements IGame, Logger {
         return;
       }
 
-      const nextPlayer = this.getPlayerAfter(this.activePlayer);
+      const nextPlayer = this.getPlayerAfterInTurnOrder(this.activePlayer);
       if (!this.hasPassedThisActionPhase(nextPlayer)) {
         this.startActionsForPlayer(nextPlayer);
       } else {
@@ -2188,6 +2258,9 @@ export class Game implements IGame, Logger {
       game.underworldData = d.underworldData;
     }
     game.passedPlayers = new Set<PlayerId>(d.passedPlayers);
+    game.lastPassOrder = d.lastPassOrder ?? [];
+    game.turnOrderBase = d.turnOrderBase ?? [];
+    game.computeGenerationOrder();
     game.donePlayers = new Set<PlayerId>(d.donePlayers);
     game.researchedPlayers = new Set<PlayerId>(d.researchedPlayers);
 

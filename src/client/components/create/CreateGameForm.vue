@@ -332,6 +332,11 @@
               <span v-i18n>Extended global parameters</span>&nbsp;<a :href="wikiUrls.extendedGlobalParameters" class="tooltip" v-i18n data-tooltip="Epic variant: oceans can still be placed after the required number is reached (no TR, everything else as usual). Once the temperature is maxed, everyone may use heat as M€, like Helion. Link opens the rules page in a new tab/window" target="_blank">&#9432;</a>
             </label>
 
+            <input type="checkbox" v-model="passOrder" id="passOrder-checkbox">
+            <label for="passOrder-checkbox">
+              <span v-i18n>Players' order by passing</span>&nbsp;<a :href="wikiUrls.passOrder" class="tooltip" v-i18n data-tooltip="Epic variant: the first player marker doesn't move each generation. Instead, players take turns in the order they passed the generation before: first to pass goes first. Cards like Space Wargames still make their owner first. Link opens the rules page in a new tab/window" target="_blank">&#9432;</a>
+            </label>
+
             <template v-if="playersCount === 1">
               <input type="checkbox" v-model="soloTR" id="soloTR-checkbox">
               <label for="soloTR-checkbox">
@@ -1000,6 +1005,7 @@ export default defineComponent({
         gigaTurmoil: this.gigaTurmoil,
         crises: this.crises,
         extendedGlobalParameters: this.extendedGlobalParameters,
+        passOrder: this.passOrder,
         domesWilderness: this.domesWilderness,
         individualTracks: this.individualTracks,
         undoOption: this.undoOption,

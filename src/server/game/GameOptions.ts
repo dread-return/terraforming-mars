@@ -42,6 +42,11 @@ export type GameOptions = {
    * See src/server/variants/ExtendedGlobalParameters.ts.
    */
   extendedGlobalParameters: boolean;
+  /**
+   * Players' order (Epic variant): each generation's turn order is the order players passed in the generation
+   * before, instead of the first player marker moving one seat. Cards that make someone first player still do.
+   */
+  passOrder: boolean;
   /** Domes and Wilderness (Epic): Dome and Wilderness standard projects, plus the option to upgrade a city or greenery instead of placing a new one. */
   domesWilderness: boolean;
   /** Individual global parameter tracks (Epic): each player's markers on the oxygen, temperature, oceans and cities tracks, with rewards along the way. */
@@ -192,6 +197,7 @@ export const DEFAULT_GAME_OPTIONS: GameOptions = {
   gigaTurmoil: false,
   crises: false,
   extendedGlobalParameters: false,
+  passOrder: false,
   domesWilderness: false,
   individualTracks: false,
   officialMilestoneAwardCount: false,

@@ -17,4 +17,32 @@ describe('PlayerStatus', () => {
     });
     expect(wrapper.exists()).to.be.true;
   });
+
+  it('shows the next generation turn order on the passed label', () => {
+    const wrapper = shallowMount(PlayerStatus, {
+      ...globalConfig,
+      props: {
+        timer: fakeTimerModel(),
+        actionLabel: 'passed',
+        showTimer: false,
+        liveTimer: false,
+        nextTurnOrder: 2,
+      },
+    });
+    expect(wrapper.find('[data-test=next-turn-order]').text()).eq('· 2nd');
+  });
+
+  it('shows no turn order when not passed', () => {
+    const wrapper = shallowMount(PlayerStatus, {
+      ...globalConfig,
+      props: {
+        timer: fakeTimerModel(),
+        actionLabel: 'active',
+        showTimer: false,
+        liveTimer: false,
+        nextTurnOrder: 2,
+      },
+    });
+    expect(wrapper.find('[data-test=next-turn-order]').exists()).is.false;
+  });
 });

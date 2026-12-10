@@ -52,6 +52,7 @@
       </li>
       <li v-if="gameOptions.domesWilderness"><a :href="domesWildernessRules" target="_blank" v-i18n>Domes and Wilderness</a></li>
       <li v-if="gameOptions.extendedGlobalParameters"><a :href="extendedGlobalParametersRules" target="_blank" v-i18n>Extended global parameters</a></li>
+      <li v-if="gameOptions.passOrder"><a :href="passOrderRules" target="_blank" v-i18n>Players' order by passing</a></li>
       <li v-if="gameOptions.coloniesTradeFleetProject" v-i18n>Trade Fleet Standard Project</li>
       <li v-if="gameOptions.individualTracks"><a :href="individualTracksRules" target="_blank" v-i18n>Individual global parameter tracks</a></li>
       <li v-if="gameOptions.requiresVenusTrackCompletion" v-i18n>Require terraforming Venus to end the game</li>
@@ -172,6 +173,9 @@ export default defineComponent({
     },
     extendedGlobalParametersRules(): string {
       return WIKI_URLS.extendedGlobalParameters;
+    },
+    passOrderRules(): string {
+      return WIKI_URLS.passOrder;
     },
     individualTracksRules(): string {
       return WIKI_URLS.individualTracks;

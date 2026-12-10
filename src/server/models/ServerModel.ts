@@ -591,6 +591,7 @@ export class Server {
       crises: options.crises,
       extendedGlobalParameters: options.extendedGlobalParameters,
       passOrder: options.passOrder,
+      epicGlaciers: options.epicGlaciers,
       domesWilderness: options.domesWilderness,
       individualTracks: options.individualTracks,
       removeNegativeGlobalEvents: options.removeNegativeGlobalEventsOption,

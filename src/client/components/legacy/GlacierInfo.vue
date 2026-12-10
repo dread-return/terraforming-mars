@@ -16,13 +16,15 @@
 
 <script lang="ts">
 import {defineComponent} from 'vue';
+import {GLACIER_BOARDS} from '@/common/boards/legacyMaps';
 import {BoardName} from '@/common/boards/BoardName';
 
 // The rules every glacier board shares.
 const GLACIERS_ARE_OCEANS = 'A glacier is an ocean in every way: it counts for ocean requirements, the 2 M€ ocean adjacency bonus and city points (Capital…). Tiles that go on oceans (Ocean City…) can cover it, and then it no longer melts.';
 const MELT_TIMING = 'Every temperature raise that reaches 0 °C or higher melts a glacier. This goes on once the temperature is maxed: converting heat or a card that raises it still counts, with no TR.';
 const MELTING = 'Melting: whoever raised the temperature picks the glacier and gains 1 plant, and each tile next to it gives its owner 1 plant. No TR, no placement bonus.';
-const MELT_IS_PLACING = 'A melt counts as placing an ocean, for the cards and corporations that react to one (Arctic Algae, Lakefront Resorts…).';
+const MELT_INSTEAD = 'While the temperature is below 0 °C, whenever you would raise it you may melt a glacier instead (no raise, no TR).';
+const MELT_IS_NOT_PLACING = 'A melt is not an ocean placement: cards and corporations that react to placing an ocean (Arctic Algae, Lakefront Resorts…) don\'t trigger on it.';
 
 /**
  * Legacy of Mars: a frosted ocean tile beside the board that explains glaciers, since players expect
@@ -34,6 +36,11 @@ export default defineComponent({
     boardName: {
       type: String as () => BoardName,
       required: true,
+    },
+    // Glaciers on every map (Epic variant): the Epic rules on other boards, and melting instead of raising.
+    epicVariant: {
+      type: Boolean,
+      default: false,
     },
   },
   data() {
@@ -57,6 +64,25 @@ export default defineComponent({
       }
     },
     rules(): Array<string> {
+      if (!this.epicVariant) {
+        return this.boardRules;
+      }
+      if (!GLACIER_BOARDS.includes(this.boardName)) {
+        return [
+          'Glaciers on every map: an ocean placed below 0 °C goes down as a glacier.',
+          GLACIERS_ARE_OCEANS,
+          'Every temperature raise that ends above 0 °C melts a glacier. This goes on once the temperature is maxed: converting heat or a card that raises it still counts, with no TR.',
+          MELTING,
+          MELT_INSTEAD,
+          MELT_IS_NOT_PLACING,
+        ];
+      }
+      if (this.boardName === BoardName.LEGACY_MARS || this.boardName === BoardName.LEGACY_MEDEA) {
+        return [...this.boardRules, MELT_INSTEAD];
+      }
+      return this.boardRules;
+    },
+    boardRules(): Array<string> {
       switch (this.boardName) {
       case BoardName.LEGACY_GANYMEDE:
         return [
@@ -64,7 +90,7 @@ export default defineComponent({
           'Placing an ocean melts an empty land space of your choice into water instead: you gain 1 plant, and each tile next to it gives its owner 1 plant. No TR, no placement bonus.',
           'Every temperature raise that reaches 0 °C or higher melts a space too, also once the temperature is maxed.',
           'Water is an ocean in every way (requirements, the 2 M€ adjacency bonus, city points, tiles that go on oceans).',
-          MELT_IS_PLACING,
+          'Placing an ocean (which melts a space) triggers cards that react to placing an ocean, as usual. A melt from raising the temperature doesn\'t.',
         ];
       case BoardName.LEGACY_PROXIMA:
         return [
@@ -83,7 +109,7 @@ export default defineComponent({
           GLACIERS_ARE_OCEANS,
           MELT_TIMING,
           MELTING,
-          MELT_IS_PLACING,
+          MELT_IS_NOT_PLACING,
         ];
       default:
         return [
@@ -91,7 +117,7 @@ export default defineComponent({
           GLACIERS_ARE_OCEANS,
           MELT_TIMING,
           MELTING,
-          MELT_IS_PLACING,
+          MELT_IS_NOT_PLACING,
         ];
       }
     },

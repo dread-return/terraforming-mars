@@ -118,16 +118,18 @@ describe('LegacyMedeaBoard', () => {
       expect(cast(player2.popWaitingFor(), SelectSpace).spaces).has.length(glaciers - 1);
     });
 
-    it('counts a melt as placing an ocean', () => {
+    it('a melt is not an ocean placement', () => {
       player2.playedCards.push(new ArcticAlgae());
       player2.plants = 0;
+      player.plants = 0;
       setTemperature(game, -2);
       game.increaseTemperature(player, 1);
       runAllActions(game);
       const selectSpace = cast(player.popWaitingFor(), SelectSpace);
       selectSpace.cb(selectSpace.spaces[0]);
       runAllActions(game);
-      expect(player2.plants).eq(2);
+      expect(player.plants).is.greaterThanOrEqual(1);
+      expect(player2.plants).eq(0);
     });
 
     it('gives the ocean adjacency bonus for glaciers', () => {

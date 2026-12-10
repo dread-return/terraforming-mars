@@ -1604,6 +1604,22 @@ export class Game implements IGame, Logger {
       return undefined;
     }
 
+    // Glaciers on every map (Epic variant): below 0 °C the player may melt a glacier instead of a raise.
+    const meltChoices = Glaciers.meltInsteadChoices(player, Math.min(increments, temperatureStepsLeft(this.max, this.temperature)));
+    if (meltChoices > 0) {
+      const raiseSteps = Math.min(increments, temperatureStepsLeft(this.max, this.temperature));
+      this.defer(new SimpleDeferredAction(player, () => Glaciers.chooseMeltInstead(player, raiseSteps, meltChoices, (n) => {
+        if (n > 0) {
+          this.raiseTemperature(player, n as 1 | 2 | 3);
+        }
+      })));
+      return undefined;
+    }
+    return this.raiseTemperature(player, increments);
+  }
+
+  /** Raises the temperature `increments` steps (the part of increaseTemperature after the checks). */
+  private raiseTemperature(player: IPlayer, increments: 1 | 2 | 3): undefined {
     // Literal typing makes |increments| a const
     const steps = Math.min(increments, temperatureStepsLeft(this.max, this.temperature));
     const newTemperature = temperatureAfterSteps(this.max, this.temperature, steps);

@@ -68,4 +68,5 @@ export const WIKI_URLS = {
   epicVariants: rulesUrl('epic-variants'),
   extendedGlobalParameters: `${rulesUrl('epic-variants')}#extended-global-parameters`,
   passOrder: `${rulesUrl('epic-variants')}#players-order`,
+  epicGlaciers: `${rulesUrl('epic-variants')}#glaciers`,
 } as const;

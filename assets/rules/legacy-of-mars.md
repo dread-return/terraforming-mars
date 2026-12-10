@@ -41,7 +41,7 @@ On **Mars** and **Medea**, an ocean placed below **0 °C** goes down as a **glac
 - A glacier is **an ocean in every way**: it counts for ocean requirements, the 2 M€ ocean adjacency bonus and city points (Capital…). Tiles that go on oceans (Ocean City…) can cover it, and then it no longer melts.
 - **Every temperature raise that reaches 0 °C or higher melts one glacier**, also once the temperature is maxed (converting heat or a card that raises it still counts, with no TR).
 - **Melting:** whoever raised the temperature picks the glacier and gains 1 plant, and each tile next to it gives its owner 1 plant. No TR and no placement bonus.
-- **A melt counts as placing an ocean** for cards and corporations that react to one (Arctic Algae, Lakefront Resorts…). An ocean placed as a glacier therefore triggers them twice: once when placed, once when it melts.
+- **A melt is not an ocean placement:** cards and corporations that react to placing an ocean (Arctic Algae, Lakefront Resorts…) trigger when the glacier is placed, not again when it melts.
 
 ## Radiation protection
 
@@ -76,7 +76,7 @@ Jupiter's icy moon: the whole surface is ice, and water appears where it melts.
 
 - **No ocean areas and no ocean track.** Ocean requirements always count as met. Only oxygen and temperature end the game.
 - **"Place an ocean" melts an empty land area of your choice into water** instead: you gain 1 plant, each tile next to it gives its owner 1 plant, no TR and no placement bonus. The water never freezes.
-- **Every temperature raise from 0 °C** melts an area too, also once the temperature is maxed.
+- **Every temperature raise from 0 °C** melts an area too, also once the temperature is maxed. Only "place an ocean" counts as placing an ocean for cards that react to one (Arctic Algae…); a melt from raising the temperature doesn't.
 - **Oxygen 1 to 14 %** (heat production at 4 %, a temperature step at 8 % and 12 %).
 - **Temperature −150 to +2 °C** in 47 uneven steps (5 °C steps at the cold end, 2 °C at the warm end), with bonuses along the way: cards, heat production, TR, steel, titanium and heat.
 

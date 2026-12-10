@@ -46,6 +46,7 @@ export type CreateGameModel = {
   crises: boolean;
   extendedGlobalParameters: boolean;
   passOrder: boolean;
+  epicGlaciers: boolean;
   domesWilderness: boolean;
   individualTracks: boolean;
   preludeDraftVariant: boolean | undefined;

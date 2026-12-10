@@ -337,6 +337,11 @@
               <span v-i18n>Players' order by passing</span>&nbsp;<a :href="wikiUrls.passOrder" class="tooltip" v-i18n data-tooltip="Epic variant: the first player marker doesn't move each generation. Instead, players take turns in the order they passed the generation before: first to pass goes first. Cards like Space Wargames still make their owner first. Link opens the rules page in a new tab/window" target="_blank">&#9432;</a>
             </label>
 
+            <input type="checkbox" v-model="epicGlaciers" id="epicGlaciers-checkbox">
+            <label for="epicGlaciers-checkbox">
+              <span v-i18n>Glaciers on every map</span>&nbsp;<a :href="wikiUrls.epicGlaciers" class="tooltip" v-i18n data-tooltip="Epic variant: oceans placed below 0 °C are glaciers. Each temperature raise above 0 °C melts one (1 plant to you, 1 plant per adjacent tile to its owner). Raising the temperature below 0 °C, you may melt a glacier instead. Link opens the rules page in a new tab/window" target="_blank">&#9432;</a>
+            </label>
+
             <template v-if="playersCount === 1">
               <input type="checkbox" v-model="soloTR" id="soloTR-checkbox">
               <label for="soloTR-checkbox">
@@ -1006,6 +1011,7 @@ export default defineComponent({
         crises: this.crises,
         extendedGlobalParameters: this.extendedGlobalParameters,
         passOrder: this.passOrder,
+        epicGlaciers: this.epicGlaciers,
         domesWilderness: this.domesWilderness,
         individualTracks: this.individualTracks,
         undoOption: this.undoOption,

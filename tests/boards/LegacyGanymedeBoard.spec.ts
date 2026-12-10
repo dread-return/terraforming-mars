@@ -114,7 +114,7 @@ describe('LegacyGanymedeBoard', () => {
       expect(player.plants).eq(1);
     });
 
-    it('counts a melt as placing an ocean', () => {
+    it('placing an ocean (which melts a space) still triggers ocean effects', () => {
       player2.playedCards.push(new ArcticAlgae());
       player2.plants = 0;
       game.defer(new PlaceOceanTile(player));
@@ -123,6 +123,21 @@ describe('LegacyGanymedeBoard', () => {
       selectSpace.cb(selectSpace.spaces[0]);
       runAllActions(game);
       expect(player2.plants).eq(2);
+    });
+
+    it('a melt from raising the temperature is not an ocean placement', () => {
+      player2.playedCards.push(new ArcticAlgae());
+      player2.plants = 0;
+      setTemperature(game, 0);
+      game.increaseTemperature(player, 1);
+      runAllActions(game);
+      const selectSpace = cast(player.popWaitingFor(), SelectSpace);
+      const space = selectSpace.spaces[0];
+      selectSpace.cb(space);
+      runAllActions(game);
+      expect(space.tile?.tileType).eq(TileType.OCEAN);
+      expect(player.plants).eq(1);
+      expect(player2.plants).eq(0);
     });
 
     it('keeps melting after the track is maxed', () => {

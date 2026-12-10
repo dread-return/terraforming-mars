@@ -42,4 +42,21 @@ describe('GlacierInfo, Proxima', () => {
     expect(text).contains('Furnace Zone');
     expect(text).contains('Twilight farming');
   });
+
+  it('shows the Epic glacier rules on any map with the variant', async () => {
+    const wrapper = shallowMount(GlacierInfo, {...globalConfig, props: {boardName: BoardName.THARSIS, epicVariant: true}});
+    await wrapper.trigger('mouseenter');
+    const panel = wrapper.find('[data-test="glacier-info-panel"]');
+    expect(panel.text()).contains('Glaciers on every map');
+    expect(panel.text()).contains('ends above 0 °C');
+    expect(panel.text()).contains('melt a glacier instead');
+  });
+
+  it('adds the melt-instead rule to Legacy Mars with the variant', async () => {
+    const wrapper = shallowMount(GlacierInfo, {...globalConfig, props: {boardName: BoardName.LEGACY_MARS, epicVariant: true}});
+    await wrapper.trigger('mouseenter');
+    const panel = wrapper.find('[data-test="glacier-info-panel"]');
+    expect(panel.text()).contains('up to 15');
+    expect(panel.text()).contains('melt a glacier instead');
+  });
 });

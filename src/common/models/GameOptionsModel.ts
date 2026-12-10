@@ -27,6 +27,7 @@ export type GameOptionsModel = {
   crises: boolean,
   extendedGlobalParameters: boolean,
   passOrder: boolean,
+  epicGlaciers: boolean,
   domesWilderness: boolean,
   individualTracks: boolean,
   removeNegativeGlobalEvents: boolean,

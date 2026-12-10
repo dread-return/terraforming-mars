@@ -4,7 +4,7 @@
  *
  *   npx tsx src/tools/botDiag.ts --seed 1 --max-gen 25 --expansions prelude,venus,colonies,turmoil
  *   npx tsx src/tools/botDiag.ts --seed 2 --game 3 --expansions prelude   (game 3 of a botArena run with --seed 2)
- *   --draft, --ares-extreme, --giga-turmoil and --crises as in botArena; --board NAME (default Tharsis); --everything turns on
+ *   --draft, --ares-extreme, --giga-turmoil and --crises as in botArena; --epic-variants turns on the three Epic variant options; --board NAME (default Tharsis); --everything turns on
  *   every expansion but Underworld, Ares, Epic and Venus Phase 2, as botSim's endgame mode does.
  *
  * HANDS=1 also lists each hand (✗ = not playable now). BOT_DEBUG=1 prints every option the bots try with its score
@@ -72,6 +72,12 @@ async function main() {
   if (process.argv.includes('--crises')) {
     config.expansions.turmoil = true;
     config.crises = true;
+  }
+  // The Epic variants (Options column).
+  if (process.argv.includes('--epic-variants')) {
+    config.extendedGlobalParameters = true;
+    config.passOrder = true;
+    config.epicGlaciers = true;
   }
   for (const e of arg('expansions', 'prelude').split(',').filter((x) => x.length > 0)) {
     (config.expansions as Record<string, boolean>)[e] = true;

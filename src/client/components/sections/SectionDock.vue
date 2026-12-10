@@ -26,7 +26,7 @@
       <div v-if="sections.length > 0" class="section-dock__divider"></div>
 
       <div class="section-dock__tools" data-test="section-dock-tools">
-        <GlacierInfo v-if="hasGlaciers" :boardName="game.gameOptions.boardName" />
+        <GlacierInfo v-if="hasGlaciers" :boardName="game.gameOptions.boardName" :epicVariant="game.gameOptions.epicGlaciers === true" />
         <IndustryInfo v-if="game.gameOptions.expansions.industries" :max="maxIndustries" />
         <AdjacencyViewButton :adjacencyView="adjacencyView" @toggleAdjacencyView="emit('toggleAdjacencyView')" />
         <div class="hide-tile-button" :title="$t('Show, fade or hide the tiles on the boards')" @click="emit('toggleTileView')" data-test="hide-tiles-button" v-i18n>
@@ -87,7 +87,7 @@ const inner = ref<HTMLElement>();
 
 const sections = computed(() => sectionsInGame(props.game, props.players.length));
 const popped = computed(() => poppedSection());
-const hasGlaciers = computed(() => GLACIER_BOARDS.includes(props.game.gameOptions.boardName));
+const hasGlaciers = computed(() => GLACIER_BOARDS.includes(props.game.gameOptions.boardName) || props.game.gameOptions.epicGlaciers === true);
 const maxIndustries = computed(() => props.game.gameOptions.boardName === BoardName.GIGA ? GIGA_BOARD_MAX_INDUSTRIES : MAX_INDUSTRIES);
 
 function buttonTitle(key: SectionKey): string {

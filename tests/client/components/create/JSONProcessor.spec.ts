@@ -172,6 +172,7 @@ const TEMPLATE_EXPECTED: CreateGameModel = {
   crises: false,
   extendedGlobalParameters: false,
   passOrder: false,
+  epicGlaciers: false,
   domesWilderness: false,
   individualTracks: false,
   undoOption: false,

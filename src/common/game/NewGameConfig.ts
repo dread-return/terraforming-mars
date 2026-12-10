@@ -63,6 +63,8 @@ export type NewGameConfig = {
   extendedGlobalParameters?: boolean;
   /** Players' order (Epic variant): turn order follows the order players passed last generation. */
   passOrder?: boolean;
+  /** Glaciers on every map (Epic variant). */
+  epicGlaciers?: boolean;
   domesWilderness: boolean;
   individualTracks: boolean;
   solarPhaseOption: boolean;

@@ -44,3 +44,22 @@ Tick **Players' order by passing** in the Options column of the create-game form
 - With 2 players, this simply means the player who passed first goes first next generation.
 
 **Example:** Ann, Bob and Cleo sit in that order. In generation 4 Cleo passes first, then Ann, then Bob. In generation 5 the turns go Cleo, Ann, Bob. If Bob had used Space Wargames in generation 4, the order would be Bob, Cleo, Ann.
+
+## Glaciers
+
+Glaciers from The Legacy of Mars, on any map. In the Epic rulebook they're there to slow down oceans, which otherwise tend to be the first global parameter raced for and finished.
+
+Tick **Glaciers on every map** in the Options column of the create-game form.
+
+- **While the temperature is below 0 °C, oceans go down as glaciers**, drawn frosted. A glacier is an ocean in every way: TR, ocean requirements, the 2 M€ adjacency bonus, city points, tiles that go on oceans.
+- **Every temperature raise that ends above 0 °C melts one glacier**, one per step. Whoever raised the temperature picks it and gains **1 plant**, and each tile next to it gives its owner 1 plant. This goes on once the temperature is maxed: converting heat or a card that raises it still melts one, with no TR.
+- **Melt instead of raising:** while the temperature is below 0 °C, whenever you would raise it, you may melt a glacier instead. You get the plants as above, but no raise and no TR. For a raise of several steps, you choose for each step taken below 0 °C.
+- **A melt is not an ocean placement.** Cards that react to placing an ocean (Arctic Algae, Lakefront Resorts…) trigger when the glacier is placed, not again when it melts.
+- The frosted "?" tile in the section dock sums these rules up in the game.
+
+Notes on how this copy plays it:
+
+- **World Government Terraforming** raises the temperature as usual, with no melt-instead choice.
+- **Legacy of Mars boards:** Mars and Medea keep their own glaciers (they melt from 0 °C, as in that rulebook), and the variant adds the melt-instead choice. Ganymede (which melts anywhere) and Proxima (no temperature track) are unchanged.
+
+**Example:** On Tharsis at −10 °C, Ann places an ocean: it's a glacier. Later, Bob converts 8 heat at −4 °C and chooses to melt Ann's glacier instead: he gains 1 plant, Ann gets 1 plant for her greenery next to it, and the temperature stays at −4 °C. When the temperature goes from 0 to +2 °C, whoever raised it has to melt a glacier.

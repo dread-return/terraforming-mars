@@ -103,6 +103,7 @@ describe('ApiGame', () => {
           'crises': false,
           'extendedGlobalParameters': false,
           'passOrder': false,
+          'epicGlaciers': false,
           'domesWilderness': false,
           'individualTracks': false,
           'preludeDraftVariant': false,

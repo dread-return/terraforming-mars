@@ -216,6 +216,12 @@ each(@all-parties, {
   }
 }
 
+// A party you can pick (Send a delegate, Giga Turmoil's draft...) already has the panel as its own background, starting
+// at its top. The board's copy, drawn 84px higher, would show a second panel poking up over the options above.
+.party-container .board-party::before {
+  content: none;
+}
+
 // The Giga parties' badges on global event cards.
 @giga-parties: spome, bureaucrats, empower, populists, centrists, transhumanists;
 each(@giga-parties, {

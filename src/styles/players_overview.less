@@ -11,7 +11,7 @@
   height: 26px;
   letter-spacing: 0px;
   margin-top: 8px;
-  left: -17px;
+  left: 3px; // 17px left of the row, which starts after the overview's 20px padding.
   background: linear-gradient(to right, black, #aaa,#aaa, #aaa);
   color: black;
   clip-path: polygon(85% 0%, 100% 50%, 85% 100%, 0% 100%, 0% 0%);
@@ -57,10 +57,20 @@
   }
 }
 
+// The page itself never scrolls sideways (the body hides its overflow), so in tag-heavy games the players' rows used to
+// run off the right edge, and a played-cards panel, which is as wide as the rows, with them. The overview now stops at
+// the page's width and scrolls sideways itself; the played-cards panel is then as wide as the window and its cards wrap.
+// Scrolling clips whatever pokes outside the box, so the margins above and to the left (the Concise / Toggle tags
+// buttons, the "1st" marker) became padding.
 .players-overview {
   position: relative;
-  display: table-caption;
-  margin-top: 40px;
+  // As wide as the widest row (it used to be a table-caption for that), but never wider than the page.
+  width: fit-content;
+  max-width: calc(100% + 20px);
+  overflow-x: auto;
+  padding: 40px 0 6px 20px;
+  margin-left: -20px;
+  scrollbar-color: #666 transparent;
   .player-divider {
     height: 1px;
     width: 100%;
@@ -70,8 +80,8 @@
     display: flex;
     flex-flow: row;
     position: absolute;
-    top: -35px;
-    left: 0;
+    top: 5px;
+    left: 20px;
     font-size: 16px;
     align-items: center;
     .setting-label {
@@ -130,6 +140,8 @@
   padding: 8px;
   display: flex;
   padding-right: 0px;
+  // When the overview scrolls sideways, the row's colour reaches its last tag.
+  min-width: max-content;
   .player-tags {
     display: flex;
     flex-flow: row;

@@ -504,11 +504,10 @@
 
   // The planetary tracks are wider than the room beside the sidebar: they scroll sideways rather than making the
   // whole page wider (and so smaller on the screen).
-  // The Moon map's inner board reaches past its box (empty space, but it widens the page), and the players' rows run
-  // a few pixels over in tag-heavy games. (Not Mars: the GIGA board really is wider than a phone's page, and the
-  // page grows for it rather than hide part of it.)
-  .boards-row__planets,
-  .players-overview {
+  // The Moon map's inner board reaches past its box (empty space, but it widens the page). (Not Mars: the GIGA board
+  // really is wider than a phone's page, and the page grows for it rather than hide part of it.) The players' rows
+  // scroll sideways on every screen, see players_overview.less.
+  .boards-row__planets {
     max-width: 100%;
     overflow-x: clip;
   }

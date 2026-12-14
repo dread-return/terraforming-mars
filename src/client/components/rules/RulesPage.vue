@@ -3,17 +3,22 @@
     <div class="rules-main">
       <div class="rules-topbar">
         <a href="/help" class="rules-back">&larr; Help</a>
-        <span class="rules-crumb">Fan expansion rules</span>
+        <a v-if="page !== undefined" href="/rules" class="rules-crumb">What's new in this version</a>
       </div>
-      <div v-if="page === undefined" class="rules-body">
-        <h1>Fan expansion rules</h1>
-        <p>How each fan expansion added to this copy of the game works. Pick one from the list.</p>
-        <ul class="rules-index">
-          <li v-for="p in pages" :key="p.slug">
-            <a :href="url(p.slug)"><span v-if="p.icon !== undefined" :class="`create-game-expansion-icon expansion-icon-${p.icon}`"></span><span v-else class="create-game-expansion-icon rules-no-icon"></span>{{ p.title }}</a>
-          </li>
-        </ul>
-        <p>Rules for the official expansions and the fan expansions that came with the game (Ares, The Moon, Pathfinders and so on) are on the <a :href="wiki" target="_blank">official project's wiki</a>.</p>
+      <div v-if="page === undefined" class="rules-body" ref="body">
+        <h1>What's new in this version</h1>
+        <p>This copy of Terraforming Mars is a fork of the <a href="https://github.com/terraforming-mars/terraforming-mars" target="_blank">official online version</a>, with many fan-made expansions, card packs, boards and options added on top. Each one has its own page explaining how it works here. Tick them in the create-game form; the &#9432; next to each one opens its page.</p>
+        <template v-for="g in groups" :key="g.group">
+          <h2 :id="g.group">{{ g.title }}</h2>
+          <ul class="rules-index">
+            <li v-for="p in pagesIn(g.group)" :key="p.slug">
+              <a :href="url(p.slug)"><span v-if="p.icon !== undefined" :class="`create-game-expansion-icon expansion-icon-${p.icon}`"></span><span v-else class="create-game-expansion-icon rules-no-icon"></span>{{ p.title }}</a>
+              <div class="rules-index-summary">{{ p.summary }}</div>
+            </li>
+          </ul>
+        </template>
+        <div v-html="html"></div>
+        <p>For the rest of the game (the official expansions and the fan expansions that came with the official version, such as Ares, The Moon and Pathfinders), see the <a :href="wiki" target="_blank">official rulebooks</a> and the <a :href="changelog" target="_blank">official changelog</a>.</p>
       </div>
       <div v-else-if="error" class="rules-body">
         <h1>{{ page.title }}</h1>
@@ -29,7 +34,7 @@
         </ul>
       </div>
       <div class="rules-sidebar-box">
-        <div class="rules-sidebar-title">Fan expansion rules</div>
+        <div class="rules-sidebar-title"><a href="/rules">What's new in this version</a></div>
         <ul class="rules-pages">
           <li v-for="p in pages" :key="p.slug" :class="{'rules-current': page !== undefined && p.slug === page.slug}">
             <a :href="url(p.slug)"><span v-if="p.icon !== undefined" :class="`create-game-expansion-icon expansion-icon-${p.icon}`"></span><span v-else class="create-game-expansion-icon rules-no-icon"></span>{{ p.title }}</a>
@@ -44,8 +49,8 @@
 <script lang="ts">
 import {defineComponent} from 'vue';
 import {renderMarkdown} from '@/client/markdown/markdown';
-import {RULES_PAGES, RulesPage, headingId, rulesPage, rulesUrl} from '@/common/rules/RulesPages';
-import {WIKI} from '@/client/utils/WikiLinks';
+import {RULES_GROUPS, RULES_PAGES, RulesGroup, RulesPage, headingId, rulesPage, rulesUrl} from '@/common/rules/RulesPages';
+import {WIKI, WIKI_URLS} from '@/client/utils/WikiLinks';
 import {setDocumentTitle} from '@/client/utils/documentTitle';
 
 type TocEntry = {id: string, text: string, level: number};
@@ -55,6 +60,8 @@ export default defineComponent({
   data() {
     return {
       pages: RULES_PAGES,
+      groups: RULES_GROUPS,
+      changelog: WIKI_URLS.changelog,
       page: rulesPage(new URLSearchParams(window.location.search).get('page')) as RulesPage | undefined,
       html: '',
       error: false,
@@ -64,11 +71,9 @@ export default defineComponent({
   },
   mounted() {
     const page = this.page;
-    setDocumentTitle(page === undefined ? 'Fan expansion rules' : `${page.title} rules`);
-    if (page === undefined) {
-      return;
-    }
-    fetch(`/assets/rules/${page.slug}.md`)
+    setDocumentTitle(page === undefined ? 'What\'s new in this version' : `${page.title} rules`);
+    // The landing page adds the changes that have no page of their own (whats-new.md) below the page list.
+    fetch(`/assets/rules/${page === undefined ? 'whats-new' : page.slug}.md`)
       .then((response) => {
         if (!response.ok) {
           throw new Error(`${response.status} ${response.statusText}`);
@@ -85,6 +90,9 @@ export default defineComponent({
       });
   },
   methods: {
+    pagesIn(group: RulesGroup): ReadonlyArray<RulesPage> {
+      return this.pages.filter((p) => p.group === group);
+    },
     url(slug: string): string {
       return rulesUrl(slug);
     },

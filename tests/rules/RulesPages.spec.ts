@@ -1,6 +1,6 @@
 import {expect} from 'chai';
 import fs from 'fs';
-import {RULES_PAGES, boardRulesUrl, headingId, rulesPage, rulesUrl} from '../../src/common/rules/RulesPages';
+import {RULES_GROUPS, RULES_PAGES, boardRulesUrl, headingId, rulesPage, rulesUrl} from '../../src/common/rules/RulesPages';
 import {BoardName} from '../../src/common/boards/BoardName';
 
 describe('RulesPages', () => {
@@ -8,6 +8,26 @@ describe('RulesPages', () => {
     for (const page of RULES_PAGES) {
       const source = fs.readFileSync(`assets/rules/${page.slug}.md`, 'utf8');
       expect(source.startsWith(`# ${page.title}\n`), page.slug).is.true;
+    }
+  });
+
+  it('the landing page lists every page under one of its groups, with a summary', () => {
+    const groups = RULES_GROUPS.map((g) => g.group);
+    for (const page of RULES_PAGES) {
+      expect(groups, page.slug).includes(page.group);
+      expect(page.summary.length, page.slug).greaterThan(10);
+    }
+    for (const group of groups) {
+      expect(RULES_PAGES.some((p) => p.group === group), group).is.true;
+    }
+  });
+
+  it('the landing page\'s own section links only to pages that exist', () => {
+    const source = fs.readFileSync('assets/rules/whats-new.md', 'utf8');
+    const slugs = [...source.matchAll(/\/rules\?page=([a-z0-9-]+)/g)].map((m) => m[1]);
+    expect(slugs).is.not.empty;
+    for (const slug of slugs) {
+      expect(rulesPage(slug), slug).is.not.undefined;
     }
   });
 

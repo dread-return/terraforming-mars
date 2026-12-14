@@ -1,0 +1,27 @@
+## Other changes
+
+These changes don't have a page of their own.
+
+### Bots
+
+- **Bot players:** switch on **Bot** next to a player in the create-game form and pick **Easy** or **Medium**. Bots play their turns on their own, so you can try out new expansions without waiting for anyone. Medium tries out its options on a copy of the game before choosing, and prices cards the same way when it drafts and buys them.
+
+### Cards
+
+- **No more near-copies.** Every corporation, prelude and project card in the game was checked against all the others. Cards that were almost the same as another card were taken out or changed, so each one does something of its own. The help page of each card pack lists what changed.
+- **No two cards share a name.** About 30 cards were renamed (for example *Market Manipulation* in Corporate Betterments is now **Market Makers**). Old saved games still load.
+- **The Ares versions of cards are used in every game.** Capital, Commercial District, Mining Area, Deimos Down and the other cards that place a tile come with their Ares adjacency bonuses, with or without Ares.
+- **Special tiles from the card packs give adjacency bonuses in every game**, the Ares way: whoever builds next to one gets its bonus, and the tile's owner gains 1 M€.
+- **Card text in one house style:** most fan cards were reworded to read like the official ones.
+
+### Corporations and preludes
+
+- **Starting corporations** goes up to 8, for games with lots of corporation expansions.
+- **Merger** reveals as many corporations as **Starting corporations** says (it used to be 4), and **Merger+2P** gives everyone Merger on top of 2 preludes of their choice. See [Merger and Trade Fleet](/rules?page=merger-and-trade-fleet).
+- **Merger and Delta Project can't be copied** or replayed by cards that copy preludes.
+
+### Look and layout
+
+- **A section bar** jumps to each part of the game page (the board, the players, your cards and so on), and most sections fold away. On a phone held upright it sits along the bottom of the screen.
+- **Turmoil and the Mercury board sit under Mars**, and the Mercury track joins the other planetary tracks.
+- **In-game help:** the chairman rewards table for Giga Turmoil, the crisis panel, the Industries limit and the glacier rules each have their own panel or "?" tile in the game.

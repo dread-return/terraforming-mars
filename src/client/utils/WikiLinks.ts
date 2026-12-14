@@ -26,11 +26,11 @@ export const RULEBOOK_URLS: Record<GameModule, string> = {
   idesofmars: rulesUrl('ides-of-mars'),
   nuclear: rulesUrl('nuclear'),
   venusphase2: rulesUrl('venus-phase-2'),
-  eternity: 'https://boardgamegeek.com/thread/2680823/tm-eternity-cards-expansion',
+  eternity: rulesUrl('eternity'),
   industries: rulesUrl('industries'),
   highorbit: rulesUrl('high-orbit'),
   mercury: rulesUrl('mercury-vs-mars'),
-  epic: 'https://boardgamegeek.com/thread/2293920/terraforming-mars-giga-expansion-ares-pathfinder-b',
+  epic: rulesUrl('epic-corporations'),
   postludes: rulesUrl('postludes'),
   // French Open: this fork's rules page (assets/rules/french-open.md).
   frenchopen: rulesUrl('french-open'),
@@ -66,7 +66,8 @@ export const WIKI_URLS = {
   domesWilderness: rulesUrl('domes-wilderness'),
   frenchOpen: rulesUrl('french-open'),
   epicVariants: rulesUrl('epic-variants'),
-  extendedGlobalParameters: `${rulesUrl('epic-variants')}#extended-global-parameters`,
+  extraOceans: `${rulesUrl('epic-variants')}#extra-oceans`,
+  heatAtMaxTemperature: `${rulesUrl('epic-variants')}#heat-as-m-at-max-temperature`,
   passOrder: `${rulesUrl('epic-variants')}#players-order`,
   epicGlaciers: `${rulesUrl('epic-variants')}#glaciers`,
 } as const;

@@ -37,11 +37,15 @@ export type GameOptions = {
   /** Crises (fan mini-expansion, Turmoil add-on): three crisis cards hidden in the global event deck, see src/server/turmoil/crises/Crises.ts. */
   crises: boolean;
   /**
-   * Extended global parameters (Epic variant): oceans can still be placed after the ocean maximum (no TR, everything
-   * else as usual), and once the temperature is maxed every player may use heat as M€, like Helion.
-   * See src/server/variants/ExtendedGlobalParameters.ts.
+   * Extra oceans (Epic variant, from Extended global parameters): oceans can still be placed after the ocean
+   * maximum, with no TR and everything else as usual. See src/server/variants/ExtendedGlobalParameters.ts.
    */
-  extendedGlobalParameters: boolean;
+  extraOceans: boolean;
+  /**
+   * Heat as M€ at max temperature (Epic variant, from Extended global parameters): once the temperature is maxed,
+   * every player may use heat as M€, like Helion. See src/server/variants/ExtendedGlobalParameters.ts.
+   */
+  heatAtMaxTemperature: boolean;
   /**
    * Players' order (Epic variant): each generation's turn order is the order players passed in the generation
    * before, instead of the first player marker moving one seat. Cards that make someone first player still do.
@@ -202,7 +206,8 @@ export const DEFAULT_GAME_OPTIONS: GameOptions = {
   politicalAgendasExtension: 'Standard',
   gigaTurmoil: false,
   crises: false,
-  extendedGlobalParameters: false,
+  extraOceans: false,
+  heatAtMaxTemperature: false,
   passOrder: false,
   epicGlaciers: false,
   domesWilderness: false,

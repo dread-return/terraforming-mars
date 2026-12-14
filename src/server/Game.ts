@@ -114,7 +114,7 @@ import {Orbit} from './boards/Orbit';
 import {OrbitPlanet} from '../common/boards/orbit';
 import {Glaciers} from './boards/Glaciers';
 import {Scavenger} from './cards/epic/Scavenger';
-import {ExtendedGlobalParameters} from './variants/ExtendedGlobalParameters';
+import {ExtendedGlobalParameters, migrateExtendedGlobalParameters} from './variants/ExtendedGlobalParameters';
 import {EpicHooks} from './cards/epic/EpicHooks';
 import {FrenchOpen} from './cards/frenchopen/FrenchOpen';
 import {Crises} from './turmoil/crises/Crises';
@@ -1604,7 +1604,7 @@ export class Game implements IGame, Logger {
       return undefined;
     }
 
-    // Glaciers on every map (Epic variant): below 0 °C the player may melt a glacier instead of a raise.
+    // Glaciers (Epic variant): below 0 °C the player may melt a glacier instead of a raise.
     const meltChoices = Glaciers.meltInsteadChoices(player, Math.min(increments, temperatureStepsLeft(this.max, this.temperature)));
     if (meltChoices > 0) {
       const raiseSteps = Math.min(increments, temperatureStepsLeft(this.max, this.temperature));
@@ -2182,6 +2182,7 @@ export class Game implements IGame, Logger {
     if (gameOptions.escapeVelocity !== undefined) {
       gameOptions.escapeVelocity = sanitizeEscapeVelocityOptions(gameOptions.escapeVelocity);
     }
+    migrateExtendedGlobalParameters(gameOptions);
     const players = d.players.map((element) => Player.deserialize(element));
     // MarsBot isn't serialized with the players, so it is recreated from the game id.
     const marsBotPlayer = gameOptions.automa ? AutomaGameSetup.createMarsBotPlayer(d.id) : undefined;

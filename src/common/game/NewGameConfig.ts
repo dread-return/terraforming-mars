@@ -59,11 +59,15 @@ export type NewGameConfig = {
   politicalAgendasExtension: AgendaStyle;
   gigaTurmoil: boolean;
   crises?: boolean;
-  /** Extended global parameters (Epic variant): oceans past the maximum, heat as M€ at max temperature. */
+  /** Extra oceans (Epic variant): oceans past the maximum, with no TR. */
+  extraOceans?: boolean;
+  /** Heat as M€ at max temperature (Epic variant). */
+  heatAtMaxTemperature?: boolean;
+  /** @deprecated The old combined option: turns on both extraOceans and heatAtMaxTemperature. */
   extendedGlobalParameters?: boolean;
   /** Players' order (Epic variant): turn order follows the order players passed last generation. */
   passOrder?: boolean;
-  /** Glaciers on every map (Epic variant). */
+  /** Glaciers (Epic variant), on any map. */
   epicGlaciers?: boolean;
   domesWilderness: boolean;
   individualTracks: boolean;

@@ -170,7 +170,8 @@ const TEMPLATE_EXPECTED: CreateGameModel = {
   politicalAgendasExtension: 'Standard',
   gigaTurmoil: false,
   crises: false,
-  extendedGlobalParameters: false,
+  extraOceans: false,
+  heatAtMaxTemperature: false,
   passOrder: false,
   epicGlaciers: false,
   domesWilderness: false,
@@ -276,6 +277,18 @@ const cases: Array<Case> = [
       escapeVelocityPenalty: 3,
       escapeVelocityPeriod: 2,
       escapeVelocityThreshold: 35,
+    },
+  },
+  {
+    description: 'old Extended global parameters turns on both of its options',
+    input: {
+      ...TEMPLATE_INPUT,
+      extendedGlobalParameters: true,
+    },
+    expected: {
+      ...TEMPLATE_EXPECTED,
+      extraOceans: true,
+      heatAtMaxTemperature: true,
     },
   },
   {

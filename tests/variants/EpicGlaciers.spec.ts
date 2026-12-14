@@ -11,7 +11,7 @@ import {BoardName} from '../../src/common/boards/BoardName';
 import {Phase} from '../../src/common/Phase';
 import {Game} from '../../src/server/Game';
 
-describe('Glaciers on every map (Epic variant)', () => {
+describe('Glaciers (Epic variant)', () => {
   let game: IGame;
   let player: TestPlayer;
   let player2: TestPlayer;

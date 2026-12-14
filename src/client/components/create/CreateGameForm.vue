@@ -327,9 +327,14 @@
               <span v-i18n>World Government Terraforming</span>&nbsp;<a :href="wikiUrls.worldGovernmentTerraforming" class="tooltip" v-i18n data-tooltip="Link opens in a new tab/window" target="_blank">&#9432;</a>
             </label>
 
-            <input type="checkbox" v-model="extendedGlobalParameters" id="extendedGlobalParameters-checkbox">
-            <label for="extendedGlobalParameters-checkbox">
-              <span v-i18n>Extended global parameters</span>&nbsp;<a :href="wikiUrls.extendedGlobalParameters" class="tooltip" v-i18n data-tooltip="Epic variant: oceans can still be placed after the required number is reached (no TR, everything else as usual). Once the temperature is maxed, everyone may use heat as M€, like Helion. Link opens the rules page in a new tab/window" target="_blank">&#9432;</a>
+            <input type="checkbox" v-model="extraOceans" id="extraOceans-checkbox">
+            <label for="extraOceans-checkbox">
+              <span v-i18n>Extra oceans</span>&nbsp;<a :href="wikiUrls.extraOceans" class="tooltip" v-i18n data-tooltip="Epic variant: oceans can still be placed after the required number is reached (no TR, everything else as usual). Link opens the rules page in a new tab/window" target="_blank">&#9432;</a>
+            </label>
+
+            <input type="checkbox" v-model="heatAtMaxTemperature" id="heatAtMaxTemperature-checkbox">
+            <label for="heatAtMaxTemperature-checkbox">
+              <span v-i18n>Heat as M€ at max temperature</span>&nbsp;<a :href="wikiUrls.heatAtMaxTemperature" class="tooltip" v-i18n data-tooltip="Epic variant: once the temperature is maxed, everyone may use heat as M€, like Helion. Link opens the rules page in a new tab/window" target="_blank">&#9432;</a>
             </label>
 
             <input type="checkbox" v-model="passOrder" id="passOrder-checkbox">
@@ -339,7 +344,7 @@
 
             <input type="checkbox" v-model="epicGlaciers" id="epicGlaciers-checkbox">
             <label for="epicGlaciers-checkbox">
-              <span v-i18n>Glaciers on every map</span>&nbsp;<a :href="wikiUrls.epicGlaciers" class="tooltip" v-i18n data-tooltip="Epic variant: oceans placed below 0 °C are glaciers. Each temperature raise above 0 °C melts one (1 plant to you, 1 plant per adjacent tile to its owner). Raising the temperature below 0 °C, you may melt a glacier instead. Link opens the rules page in a new tab/window" target="_blank">&#9432;</a>
+              <span v-i18n>Glaciers</span>&nbsp;<a :href="wikiUrls.epicGlaciers" class="tooltip" v-i18n data-tooltip="Epic variant: oceans placed below 0 °C are glaciers. Each temperature raise above 0 °C melts one (1 plant to you, 1 plant per adjacent tile to its owner). Raising the temperature below 0 °C, you may melt a glacier instead. Link opens the rules page in a new tab/window" target="_blank">&#9432;</a>
             </label>
 
             <template v-if="playersCount === 1">
@@ -1009,7 +1014,8 @@ export default defineComponent({
         politicalAgendasExtension: this.politicalAgendasExtension,
         gigaTurmoil: this.gigaTurmoil,
         crises: this.crises,
-        extendedGlobalParameters: this.extendedGlobalParameters,
+        extraOceans: this.extraOceans,
+        heatAtMaxTemperature: this.heatAtMaxTemperature,
         passOrder: this.passOrder,
         epicGlaciers: this.epicGlaciers,
         domesWilderness: this.domesWilderness,

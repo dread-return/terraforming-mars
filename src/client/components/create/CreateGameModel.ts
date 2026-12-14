@@ -44,7 +44,8 @@ export type CreateGameModel = {
   politicalAgendasExtension: AgendaStyle;
   gigaTurmoil: boolean;
   crises: boolean;
-  extendedGlobalParameters: boolean;
+  extraOceans: boolean;
+  heatAtMaxTemperature: boolean;
   passOrder: boolean;
   epicGlaciers: boolean;
   domesWilderness: boolean;

@@ -51,7 +51,9 @@ export function gameOptionsFromConfig(gameReq: NewGameConfig, boardName: BoardNa
     // Crises (fan mini-expansion): 12 crisis cards mixed into the global events. Needs Turmoil.
     crises: gameReq.expansions.turmoil === true && gameReq.crises === true,
     domesWilderness: gameReq.domesWilderness === true,
-    extendedGlobalParameters: gameReq.extendedGlobalParameters === true,
+    // The old combined option (Extended global parameters) turns on both halves.
+    extraOceans: gameReq.extraOceans === true || gameReq.extendedGlobalParameters === true,
+    heatAtMaxTemperature: gameReq.heatAtMaxTemperature === true || gameReq.extendedGlobalParameters === true,
     passOrder: gameReq.passOrder === true,
     epicGlaciers: gameReq.epicGlaciers === true,
     // Postludes are gained from the individual tracks, so they turn the tracks on.

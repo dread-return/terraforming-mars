@@ -47,7 +47,7 @@ describe('GlacierInfo, Proxima', () => {
     const wrapper = shallowMount(GlacierInfo, {...globalConfig, props: {boardName: BoardName.THARSIS, epicVariant: true}});
     await wrapper.trigger('mouseenter');
     const panel = wrapper.find('[data-test="glacier-info-panel"]');
-    expect(panel.text()).contains('Glaciers on every map');
+    expect(panel.text()).contains('Glaciers: an ocean placed below 0 °C');
     expect(panel.text()).contains('ends above 0 °C');
     expect(panel.text()).contains('melt a glacier instead');
   });

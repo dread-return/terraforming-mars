@@ -13,7 +13,7 @@ import {SelectOption} from '../inputs/SelectOption';
 import {message} from '../logs/MessageBuilder';
 import {Phase} from '../../common/Phase';
 
-/** Glaciers on every map (Epic variant): oceans freeze below 0 °C, and raises above 0 °C melt them. */
+/** Glaciers (Epic variant): oceans freeze below 0 °C, and raises above 0 °C melt them. */
 const EPIC_FREEZING_POINT = 0;
 
 /**
@@ -77,7 +77,7 @@ export class Glaciers {
   }
 
   /**
-   * Glaciers on every map (Epic variant, gameOptions.epicGlaciers), on a board without glaciers of its own.
+   * Glaciers (Epic variant, gameOptions.epicGlaciers), on a board without glaciers of its own.
    * As in the Epic rulebook: oceans placed below 0 °C are glaciers, and every raise that ends above 0 °C
    * melts one. Not on Ganymede (no glaciers, it melts anywhere) or a board without a temperature track
    * (Proxima). The Legacy of Mars boards with glaciers keep their own rules (melting from 0 °C).
@@ -150,7 +150,7 @@ export class Glaciers {
   }
 
   /**
-   * Glaciers on every map (Epic variant): how many of a raise of `steps` steps may melt a glacier instead,
+   * Glaciers (Epic variant): how many of a raise of `steps` steps may melt a glacier instead,
    * because the temperature is below 0 °C when that step would be taken. Also on the Legacy of Mars boards
    * with glaciers (Mars, Medea) when the variant is on. Not for World Government Terraforming.
    */

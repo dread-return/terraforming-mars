@@ -37,7 +37,7 @@ export default defineComponent({
       type: String as () => BoardName,
       required: true,
     },
-    // Glaciers on every map (Epic variant): the Epic rules on other boards, and melting instead of raising.
+    // Glaciers (Epic variant): the Epic rules on other boards, and melting instead of raising.
     epicVariant: {
       type: Boolean,
       default: false,
@@ -69,7 +69,7 @@ export default defineComponent({
       }
       if (!GLACIER_BOARDS.includes(this.boardName)) {
         return [
-          'Glaciers on every map: an ocean placed below 0 °C goes down as a glacier.',
+          'Glaciers: an ocean placed below 0 °C goes down as a glacier.',
           GLACIERS_ARE_OCEANS,
           'Every temperature raise that ends above 0 °C melts a glacier. This goes on once the temperature is maxed: converting heat or a card that raises it still counts, with no TR.',
           MELTING,

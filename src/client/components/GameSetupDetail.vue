@@ -51,9 +51,10 @@
         <div v-else-if="gameOptions.politicalAgendasExtension === 'Random'" class="game-config generic" v-i18n>Agendas: Random</div>
       </li>
       <li v-if="gameOptions.domesWilderness"><a :href="domesWildernessRules" target="_blank" v-i18n>Domes and Wilderness</a></li>
-      <li v-if="gameOptions.extendedGlobalParameters"><a :href="extendedGlobalParametersRules" target="_blank" v-i18n>Extended global parameters</a></li>
+      <li v-if="gameOptions.extraOceans"><a :href="extraOceansRules" target="_blank" v-i18n>Extra oceans</a></li>
+      <li v-if="gameOptions.heatAtMaxTemperature"><a :href="heatAtMaxTemperatureRules" target="_blank" v-i18n>Heat as M€ at max temperature</a></li>
       <li v-if="gameOptions.passOrder"><a :href="passOrderRules" target="_blank" v-i18n>Players' order by passing</a></li>
-      <li v-if="gameOptions.epicGlaciers"><a :href="epicGlacierRules" target="_blank" v-i18n>Glaciers on every map</a></li>
+      <li v-if="gameOptions.epicGlaciers"><a :href="epicGlacierRules" target="_blank" v-i18n>Glaciers</a></li>
       <li v-if="gameOptions.coloniesTradeFleetProject" v-i18n>Trade Fleet Standard Project</li>
       <li v-if="gameOptions.individualTracks"><a :href="individualTracksRules" target="_blank" v-i18n>Individual global parameter tracks</a></li>
       <li v-if="gameOptions.requiresVenusTrackCompletion" v-i18n>Require terraforming Venus to end the game</li>
@@ -172,8 +173,11 @@ export default defineComponent({
     domesWildernessRules(): string {
       return WIKI_URLS.domesWilderness;
     },
-    extendedGlobalParametersRules(): string {
-      return WIKI_URLS.extendedGlobalParameters;
+    extraOceansRules(): string {
+      return WIKI_URLS.extraOceans;
+    },
+    heatAtMaxTemperatureRules(): string {
+      return WIKI_URLS.heatAtMaxTemperature;
     },
     passOrderRules(): string {
       return WIKI_URLS.passOrder;

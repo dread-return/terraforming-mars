@@ -115,6 +115,13 @@ export class JSONProcessor {
       }
     }
 
+    // Settings saved before 2026-12-14 have the combined Extended global parameters option,
+    // which is now two options.
+    if (typeof(json.extendedGlobalParameters) === 'boolean') {
+      this.model.extraOceans = json.extendedGlobalParameters;
+      this.model.heatAtMaxTemperature = json.extendedGlobalParameters;
+    }
+
     // Capture the solar phase option since several of the other results will change
     // it via the watch mechanism.
     this.solarPhaseOption = safeBoolean(json.solarPhaseOption);
@@ -142,6 +149,7 @@ export class JSONProcessor {
       json_constants.OLD_CUSTOM_CORPORATIONS,
       ...Object.values(oldExpansionFields),
       'board',
+      'extendedGlobalParameters',
       'escapeVelocity',
       'players',
       'solarPhaseOption',

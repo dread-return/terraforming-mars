@@ -75,7 +75,8 @@ async function main() {
   }
   // The Epic variants (Options column).
   if (process.argv.includes('--epic-variants')) {
-    config.extendedGlobalParameters = true;
+    config.extraOceans = true;
+    config.heatAtMaxTemperature = true;
     config.passOrder = true;
     config.epicGlaciers = true;
   }

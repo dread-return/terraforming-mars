@@ -16,6 +16,8 @@ import {ExtendedGlobalParameters} from '../../src/server/variants/ExtendedGlobal
 import {BoardName} from '../../src/common/boards/BoardName';
 import {MAX_OCEAN_TILES, MAX_OCEAN_TILES_GIGA} from '../../src/common/constants';
 import {TileType} from '../../src/common/TileType';
+import {gameOptionsFromConfig} from '../../src/server/game/GameOptionsFromConfig';
+import {baseConfig} from '../../src/tools/botGameConfig';
 
 describe('ExtendedGlobalParameters', () => {
   let game: IGame;
@@ -50,7 +52,7 @@ describe('ExtendedGlobalParameters', () => {
 
   describe('option on', () => {
     beforeEach(() => {
-      [game, player, player2] = testGame(2, {extendedGlobalParameters: true});
+      [game, player, player2] = testGame(2, {extraOceans: true, heatAtMaxTemperature: true});
     });
 
     it('oceans below the maximum work as usual', () => {
@@ -169,7 +171,7 @@ describe('ExtendedGlobalParameters', () => {
   });
 
   it('works on the GIGA board', () => {
-    [game, player] = testGame(2, {extendedGlobalParameters: true, boardName: BoardName.GIGA});
+    [game, player] = testGame(2, {extraOceans: true, heatAtMaxTemperature: true, boardName: BoardName.GIGA});
     maxOutOceans(player, MAX_OCEAN_TILES_GIGA);
     const tr = player.terraformRating;
     placeOcean()!.cb(game.board.getAvailableSpacesForOcean(player)[0]);
@@ -177,5 +179,45 @@ describe('ExtendedGlobalParameters', () => {
     expect(player.terraformRating).eq(tr);
     setTemperature(game, game.max.temperature);
     expect(player.canUseHeatAsMegaCredits).is.true;
+  });
+  describe('the two halves are separate options', () => {
+    it('extra oceans only: no heat as M€', () => {
+      [game, player] = testGame(2, {extraOceans: true});
+      maxOutOceans(player);
+      const tr = player.terraformRating;
+      placeOcean()!.cb(game.board.getAvailableSpacesForOcean(player)[0]);
+      expect(game.board.getOceanSpaces()).has.length(MAX_OCEAN_TILES + 1);
+      expect(player.terraformRating).eq(tr);
+      setTemperature(game, game.max.temperature);
+      expect(player.canUseHeatAsMegaCredits).is.false;
+    });
+
+    it('heat as M€ only: no extra oceans', () => {
+      [game, player] = testGame(2, {heatAtMaxTemperature: true});
+      maxOutOceans(player);
+      expect(placeOcean()).is.undefined;
+      expect(game.board.getOceanSpaces()).has.length(MAX_OCEAN_TILES);
+      setTemperature(game, game.max.temperature);
+      expect(player.canUseHeatAsMegaCredits).is.true;
+    });
+
+    it('a game saved with the old combined option gets both', () => {
+      [game, player] = testGame(2);
+      const serialized = game.serialize();
+      const options = serialized.gameOptions as typeof serialized.gameOptions & {extendedGlobalParameters?: boolean};
+      delete (options as Partial<typeof options>).extraOceans;
+      delete (options as Partial<typeof options>).heatAtMaxTemperature;
+      options.extendedGlobalParameters = true;
+      const restored = Game.deserialize(serialized);
+      expect(restored.gameOptions.extraOceans).is.true;
+      expect(restored.gameOptions.heatAtMaxTemperature).is.true;
+      expect('extendedGlobalParameters' in restored.gameOptions).is.false;
+    });
+
+    it('the old combined option in a new game config turns on both', () => {
+      const options = gameOptionsFromConfig({...baseConfig(2), extendedGlobalParameters: true}, BoardName.THARSIS);
+      expect(options.extraOceans).is.true;
+      expect(options.heatAtMaxTemperature).is.true;
+    });
   });
 });

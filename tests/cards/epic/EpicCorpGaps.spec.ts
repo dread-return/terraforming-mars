@@ -68,6 +68,13 @@ describe('Epic corporations: coverage gaps', () => {
       expect(hardHat.resourceCount).eq(1);
     });
 
+    it('a special tile on a space with no bonus earns 2 workers (Leo\'s ruling, 2026-12-15)', () => {
+      const plain = game.board.getAvailableSpacesOnLand(player).find((s) => s.bonus.length === 0)!;
+      game.addTile(player, plain, {tileType: TileType.NATURAL_PRESERVE});
+      runAllActions(game);
+      expect(hardHat.resourceCount).eq(2);
+    });
+
     it('other players\' tiles, colony spaces and tiles off Mars earn nothing', () => {
       const plain = game.board.getAvailableSpacesOnLand(other).find((s) => s.bonus.length === 0)!;
       addCity(other, plain.id);

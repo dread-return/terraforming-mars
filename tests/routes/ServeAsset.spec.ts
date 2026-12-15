@@ -185,12 +185,13 @@ describe('ServeAsset', () => {
     expect(res.statusCode).eq(statusCode.notFound);
   });
 
+  // These routes serve files by their full path, which uses backslashes on Windows.
   it('Eternity logo font', async () => {
     instance = new ServeAsset(undefined, false, fileApi);
     scaffolding.url = '/assets/eternity/fonts/ubuntu-latin-700-normal.woff2';
     scaffolding.req.headers['accept-encoding'] = '';
     await scaffolding.get(instance, res);
-    expect(res.content).match(/assets\/eternity\/fonts\/ubuntu-latin-700-normal\.woff2$/);
+    expect(res.content).match(/assets[\\/]eternity[\\/]fonts[\\/]ubuntu-latin-700-normal\.woff2$/);
   });
 
   it('Epic Corporations logo font', async () => {
@@ -198,7 +199,7 @@ describe('ServeAsset', () => {
     scaffolding.url = '/assets/epic/fonts/cinzel-latin-700-normal.woff2';
     scaffolding.req.headers['accept-encoding'] = '';
     await scaffolding.get(instance, res);
-    expect(res.content).match(/assets\/epic\/fonts\/cinzel-latin-700-normal\.woff2$/);
+    expect(res.content).match(/assets[\\/]epic[\\/]fonts[\\/]cinzel-latin-700-normal\.woff2$/);
   });
 
   it('rejects woff2 files outside the Eternity fonts folder', async () => {
@@ -214,7 +215,7 @@ describe('ServeAsset', () => {
     scaffolding.url = '/assets/rules/giga-turmoil.md';
     scaffolding.req.headers['accept-encoding'] = '';
     await scaffolding.get(instance, res);
-    expect(res.content).match(/assets\/rules\/giga-turmoil\.md$/);
+    expect(res.content).match(/assets[\\/]rules[\\/]giga-turmoil\.md$/);
   });
 
   it('rejects markdown files outside the rules folder', async () => {

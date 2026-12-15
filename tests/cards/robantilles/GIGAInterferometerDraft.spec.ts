@@ -1,6 +1,7 @@
 import {expect} from 'chai';
 import {GIGAInterferometer} from '../../../src/server/cards/robantilles/GIGAInterferometer';
 import {testGame} from '../../TestGame';
+import {TestPlayer} from '../../TestPlayer';
 import {runAllActions} from '../../TestingUtils';
 import {cast} from '../../../src/common/utils/utils';
 import {SelectCard} from '../../../src/server/inputs/SelectCard';
@@ -16,7 +17,7 @@ describe('GIGAInterferometer with drafting', () => {
     card.play(player);
     runAllActions(game);
 
-    const players = game.players;
+    const players = game.players as ReadonlyArray<TestPlayer>;
     const names = (cards: ReadonlyArray<IProjectCard>) => cards.map((c) => c.name).sort();
     let previous: Array<Array<IProjectCard>> = [];
     // Three rounds of picks: hands of 4, 3 and 2 cards.
@@ -37,7 +38,7 @@ describe('GIGAInterferometer with drafting', () => {
     }
     // Each player now buys from the 4 cards they drafted.
     let bought = 0;
-    for (const p of game.playersInGenerationOrder) {
+    for (const p of game.playersInGenerationOrder as ReadonlyArray<TestPlayer>) {
       const choose = cast(p.popWaitingFor(), SelectCard<IProjectCard>);
       expect(choose.cards).has.length(4);
       choose.cb([choose.cards[0]]);

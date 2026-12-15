@@ -167,7 +167,7 @@ describe('Nuclear engine', () => {
     game.increaseOxygenLevel(opponent, 1);
     runAllActions(game);
     const orOptions = cast(opponent.popWaitingFor(), OrOptions);
-    cast(orOptions.options[0], SelectOption).cb();
+    cast(orOptions.options[0], SelectOption).cb(undefined);
     expect(opponent.steel).eq(1);
     game.increaseOxygenLevel(player, 1);
     runAllActions(game);

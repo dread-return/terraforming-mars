@@ -71,7 +71,7 @@ describe('Nuclear cards 31-56', () => {
   });
 
   it('Martian Atomic Committee: 1 M€ per 3 radiation', () => {
-    const [game, player, opponent, holder] = setup();
+    const [, player, opponent, holder] = setup();
     player.playedCards.push(fakeCard({tags: [Tag.RADIOACTIVE]}));
     holder.resourceCount = 7;
     opponent.production.add(Resource.MEGACREDITS, 2);

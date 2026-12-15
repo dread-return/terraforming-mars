@@ -73,22 +73,37 @@ export class WindMeyer extends ActiveCorporationCard implements ICorporationCard
     });
   }
 
+  /* Whether `player` has something left to swap after paying Trade's 1 M€. */
+  private canSwap(player: IPlayer): boolean {
+    return STANDARD.some((r) => player.stock.get(r) - (r === Resource.MEGACREDITS ? 1 : 0) > 0);
+  }
+
+  public override bespokeCanAct(player: IPlayer) {
+    return this.options(player).length > 0;
+  }
+
   public override bespokeAction(player: IPlayer) {
+    const options = this.options(player);
+    if (options.length === 0) {
+      return undefined;
+    }
+    return options.length === 1 ? options[0].cb(undefined) : new OrOptions(...options).setTitle('Wind Meyer: choose an option');
+  }
+
+  /* The choices open to `player` now: not the one made last time, and only ones that can do something. */
+  private options(player: IPlayer): Array<SelectOption> {
     const x = this.x(player);
     const options: Array<SelectOption> = [];
-    if (this.data.last !== 'purchase') {
+    if (this.data.last !== 'purchase' && x > 0) {
       options.push(this.choice(player, 'purchase', `Purchase: gain ${x} M€`, () => {
         player.stock.add(Resource.MEGACREDITS, x, {log: true});
         return undefined;
       }));
     }
-    if (this.data.last !== 'trade' && x > 0 && player.canAfford(1)) {
+    if (this.data.last !== 'trade' && x > 0 && player.canAfford(1) && this.canSwap(player)) {
       options.push(this.choice(player, 'trade', `Trade: pay 1 M€ to swap up to ${x} resources`, () => {
         player.stock.deduct(Resource.MEGACREDITS, 1, {log: true});
         const from = STANDARD.filter((r) => player.stock.get(r) > 0);
-        if (from.length === 0) {
-          return undefined;
-        }
         return new OrOptions(...from.map((r) => new SelectOption(`Give ${r}`).andThen(() =>
           new OrOptions(...STANDARD.filter((t) => t !== r).map((t) => new SelectOption(`Get ${t}`).andThen(() =>
             new SelectAmount(`Swap how many ${r} for ${t}?`, 'Swap', 1, Math.min(x, player.stock.get(r)), true).andThen((n) => {
@@ -129,9 +144,6 @@ export class WindMeyer extends ActiveCorporationCard implements ICorporationCard
         return undefined;
       }));
     }
-    if (options.length === 0) {
-      return undefined;
-    }
-    return options.length === 1 ? options[0].cb(undefined) : new OrOptions(...options).setTitle('Wind Meyer: choose an option');
+    return options;
   }
 }

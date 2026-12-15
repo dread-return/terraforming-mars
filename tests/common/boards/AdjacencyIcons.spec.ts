@@ -12,16 +12,16 @@ import {postludeSlug} from '../../../src/common/postludes/Postludes';
 describe('AdjacencyIcons', () => {
   it('has icons for every tile whose adjacency bonus counts without Ares', () => {
     for (const tileType of ALWAYS_SHOWN_ADJACENCY_TILES) {
-      expect(tileAdjacencyIcons(tileType), tileType).is.not.undefined;
+      expect(tileAdjacencyIcons(tileType), TileType[tileType]).is.not.undefined;
     }
     for (const tileType of ADJACENCY_TILES_WITHOUT_ARES) {
-      expect(ALWAYS_SHOWN_ADJACENCY_TILES.has(tileType), tileType).is.true;
+      expect(ALWAYS_SHOWN_ADJACENCY_TILES.has(tileType), TileType[tileType]).is.true;
     }
   });
 
   it('draws the Nuclear red tiles as costs', () => {
     for (const tileType of NUCLEAR_MALUS_TILES) {
-      expect(tileAdjacencyIcons(tileType)?.cost, tileType).is.true;
+      expect(tileAdjacencyIcons(tileType)?.cost, TileType[tileType]).is.true;
     }
     expect(tileAdjacencyIcons(TileType.RADIOACTIVE_DEFLUX)?.icons).deep.eq(['animal']);
     expect(tileAdjacencyIcons(TileType.SUBURBS)?.cost).is.undefined;
@@ -44,7 +44,7 @@ describe('AdjacencyIcons', () => {
 
   it('has no icons for tiles without an adjacency bonus', () => {
     for (const tileType of [TileType.CITY, TileType.GREENERY, TileType.OCEAN, TileType.OCEAN_CITY, TileType.INDUSTRY_STEEL, TileType.DOME]) {
-      expect(tileAdjacencyIcons(tileType), tileType).is.undefined;
+      expect(tileAdjacencyIcons(tileType), TileType[tileType]).is.undefined;
     }
   });
 

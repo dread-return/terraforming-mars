@@ -653,7 +653,7 @@ describe('Giga global events', () => {
       // Landing on a track space may offer a reward first.
       let third = player.popWaitingFor();
       if (third instanceof OrOptions) {
-        third.options[0].process({type: 'option'});
+        third.options[0].process({type: 'option'}, player);
         runAllActions(game);
         third = player.popWaitingFor();
       }

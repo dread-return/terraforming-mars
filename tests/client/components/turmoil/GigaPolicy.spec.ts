@@ -1,7 +1,8 @@
 import {mount} from '@vue/test-utils';
 import {expect} from 'chai';
 import {globalConfig} from '../getLocalVue';
-import GigaPolicy, {GIGA_POLICY_LAYOUTS} from '@/client/components/turmoil/GigaPolicy.vue';
+import GigaPolicy from '@/client/components/turmoil/GigaPolicy.vue';
+import {GIGA_POLICY_LAYOUTS} from '@/client/components/turmoil/GigaPolicyLayouts';
 
 describe('GigaPolicy', () => {
   it('has a layout for every policy it lists', () => {

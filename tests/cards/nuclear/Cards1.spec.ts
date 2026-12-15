@@ -231,7 +231,7 @@ describe('Nuclear cards 01-30', () => {
   });
 
   it('Soil Decontamination: production swap, plants, microbe and radiation', () => {
-    const [game, player, opponent, holder] = setup();
+    const [, player, opponent, holder] = setup();
     player.playedCards.push(fakeCard({tags: [Tag.MARS, Tag.MARS]}));
     const tardigrades = new Tardigrades();
     player.playedCards.push(tardigrades);
@@ -278,7 +278,7 @@ describe('Nuclear cards 01-30', () => {
   });
 
   it('Uranium Enrichment Facility: steel or titanium for radiation; 1 VP per 4', () => {
-    const [game, player] = setup();
+    const [, player] = setup();
     const card = new UraniumEnrichmentFacility();
     player.playedCards.push(card);
     player.steel = 1;
@@ -357,7 +357,7 @@ describe('Nuclear cards 01-30', () => {
     runAllActions(game);
     expect(player.production.heat).eq(1);
     const or = cast(player.popWaitingFor(), OrOptions);
-    cast(or.options[0], SelectOption).cb();
+    cast(or.options[0], SelectOption).cb(undefined);
     expect(player.energy).eq(0);
     expect(player.heat).eq(5);
   });

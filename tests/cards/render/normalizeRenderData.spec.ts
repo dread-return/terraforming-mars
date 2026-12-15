@@ -1,7 +1,7 @@
 import {expect} from 'chai';
 import {CardRenderer} from '../../../src/server/cards/render/CardRenderer';
 import {normalizeRenderData} from '../../../src/server/cards/render/normalizeRenderData';
-import {ICardRenderRoot, ItemType} from '../../../src/common/cards/render/Types';
+import {ICardRenderItem, ICardRenderProductionBox, ICardRenderRoot, ICardRenderSymbol, ItemType} from '../../../src/common/cards/render/Types';
 import {Tag} from '../../../src/common/cards/Tag';
 
 /** A short text picture of a row: icons by type, symbols by sign, boxes as [..|..]. */
@@ -11,14 +11,16 @@ function show(row: Array<ItemType>): string {
       return '';
     }
     if (x.is === 'symbol') {
-      return x.type === 'nbsp' ? '_' : x.type;
+      const symbol = x as ICardRenderSymbol;
+      return symbol.type === 'nbsp' ? '_' : symbol.type;
     }
     if (x.is === 'production-box') {
-      return '[' + x.rows.map(show).join('|') + ']';
+      return '[' + (x as ICardRenderProductionBox).rows.map(show).join('|') + ']';
     }
     if (x.is === 'item') {
-      const amount = x.amount !== undefined && x.amount !== 1 ? String(x.amount) : '';
-      return (x.showDigit ? '#' : '') + x.type + amount + (x.tag ? ':' + x.tag : '');
+      const item = x as ICardRenderItem;
+      const amount = item.amount !== undefined && item.amount !== 1 ? String(item.amount) : '';
+      return (item.showDigit ? '#' : '') + item.type + amount + (item.tag ? ':' + item.tag : '');
     }
     return x.is;
   }).filter((s) => s !== '').join(' ');

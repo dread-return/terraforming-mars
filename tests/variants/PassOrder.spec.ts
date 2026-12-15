@@ -4,6 +4,7 @@ import {TestPlayer} from '../TestPlayer';
 import {IGame} from '../../src/server/IGame';
 import {Game} from '../../src/server/Game';
 import {SpaceWargames} from '../../src/server/cards/underworld/SpaceWargames';
+import {ICard} from '../../src/server/cards/ICard';
 import {formatMessage} from '../TestingUtils';
 
 describe('Players\' order (pass order)', () => {
@@ -72,7 +73,7 @@ describe('Players\' order (pass order)', () => {
     });
 
     it('Space Wargames still makes its owner first, the rest keep the passing order', () => {
-      const card = new SpaceWargames();
+      const card: ICard = new SpaceWargames();
       ann.playedCards.push(card);
       card.generationUsed = game.generation;
       passInOrder(cleo, bob, ann);

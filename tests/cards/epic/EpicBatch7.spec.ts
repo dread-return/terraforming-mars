@@ -150,7 +150,7 @@ describe('Epic Corporations batch 7 (new ways to pay)', () => {
     const select = new SelectStandardProjectToPlay(player, [powerPlant]);
     expect(select.paymentRulesFor(powerPlant).canPayWith).deep.include({epicResources: true, epicValue: 3});
     expect(select.toModel(player).cards[0].standardProjectCanPayWith).deep.include({epicResources: true, epicValue: 3});
-    select.process({type: 'projectCard', card: powerPlant.name, payment: Payment.of({megacredits: 5, epicResources: 2})}, player);
+    select.process({type: 'projectCard', card: powerPlant.name, payment: Payment.of({megacredits: 5, epicResources: 2})});
     runAllActions(player.game);
     expect(corp.resourceCount).eq(0);
     expect(player.production.energy).eq(1);

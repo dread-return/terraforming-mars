@@ -17,9 +17,7 @@ import {Server} from '../../../src/server/models/ServerModel';
 import {SelectCardModel} from '../../../src/common/models/PlayerInputModel';
 import {CardName} from '../../../src/common/cards/CardName';
 import {Merger} from '../../../src/server/cards/promo/Merger';
-import {Astrodrill} from '../../../src/server/cards/promo/Astrodrill';
 import {Helion} from '../../../src/server/cards/corporation/Helion';
-import {toName} from '../../../src/common/utils/utils';
 import {cast} from '../../../src/common/utils/utils';
 
 describe('DoubleDown', () => {

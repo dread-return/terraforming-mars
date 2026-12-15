@@ -64,22 +64,22 @@ export class Scavenger extends CorporationCard {
     if (left === 0 || cards.length === 0 || !player.game.gameOptions.preludeExtension) {
       return undefined;
     }
-    const select = PreludesExpansion.selectPreludeToPlay(player, cards);
-    const options = new OrOptions(
-      new SelectOption(`Play a discarded prelude (${left} left)`).andThen(() => select),
-      new SelectOption('Stop playing preludes').andThen(() => undefined),
-    );
-    const saved = select.cb;
-    select.andThen(([card]) => {
-      saved([card]);
+    // The standard prelude picker (warnings, fizzling) plays the card; this picker wraps it, because an input's
+    // callback can only be set once.
+    const play = PreludesExpansion.selectPreludeToPlay(player, cards);
+    const select = new SelectCard<IPreludeCard>(play.title, play.buttonLabel, cards).andThen(([card]) => {
       const index = player.game.preludeDeck.discardPile.indexOf(card);
       if (index >= 0) {
         player.game.preludeDeck.discardPile.splice(index, 1);
       }
-      player.defer(this.playPreludes(player, cards.filter((c) => c !== card), left - 1));
+      play.cb([card]);
+      player.defer(() => this.playPreludes(player, cards.filter((c) => c !== card), left - 1));
       return undefined;
     });
-    return options;
+    return new OrOptions(
+      new SelectOption(`Play a discarded prelude (${left} left)`).andThen(() => select),
+      new SelectOption('Stop playing preludes').andThen(() => undefined),
+    );
   }
 
   /** Moves cards from the discard pile into the player's hand. */

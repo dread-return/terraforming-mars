@@ -1,12 +1,11 @@
 import {expect} from 'chai';
 import {testGame} from '../TestGame';
 import {cast} from '../../src/common/utils/utils';
-import {addCity, addOcean, runAllActions} from '../TestingUtils';
+import {addCity, addOcean, fakeCard, runAllActions} from '../TestingUtils';
 import {IGame} from '../../src/server/IGame';
 import {TestPlayer} from '../TestPlayer';
 import {Tag} from '../../src/common/cards/Tag';
 import {Phase} from '../../src/common/Phase';
-import {IProjectCard} from '../../src/server/cards/IProjectCard';
 import {IndividualTracks} from '../../src/server/individualTracks/IndividualTracks';
 import {INDIVIDUAL_TRACKS} from '../../src/common/individualTracks/IndividualTracks';
 import {ImmigrantCity} from '../../src/server/cards/base/ImmigrantCity';
@@ -163,13 +162,13 @@ describe('IndividualTracks', () => {
     });
 
     it('moves for a card with a city tag that places no city', () => {
-      const card = {tags: [Tag.CITY]} as IProjectCard;
+      const card = fakeCard({tags: [Tag.CITY]});
       IndividualTracks.beforeCardPlayed(player, card);
       expect(positions(player).cities).eq(1);
     });
 
     it('moves again for a city placed after the card has finished', () => {
-      const card = {tags: [Tag.CITY]} as IProjectCard;
+      const card = fakeCard({tags: [Tag.CITY]});
       IndividualTracks.beforeCardPlayed(player, card);
       runAllActions(game);
       addCity(player);
@@ -177,7 +176,7 @@ describe('IndividualTracks', () => {
     });
 
     it('does not move for a card without a city tag', () => {
-      const card = {tags: [Tag.BUILDING]} as IProjectCard;
+      const card = fakeCard({tags: [Tag.BUILDING]});
       IndividualTracks.beforeCardPlayed(player, card);
       expect(positions(player).cities).eq(0);
     });
@@ -239,7 +238,7 @@ describe('IndividualTracks', () => {
       const fourth = claimThreeMilestones();
       player.individualTracksData!.extraClaims = 1;
       player.megaCredits = 100;
-      cast(claimOption()!.options.find((o) => o.title === fourth.name), SelectOption).cb();
+      cast(claimOption()!.options.find((o) => o.title === fourth.name), SelectOption).cb(undefined);
       runAllActions(game);
       expect(game.claimedMilestones).has.length(4);
       expect(player.individualTracksData!.extraClaims).eq(0);
@@ -249,7 +248,7 @@ describe('IndividualTracks', () => {
       game.milestones.push(easyMilestone('A'));
       player.individualTracksData!.extraClaims = 1;
       player.megaCredits = 100;
-      cast(claimOption()!.options[0], SelectOption).cb();
+      cast(claimOption()!.options[0], SelectOption).cb(undefined);
       runAllActions(game);
       expect(game.claimedMilestones).has.length(1);
       expect(player.individualTracksData!.extraClaims).eq(1);

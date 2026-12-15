@@ -17,7 +17,6 @@ import {EpicHooks} from '../../../src/server/cards/epic/EpicHooks';
 import {Amazonis} from '../../../src/server/cards/epic/Amazonis';
 import {Moar} from '../../../src/server/cards/epic/Moar';
 import {Productivity} from '../../../src/server/turmoil/globalEvents/Productivity';
-import {Turmoil} from '../../../src/server/turmoil/Turmoil';
 import {Luna} from '../../../src/server/colonies/Luna';
 import {GeneralAlliance} from '../../../src/server/cards/epic/GeneralAlliance';
 import {ImakitaIndustrial} from '../../../src/server/cards/epic/ImakitaIndustrial';
@@ -99,11 +98,10 @@ describe('Epic Corporations batch 15', () => {
     const corp = new Moar();
     const [game, player] = withCorp(corp, {turmoilExtension: true, coloniesExtension: true});
     player.production.add('steel', 2);
-    const turmoil = Turmoil.getTurmoil(game);
     const steel = player.steel;
     // Resolve the event directly through the same hook path as Turmoil.
     const before = EpicHooks.moarBefore(player);
-    new Productivity().resolve(game, turmoil);
+    new Productivity().resolve(game);
     EpicHooks.moarAfter(player, before);
     runAllActions(game);
     expect(player.steel).eq(steel + 3);

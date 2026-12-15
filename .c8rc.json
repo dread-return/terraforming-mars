@@ -1,0 +1,10 @@
+{
+  "all": true,
+  "src": ["src"],
+  "include": ["src/server/**/*.ts", "src/common/**/*.ts"],
+  "exclude": ["src/server/tools/**", "src/genfiles/**", "**/*.d.ts"],
+  "extension": [".ts"],
+  "reporter": ["text-summary", "json-summary", "html"],
+  "reports-dir": "coverage/server",
+  "temp-directory": "coverage/.c8-tmp"
+}

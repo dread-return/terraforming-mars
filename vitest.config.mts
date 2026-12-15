@@ -27,5 +27,12 @@ export default defineConfig({
     // isolate runs each test individually. Running them in parallel like this
     // provides ~ 9x speed improvement.
     isolate: false,
+    // Used only with `--coverage` (npm run test:coverage:client).
+    coverage: {
+      provider: 'v8',
+      include: ['src/client/**/*.{ts,vue}'],
+      reporter: ['text-summary', 'json-summary', 'html'],
+      reportsDirectory: 'coverage/client',
+    },
   },
 });

@@ -1,17 +1,30 @@
 name: CI
 
-on: [pull_request, push]
+# Fork version of upstream's CI: runs on every push and pull request, and from the
+# "Run workflow" button on the Actions tab. Adds a coverage job; drops the Docker
+# build (the fork deploys to Heroku with the Node buildpack, not Docker).
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+# A newer push to the same branch cancels the run still going for the older one.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build-linux:
-
+    name: Lint, build and test (Linux)
     runs-on: ubuntu-latest
+    timeout-minutes: 45
 
     steps:
     - uses: actions/checkout@v5
     - uses: actions/setup-node@v5
       with:
         node-version: 22
+        cache: npm
     - run: npm ci
     - run: npm run make:static
     - run: npm run lint
@@ -20,13 +33,16 @@ jobs:
     - run: npm test
 
   build-windows:
+    name: Lint, build and test (Windows)
     runs-on: windows-latest
+    timeout-minutes: 60
 
     steps:
     - uses: actions/checkout@v5
     - uses: actions/setup-node@v5
       with:
         node-version: 22
+        cache: npm
     - run: npm ci
     - run: npm run make:static
     - run: npm run lint
@@ -34,11 +50,38 @@ jobs:
     - run: npm run build:tests
     - run: npm test
 
-  build-docker:
+  coverage:
+    name: Test coverage
     runs-on: ubuntu-latest
+    timeout-minutes: 60
 
     steps:
     - uses: actions/checkout@v5
-    - run: docker build .
-
-
+    - uses: actions/setup-node@v5
+      with:
+        node-version: 22
+        cache: npm
+    - run: npm ci
+    - run: npm run make:static
+    - run: npm run make:cards
+    - run: npm run test:coverage:server
+    - run: npm run test:coverage:client
+    - name: Coverage by area (shown on the run's summary page)
+      if: always()
+      shell: bash
+      run: |
+        {
+          echo "## Test coverage by area"
+          echo
+          echo "Most untested lines first. The full report (open \`server/index.html\` or \`client/index.html\`) is the **coverage-report** download below."
+          echo
+          npx tsx src/tools/coverageByArea.ts --markdown
+        } >> "$GITHUB_STEP_SUMMARY"
+    - uses: actions/upload-artifact@v5
+      if: always()
+      with:
+        name: coverage-report
+        path: |
+          coverage/server
+          coverage/client
+        retention-days: 14

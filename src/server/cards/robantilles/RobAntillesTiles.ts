@@ -16,6 +16,7 @@ export class RobAntillesTiles {
     return player.game.board.spaces.filter((space) =>
       space.spaceType !== SpaceType.COLONY &&
       space.tile?.tileType === tileType &&
+      Board.canStackOn(space) &&
       Board.ownedBy(player)(space));
   }
 
@@ -49,10 +50,14 @@ export class RobAntillesTiles {
     title: string,
     cb: (space: Space) => void = () => {},
   ): SelectSpace | undefined {
-    if (spaces.length === 0) {
+    // A tile goes on an empty space (or an Ares hazard), or on top of a plain city, greenery or ocean that nothing else
+    // is built on.
+    const allowed = spaces.filter((space) =>
+      space.tile === undefined || HAZARD_TILES.has(space.tile.tileType) || Board.canStackOn(space));
+    if (allowed.length === 0) {
       return undefined;
     }
-    return new SelectSpace(title, spaces).andThen((space) => {
+    return new SelectSpace(title, allowed).andThen((space) => {
       const covers = space.tile;
       player.game.addTile(player, space, {tileType, card, covers});
       space.adjacency = {bonus};

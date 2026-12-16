@@ -1,4 +1,5 @@
 import {IProjectCard} from '../IProjectCard';
+import {Board} from '../../boards/Board';
 import {ActionCard} from '../ActionCard';
 import {CardType} from '../../../common/cards/CardType';
 import {CardName} from '../../../common/cards/CardName';
@@ -43,7 +44,7 @@ export class EvacuationZone extends ActionCard implements IProjectCard {
 
   private spaces(player: IPlayer): ReadonlyArray<Space> {
     return player.game.board.spaces.filter((space) =>
-      space.spaceType !== SpaceType.COLONY && space.tile?.tileType === TileType.GREENERY);
+      space.spaceType !== SpaceType.COLONY && space.tile?.tileType === TileType.GREENERY && Board.canStackOn(space));
   }
 
   public override bespokeCanPlay(player: IPlayer) {

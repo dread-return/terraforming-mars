@@ -179,7 +179,7 @@ export class Postludes {
     return position > this.played(player).filter((card) => card.postludeKind === 'ocean').length;
   }
 
-  /** Cities, including those with domes, Lunar Habitats and Venus Habitats. */
+  /** Cities and Lunar Habitats (a postlude only goes on a plain one: see spacesFor). */
   private static citySpaces(player: IPlayer): Array<Space> {
     const game = player.game;
     return [
@@ -202,10 +202,11 @@ export class Postludes {
         space.tile?.tileType === TileType.GREENERY && space.tile.upgrade !== 'wilderness' && Board.spaceOwnedBy(space, player));
       break;
     case 'ocean':
-      spaces = this.canPlaceOcean(player) ? game.board.spaces.filter(Board.isUncoveredOceanSpace) : [];
+      spaces = this.canPlaceOcean(player) ? game.board.spaces.filter((space) => space.tile?.tileType === TileType.OCEAN) : [];
       break;
     }
-    return spaces.filter((space) => space.tile?.postlude === undefined);
+    // A postlude goes on a plain city, greenery or ocean only, never on a special tile or one already built on.
+    return spaces.filter((space) => Board.canStackOn(space));
   }
 
   /** Puts `card` on `space` and logs it. The tile underneath still counts as what it was. */

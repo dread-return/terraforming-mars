@@ -187,9 +187,10 @@ export class MarsBoard extends Board {
     case 'away-from-cities': return this.getSpacesAwayFromCities(player, canAffordOptions);
     case 'isolated': return this.getAvailableIsolatedSpaces(player, canAffordOptions);
     case 'volcanic': return this.getAvailableVolcanicSpaces(player, canAffordOptions);
-    case 'upgradeable-ocean': return this.getOceanSpaces({upgradedOceans: false});
+    // Only a plain ocean (or glacier) can be built on, and only once (Board.canStackOn).
+    case 'upgradeable-ocean': return this.getOceanSpaces({upgradedOceans: false}).filter((s) => Board.canStackOn(s));
     case 'upgradeable-ocean-new-holland': {
-      const oceanSpaces = this.getOceanSpaces({upgradedOceans: false});
+      const oceanSpaces = this.getOceanSpaces({upgradedOceans: false}).filter((s) => Board.canStackOn(s));
       const filtered = this.getAvailableSpacesForCity(player, undefined, oceanSpaces);
       return filtered;
     }

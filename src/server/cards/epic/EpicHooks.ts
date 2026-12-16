@@ -987,7 +987,8 @@ export class EpicHooks {
 
   /** Plain, unclaimed ocean tiles that a city or greenery could go on top of. */
   public static plainOceans(spaces: ReadonlyArray<Space>): Array<Space> {
-    return spaces.filter((space) => space.tile?.tileType === TileType.OCEAN && space.player === undefined && space.cube === undefined);
+    return spaces.filter((space) => space.tile?.tileType === TileType.OCEAN && space.player === undefined && space.cube === undefined &&
+      Board.canStackOn(space));
   }
 
   /**

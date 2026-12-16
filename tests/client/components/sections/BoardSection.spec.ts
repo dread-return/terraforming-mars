@@ -38,4 +38,15 @@ describe('BoardSection', () => {
     expect(isCollapsed('turmoil')).is.false;
     expect(wrapper.find('[data-test=board-section-body]').attributes('style') ?? '').not.to.include('display: none');
   });
+
+  it('keeps its folded summary in sight only while folded', async () => {
+    const wrapper = mount(BoardSection, {
+      ...globalConfig,
+      props: {sectionKey: 'turmoil'},
+      slots: {default: '<div class="inside">Parties</div>', folded: '<div class="summary">Reds</div>'},
+    });
+    expect(wrapper.find('.summary').exists()).is.false;
+    await wrapper.find('[data-test=board-section-header]').trigger('click');
+    expect(wrapper.find('.summary').exists()).is.true;
+  });
 });

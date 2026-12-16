@@ -75,6 +75,13 @@ export function setCollapsed(key: SectionKey, collapsed: boolean): void {
   safeLocalStorage.setItem(STORAGE_KEY, state.collapsed.join(','));
 }
 
+/** Folds away (or opens) all of `keys` at once: the dock's "Fold all" button. */
+export function setAllCollapsed(keys: ReadonlyArray<SectionKey>, collapsed: boolean): void {
+  const others = state.collapsed.filter((k) => !keys.includes(k));
+  state.collapsed = collapsed ? [...others, ...keys] : others;
+  safeLocalStorage.setItem(STORAGE_KEY, state.collapsed.join(','));
+}
+
 export function toggleCollapsed(key: SectionKey): void {
   setCollapsed(key, !isCollapsed(key));
 }

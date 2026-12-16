@@ -5,7 +5,7 @@ import {useFakeLocalStorage} from '../FakeLocalStorage';
 import {fakeGameModel, fakeGameOptionsModel, fakePublicPlayerModel} from '../testHelpers';
 import {DEFAULT_EXPANSIONS} from '@/common/cards/GameModule';
 import SectionDock from '@/client/components/sections/SectionDock.vue';
-import {poppedSection, resetSectionStateForTest, setCollapsed} from '@/client/components/sections/boardSections';
+import {isCollapsed, poppedSection, resetSectionStateForTest, setCollapsed} from '@/client/components/sections/boardSections';
 import {BoardName} from '@/common/boards/BoardName';
 import {GameModel} from '@/common/models/GameModel';
 
@@ -29,6 +29,20 @@ describe('SectionDock', () => {
     const wrapper = mountDock(fakeGameModel({gameOptions: fakeGameOptionsModel({expansions: {...DEFAULT_EXPANSIONS, deltaProject: true}})}));
     const buttons = wrapper.findAll('.section-dock__button').map((b) => b.attributes('data-test'));
     expect(buttons).deep.eq(['section-dock-milestones-awards', 'section-dock-delta']);
+    wrapper.unmount();
+  });
+
+  it('folds every section away at once, and shows them all again', async () => {
+    const wrapper = mountDock(fakeGameModel({gameOptions: fakeGameOptionsModel({expansions: {...DEFAULT_EXPANSIONS, deltaProject: true}})}));
+    const button = wrapper.find('[data-test=section-dock-fold-all]');
+    expect(button.text()).contains('Fold all');
+    await button.trigger('click');
+    expect(isCollapsed('milestones-awards')).is.true;
+    expect(isCollapsed('delta')).is.true;
+    expect(button.text()).contains('Show all');
+    await button.trigger('click');
+    expect(isCollapsed('milestones-awards')).is.false;
+    expect(isCollapsed('delta')).is.false;
     wrapper.unmount();
   });
 

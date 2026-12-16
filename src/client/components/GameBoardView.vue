@@ -73,6 +73,7 @@
       <!-- Turmoil and the planetary tracks: side by side when there is room, else one under the other. -->
       <div class="boards-row boards-row--lower">
         <BoardSection v-if="game.turmoil" sectionKey="turmoil">
+          <template #folded><TurmoilSummary :turmoil="game.turmoil" /></template>
           <SectionContent sectionKey="turmoil" :game="game" :players="players" />
         </BoardSection>
         <BoardSection v-if="game.gameOptions.expansions.pathfinders" sectionKey="pathfinders">
@@ -101,6 +102,7 @@ import OrbitPanel from '@/client/components/legacy/OrbitPanel.vue';
 import MoonBoard from '@/client/components/moon/MoonBoard.vue';
 import VenusMapBoard from '@/client/components/venus2/VenusMapBoard.vue';
 import BoardSection from '@/client/components/sections/BoardSection.vue';
+import TurmoilSummary from '@/client/components/turmoil/TurmoilSummary.vue';
 import SectionContent from '@/client/components/sections/SectionContent.vue';
 import {isCollapsed, SECTION_KEYS} from '@/client/components/sections/boardSections';
 import {TileView} from './board/TileView';
@@ -183,6 +185,7 @@ export default defineComponent({
     },
   },
   components: {
+    TurmoilSummary,
     Board,
     BoardSection,
     ContaminationTrack,

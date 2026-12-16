@@ -11,6 +11,19 @@
 <template>
   <nav ref="dock" class="section-dock" data-test="section-dock">
     <div ref="inner" class="section-dock__inner">
+      <!-- Fold every section on the page away at once (or open them all again). Bright, so players notice they can. -->
+      <button
+        v-if="sections.length > 0"
+        type="button"
+        class="section-dock__fold-all"
+        :class="{'section-dock__fold-all--folded': allFolded}"
+        :title="$t(allFolded ? 'Show every section on the page again' : 'Fold every section on the page away')"
+        data-test="section-dock-fold-all"
+        @click="toggleAll()">
+        <span class="section-dock__fold-all-icon">{{ allFolded ? '⊞' : '⊟' }}</span>
+        <span class="section-dock__fold-all-label" v-i18n>{{ allFolded ? 'Show all' : 'Fold all' }}</span>
+      </button>
+
       <button
         v-for="key in sections"
         :key="key"
@@ -64,7 +77,7 @@ import AdjacencyViewButton from '@/client/components/board/AdjacencyViewButton.v
 import GlacierInfo from '@/client/components/legacy/GlacierInfo.vue';
 import IndustryInfo from '@/client/components/industries/IndustryInfo.vue';
 import SectionContent from '@/client/components/sections/SectionContent.vue';
-import {closePopped, isCollapsed, poppedSection, SECTIONS, SectionKey, sectionsInGame, togglePopped} from '@/client/components/sections/boardSections';
+import {closePopped, isCollapsed, poppedSection, SECTIONS, SectionKey, sectionsInGame, setAllCollapsed, togglePopped} from '@/client/components/sections/boardSections';
 import {translateText} from '@/client/directives/i18n';
 
 const props = defineProps<{
@@ -89,6 +102,12 @@ const sections = computed(() => sectionsInGame(props.game, props.players.length)
 const popped = computed(() => poppedSection());
 const hasGlaciers = computed(() => GLACIER_BOARDS.includes(props.game.gameOptions.boardName) || props.game.gameOptions.epicGlaciers === true);
 const maxIndustries = computed(() => props.game.gameOptions.boardName === BoardName.GIGA ? GIGA_BOARD_MAX_INDUSTRIES : MAX_INDUSTRIES);
+
+const allFolded = computed(() => sections.value.length > 0 && sections.value.every((key) => isCollapsed(key)));
+
+function toggleAll() {
+  setAllCollapsed(sections.value, !allFolded.value);
+}
 
 function buttonTitle(key: SectionKey): string {
   const name = translateText(SECTIONS[key].label);

@@ -66,6 +66,72 @@
 }
 
 // A small triangle: pointing down when open, right when folded.
+// The header bar, and beside it what a folded section keeps in sight (Turmoil's summary).
+.board-section__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+
+.board-section__folded {
+  display: flex;
+  align-items: center;
+}
+
+// Turmoil folded: ruling party, its policy symbol, the crises in play (TurmoilSummary.vue).
+.turmoil-summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 8px;
+  border: 1px solid rgba(243, 217, 164, 0.35);
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.45);
+
+  .turmoil-summary__party.party-name {
+    position: static;
+    transform: none;
+    margin: 0;
+    width: auto;
+    min-width: 0;
+    height: auto;
+    padding: 2px 8px;
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .turmoil-summary__policy {
+    display: flex;
+    align-items: center;
+    min-height: 30px;
+    max-height: 44px;
+    padding: 0 4px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.85);
+    color: #222;
+    zoom: 0.8;
+  }
+}
+
+.turmoil-summary__crisis {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px 2px 2px;
+  border: 1px solid #a33;
+  border-radius: 4px;
+  background: rgba(80, 10, 10, 0.75);
+  color: #ffd9d9;
+  font-size: 12px;
+  cursor: pointer;
+
+  img {
+    height: 30px;
+    border-radius: 2px;
+  }
+}
+
 .board-section__chevron {
   width: 0;
   height: 0;
@@ -339,6 +405,47 @@
   }
 }
 
+// "Fold all" / "Show all": the first thing in the dock, in the section-title gold so it catches the eye.
+.section-dock__fold-all {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  min-height: 46px;
+  margin: 0 0 8px;
+  padding: 2px 0 3px;
+  border: 2px solid @section-title-color;
+  border-radius: 8px;
+  background: #4a3a14;
+  color: #fff3d6;
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(243, 217, 164, 0.55);
+
+  &:hover,
+  &:focus-visible {
+    background: #6a5320;
+  }
+
+  &.section-dock__fold-all--folded {
+    background: #1f3a24;
+    border-color: #8fd39a;
+    box-shadow: 0 0 8px rgba(143, 211, 154, 0.55);
+  }
+}
+
+.section-dock__fold-all-icon {
+  font-size: 22px;
+  line-height: 22px;
+}
+
+.section-dock__fold-all-label {
+  font-size: 10px;
+  line-height: 11px;
+  font-weight: bold;
+  text-align: center;
+}
+
 .section-dock__divider {
   width: 30px;
   height: 1px;
@@ -469,6 +576,12 @@
 
   .section-dock__button {
     margin: 0 3px;
+  }
+
+  .section-dock__fold-all {
+    min-height: 0;
+    height: 44px;
+    margin: 0 8px 0 0;
   }
 
   .section-dock__divider {

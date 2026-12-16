@@ -53,9 +53,12 @@
 
     <DynamicTitle title="Game details" :color="thisPlayer.color" />
 
+    <!-- The same foldable sections as during the game (BoardSection.vue), so they can be folded away while drafting. -->
     <div class="player_home_block" v-if="playerView.players.length > 1">
-      <Milestones :showScores="false" :milestones="game.milestones" :boardName="game.gameOptions.boardName" />
-      <Awards :show-scores="false" :awards="game.awards" :boardName="game.gameOptions.boardName" />
+      <BoardSection sectionKey="milestones-awards">
+        <Milestones :showScores="false" :milestones="game.milestones" :boardName="game.gameOptions.boardName" />
+        <Awards :show-scores="false" :awards="game.awards" :boardName="game.gameOptions.boardName" />
+      </BoardSection>
     </div>
 
     <div class="player_home_block player_home_block--turnorder nofloat" v-if="playerView.players.length>1">
@@ -76,7 +79,9 @@
         </div>
       </summary>
       <div class="accordion-body">
-        <DeltaProjectBoard v-if="game.gameOptions.expansions.deltaProject" :players="playerView.players" />
+        <BoardSection v-if="game.gameOptions.expansions.deltaProject" sectionKey="delta">
+          <DeltaProjectBoard :players="playerView.players" />
+        </BoardSection>
         <div class="boards-row">
           <div class="boards-row__mars">
             <Board
@@ -93,7 +98,7 @@
               :toolsInDock="toolsInDock"
               @toggleTileView="$emit('toggleTileView')"
               @toggleAdjacencyView="$emit('toggleAdjacencyView')" />
-            <ContaminationTrack v-if="game.contamination !== undefined" :level="game.contamination" :alt="game.gameOptions.altContaminationTrack" />
+            <ContaminationTrack v-if="game.contamination !== undefined" :level="game.contamination" :alt="game.gameOptions.altContaminationTrack" :foldable="true" id="shortkey-contamination" />
           </div>
           <div v-if="game.venusMap !== undefined || game.moon !== undefined || game.mercury !== undefined" class="boards-row__planets">
             <VenusMapBoard v-if="game.venusMap !== undefined" :model="game.venusMap" :tileView="tileView" :venusScaleLevel="game.venusScaleLevel" :boardName="game.gameOptions.boardName" :venusPhase2Track="game.gameOptions.expansions.venusphase2 && game.gameOptions.expansions.venus" :altVenusBoard="game.gameOptions.altVenusBoard" />
@@ -104,11 +109,16 @@
         </div>
 
         <div class="boards-row boards-row--lower">
-          <div v-if="game.turmoil" class="game-board-view__turmoil">
-            <Turmoil :turmoil="game.turmoil" />
-            <ChairmanWheel v-if="game.gameOptions.gigaTurmoil" :generation="game.generation" :pathfinders="game.gameOptions.expansions.pathfinders" />
-          </div>
-          <PlanetaryTracks v-if="game.gameOptions.expansions.pathfinders" :tracks="game.pathfinders" :gameOptions="game.gameOptions" :mercury="game.mercury?.track" />
+          <BoardSection v-if="game.turmoil" sectionKey="turmoil">
+            <template #folded><TurmoilSummary :turmoil="game.turmoil" /></template>
+            <div class="game-board-view__turmoil">
+              <Turmoil :turmoil="game.turmoil" />
+              <ChairmanWheel v-if="game.gameOptions.gigaTurmoil" :generation="game.generation" :pathfinders="game.gameOptions.expansions.pathfinders" />
+            </div>
+          </BoardSection>
+          <BoardSection v-if="game.gameOptions.expansions.pathfinders" sectionKey="pathfinders">
+            <PlanetaryTracks :tracks="game.pathfinders" :gameOptions="game.gameOptions" :mercury="game.mercury?.track" />
+          </BoardSection>
         </div>
       </div>
     </details>
@@ -132,6 +142,8 @@ import ChairmanWheel from '@/client/components/turmoil/ChairmanWheel.vue';
 import MoonBoard from '@/client/components/moon/MoonBoard.vue';
 import VenusMapBoard from '@/client/components/venus2/VenusMapBoard.vue';
 import PlanetaryTracks from '@/client/components/pathfinders/PlanetaryTracks.vue';
+import BoardSection from '@/client/components/sections/BoardSection.vue';
+import TurmoilSummary from '@/client/components/turmoil/TurmoilSummary.vue';
 import {playerColorClass} from '@/common/utils/utils';
 import {Phase} from '@/common/Phase';
 import {GameModel} from '@/common/models/GameModel';
@@ -173,6 +185,8 @@ export default defineComponent({
     },
   },
   components: {
+    TurmoilSummary,
+    BoardSection,
     Board,
     ContaminationTrack,
     Card,

@@ -10,6 +10,8 @@ import {TRSource} from '../common/cards/TRSource';
 import {IProjectCard} from './cards/IProjectCard';
 import {IPreludeCard} from './cards/prelude/IPreludeCard';
 import {PlayerInput} from './PlayerInput';
+import {IMilestone} from './milestones/IMilestone';
+import {IAward} from './awards/IAward';
 import {Resource} from '../common/Resource';
 import {CardResource} from '../common/CardResource';
 import {Priority} from './deferredActions/Priority';
@@ -416,6 +418,12 @@ export interface IPlayer {
 
   /** Returns the cost a player must spend to claim a milestone. Public for Briber. */
   milestoneCost(): number;
+  /** Claims `milestone` now, paying for it (Transhumanists policy 4 claims a milestone it just put in). */
+  claimMilestone(milestone: IMilestone): void;
+  claimableMilestones(): Array<IMilestone>;
+  /** The input that funds `award`, paying for it. */
+  fundAward(award: IAward): PlayerInput;
+  awardFundingCost(): number;
 
   /** Shorthand for deferring evaluating a PlayerInput */
   defer(input: PlayerInput | undefined | void | (() => PlayerInput | undefined | void), priority?: Priority): void;

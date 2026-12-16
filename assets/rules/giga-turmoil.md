@@ -93,9 +93,9 @@ As with all global events, influence counts in your favour, and raising a global
 | Kuiper's Expansion | Empower → Spome | Gain 1 steel or titanium per infrastructure tag and per influence |
 | Life Extension | Transhumanists → Centrists | Gain 2 M€ per city and per influence; lose 1 M€ per city tag |
 | Loneliness in a Crowd | Spome → Transhumanists | Gain 1 standard resource of your choice per card without tags and per influence |
-| Mariner's Agreements | Centrists → Spome | Gain 2 M€ per city tag |
+| Mariner's Agreements | Centrists → Spome | Gain 2 M€ per city tag; draw 1 postlude per influence, then discard as many (Postludes) |
 | Old Earth Reserve | Spome → Bureaucrats | Add 1 animal per animal tag, plus 1 per influence |
-| Overpopulation | Populists → Spome | Lose 1 animal; add 1 microbe per microbe tag and per influence |
+| Overpopulation | Populists → Spome | Draw a postlude (Postludes); lose 1 animal; add 1 microbe per microbe tag and per influence |
 | Population Collapses | Empower → Populists | All colony tracks go down 1; gain 2 M€ per colony (Colonies only) |
 | Quantum Breakthrough | Empower → Transhumanists | Draw 1 card for every 2 energy production (influence counts) |
 | Radical Geoengineering | Empower → Centrists | The first player raises one global parameter and lowers a different one; everyone loses 1 steel for every 5 TR above 15 (max 5), reduced by influence |
@@ -148,13 +148,16 @@ Some cards and events are not fully clear. This is how they work here:
 - **Industries:** Empower bonus B also pays 2 M€ per industry you own.
 - **Prelude, Pathfinders, Industries:** a few party cards need these and only join the deck with them.
 
-## Not implemented yet
+## Options that depend on other parts of the game
 
-These options need parts of the game that don't exist yet. Until then they are simply not offered to the chairman.
+Every party has two bonuses and four policies. A few depend on other options; when those are off, a stand-in is used, so the chairman always has the same choices.
 
-- **Kelvinists:** bonus B (needs each player's own temperature track).
-- **Populists:** bonus B and policy 2 (need Populations and Factions).
-- **Spome:** the city track part of bonus A, and policy 4 (town tiles). Policy 3 needs Colonies.
-- **Transhumanists:** policies 3 and 4, and the postlude part of both bonuses.
-- **Empower policy 1:** energy is worth 2 M€, but M€ can't be spent as energy.
-- **Global events:** the postlude part of Mariner's Agreements and Overpopulation.
+- **Kelvinists bonus B:** 2 M€ per step on your individual temperature track. Without individual tracks: 1 M€ for every 2 heat you have.
+- **Spome bonus A** also pays 1 M€ per step on your individual city track (individual tracks only).
+- **Transhumanists bonus B** also pays 2 M€ per postlude you played (Postludes only).
+- **Transhumanists policy 3:** pay 5 M€ to gain a postlude (draw 4, keep 1). Without Postludes: pay 4 M€ to buy the first card with a tag requirement.
+- **Transhumanists policy 4:** spend 10 M€ to draw 2 milestones or 2 awards that aren't in the game, put one in place of one nobody has claimed or funded, then claim or fund it at once if you can.
+- **Populists bonus B and policy 2** are printed for Populations and Factions, which this game doesn't have. Instead: **bonus B**, 1 M€ per card with VP you have played; **policy 2**, pay 4 M€ to send a delegate from your reserve to any party.
+- **Overpopulation** draws you a postlude, and **Mariner's Agreements** draws 1 postlude per influence, then you discard as many postludes from your hand (Postludes only).
+
+Not built yet: Spome policy 4 (town tiles), the postlude part of Transhumanists bonus A, and Empower policy 1's "M€ can be spent as energy" (energy is worth 2 M€, but not the other way round). Spome policy 3 and Unity policy 2 need Colonies.

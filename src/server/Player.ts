@@ -1370,7 +1370,7 @@ export class Player implements IPlayer {
     return [];
   }
 
-  private claimMilestone(milestone: IMilestone) {
+  public claimMilestone(milestone: IMilestone) {
     if (this.milestoneTaken(milestone)) {
       throw new Error(milestone.name + ' is already claimed');
     }
@@ -1434,7 +1434,7 @@ export class Player implements IPlayer {
     return this.game.getAwardFundingCost() + plus8;
   }
 
-  private fundAward(award: IAward): PlayerInput {
+  public fundAward(award: IAward): PlayerInput {
     return new SelectOption(award.name, 'Fund - ' + '(' + award.name + ')').andThen(() => {
       this.game.defer(new SelectPaymentDeferred(this, this.awardFundingCost(), {title: 'Select how to pay for award'}));
       this.game.fundAward(this, award);

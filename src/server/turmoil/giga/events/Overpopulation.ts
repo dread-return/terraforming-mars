@@ -25,9 +25,14 @@ export class Overpopulation extends GlobalEvent implements IGlobalEvent {
     });
   }
 
-  // TODO(Leo): postludes do not exist yet, so the postlude card is not drawn for now.
+  // The postlude goes straight into the hand (no choice of four). Without Postludes there is none to draw.
   public override bespokeResolvePlayer(player: IPlayer) {
     const game = player.game;
+    const postlude = game.postludes?.deck.drawN(game, 1) ?? [];
+    if (postlude.length > 0) {
+      player.cardsInHand.push(...postlude);
+      game.log('${0} drew a postlude', (b) => b.player(player), {reservedFor: player});
+    }
     game.defer(new RemoveResourcesFromCard(player, CardResource.ANIMAL, 1, {source: 'self', blockable: false}));
     const count = tagsOf(player, Tag.MICROBE) + influenceOf(player);
     if (count > 0) {

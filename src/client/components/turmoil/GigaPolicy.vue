@@ -121,6 +121,12 @@
     <template v-else-if="id === 'Pp01'">
       <div class="giga-policy__row"><div class="giga-policy__vp">X</div><div class="card-special card-colon">:</div><div class="card-resource card-resource-money">2X</div></div>
     </template>
+    <template v-else-if="id === 'Pb02'">
+      <div class="giga-policy__row"><div class="card-resource card-resource-money">1</div><div class="card-special card-slash">/</div><div class="giga-policy__vp">VP</div><span class="giga-policy__text">card</span></div>
+    </template>
+    <template v-else-if="id === 'Pp02'">
+      <div class="giga-policy__row"><div class="card-resource card-resource-money">4</div><div class="card-special card-red-arrow"></div><div class="card-delegate"></div></div>
+    </template>
     <template v-else-if="id === 'Pp03'">
       <div class="giga-policy__row"><div class="card-resource-tag tag-event"></div><div class="card-special card-colon">:</div><div class="card-resource card-card"></div></div>
     </template>
@@ -165,6 +171,12 @@
     <!-- Transhumanists -->
     <template v-else-if="id === 'Tp01'">
       <div class="giga-policy__row"><div class="card-resource-tag tag-wild"></div></div>
+    </template>
+    <template v-else-if="id === 'Tp03'">
+      <div class="giga-policy__row"><div class="card-resource card-resource-money">5</div><div class="card-special card-red-arrow"></div><div class="giga-policy__plate">Postlude</div></div>
+    </template>
+    <template v-else-if="id === 'Tp04'">
+      <div class="giga-policy__row"><div class="card-resource card-resource-money">10</div><div class="card-special card-red-arrow"></div><div class="giga-policy__plate">Swap a milestone / award</div></div>
     </template>
     <template v-else-if="id === 'Tp02'">
       <div class="giga-policy__row"><div class="giga-policy__plate">Standard projects</div><div class="card-special card-colon">:</div></div>

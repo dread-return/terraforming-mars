@@ -146,18 +146,14 @@ describe('Giga Turmoil', () => {
       }
     });
 
-    it('the parties that are missing parts of the game have fewer options', () => {
+    it('every party has a full set of options except Spome', () => {
       const count = (name: PartyName) => {
         const party = new ALL_GIGA_PARTIES[name]();
         return [party.bonuses.length, party.policies.length];
       };
-      // Held for later, see claude/giga-turmoil.md: individual tracks, populations and factions, postludes,
-      // the city track and town tiles.
-      expect(count(PartyName.KELVINISTS)).deep.eq([1, 4]);
-      expect(count(PartyName.POPULISTS)).deep.eq([1, 3]);
+      // Spome policy 4 needs town tiles, held for later (see claude/giga-turmoil.md).
       expect(count(PartyName.SPOME)).deep.eq([2, 3]);
-      expect(count(PartyName.TRANSHUMANISTS)).deep.eq([2, 2]);
-      for (const name of [PartyName.MARS, PartyName.SCIENTISTS, PartyName.UNITY, PartyName.GREENS, PartyName.REDS, PartyName.BUREAUCRATS, PartyName.CENTRISTS, PartyName.EMPOWER]) {
+      for (const name of [PartyName.KELVINISTS, PartyName.POPULISTS, PartyName.TRANSHUMANISTS, PartyName.MARS, PartyName.SCIENTISTS, PartyName.UNITY, PartyName.GREENS, PartyName.REDS, PartyName.BUREAUCRATS, PartyName.CENTRISTS, PartyName.EMPOWER]) {
         expect(count(name), name).deep.eq([2, 4]);
       }
     });
@@ -1041,10 +1037,10 @@ describe('Giga Turmoil', () => {
       expect(player.megaCredits).eq(0);
     }));
 
-    it('Populists: policy 2 is not available yet', () => {
+    it('Populists: all four policies, with the stand-in policy 2', () => {
       const [game] = gigaGame(PartyName.POPULISTS);
       const ids = Turmoil.getTurmoil(game).getPartyByName(PartyName.POPULISTS).policies.map((p) => p.id);
-      expect(ids).deep.eq(['Pp01', 'Pp03', 'Pp04']);
+      expect(ids).deep.eq(['Pp01', 'Pp02', 'Pp03', 'Pp04']);
     });
 
     it('Populists 3: draw a card for an event', () => tilePolicyTest(PartyName.POPULISTS, 'Pp03', (game, player) => {

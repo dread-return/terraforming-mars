@@ -9,6 +9,7 @@ import {Space} from '../../boards/Space';
 import {SelectPaymentDeferred} from '../../deferredActions/SelectPaymentDeferred';
 import {TITLES} from '../../inputs/titles';
 import {canUsePartyAction, isOnMars, logPartyAction, MegacreditBonus} from './GigaHelpers';
+import {IndividualTracks} from '../../individualTracks/IndividualTracks';
 
 const from = {partyName: PartyName.KELVINISTS};
 
@@ -16,8 +17,13 @@ const BONUS_A = new MegacreditBonus('Kb01', PartyName.KELVINISTS,
   'Gain 1 M€ for every heat production you have',
   (player) => player.production.heat);
 
-// TODO(Leo): Kelvinists bonus B ("2 M€ for every step on your individual temperature track") needs the individual
-// terraforming tracks, which do not exist yet. Until then Kelvinists only have bonus A.
+// Bonus B as printed needs the individual tracks; without them it counts heat in stock instead (Leo, 2026-12-16: every
+// party keeps its two bonuses whatever the options).
+const BONUS_B = new MegacreditBonus('Kb02', PartyName.KELVINISTS,
+  'Gain 2 M€ for every step on your individual temperature track (without individual tracks: 1 M€ for every 2 heat you have)',
+  (player) => IndividualTracks.enabled(player.game) ?
+    2 * (player.individualTracksData?.positions.temperature ?? 0) :
+    Math.floor(player.heat / 2));
 
 const POLICY_1: IPolicy = {
   id: 'Kp01',
@@ -70,6 +76,6 @@ const POLICY_4: IPolicy = {
 
 export class GigaKelvinists extends Party implements IParty {
   readonly name = PartyName.KELVINISTS;
-  readonly bonuses = [BONUS_A];
+  readonly bonuses = [BONUS_A, BONUS_B];
   readonly policies = [POLICY_1, POLICY_2, POLICY_3, POLICY_4];
 }

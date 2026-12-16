@@ -3,7 +3,7 @@
     <div @mouseenter="onMouseEnter" @mouseleave="onMouseLeave">
       <template v-if="isGiga">
         <span v-if="showPartyBadge" :class="partyBadgeClass" v-i18n></span>
-        <GigaPolicy v-if="!isBonus" :id="id" />
+        <GigaPolicy v-if="!isBonus || drawnBonus" :id="id" />
         <img v-else class="giga-agenda-bonus" :src="gigaIconSrc" :alt="resolvedDescription">
       </template>
       <template v-else-if="id === 'mb01'">
@@ -208,6 +208,7 @@ import {getAgendaOrThrow} from '@/client/turmoil/ClientAgendaManifest';
 import {BonusId, isGigaAgendaId, PolicyId} from '@/common/turmoil/Types';
 import {defineComponent} from 'vue';
 import GigaPolicy from '@/client/components/turmoil/GigaPolicy.vue';
+import {GIGA_DRAWN_BONUSES} from '@/client/components/turmoil/GigaPolicyLayouts';
 
 export default defineComponent({
   name: 'TurmoilAgenda',
@@ -232,6 +233,10 @@ export default defineComponent({
     GigaPolicy,
   },
   computed: {
+    /** A bonus drawn with icons rather than the rulebook's image (see GIGA_DRAWN_BONUSES). */
+    drawnBonus(): boolean {
+      return GIGA_DRAWN_BONUSES.has(this.id);
+    },
     /** The party this agenda belongs to, as used in css classes and file names. */
     partySlug(): string {
       // Giga Turmoil ids use a capital letter for the party, the rest use lowercase letters. Both name the same party.

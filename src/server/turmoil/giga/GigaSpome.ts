@@ -12,6 +12,7 @@ import {BuildColony} from '../../deferredActions/BuildColony';
 import {SelectPaymentDeferred} from '../../deferredActions/SelectPaymentDeferred';
 import {TITLES} from '../../inputs/titles';
 import {logPartyAction, MegacreditBonus, tilesNextToCities} from './GigaHelpers';
+import {IndividualTracks} from '../../individualTracks/IndividualTracks';
 
 const from = {partyName: PartyName.SPOME};
 
@@ -23,10 +24,10 @@ function habitats(player: IPlayer): number {
   return moon + venus;
 }
 
-// TODO(Leo): the "1 M€ for every level in the city track" half needs the individual city track, which does not exist yet.
+// The city track half counts only with the individual tracks.
 const BONUS_A = new MegacreditBonus('Ob01', PartyName.SPOME,
-  'Gain 1 M€ for every lunar habitat and cloud city (Venus habitat) you have (city track levels are not in the game yet)',
-  habitats);
+  'Gain 1 M€ for every step on your individual city track and every lunar habitat and cloud city (Venus habitat) you have',
+  (player) => habitats(player) + (IndividualTracks.enabled(player.game) ? player.individualTracksData?.positions.cities ?? 0 : 0));
 
 const BONUS_B = new MegacreditBonus('Ob02', PartyName.SPOME,
   'Gain 1 M€ for every tile you own next to a city and every colony you have',

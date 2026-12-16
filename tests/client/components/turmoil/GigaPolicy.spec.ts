@@ -2,12 +2,13 @@ import {mount} from '@vue/test-utils';
 import {expect} from 'chai';
 import {globalConfig} from '../getLocalVue';
 import GigaPolicy from '@/client/components/turmoil/GigaPolicy.vue';
-import {GIGA_POLICY_LAYOUTS} from '@/client/components/turmoil/GigaPolicyLayouts';
+import {GIGA_DRAWN_BONUSES, GIGA_POLICY_LAYOUTS} from '@/client/components/turmoil/GigaPolicyLayouts';
 
 describe('GigaPolicy', () => {
   it('has a layout for every policy it lists', () => {
-    expect(GIGA_POLICY_LAYOUTS.size).eq(44);
-    for (const id of GIGA_POLICY_LAYOUTS) {
+    // 48: every party has four policies except Spome (three; its town-tile policy isn't built).
+    expect(GIGA_POLICY_LAYOUTS.size).eq(47);
+    for (const id of [...GIGA_POLICY_LAYOUTS, ...GIGA_DRAWN_BONUSES]) {
       const wrapper = mount(GigaPolicy, {...globalConfig, props: {id}});
       expect(wrapper.findAll('.giga-policy__row').length, id).to.be.greaterThan(0);
     }

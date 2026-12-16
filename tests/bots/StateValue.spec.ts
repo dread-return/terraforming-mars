@@ -1,15 +1,15 @@
 import {expect} from 'chai';
 import {testGame} from '../TestGame';
 import {
-  WEIGHTS, annuity, cardValue, expectedLength, generationsLeft, handValue, inOvertime, playableCards, playerValue,
-  relativeValue, stockFactor, trValue, vpValue,
+  WEIGHTS, annuity, cardValue, catchUpValue, expectedLength, generationsLeft, handValue, inOvertime, moneyValue,
+  playableCards, playerValue, relativeValue, stockFactor, trValue, vpValue,
 } from '../../src/server/bots/StateValue';
 import {Capital} from '../../src/server/cards/base/Capital';
 import {SpaceElevator} from '../../src/server/cards/base/SpaceElevator';
 import {Tardigrades} from '../../src/server/cards/base/Tardigrades';
 import {KuiperCooperative} from '../../src/server/cards/promo/KuiperCooperative';
 import * as StateValueV1 from '../../src/server/bots/StateValueV1';
-import {setOxygenLevel, setTemperature, maxOutOceans} from '../TestingUtils';
+import {addOcean, setOxygenLevel, setTemperature, maxOutOceans} from '../TestingUtils';
 
 describe('StateValue', () => {
   it('more production is worth more, and more so early in the game', () => {
@@ -56,8 +56,8 @@ describe('StateValue', () => {
     const before = playerValue(game, player);
     player.megaCredits += 15;
     const gain = playerValue(game, player) - before;
-    // About a TR (a standard project's worth), less than face value.
-    expect(gain).closeTo(trValue(game), 1e-9);
+    // A little less than a TR (a standard project's worth), and less than face value.
+    expect(gain).closeTo(WEIGHTS.spareShare * trValue(game), 1e-9);
     expect(gain).lt(15);
     expect(gain).gt(15 * WEIGHTS.stockAtEnd);
   });
@@ -142,16 +142,17 @@ describe('StateValue', () => {
     const [game, player] = testGame(2);
     game.generation = Math.ceil(expectedLength(game) + WEIGHTS.lengthSlack);
     expect(inOvertime(game)).is.true;
-    const before = relativeValue(game, player);
+    // (Lagging-track catch-up is counted on top, and is tested on its own.)
+    const before = relativeValue(game, player) - catchUpValue(game);
     setOxygenLevel(game, 1);
-    expect(relativeValue(game, player) - before).closeTo(WEIGHTS.overtimeStep, 1e-9);
+    expect(relativeValue(game, player) - catchUpValue(game) - before).closeTo(WEIGHTS.overtimeStep, 1e-9);
 
     const [early, earlyPlayer] = testGame(2);
     expect(inOvertime(early)).is.false;
     const left = generationsLeft(early);
-    const earlyBefore = relativeValue(early, earlyPlayer, left);
+    const earlyBefore = relativeValue(early, earlyPlayer, left) - catchUpValue(early);
     setOxygenLevel(early, 1);
-    expect(relativeValue(early, earlyPlayer, left)).closeTo(earlyBefore, 1e-9);
+    expect(relativeValue(early, earlyPlayer, left) - catchUpValue(early)).closeTo(earlyBefore, 1e-9);
   });
 
   it('a slow table never expects a game much longer than usual', () => {
@@ -175,6 +176,49 @@ describe('StateValue', () => {
     maxOutOceans(moonPlayer);
     // Mars is done but the Moon isn't: this is not the last generation.
     expect(generationsLeft(moon)).gt(1);
+  });
+
+  it('having to finish Venus adds about a generation, not one per Venus step', () => {
+    const [plain] = testGame(2, {venusNextExtension: true, solarPhaseOption: true});
+    const [required] = testGame(2, {venusNextExtension: true, requiresVenusTrackCompletion: true});
+    expect(expectedLength(required) - expectedLength(plain)).closeTo(WEIGHTS.planetLength, 1e-9);
+  });
+
+  it('Venus steps that catch up with Mars are worth extra, steps beyond that are not', () => {
+    const [game] = testGame(2, {venusNextExtension: true, requiresVenusTrackCompletion: true});
+    setOxygenLevel(game, 7);
+    setTemperature(game, -12);
+    const at = (venus: number) => {
+      game.getVenusScaleLevel = () => venus;
+      return catchUpValue(game);
+    };
+    // Mars is about half done: Venus steps up to about half count extra, steps beyond that don't.
+    expect(at(2) - at(0)).closeTo(WEIGHTS.catchUpStep, 1e-9);
+    expect(at(30) - at(28)).eq(0);
+  });
+
+  it('a lagging ocean count is worth catching up too, a little', () => {
+    const [game, player] = testGame(2);
+    setOxygenLevel(game, 10);
+    setTemperature(game, 0);
+    const before = catchUpValue(game);
+    expect(before).lt(0);
+    addOcean(player);
+    // A bit less than a full catch-up step: the ocean also moves Mars on, so the others' due rises a little.
+    const gain = catchUpValue(game) - before;
+    expect(gain).gt(0);
+    expect(gain).lte(WEIGHTS.catchUpStep * WEIGHTS.catchUpMars);
+  });
+
+  it('spare money is worth a little less than a standard project makes of it', () => {
+    const [/* game */, player] = testGame(2);
+    player.megaCredits = 200;
+    const tr = 10;
+    const value = moneyValue(player, 5, tr);
+    const spareRate = WEIGHTS.spareShare * tr / WEIGHTS.standardProjectPerTR;
+    // Air Scrapping: 15 M€ of spare money for a TR worth `tr` is a gain.
+    expect(15 * spareRate).lt(tr);
+    expect(value).lt(200);
   });
 
   it('cards beyond what the player can afford to play are worth only selling them', () => {

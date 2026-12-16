@@ -87,6 +87,18 @@ export const WEIGHTS = {
   /** M€ per TR from standard projects, roughly (asteroid 14, aquifer 18 less its bonuses, greenery 23 for a TR and a
    *  VP). Money a player can't spend on their own cards before the end ends up there. */
   standardProjectPerTR: 15,
+  /** Spare money counts at this share of what a standard project turns it into, so that a bot with money to spare
+   *  terraforms with it now (Air Scrapping, Aquifer...) instead of holding it to the last generation. At 1 it was a tie
+   *  and the bots kept 100-200 M€ until the end. */
+  spareShare: 0.8,
+  /** Extra M€ for each step that catches a lagging game-ending track up with Mars (see catchUpValue). */
+  catchUpStep: 6,
+  /** How far (as a share of the track) a track may trail Mars before it counts as lagging. */
+  catchUpSlack: 0,
+  /** Share of `catchUpStep` for Mars's own tracks (an ocean count lagging oxygen and temperature). */
+  catchUpMars: 0.5,
+  /** Generations that having to finish Venus, or the Moon, adds to the usual length. */
+  planetLength: 1,
   /** M€ a player keeps in hand on top of what their cards will cost, before the rest counts as spare. */
   cashReserve: 10,
   /** Once a game runs past its usual length + slack, each step on a track that ends the game is worth this much more
@@ -112,7 +124,8 @@ const TYPICAL_LENGTH: Record<number, number> = {1: 12, 2: 11, 3: 10, 4: 8.5, 5: 
 /** Steps to finish oxygen, temperature and oceans on the standard boards. */
 const STANDARD_STEPS = 14 + 19 + 9;
 
-type Track = {done: number, total: number};
+/** `planet` marks Venus's and the Moon's tracks, which don't make a game longer the way a bigger Mars does. */
+type Track = {done: number, total: number, planet?: true};
 
 /** The global parameters that must be finished, in steps done and steps in all. */
 function tracks(game: IGame): Array<Track> {
@@ -126,14 +139,14 @@ function tracks(game: IGame): Array<Track> {
     {done: game.board.getOceanSpaces().length, total: max.oceans},
   ];
   if (game.gameOptions.venusNextExtension && game.gameOptions.requiresVenusTrackCompletion) {
-    result.push({done: game.getVenusScaleLevel() / max.venusStep, total: max.venus / max.venusStep});
+    result.push({done: game.getVenusScaleLevel() / max.venusStep, total: max.venus / max.venusStep, planet: true});
   }
   // The Moon's three rates, when the game only ends once they are maxed too.
   const moon = game.moonData;
   if (moon !== undefined && game.gameOptions.requiresMoonTrackCompletion) {
-    result.push({done: moon.habitatRate, total: MAXIMUM_HABITAT_RATE});
-    result.push({done: moon.miningRate, total: MAXIMUM_MINING_RATE});
-    result.push({done: moon.logisticRate, total: MAXIMUM_LOGISTIC_RATE});
+    result.push({done: moon.habitatRate, total: MAXIMUM_HABITAT_RATE, planet: true});
+    result.push({done: moon.miningRate, total: MAXIMUM_MINING_RATE, planet: true});
+    result.push({done: moon.logisticRate, total: MAXIMUM_LOGISTIC_RATE, planet: true});
   }
   // Legacy of Mars (Medea, Proxima): radiation protection has to be finished too.
   if (max.radiation !== undefined) {
@@ -147,14 +160,18 @@ function tracks(game: IGame): Array<Track> {
 export function expectedLength(game: IGame): number {
   const players = Math.min(6, Math.max(1, game.players.length));
   let length = TYPICAL_LENGTH[players];
-  const steps = tracks(game).reduce((sum, t) => sum + t.total, 0);
-  // Longer tracks (the GIGA board) make longer games, though cards that move them further also come along.
+  // Longer Mars tracks (the GIGA board, Legacy radiation) make longer games, though cards that move them further also
+  // come along. Venus and the Moon don't scale it: players raise them alongside Mars with their own cards, so having to
+  // finish them adds about a generation each (Leo's 2-player games with both end around generation 11-12).
+  const steps = tracks(game).filter((t) => t.planet !== true).reduce((sum, t) => sum + t.total, 0);
   length *= Math.pow(steps / STANDARD_STEPS, 0.75);
   const options = game.gameOptions;
-  if (options.expansions.venus && !options.solarPhaseOption && !options.requiresVenusTrackCompletion) {
-    // Venus is one more thing to spend on that doesn't end the game. (When it has to be finished, its steps already
-    // count above.)
-    length += 1;
+  if (options.expansions.venus && (options.requiresVenusTrackCompletion || !options.solarPhaseOption)) {
+    // Venus is one more thing to spend on, or one more thing to finish.
+    length += WEIGHTS.planetLength;
+  }
+  if (game.moonData !== undefined && options.requiresMoonTrackCompletion) {
+    length += WEIGHTS.planetLength;
   }
   if (!options.expansions.prelude) {
     length += WEIGHTS.noPreludeLength;
@@ -321,7 +338,7 @@ export function moneyValue(player: IPlayer, left: number, tr: number, stock: num
   const coming = money + Math.max(0, income) * Math.max(0, left - 1);
   const handCost = player.cardsInHand.reduce((sum, card) => sum + (card.cost ?? 0), 0);
   const spare = Math.max(0, Math.min(money, coming - handCost - WEIGHTS.cashReserve));
-  const spareRate = Math.min(stock, Math.max(WEIGHTS.stockAtEnd, tr / WEIGHTS.standardProjectPerTR));
+  const spareRate = Math.min(stock, Math.max(WEIGHTS.stockAtEnd, WEIGHTS.spareShare * tr / WEIGHTS.standardProjectPerTR));
   return (money - spare) * stock + spare * spareRate;
 }
 
@@ -402,8 +419,33 @@ export function stepsDone(game: IGame): number {
   return tracks(game).reduce((sum, t) => sum + Math.min(t.done, t.total), 0);
 }
 
+/**
+ * A cost (≤ 0) for every track that ends the game (oceans, Venus or the Moon when they must be finished...) lagging
+ * behind Mars's progress: a lagging track holds the game open later, when only standard projects can catch it up. So
+ * each step that catches a track up is worth `catchUpStep` more, and steps on a track that's keeping up are not.
+ * Without this, bots left Venus at 8 % until the last generations, and games with Venus required ran 3 generations
+ * longer than without.
+ */
+export function catchUpValue(game: IGame): number {
+  const all = tracks(game);
+  const mars = all.filter((t) => t.planet !== true);
+  const marsTotal = mars.reduce((sum, t) => sum + t.total, 0);
+  if (marsTotal === 0) {
+    return 0;
+  }
+  // Measured against Mars's progress: temperature and oxygen move with heat and plants all game anyway.
+  const share = mars.reduce((sum, t) => sum + Math.min(t.done, t.total), 0) / marsTotal;
+  let value = 0;
+  for (const track of all) {
+    const due = Math.min(track.total, (share - WEIGHTS.catchUpSlack) * track.total);
+    const weight = track.planet === true ? WEIGHTS.catchUpStep : WEIGHTS.catchUpStep * WEIGHTS.catchUpMars;
+    value -= weight * Math.max(0, due - track.done);
+  }
+  return value;
+}
+
 export function relativeValue(game: IGame, player: IPlayer, left: number = generationsLeft(game)): number {
-  const closing = inOvertime(game) ? WEIGHTS.overtimeStep * stepsDone(game) : 0;
+  const closing = (inOvertime(game) ? WEIGHTS.overtimeStep * stepsDone(game) : 0) + catchUpValue(game);
   const opponents = game.players.filter((p) => p !== player);
   if (opponents.length === 0) {
     return playerValue(game, player, left) + closing;

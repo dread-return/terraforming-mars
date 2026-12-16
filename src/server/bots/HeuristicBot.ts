@@ -35,6 +35,9 @@ import {DOUBLE_PRELUDES} from '../cards/eternity/EternityUtils';
 import {IBot} from './IBot';
 import {RandomBot} from './RandomBot';
 import * as StateValue from './StateValue';
+import * as ColonyValue from './ColonyValue';
+import {SelectColony} from '../inputs/SelectColony';
+import {IColony} from '../colonies/IColony';
 
 /** How the bot values a position. StateValue is the current model; StateValueV1 is kept to compare against. */
 export type ValueModel = {
@@ -121,7 +124,7 @@ export function trimDecks(game: SerializedGame): SerializedGame {
   };
 }
 
-function titleOf(input: PlayerInput): string {
+export function titleOf(input: PlayerInput): string {
   return typeof input.title === 'string' ? input.title : input.title.message;
 }
 
@@ -500,6 +503,12 @@ export class HeuristicBot implements IBot {
         responses: amounts.map((a) => ({type: 'amount', amount: a === chosen ? a.max : a.min})),
       }) as InputResponse);
     }
+    const trade = this.tradeParts(option);
+    if (trade !== undefined) {
+      // A trade: the cheapest way to pay (to this bot), then every colony, so the valuation picks the colony.
+      const pay = this.cheapestTradePayment(trade.payment, player);
+      return trade.colonies.colonies.map((colony) => ({type: 'and', responses: [pay, {type: 'colony', colonyName: colony.name}]} as InputResponse));
+    }
     if (option instanceof SelectOption) {
       // Passing is the baseline, and ending the turn early gives up an action.
       if (option.title === PASS || option.title === 'End Turn') {
@@ -609,8 +618,17 @@ export class HeuristicBot implements IBot {
     if (input instanceof SelectInitialCards) {
       return this.initialCards(input, player, attempt);
     }
+    const trade = this.tradeParts(input);
+    if (trade !== undefined) {
+      // A trade asked inside another action: the cheapest payment and the colony whose trade is worth most now.
+      const best = [...trade.colonies.colonies].sort((a, b) => ColonyValue.tradeValue(b) - ColonyValue.tradeValue(a))[0];
+      return {type: 'and', responses: [this.cheapestTradePayment(trade.payment, player), {type: 'colony', colonyName: best.name}]};
+    }
     if (input instanceof AndOptions) {
       return this.random.decide(input, player, attempt);
+    }
+    if (input instanceof SelectColony && input.colonies.length > 0) {
+      return {type: 'colony', colonyName: this.bestColony(input, player).name};
     }
     if (input instanceof OrOptions && titleOf(input).startsWith('Choose a party to put into play')) {
       return this.draftParty(input, player);
@@ -642,6 +660,55 @@ export class HeuristicBot implements IBot {
   }
 
   /** Where a tile goes: the area bonus and adjacent oceans are worth M€, and a tile likes to be near its owner's. */
+  /** The two halves of a colony trade (Colonies.tradeWithColony): how to pay, and which colony. */
+  private tradeParts(input: PlayerInput): {payment: OrOptions, colonies: SelectColony} | undefined {
+    if (!(input instanceof AndOptions) || input.options.length !== 2) {
+      return undefined;
+    }
+    const [payment, colonies] = input.options;
+    return payment instanceof OrOptions && colonies instanceof SelectColony && colonies.colonies.length > 0 ? {payment, colonies} : undefined;
+  }
+
+  /**
+   * The trade fee this bot gives up least by paying: energy is usually the cheapest (it's worth little in stock), then
+   * titanium, then M€. Cards' own ways to trade (Titan Floating Launch-Pad's floaters...) cost a card resource, valued
+   * like energy.
+   */
+  private cheapestTradePayment(payment: OrOptions, player: IPlayer): InputResponse {
+    const stock = StateValue.stockFactor(this.values.generationsLeft(player.game));
+    const cost = (title: string) => {
+      const n = Number(title.match(/\d+/)?.[0] ?? 3);
+      if (title.includes('energy')) {
+        return n * StateValue.WEIGHTS.energy;
+      }
+      if (title.includes('titanium')) {
+        return n * StateValue.WEIGHTS.titanium * stock;
+      }
+      if (title.includes('M€')) {
+        return n * stock;
+      }
+      return n * StateValue.WEIGHTS.energy;
+    };
+    let best = 0;
+    payment.options.forEach((option, i) => {
+      if (cost(titleOf(option)) < cost(titleOf(payment.options[best]))) {
+        best = i;
+      }
+    });
+    return {type: 'or', index: best, response: {type: 'option'}};
+  }
+
+  /** Where to put a colony, or which colony to trade with, when it can't be tried out on a copy of the game. */
+  private bestColony(input: SelectColony, player: IPlayer): IColony {
+    const title = titleOf(input).toLowerCase();
+    if (title.includes('trade')) {
+      return [...input.colonies].sort((a, b) => ColonyValue.tradeValue(b) - ColonyValue.tradeValue(a))[0];
+    }
+    const left = this.values.generationsLeft(player.game);
+    const score = (c: IColony) => ColonyValue.buildValue(c, player, left, StateValue.WEIGHTS.colonyTradesPerGeneration);
+    return [...input.colonies].sort((a, b) => score(b) - score(a))[0];
+  }
+
   private bestSpace(spaces: ReadonlyArray<Space>, player: IPlayer): Space {
     const board = player.game.board;
     let best = spaces[0];

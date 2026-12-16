@@ -13,6 +13,7 @@ import {SpaceType} from '../../common/boards/SpaceType';
 import {Orbit} from '../boards/Orbit';
 import {Space} from '../boards/Space';
 import {MAXIMUM_HABITAT_RATE, MAXIMUM_LOGISTIC_RATE, MAXIMUM_MINING_RATE} from '../../common/constants';
+import {colonyBonusValue} from './ColonyValue';
 
 /**
  * How much a position is worth to one player, in M€. The medium bot compares the value before and after each option
@@ -101,6 +102,11 @@ export const WEIGHTS = {
   planetLength: 1,
   /** M€ a player keeps in hand on top of what their cards will cost, before the rest counts as spare. */
   cashReserve: 10,
+  /** Trades a colony tile sees per generation, on average: each one pays its owners the colony bonus. Builds the value
+   *  of an owned colony (none before 2026-12-16, so bots almost never built one: about 1 per game between both). */
+  colonyTradesPerGeneration: 0.7,
+  /** What an extra trade fleet is worth per generation (a trade's reward less its fee, roughly). */
+  extraFleet: 4,
   /** Once a game runs past its usual length + slack, each step on a track that ends the game is worth this much more
    *  to everyone, so that the bots close it rather than raise Venus (when it isn't required) or hold back. */
   overtimeStep: 3,
@@ -301,6 +307,18 @@ export function playerValue(game: IGame, player: IPlayer, left: number = generat
     }
     const share = card.type === CardType.ACTIVE ? WEIGHTS.activeCardShare : WEIGHTS.automatedCardShare;
     value += (card.cost ?? 0) * share;
+  }
+
+  // Colonies: each owned colony pays its colony bonus whenever anyone trades there, and extra trade fleets trade.
+  if (game.gameOptions.coloniesExtension) {
+    const future = annuity(left - 1);
+    for (const colony of game.colonies) {
+      const mine = colony.colonies.filter((id) => id === player.id).length;
+      if (mine > 0) {
+        value += mine * colonyBonusValue(colony) * WEIGHTS.colonyTradesPerGeneration * future;
+      }
+    }
+    value += Math.max(0, player.colonies.getFleetSize() - 1) * WEIGHTS.extraFleet * future;
   }
 
   // Legacy of Mars orbit track: each step brings the ship closer to a visit every generation.

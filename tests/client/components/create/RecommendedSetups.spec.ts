@@ -2,7 +2,7 @@ import {mount} from '@vue/test-utils';
 import {expect} from 'chai';
 import {globalConfig} from '../getLocalVue';
 import RecommendedSetups from '@/client/components/create/RecommendedSetups.vue';
-import {applySetup, matchingSetup, RECOMMENDED_SETUPS, SetupTarget} from '@/client/components/create/recommendedSetups';
+import {applySetup, matchingSetup, randomSetup, RECOMMENDED_SETUPS, SetupTarget} from '@/client/components/create/recommendedSetups';
 import {DEFAULT_EXPANSIONS, Expansion} from '@/common/cards/GameModule';
 import {BoardName} from '@/common/boards/BoardName';
 
@@ -65,9 +65,39 @@ describe('Recommended setups', () => {
 
   it('shows a button per setup and highlights the one in use', async () => {
     const wrapper = mount(RecommendedSetups, {...globalConfig, props: {activeId: 'epic'}});
-    expect(wrapper.findAll('.recommended-setups__setup')).has.length(RECOMMENDED_SETUPS.length);
+    // One per setup, plus Random.
+    expect(wrapper.findAll('.recommended-setups__setup')).has.length(RECOMMENDED_SETUPS.length + 1);
     expect(wrapper.find('[data-test=setup-epic]').classes()).includes('recommended-setups__setup--active');
     await wrapper.find('[data-test=setup-classic]').trigger('click');
     expect(wrapper.emitted('apply')?.[0]?.[0]).eq(RECOMMENDED_SETUPS[0]);
+  });
+
+  it('starts folded', () => {
+    const wrapper = mount(RecommendedSetups, {...globalConfig, props: {activeId: undefined}});
+    expect(wrapper.find('details').attributes('open')).is.undefined;
+  });
+
+  it('a random setup always has the core, and differs from one draw to the next', async () => {
+    let seed = 0.1;
+    const random = () => {
+      seed = (seed * 9301 + 0.49297) % 1;
+      return seed;
+    };
+    const draws = [randomSetup(random), randomSetup(random), randomSetup(random)];
+    for (const setup of draws) {
+      expect(setup.expansions).includes('corpera');
+      expect(setup.expansions).includes('prelude');
+      for (const e of setup.expansions) {
+        expect(Object.keys(DEFAULT_EXPANSIONS)).includes(e);
+      }
+      if (setup.options.gigaTurmoil === true) {
+        expect(setup.expansions).includes('turmoil');
+      }
+    }
+    expect(new Set(draws.map((d) => d.expansions.join(','))).size).gt(1);
+
+    const wrapper = mount(RecommendedSetups, {...globalConfig, props: {activeId: undefined}});
+    await wrapper.find('[data-test=setup-random]').trigger('click');
+    expect((wrapper.emitted('apply')?.[0]?.[0] as {id: string}).id).eq('random');
   });
 });

@@ -116,6 +116,47 @@ export const RECOMMENDED_SETUPS: ReadonlyArray<RecommendedSetup> = [
   },
 ];
 
+/**
+ * A random setup (Leo, 2026-12-16): the core (Corporate Era, Prelude) plus each other expansion with a 1-in-3 chance,
+ * and a coin flip for the options of the expansions drawn. Everything can still be changed before starting.
+ */
+export function randomSetup(random: () => number = Math.random): RecommendedSetup {
+  const core: Array<Expansion> = ['corpera', 'prelude'];
+  const others = (Object.keys(EXPANSION_ORDER) as Array<Expansion>).filter((e) => !core.includes(e));
+  const expansions = [...core, ...others.filter(() => random() < 1 / 3)];
+  const has = (e: Expansion) => expansions.includes(e);
+  const coin = () => random() < 0.5;
+  const options: Partial<SetupOptions> = {};
+  if (has('turmoil') && coin()) {
+    options.gigaTurmoil = true;
+    options.politicalAgendasExtension = 'Chairman';
+  }
+  if (has('turmoil') && coin()) {
+    options.crises = true;
+  }
+  if (has('ares') && coin()) {
+    options.aresExtremeVariant = true;
+  }
+  // Postludes need the individual tracks (the form ticks them too).
+  options.individualTracks = has('postludes') || random() < 0.25;
+  options.domesWilderness = random() < 0.25;
+  return {
+    id: 'random',
+    name: 'Random',
+    description: 'A random mix of expansions.',
+    expansions,
+    options,
+  };
+}
+
+/** Every expansion, for the random setup (a Record so a new expansion can't be forgotten). */
+const EXPANSION_ORDER: Record<Expansion, true> = {
+  corpera: true, promo: true, venus: true, colonies: true, prelude: true, prelude2: true, turmoil: true, community: true,
+  ares: true, moon: true, pathfinders: true, ceo: true, starwars: true, underworld: true, deltaProject: true,
+  betterments: true, robantilles: true, solaris: true, idesofmars: true, nuclear: true, venusphase2: true, eternity: true,
+  industries: true, postludes: true, highorbit: true, mercury: true, epic: true, frenchopen: true,
+};
+
 /** The form fields a setup sets. */
 export type SetupTarget = SetupOptions & {
   expansions: Record<Expansion, boolean>,

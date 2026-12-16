@@ -31,6 +31,8 @@ jobs:
     timeout-minutes: 60
     env:
       GH_TOKEN: ${{ github.token }}
+      # gh would otherwise pick the `upstream` remote added below and act on the official repository.
+      GH_REPO: ${{ github.repository }}
       BASE: layout-look
     steps:
     - uses: actions/checkout@v5

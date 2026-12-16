@@ -2,6 +2,7 @@
   <div id="create-game" class="create-game">
     <h1><span v-i18n>{{ constants.APP_NAME }}</span> — <span v-i18n>Create New Game</span></h1>
     <div class="create-game-form create-game-panel create-game--block">
+      <RecommendedSetups :activeId="activeSetupId" @apply="applyRecommendedSetup" />
 
       <div class="create-game-options">
         <div class="create-game-page-container">
@@ -748,6 +749,8 @@ import {RULEBOOK_URLS, WIKI_URLS} from '@/client/utils/WikiLinks';
 import {setDocumentTitle} from '@/client/utils/documentTitle';
 import {sanitizeEscapeVelocityOptions} from '@/common/game/escapeVelocity';
 import {validateNewGameConfig, validationDetails, ValidationErrors} from '@/common/game/validateNewGameConfig';
+import RecommendedSetups from '@/client/components/create/RecommendedSetups.vue';
+import {applySetup, matchingSetup, RecommendedSetup, SetupTarget} from '@/client/components/create/recommendedSetups';
 import ValidationErrorsPopup from './ValidationErrorsPopup.vue';
 import {getPreferences, PreferencesManager} from '@/client/utils/PreferencesManager';
 
@@ -805,6 +808,7 @@ export default defineComponent({
     PreludesFilter,
     PreferencesIcon,
     ValidationErrorsPopup,
+    RecommendedSetups,
   },
   watch: {
     // Merger and Merger+2P are alternatives.
@@ -955,6 +959,10 @@ export default defineComponent({
       ?.setAttribute('content', this.previousViewport);
   },
   computed: {
+    /** The recommended setup the form matches exactly, if any, to highlight it. */
+    activeSetupId(): string | undefined {
+      return matchingSetup(this as unknown as SetupTarget)?.id;
+    },
     // Ticks or unticks every fan-made expansion in the Expansions list, like "All" does for the official ones.
     allFanExpansions: {
       get(): boolean {
@@ -1090,6 +1098,11 @@ export default defineComponent({
     },
   },
   methods: {
+    /** Ticks a recommended setup's expansions and options. Run twice: some watchers (Venus, Turmoil, boards) adjust options. */
+    applyRecommendedSetup(setup: RecommendedSetup) {
+      applySetup(setup, this as unknown as SetupTarget);
+      this.$nextTick(() => applySetup(setup, this as unknown as SetupTarget));
+    },
     /**
      * Fits the expansions in the scrolling options panel. The official ones fill the first column; the fan-made ones
      * start the next column and take as many rows as there is room for, then go on in another column. They only take

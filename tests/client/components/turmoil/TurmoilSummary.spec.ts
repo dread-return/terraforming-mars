@@ -35,7 +35,7 @@ describe('TurmoilSummary', () => {
     expect(wrapper.text()).contains(PartyName.REDS);
     const agenda = wrapper.findComponent({name: 'TurmoilAgenda'});
     expect(agenda.exists()).is.true;
-    expect(agenda.props('id')).eq(fakePoliticalAgendasModel().reds.policyId);
+    expect(agenda.props('id')).eq(fakePoliticalAgendasModel().reds?.policyId);
   });
 
   it('shows the crises in play, and a click opens Turmoil from the dock', async () => {

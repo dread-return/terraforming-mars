@@ -1,0 +1,33 @@
+import {Expansion} from '@/common/cards/GameModule';
+
+/** The create-game icon class (`create-game-expansion-icon <class>`) for each expansion. */
+export const EXPANSION_ICONS: Record<Expansion, string> = {
+  corpera: 'expansion-icon-CE',
+  promo: 'expansion-icon-promo',
+  venus: 'expansion-icon-venus',
+  colonies: 'expansion-icon-colony',
+  prelude: 'expansion-icon-prelude',
+  prelude2: 'expansion-icon-prelude2',
+  turmoil: 'expansion-icon-turmoil',
+  community: 'expansion-icon-community',
+  ares: 'expansion-icon-ares',
+  moon: 'expansion-icon-themoon',
+  pathfinders: 'expansion-icon-pathfinders',
+  ceo: 'expansion-icon-ceo',
+  starwars: 'expansion-icon-starwars',
+  underworld: 'expansion-icon-underworld',
+  deltaProject: 'expansion-icon-deltaProject',
+  betterments: 'expansion-icon-betterments',
+  robantilles: 'expansion-icon-robantilles',
+  solaris: 'expansion-icon-solaris',
+  idesofmars: 'expansion-icon-idesofmars',
+  nuclear: 'expansion-icon-nuclear',
+  venusphase2: 'expansion-icon-venusphase2',
+  eternity: 'expansion-icon-eternity',
+  industries: 'expansion-icon-industries',
+  postludes: 'expansion-icon-postludes',
+  highorbit: 'expansion-icon-highorbit',
+  mercury: 'expansion-icon-mercury',
+  epic: 'expansion-icon-epic',
+  frenchopen: 'expansion-icon-frenchopen',
+};

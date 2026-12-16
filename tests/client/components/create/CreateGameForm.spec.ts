@@ -89,6 +89,29 @@ describe('CreateGameForm', () => {
     expect(wrapper.vm.solarPhaseOption).eq(true);
   });
 
+  it('ticks a recommended setup in one click, and highlights it', async () => {
+    const wrapper = mount(CreateGameForm, {...globalConfig});
+    await wrapper.find('[data-test=setup-politics]').trigger('click');
+    await wrapper.vm.$nextTick();
+    await wrapper.vm.$nextTick();
+    expect(wrapper.vm.expansions.turmoil).is.true;
+    expect(wrapper.vm.expansions.mercury).is.true;
+    expect(wrapper.vm.expansions.venus).is.false;
+    expect(wrapper.vm.gigaTurmoil).is.true;
+    expect(wrapper.vm.crises).is.true;
+    expect(wrapper.vm.politicalAgendasExtension).eq('Chairman');
+    expect(wrapper.find('[data-test=setup-politics]').classes()).includes('recommended-setups__setup--active');
+
+    await wrapper.find('[data-test=setup-giga]').trigger('click');
+    await wrapper.vm.$nextTick();
+    await wrapper.vm.$nextTick();
+    expect(wrapper.vm.boards).deep.eq([BoardName.GIGA]);
+    expect(wrapper.vm.expansions.postludes).is.true;
+    expect(wrapper.vm.individualTracks).is.true;
+    expect(wrapper.vm.crises).is.false;
+    expect(wrapper.find('[data-test=setup-giga]').classes()).includes('recommended-setups__setup--active');
+  });
+
   it('offers a Bot checkbox per player that picks Easy or Medium', async () => {
     const wrapper = mount(CreateGameForm, {...globalConfig});
     wrapper.vm.playersCount = 2;

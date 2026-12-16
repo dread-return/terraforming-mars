@@ -62,8 +62,8 @@ jobs:
         node-version: 26
         cache: npm
     - run: npm ci
-    - run: npm run make:static
-    - run: npm run make:cards
+    # The full build: some server tests read the built client (build/index.html).
+    - run: npm run build
     - run: npm run test:coverage:server
     - run: npm run test:coverage:client
     - name: Coverage by area (shown on the run's summary page)

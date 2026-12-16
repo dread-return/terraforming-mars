@@ -337,6 +337,7 @@ export class Mercury {
           return undefined;
         }
         // A Treaty needs the other player's agreement.
+        player.game.log('${0} proposes the Treaty ${1} to ${2}', (b) => b.player(player).card(card).player(other));
         player.game.defer(new SimpleDeferredAction(other, () => this.askAgreement(player, other, card, candidates)));
         return undefined;
       });
@@ -346,9 +347,13 @@ export class Mercury {
     return select;
   }
 
+  /**
+   * The other player's answer to a Treaty proposal. The Act card is shown under "Accept" (selected already), so they can
+   * read what they're agreeing to (Leo, 2026-12-16).
+   */
   private static askAgreement(initiator: IPlayer, other: IPlayer, card: IActCard, candidates: Array<IPlayer>): PlayerInput {
     return new OrOptions(
-      new SelectOption(message('Develop ${0} with ${1}', (b) => b.card(card).player(initiator)), 'Accept').andThen(() => {
+      new SelectCard(message('Develop ${0} with ${1}', (b) => b.card(card).player(initiator)), 'Accept', [card], {played: false}).andThen(() => {
         // The other player might have joined another Act in the meantime.
         if (this.canTakePart(initiator) && this.canTakePart(other) && initiator.actCardsInHand.includes(card)) {
           this.startDevelopment(card, initiator, other);

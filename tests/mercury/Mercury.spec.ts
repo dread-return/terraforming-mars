@@ -3,7 +3,7 @@ import {testGame} from '../TestGame';
 import {TestPlayer} from '../TestPlayer';
 import {IGame} from '../../src/server/IGame';
 import {Game} from '../../src/server/Game';
-import {runAllActions, addGreenery} from '../TestingUtils';
+import {runAllActions, addGreenery, formatMessage} from '../TestingUtils';
 import {cast} from '../../src/common/utils/utils';
 import {CardName} from '../../src/common/cards/CardName';
 import {CardType} from '../../src/common/cards/CardType';
@@ -95,7 +95,12 @@ describe('Mercury vs Mars', () => {
     expect(candidates).deep.eq([player3]);
     cast(again.options[0], SelectPlayer).cb(player3);
     runAllActions(game);
-    cast(player3.popWaitingFor(), OrOptions).options[0].cb();
+    const answer = cast(player3.popWaitingFor(), OrOptions);
+    // The Act being proposed is shown with the answer, so player3 can read it.
+    expect(cast(answer.options[0], SelectCard).cards).deep.eq([card]);
+    const log = game.gameLog.map((m) => formatMessage(m));
+    expect(log.some((l) => l.includes('proposes the Treaty') && l.includes(card.name)), log.slice(-8).join('\n')).is.true;
+    cast(answer.options[0], SelectCard).cb([card]);
     runAllActions(game);
 
     expect(game.mercury?.developments).to.have.length(1);

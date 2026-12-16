@@ -81,8 +81,11 @@ export default defineComponent({
     },
   },
   data(): WidgetDataModel {
+    // One card that has to be picked (an Act someone proposes to you, say): already selected, so the button just works.
+    const only = this.playerinput.cards?.length === 1 && this.playerinput.min === 1 && this.playerinput.max === 1 &&
+      this.playerinput.cards[0].isDisabled !== true ? this.playerinput.cards[0] : undefined;
     return {
-      cards: [],
+      cards: only ?? [],
       warning: undefined,
       owners: new Map(),
       warnings: undefined,

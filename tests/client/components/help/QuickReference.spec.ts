@@ -9,7 +9,7 @@ import {BoardName} from '@/common/boards/BoardName';
 
 describe('QuickReference', () => {
   it('has a reminder for every expansion', () => {
-    const allOn = {...DEFAULT_EXPANSIONS};
+    const allOn: Record<Expansion, boolean> = {...DEFAULT_EXPANSIONS};
     for (const key of Object.keys(allOn) as Array<Expansion>) {
       allOn[key] = true;
     }

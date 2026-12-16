@@ -6,6 +6,7 @@ import {SpaceBonus} from '../../../common/boards/SpaceBonus';
 import {HAZARD_TILES, TileType} from '../../../common/TileType';
 import {CardName} from '../../../common/cards/CardName';
 import {SelectSpace} from '../../inputs/SelectSpace';
+import {canStackOn} from '../../boards/stacking';
 
 /**
  * Helpers for the Rob Antilles special tiles.
@@ -16,7 +17,7 @@ export class RobAntillesTiles {
     return player.game.board.spaces.filter((space) =>
       space.spaceType !== SpaceType.COLONY &&
       space.tile?.tileType === tileType &&
-      Board.canStackOn(space) &&
+      canStackOn(space) &&
       Board.ownedBy(player)(space));
   }
 
@@ -53,7 +54,7 @@ export class RobAntillesTiles {
     // A tile goes on an empty space (or an Ares hazard), or on top of a plain city, greenery or ocean that nothing else
     // is built on.
     const allowed = spaces.filter((space) =>
-      space.tile === undefined || HAZARD_TILES.has(space.tile.tileType) || Board.canStackOn(space));
+      space.tile === undefined || HAZARD_TILES.has(space.tile.tileType) || canStackOn(space));
     if (allowed.length === 0) {
       return undefined;
     }

@@ -36,6 +36,7 @@ import {PlayerInput} from '../../PlayerInput';
 import {EpicUtils} from './EpicUtils';
 import {sum} from '../../../common/utils/utils';
 import {ICorporationCard} from '../corporation/ICorporationCard';
+import {canStackOn} from '../../boards/stacking';
 
 /** True Mars Foundation: the tag sets a player can mark (one per action). */
 export const TRUE_MARS_FOUNDATION_SETS: ReadonlyArray<ReadonlyArray<Tag>> = [
@@ -988,7 +989,7 @@ export class EpicHooks {
   /** Plain, unclaimed ocean tiles that a city or greenery could go on top of. */
   public static plainOceans(spaces: ReadonlyArray<Space>): Array<Space> {
     return spaces.filter((space) => space.tile?.tileType === TileType.OCEAN && space.player === undefined && space.cube === undefined &&
-      Board.canStackOn(space));
+      canStackOn(space));
   }
 
   /**

@@ -32,6 +32,7 @@ import {INDUSTRY_STANDARD_PROJECTS} from '../../common/industries/Industries';
 import {StandardProjectCanPayWith} from '../../common/cards/Types';
 import {Payment} from '../../common/inputs/Payment';
 import {POSTLUDE_ADJACENCY} from '../../common/postludes/PostludeAdjacency';
+import {canStackOn} from '../boards/stacking';
 
 /** Postludes: the postlude deck, and the silver cubes left on each of the seven spaces where one can be gained. */
 export type PostludesState = {
@@ -206,7 +207,7 @@ export class Postludes {
       break;
     }
     // A postlude goes on a plain city, greenery or ocean only, never on a special tile or one already built on.
-    return spaces.filter((space) => Board.canStackOn(space));
+    return spaces.filter((space) => canStackOn(space));
   }
 
   /** Puts `card` on `space` and logs it. The tile underneath still counts as what it was. */

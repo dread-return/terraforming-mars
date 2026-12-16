@@ -10,9 +10,7 @@ import {AresHandler} from '../ares/AresHandler';
 import {AresProductionCost, EMPTY_ARES_PRODUCTION_COST} from '../ares/AdjacencyCost';
 import {TR_SOURCES, TRSource} from '../../common/cards/TRSource';
 import {LEGACY_CUBE_TILES} from '@/common/boards/SpaceCube';
-
-/** Tiles another tile may be placed on top of (see Board.canStackOn). */
-const STACKABLE_TILES: ReadonlySet<TileType> = new Set([TileType.OCEAN, TileType.CITY, TileType.GREENERY, TileType.MOON_HABITAT]);
+import {canStackOn} from './stacking';
 
 /**
  * The bonus costs to place a tile on a space. For instance, spending 6MC to place an ocean,
@@ -354,15 +352,9 @@ export abstract class Board {
     return space.tile !== undefined && BASE_OCEAN_TILES.has(space.tile.tileType);
   }
 
-  /**
-   * Whether another tile (an ocean city, a dome or wilderness, a Rob Antilles tile, a postlude...) may go on top of the
-   * tile on `space`. Only a plain ocean (glaciers included: they are oceans), city or greenery can be built on, and only
-   * once: not one that already covers another tile, has an upgrade or carries a postlude (Leo, 2026-12-16).
-   */
+  /** Whether another tile may go on top of the tile on `space` (see stacking.ts). */
   public static canStackOn(space: Space): boolean {
-    const tile = space.tile;
-    return tile !== undefined && STACKABLE_TILES.has(tile.tileType) &&
-      tile.covers === undefined && tile.upgrade === undefined && tile.postlude === undefined;
+    return canStackOn(space);
   }
 
   public static isGreenerySpace(space: Space): boolean {

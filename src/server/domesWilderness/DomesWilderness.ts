@@ -20,6 +20,7 @@ import {Resource} from '../../common/Resource';
 import {SpaceType} from '../../common/boards/SpaceType';
 import {TileUpgrade} from '../../common/domesWilderness/DomesWilderness';
 import {sum} from '../../common/utils/utils';
+import {canStackOn} from '../boards/stacking';
 
 /**
  * Rules for Domes and Wilderness (Epic): a dome upgrades one of a player's cities on Mars, a wilderness
@@ -54,7 +55,7 @@ export class DomesWilderness {
   /** The cities of `player` on Mars that do not have a dome yet. */
   public static upgradeableCities(player: IPlayer): Array<Space> {
     return player.game.board.getCitiesOnMars(player)
-      .filter((space) => Board.canStackOn(space) && space.player === player);
+      .filter((space) => canStackOn(space) && space.player === player);
   }
 
   /** The greeneries of `player` that do not have a wilderness yet. */
@@ -62,11 +63,11 @@ export class DomesWilderness {
     // Epic Corporations: Primal may also place wildernesses on other players' greeneries (they keep the tile).
     if (player.tableau.has(CardName.PRIMAL)) {
       return player.game.board.spaces.filter((space) =>
-        Board.canStackOn(space) && space.tile?.tileType === TileType.GREENERY && space.player !== undefined &&
+        canStackOn(space) && space.tile?.tileType === TileType.GREENERY && space.player !== undefined &&
         space.spaceType !== SpaceType.COLONY);
     }
     return player.game.board.getGreeneries(player)
-      .filter((space) => Board.canStackOn(space) && space.tile?.tileType === TileType.GREENERY && space.player === player);
+      .filter((space) => canStackOn(space) && space.tile?.tileType === TileType.GREENERY && space.player === player);
   }
 
   public static upgradeableSpaces(player: IPlayer, upgrade: TileUpgrade): Array<Space> {

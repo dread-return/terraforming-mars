@@ -14,6 +14,7 @@ import * as constants from '../../common/constants';
 import {GlobalParameterMaximums, getGlobalParameterMaximums} from '../../common/boards/GlobalParameterMaximums';
 import {BoardName} from '../../common/boards/BoardName';
 import {EpicHooks} from '../cards/epic/EpicHooks';
+import {canStackOn} from './stacking';
 
 // Coordinate labels for the standard nine-row maps.
 const MARS_A9 = {
@@ -188,9 +189,9 @@ export class MarsBoard extends Board {
     case 'isolated': return this.getAvailableIsolatedSpaces(player, canAffordOptions);
     case 'volcanic': return this.getAvailableVolcanicSpaces(player, canAffordOptions);
     // Only a plain ocean (or glacier) can be built on, and only once (Board.canStackOn).
-    case 'upgradeable-ocean': return this.getOceanSpaces({upgradedOceans: false}).filter((s) => Board.canStackOn(s));
+    case 'upgradeable-ocean': return this.getOceanSpaces({upgradedOceans: false}).filter((s) => canStackOn(s));
     case 'upgradeable-ocean-new-holland': {
-      const oceanSpaces = this.getOceanSpaces({upgradedOceans: false}).filter((s) => Board.canStackOn(s));
+      const oceanSpaces = this.getOceanSpaces({upgradedOceans: false}).filter((s) => canStackOn(s));
       const filtered = this.getAvailableSpacesForCity(player, undefined, oceanSpaces);
       return filtered;
     }

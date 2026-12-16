@@ -1,5 +1,6 @@
 import {CardName} from '../../common/cards/CardName';
 import {CardType} from '../../common/cards/CardType';
+import {Tag} from '../../common/cards/Tag';
 import {RequirementType} from '../../common/cards/RequirementType';
 import {Game} from '../Game';
 import {IGame} from '../IGame';
@@ -128,7 +129,7 @@ export class CardPricer {
       return {net: 0, wait};
     }
     const cost = costOf(player, card);
-    return {net: effect * Math.pow(WAIT_DISCOUNT, wait) - cost * moneyRate(player, cost, at), wait};
+    return {net: effect * Math.pow(WAIT_DISCOUNT, wait) - paidCost(player, card, cost, at), wait};
   }
 
   /** A corporation tried on a copy: the copy with it played, for pricing cards that go with it, and its value. */
@@ -174,6 +175,29 @@ export function costOf(player: IPlayer, card: ICard): number {
   } catch (e) {
     return card.cost ?? 0;
   }
+}
+
+/**
+ * What paying `cost` for `card` costs the player in value. Steel goes to a building card and titanium to a space card
+ * first, at what that metal is worth to the player: little when they have more of it than they can spend.
+ */
+export function paidCost(player: IPlayer, card: ICard, cost: number, left: number): number {
+  let rest = cost;
+  let paid = 0;
+  const metals: Array<['steel' | 'titanium', Tag, number, number]> = [
+    ['steel', Tag.BUILDING, player.getSteelValue(), StateValue.WEIGHTS.steel],
+    ['titanium', Tag.SPACE, player.getTitaniumValue(), StateValue.WEIGHTS.titanium],
+  ];
+  for (const [metal, tag, worth, weight] of metals) {
+    if (rest <= 0 || player[metal] <= 0 || !card.tags.includes(tag) || worth <= 0) {
+      continue;
+    }
+    const units = Math.min(player[metal], Math.ceil(rest / worth));
+    const share = StateValue.metalShare(player, metal, left);
+    paid += units * weight * StateValue.stockFactor(left) * share;
+    rest = Math.max(0, rest - units * worth);
+  }
+  return paid + rest * moneyRate(player, rest, left);
 }
 
 /**

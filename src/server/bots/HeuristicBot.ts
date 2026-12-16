@@ -621,7 +621,8 @@ export class HeuristicBot implements IBot {
     const trade = this.tradeParts(input);
     if (trade !== undefined) {
       // A trade asked inside another action: the cheapest payment and the colony whose trade is worth most now.
-      const best = [...trade.colonies.colonies].sort((a, b) => ColonyValue.tradeValue(b) - ColonyValue.tradeValue(a))[0];
+      const shares = this.metalShares(player);
+      const best = [...trade.colonies.colonies].sort((a, b) => ColonyValue.tradeValue(b, 8, shares) - ColonyValue.tradeValue(a, 8, shares))[0];
       return {type: 'and', responses: [this.cheapestTradePayment(trade.payment, player), {type: 'colony', colonyName: best.name}]};
     }
     if (input instanceof AndOptions) {
@@ -698,11 +699,18 @@ export class HeuristicBot implements IBot {
     return {type: 'or', index: best, response: {type: 'option'}};
   }
 
+  /** How much of their steel and titanium `player` can still spend (see StateValue.metalShare). */
+  private metalShares(player: IPlayer): ColonyValue.MetalShares {
+    const left = StateValue.generationsLeft(player.game);
+    return {steel: StateValue.metalShare(player, 'steel', left), titanium: StateValue.metalShare(player, 'titanium', left)};
+  }
+
   /** Where to put a colony, or which colony to trade with, when it can't be tried out on a copy of the game. */
   private bestColony(input: SelectColony, player: IPlayer): IColony {
     const title = titleOf(input).toLowerCase();
     if (title.includes('trade')) {
-      return [...input.colonies].sort((a, b) => ColonyValue.tradeValue(b) - ColonyValue.tradeValue(a))[0];
+      const shares = this.metalShares(player);
+      return [...input.colonies].sort((a, b) => ColonyValue.tradeValue(b, 8, shares) - ColonyValue.tradeValue(a, 8, shares))[0];
     }
     const left = this.values.generationsLeft(player.game);
     const score = (c: IColony) => ColonyValue.buildValue(c, player, left, StateValue.WEIGHTS.colonyTradesPerGeneration);

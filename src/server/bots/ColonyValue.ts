@@ -17,11 +17,25 @@ const RESOURCE: Record<Resource, number> = {
   [Resource.HEAT]: 0.8,
 };
 
+/** How much of their steel and titanium a player can use (StateValue.metalShare); 1 when not given. */
+export type MetalShares = {steel: number, titanium: number};
+
+function unitValue(resource: Resource, shares?: MetalShares): number {
+  const base = RESOURCE[resource] ?? 1;
+  if (shares !== undefined && resource === Resource.STEEL) {
+    return base * shares.steel;
+  }
+  if (shares !== undefined && resource === Resource.TITANIUM) {
+    return base * shares.titanium;
+  }
+  return base;
+}
+
 /** Value of `quantity` of a benefit; production counts `incomeGenerations` generations. */
 export function benefitValue(type: ColonyBenefit, quantity: number, resource: Resource | ReadonlyArray<Resource> | undefined,
-  incomeGenerations: number, trValue = 8): number {
+  incomeGenerations: number, trValue = 8, shares?: MetalShares): number {
   const unit = resource === undefined ? 1 :
-    Array.isArray(resource) ? Math.max(...resource.map((r) => RESOURCE[r as Resource] ?? 1)) : RESOURCE[resource as Resource] ?? 1;
+    Array.isArray(resource) ? Math.max(...resource.map((r) => unitValue(r as Resource, shares))) : unitValue(resource as Resource, shares);
   switch (type) {
   case ColonyBenefit.GAIN_RESOURCES:
   case ColonyBenefit.GAIN_SAME_STANDARD_RESOURCES:
@@ -69,11 +83,11 @@ export function colonyBonusValue(colony: IColony): number {
 }
 
 /** What trading with `colony` now gives, at its track position. */
-export function tradeValue(colony: IColony, trValue = 8): number {
+export function tradeValue(colony: IColony, trValue = 8, shares?: MetalShares): number {
   const t = colony.metadata.trade;
   const quantities = t.quantity ?? [1, 1, 1, 1, 1, 1, 1];
   const q = quantities[Math.min(colony.trackPosition, quantities.length - 1)] ?? 1;
-  return benefitValue(t.type, q, t.resource, 0, trValue);
+  return benefitValue(t.type, q, t.resource, 0, trValue, shares);
 }
 
 /**

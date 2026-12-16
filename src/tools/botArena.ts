@@ -10,7 +10,7 @@
  * preludes, CEOs and every research phase), --giga-turmoil (Giga Turmoil, with its party draft), --crises (Crises).
  *
  * Besides the difficulties, a seat can be `medium-face` (the medium bot choosing cards by their face, as before it
- * priced them), `medium-v1` (the medium bot with the first value model, StateValueV1, to
+ * priced them), `medium-metal` (the medium bot counting steel and titanium it can't spend at full value), `medium-v1` (the medium bot with the first value model, StateValueV1, to
  * check that a change to the value model is an improvement) or `random` (the random bot easy used to be).
  *
  * The seats rotate between games so that no difficulty always has the first move. A game that reaches --max-gen is
@@ -50,7 +50,19 @@ async function main() {
   });
 
   const StateValueV1 = await import('../server/bots/StateValueV1');
-  const VARIANTS: Record<string, BotDifficulty> = {'medium-v1': 'medium', 'medium-face': 'medium', 'random': 'easy'};
+  const VARIANTS: Record<string, BotDifficulty> = {'medium-v1': 'medium', 'medium-face': 'medium', 'medium-metal': 'medium', 'random': 'easy'};
+  /** The medium bot valuing steel and titanium at face value whether or not it can spend them (WEIGHTS.metalUse off). */
+  class MetalBot extends HeuristicBot {
+    public override decide(...args: Parameters<InstanceType<typeof HeuristicBot>['decide']>): ReturnType<InstanceType<typeof HeuristicBot>['decide']> {
+      const saved = StateValue.WEIGHTS.metalUse;
+      StateValue.WEIGHTS.metalUse = 0;
+      try {
+        return super.decide(...args);
+      } finally {
+        StateValue.WEIGHTS.metalUse = saved;
+      }
+    }
+  }
   const seats = arg('seats', 'easy,medium').split(',').map((s) => s.trim());
   for (const seat of seats) {
     if (!(BOT_DIFFICULTIES as ReadonlyArray<string>).includes(seat) && VARIANTS[seat] === undefined) {
@@ -119,6 +131,7 @@ async function main() {
       'medium': new HeuristicBot(rng, Infinity),
       'medium-v1': new HeuristicBot(rng, Infinity, StateValueV1),
       'medium-face': new HeuristicBot(rng, Infinity, StateValue, {...MEDIUM_STYLE, priceCards: false}),
+      'medium-metal': new MetalBot(rng, Infinity),
     };
     const driver = new BotDriver((player) => bots[levels[players.indexOf(player as typeof players[number])]]);
     const isOver = () => game.phase === Phase.END;

@@ -14,6 +14,7 @@ import {Orbit} from '../boards/Orbit';
 import {Space} from '../boards/Space';
 import {MAXIMUM_HABITAT_RATE, MAXIMUM_LOGISTIC_RATE, MAXIMUM_MINING_RATE} from '../../common/constants';
 import {colonyBonusValue} from './ColonyValue';
+import {Tag} from '../../common/cards/Tag';
 
 /**
  * How much a position is worth to one player, in M€. The medium bot compares the value before and after each option
@@ -50,6 +51,14 @@ export const WEIGHTS = {
   steel: 1.8,
   titanium: 2.4,
   energy: 0.7,
+  /** Steel and titanium a player typically spends per generation on cards not drawn yet (see `metalShare`). */
+  steelUsePerGeneration: 3,
+  titaniumUsePerGeneration: 1.5,
+  /** What steel or titanium beyond what the player can spend counts for, as a share of its usual value. */
+  excessMetal: 0.25,
+  /** 1: steel and titanium count only as far as the player can spend them. 0 turns that off (the arena's
+   *  `medium-metal` seat, to compare against). */
+  metalUse: 1,
   /** Heat or plants left over once their parameter is maxed, when nothing turns them into M€. */
   spentHeat: 0.05,
   /** Plant production stops counting after this many generations: plants that far off tend to get burned. */
@@ -237,6 +246,42 @@ export function stockFactor(left: number): number {
   return WEIGHTS.stockAtEnd + (1 - WEIGHTS.stockAtEnd) * time;
 }
 
+/**
+ * How much of a player's steel (or titanium) they can expect to spend, as a share of what they have and will produce:
+ * 1 while they have the cards to spend it on, less as it piles up. What they can spend is what the building (space)
+ * cards in their hand cost, plus a typical amount per generation for cards they haven't drawn yet; beyond that it
+ * counts for `excessMetal`. Without this, bots kept buying steel production with nothing to build and ended games with
+ * 10 steel or more in stock two times out of three.
+ */
+export function metalShare(player: IPlayer, metal: 'steel' | 'titanium', left: number): number {
+  if (WEIGHTS.metalUse === 0 || (metal === 'titanium' && player.canUseTitaniumAsMegacredits)) {
+    return 1;
+  }
+  // The Moon's standard projects take steel and titanium, so there they never pile up for nothing.
+  if (player.game.gameOptions.expansions.moon) {
+    return 1;
+  }
+  const later = Math.max(0, left - 1);
+  const supply = player[metal] + Math.max(0, player.production[metal]) * later;
+  if (supply <= 0) {
+    return 1;
+  }
+  const tag = metal === 'steel' ? Tag.BUILDING : Tag.SPACE;
+  const worth = metal === 'steel' ? player.getSteelValue() : player.getTitaniumValue();
+  let inHand = 0;
+  for (const card of player.cardsInHand) {
+    if (card.tags.includes(tag)) {
+      inHand += (card.cost ?? 0) / Math.max(1, worth);
+    }
+  }
+  const perGeneration = metal === 'steel' ? WEIGHTS.steelUsePerGeneration : WEIGHTS.titaniumUsePerGeneration;
+  const use = inHand + perGeneration * later;
+  if (supply <= use) {
+    return 1;
+  }
+  return (use + (supply - use) * WEIGHTS.excessMetal) / supply;
+}
+
 /** What 1 M€ of income for each of the next `n` generations is worth now. */
 export function annuity(n: number): number {
   if (n <= 0) {
@@ -280,8 +325,10 @@ export function playerValue(game: IGame, player: IPlayer, left: number = generat
 
   let value = 0;
   value += p.megacredits * income;
-  value += p.steel * WEIGHTS.steelProduction * income;
-  value += p.titanium * WEIGHTS.titaniumProduction * income;
+  const steelShare = metalShare(player, 'steel', left);
+  const titaniumShare = metalShare(player, 'titanium', left);
+  value += p.steel * WEIGHTS.steelProduction * income * steelShare;
+  value += p.titanium * WEIGHTS.titaniumProduction * income * titaniumShare;
   value += p.energy * WEIGHTS.energyProduction * income;
   // Heat comes in at production and can't be turned into temperature after the last one.
   value += p.heat * heat * income;
@@ -289,8 +336,8 @@ export function playerValue(game: IGame, player: IPlayer, left: number = generat
   value += p.plants * plant * annuity(Math.min(left, WEIGHTS.plantHorizon));
 
   value += moneyValue(player, left, tr, stock);
-  value += player.steel * WEIGHTS.steel * stock;
-  value += player.titanium * WEIGHTS.titanium * stock;
+  value += player.steel * WEIGHTS.steel * stock * steelShare;
+  value += player.titanium * WEIGHTS.titanium * stock * titaniumShare;
   value += player.energy * WEIGHTS.energy;
   value += player.heat * heat;
   value += player.plants * plant;

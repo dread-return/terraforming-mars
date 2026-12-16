@@ -193,14 +193,14 @@ export class TradeWithEnergy implements IColonyTrader {
   }
 
   public canUse() {
-    return this.player.energy >= this.tradeCost;
+    return this.player.availableEnergy() >= this.tradeCost;
   }
   public optionText() {
     return message('Pay ${0} energy', (b) => b.number(this.tradeCost));
   }
 
   public trade(colony: IColony) {
-    this.player.stock.deduct(Resource.ENERGY, this.tradeCost);
+    this.player.payEnergy(this.tradeCost);
     EpicHooks.onTradePayment(this.player, Resource.ENERGY, this.tradeCost);
     this.player.game.log('${0} spent ${1}:r:energy: to trade with ${2}', (b) => b.player(this.player).number(this.tradeCost).colony(colony));
     colony.trade(this.player);

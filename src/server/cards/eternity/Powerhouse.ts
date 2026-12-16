@@ -30,11 +30,11 @@ export class Powerhouse extends CorporationCard implements ICorporationCard {
   }
 
   public canAct(player: IPlayer) {
-    return player.steel >= 3 && player.energy >= 3 && player.canAfford({cost: 0, tr: {tr: 1}});
+    return player.steel >= 3 && player.availableEnergy() >= 3 && player.canAfford({cost: 0, tr: {tr: 1}});
   }
   public action(player: IPlayer) {
     player.stock.deduct(Resource.STEEL, 3);
-    player.stock.deduct(Resource.ENERGY, 3);
+    player.payEnergy(3);
     player.increaseTerraformRating(1);
     player.drawCard();
     return undefined;

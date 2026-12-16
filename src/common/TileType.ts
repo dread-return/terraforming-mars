@@ -118,6 +118,9 @@ export enum TileType {
     OCEAN_GREENERY, // 77 Babylonia: a greenery on an ocean (counts as both)
     THOLUS_METROPOLIS, // 78 Tholus: an upgraded city
     THOLUS_MEGALOPOLIS, // 79 Tholus: an upgraded metropolis
+
+    // Giga Turmoil: Spome policy 4's town tile, worth 1 VP. Not a city.
+    TOWN, // 80
   }
 
 export const tileTypeToString: Record<TileType, string> = {
@@ -202,6 +205,7 @@ export const tileTypeToString: Record<TileType, string> = {
   [TileType.OCEAN_GREENERY]: 'Ocean Greenery',
   [TileType.THOLUS_METROPOLIS]: 'Metropolis (Tholus)',
   [TileType.THOLUS_MEGALOPOLIS]: 'Megalopolis (Tholus)',
+  [TileType.TOWN]: 'Town',
 } as const;
 
 export const HAZARD_TILES = new Set([TileType.DUST_STORM_MILD, TileType.DUST_STORM_SEVERE, TileType.EROSION_MILD, TileType.EROSION_SEVERE]);

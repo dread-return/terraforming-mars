@@ -119,6 +119,18 @@ export interface IPlayer {
   readonly canUseEnergyAsMegaCredits: boolean;
   /** How many M€ one energy is worth when it is spent as M€. */
   readonly energyValue: number;
+  /**
+   * Energy `player` can spend on a cost: their energy, plus what their M€ beyond `reserve` covers when M€ may stand in
+   * for energy (Giga Turmoil, Empower policy 1).
+   */
+  availableEnergy(reserve?: number): number;
+  /** M€ the player may pay in place of each energy they spend (Giga Turmoil, Empower policy 1), or undefined. */
+  megacreditsPerEnergy(): number | undefined;
+  /**
+   * Pays an energy cost. When M€ may stand in for energy, any shortfall is paid in M€, and if there is a choice the
+   * player is asked how much of it to pay in M€. Check `availableEnergy` first.
+   */
+  payEnergy(amount: number, reserve?: number): void;
   // Luna Trade Federation
   canUseTitaniumAsMegacredits: boolean;
   // Martian Lumber Corp

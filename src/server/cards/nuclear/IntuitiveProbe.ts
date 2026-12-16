@@ -38,12 +38,12 @@ export class IntuitiveProbe extends Card implements IProjectCard, IActionCard {
   }
 
   public canAct(player: IPlayer): boolean {
-    return player.energy >= 1 && player.game.projectDeck.canDraw(1);
+    return player.availableEnergy() >= 1 && player.game.projectDeck.canDraw(1);
   }
 
   public action(player: IPlayer) {
     const game = player.game;
-    player.stock.deduct(Resource.ENERGY, 1);
+    player.payEnergy(1);
     const card = game.projectDeck.drawOrThrow(game);
     game.log('${0} revealed and discarded ${1}', (b) => b.player(player).card(card, {tags: true}));
     if (card.tags.includes(Tag.SPACE) || card.tags.includes(Tag.BUILDING)) {

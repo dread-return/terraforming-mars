@@ -6,8 +6,8 @@ import {GIGA_DRAWN_BONUSES, GIGA_POLICY_LAYOUTS} from '@/client/components/turmo
 
 describe('GigaPolicy', () => {
   it('has a layout for every policy it lists', () => {
-    // 48: every party has four policies except Spome (three; its town-tile policy isn't built).
-    expect(GIGA_POLICY_LAYOUTS.size).eq(47);
+    // Every party has four policies.
+    expect(GIGA_POLICY_LAYOUTS.size).eq(48);
     for (const id of [...GIGA_POLICY_LAYOUTS, ...GIGA_DRAWN_BONUSES]) {
       const wrapper = mount(GigaPolicy, {...globalConfig, props: {id}});
       expect(wrapper.findAll('.giga-policy__row').length, id).to.be.greaterThan(0);

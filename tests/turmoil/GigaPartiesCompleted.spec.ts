@@ -1,4 +1,8 @@
 import {expect} from 'chai';
+import {SelectParty} from '../../src/server/inputs/SelectParty';
+import {SelectSpace} from '../../src/server/inputs/SelectSpace';
+import {TileType} from '../../src/common/TileType';
+import {calculateVictoryPoints} from '../../src/server/game/calculateVictoryPoints';
 import {GIGA_PARTIES_IN_PLAY, PartyName} from '../../src/common/turmoil/PartyName';
 import {IGame} from '../../src/server/IGame';
 import {BOARD_ORDER, Turmoil} from '../../src/server/turmoil/Turmoil';
@@ -66,15 +70,21 @@ describe('Giga Turmoil parties, completed 2026-12-16', () => {
     expect(bonus(game, PartyName.POPULISTS, 'Pb02').getScore(player)).eq(2);
   });
 
-  it('Populists policy 2: pay 4 M€ to send a delegate from the reserve', () => {
+  it('Populists policy 2: pay 4 M€ to send 2 delegates from the reserve to one party', () => {
     const [game, player] = gigaGame({}, PartyName.POPULISTS);
     player.megaCredits = 10;
+    const turmoil = Turmoil.getTurmoil(game);
+    const reserve = turmoil.delegateReserve.get(player);
     const p2 = policy(game, PartyName.POPULISTS, 'Pp02');
     expect(p2.canAct!(player)).is.true;
     p2.action!(player);
     runAllActions(game);
-    const select = player.popWaitingFor();
-    expect(select).is.not.undefined;
+    const select = cast(player.popWaitingFor(), SelectParty);
+    select.cb(PartyName.GREENS);
+    runAllActions(game);
+    expect(turmoil.getPartyByName(PartyName.GREENS).delegates.get(player)).eq(2);
+    expect(turmoil.delegateReserve.get(player)).eq(reserve - 2);
+    expect(player.megaCredits).eq(6);
   });
 
   it('Transhumanists: postludes count for bonus B, and policy 3 gains one', () => {
@@ -136,5 +146,34 @@ describe('Giga Turmoil parties, completed 2026-12-16', () => {
     discard.cb([discard.cards[0]]);
     expect(player.cardsInHand.filter(isPostludeCard)).has.length(1);
     expect(SelectOption).is.not.undefined;
+  });
+
+  it('Spome policy 4: pay 5 M€ to place a town tile, worth 1 VP, and advance the city track', () => {
+    const [game, player] = gigaGame({individualTracks: true}, PartyName.SPOME);
+    player.megaCredits = 10;
+    const p4 = policy(game, PartyName.SPOME, 'Op04');
+    expect(p4.canAct!(player)).is.true;
+    const vpBefore = calculateVictoryPoints(player).total;
+    const cityBefore = player.individualTracksData?.positions.cities ?? 0;
+    p4.action!(player);
+    runAllActions(game);
+    const select = cast(player.popWaitingFor(), SelectSpace);
+    const space = select.spaces[0];
+    select.cb(space);
+    runAllActions(game);
+    expect(space.tile?.tileType).eq(TileType.TOWN);
+    expect(player.megaCredits).lte(5);
+    expect(player.individualTracksData?.positions.cities).eq(cityBefore + 1);
+    // 1 VP for the town, 3 for now leading the city track.
+    expect(calculateVictoryPoints(player).total).eq(vpBefore + 4);
+    expect(player.politicalAgendasActionUsedCount).eq(1);
+  });
+
+  it('a town tile is worth 1 VP without individual tracks too', () => {
+    const [game, player] = gigaGame({}, PartyName.SPOME);
+    const vpBefore = calculateVictoryPoints(player).total;
+    const space = game.board.getAvailableSpacesOnLand(player)[0];
+    game.addTile(player, space, {tileType: TileType.TOWN});
+    expect(calculateVictoryPoints(player).total).eq(vpBefore + 1);
   });
 });

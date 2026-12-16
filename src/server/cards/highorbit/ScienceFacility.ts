@@ -32,7 +32,7 @@ export class ScienceFacility extends InfrastructureCard implements IActionCard {
   }
 
   private canAdd(player: IPlayer): boolean {
-    return player.energy >= 1 && player.titanium >= 1;
+    return player.availableEnergy() >= 1 && player.titanium >= 1;
   }
 
   public canAct(player: IPlayer): boolean {
@@ -41,7 +41,7 @@ export class ScienceFacility extends InfrastructureCard implements IActionCard {
 
   public action(player: IPlayer): PlayerInput | undefined {
     const add = new SelectOption('Spend 1 titanium and 1 energy to add a science resource to any card').andThen(() => {
-      player.stock.deduct(Resource.ENERGY, 1);
+      player.payEnergy(1);
       player.stock.deduct(Resource.TITANIUM, 1);
       player.game.defer(new AddResourcesToCard(player, CardResource.SCIENCE, {count: 1}));
       return undefined;

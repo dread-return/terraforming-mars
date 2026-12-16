@@ -43,12 +43,12 @@ export class Technonauts extends ActiveCorporationCard {
   }
 
   public override bespokeCanAct(player: IPlayer) {
-    return player.titanium > 0 && player.energy > 0;
+    return player.titanium > 0 && player.availableEnergy() > 0;
   }
 
   public override bespokeAction(player: IPlayer) {
     player.stock.deduct(Resource.TITANIUM, 1, {log: true});
-    player.stock.deduct(Resource.ENERGY, 1, {log: true});
+    player.payEnergy(1);
     player.addResourceTo(this, {qty: 1, log: true});
     return undefined;
   }

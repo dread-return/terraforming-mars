@@ -37,10 +37,11 @@ export class ChromatinWaterGenerator extends Card implements IProjectCard {
     return Math.floor((player.tags.count(Tag.SCIENCE, 'raw') + player.tags.count(Tag.MICROBE, 'raw')) / 3);
   }
   public canAct(player: IPlayer) {
-    return player.titanium >= 1 && player.plants >= 1 && player.heat >= 1 && player.energy >= 1;
+    return player.titanium >= 1 && player.plants >= 1 && player.heat >= 1 && player.availableEnergy() >= 1;
   }
   public action(player: IPlayer) {
-    player.stock.deductUnits(Units.of({titanium: 1, plants: 1, heat: 1, energy: 1}));
+    player.stock.deductUnits(Units.of({titanium: 1, plants: 1, heat: 1}));
+    player.payEnergy(1);
     player.game.defer(new PlaceOceanTile(player));
     player.game.defer(new AddResourcesToCard(player, CardResource.MICROBE, {count: 1}));
     return undefined;

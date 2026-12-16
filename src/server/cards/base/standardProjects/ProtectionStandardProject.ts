@@ -2,7 +2,6 @@ import {IPlayer} from '../../../IPlayer';
 import {CardName} from '../../../../common/cards/CardName';
 import {CardRenderer} from '../../render/CardRenderer';
 import {StandardProjectCard} from '../../StandardProjectCard';
-import {Resource} from '../../../../common/Resource';
 import {SelectSpace} from '../../../inputs/SelectSpace';
 import {Space} from '../../../boards/Space';
 import {LegacyProximaBoard} from '../../../boards/LegacyProximaBoard';
@@ -35,11 +34,11 @@ export class ProtectionStandardProject extends StandardProjectCard {
   }
 
   protected override bespokeCanAct(player: IPlayer): boolean {
-    return player.energy >= 1 && this.spaces(player).length > 0;
+    return player.availableEnergy(5) >= 1 && this.spaces(player).length > 0;
   }
 
   actionEssence(player: IPlayer): void {
-    player.stock.deduct(Resource.ENERGY, 1, {log: true});
+    player.payEnergy(1);
     player.defer(new SelectSpace('Select an area to reserve', this.spaces(player))
       .andThen((space) => {
         space.player = player;

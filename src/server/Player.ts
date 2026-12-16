@@ -1,3 +1,4 @@
+import {SelectAmount} from './inputs/SelectAmount';
 import {ExtendedGlobalParameters} from './variants/ExtendedGlobalParameters';
 import {antiFraudActive} from './cards/solaris/antiFraud';
 import {HighOrbit} from './highOrbit/HighOrbit';
@@ -786,6 +787,50 @@ export class Player implements IPlayer {
   /** How many M€ one energy is worth when paying. */
   public get energyValue(): number {
     return GigaHooks.energyValue(this) ?? DEFAULT_PAYMENT_VALUES.energy;
+  }
+
+  public megacreditsPerEnergy(): number | undefined {
+    return GigaHooks.megacreditsPerEnergy(this);
+  }
+
+  public availableEnergy(reserve: number = 0): number {
+    const rate = GigaHooks.megacreditsPerEnergy(this);
+    if (rate === undefined) {
+      return this.energy;
+    }
+    return this.energy + Math.floor(Math.max(0, this.megaCredits - reserve) / rate);
+  }
+
+  public payEnergy(amount: number, reserve: number = 0): void {
+    const rate = GigaHooks.megacreditsPerEnergy(this);
+    if (rate === undefined || amount <= 0) {
+      this.stock.deduct(Resource.ENERGY, amount);
+      return;
+    }
+    // Pays `withMegacredits` of the energy in M€, the rest in energy, as far as the player still has them.
+    const pay = (withMegacredits: number) => {
+      const megacredits = Math.min(withMegacredits, Math.floor(this.megaCredits / rate));
+      const energy = Math.min(amount - megacredits, this.energy);
+      if (energy > 0) {
+        this.stock.deduct(Resource.ENERGY, energy);
+      }
+      if (megacredits > 0) {
+        this.stock.deduct(Resource.MEGACREDITS, megacredits * rate);
+        this.game.log('${0} paid ${1} M€ in place of ${2} energy', (b) => b.player(this).number(megacredits * rate).number(megacredits));
+      }
+    };
+    const least = Math.max(0, amount - this.energy);
+    const most = Math.min(amount, Math.floor(Math.max(0, this.megaCredits - reserve) / rate));
+    if (most <= least) {
+      pay(least);
+      return;
+    }
+    this.defer(new SelectAmount(
+      message('Pay how many of the ${0} energy with M€ (${1} M€ each)?', (b) => b.number(amount).number(rate)),
+      'Pay', least, most).andThen((n) => {
+      pay(n);
+      return undefined;
+    }));
   }
 
   public spendableMegacredits(): number {

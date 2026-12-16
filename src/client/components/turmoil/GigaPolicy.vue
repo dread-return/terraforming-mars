@@ -43,7 +43,7 @@
 
     <!-- Empower -->
     <template v-else-if="id === 'Ep01'">
-      <div class="giga-policy__row"><div class="card-resource card-resource-energy"></div><div class="card-special card-colon">:</div><div class="card-resource card-resource-money">2</div></div>
+      <div class="giga-policy__row"><div class="card-resource card-resource-energy"></div><div class="card-special card-colon">=</div><div class="card-resource card-resource-money">2</div></div>
     </template>
     <template v-else-if="id === 'Ep02'">
       <div class="giga-policy__row">
@@ -113,6 +113,9 @@
     <template v-else-if="id === 'Op02'">
       <div class="giga-policy__row"><div class="card-tile card-tile-lunar-habitat tile-size--S"></div><div class="card-special card-slash">/</div><div class="card-tile card-tile-venus-habitat tile-size--S"></div><div class="card-special card-colon">:</div><div class="card-resource card-resource-money">4</div></div>
     </template>
+    <template v-else-if="id === 'Op04'">
+      <div class="giga-policy__row"><div class="card-resource card-resource-money">5</div><div class="card-special card-red-arrow"></div><div class="giga-policy__town"></div></div>
+    </template>
     <template v-else-if="id === 'Op03'">
       <div class="giga-policy__row"><div class="card-resource card-resource-money">15</div><div class="card-superscript card-resource--superscript card-resource-titanium"></div><span class="red-arrow-infinity"></span><div class="card-resource-colony"></div></div>
     </template>
@@ -125,7 +128,7 @@
       <div class="giga-policy__row"><div class="card-resource card-resource-money">1</div><div class="card-special card-slash">/</div><div class="giga-policy__vp">VP</div><span class="giga-policy__text">card</span></div>
     </template>
     <template v-else-if="id === 'Pp02'">
-      <div class="giga-policy__row"><div class="card-resource card-resource-money">4</div><div class="card-special card-red-arrow"></div><div class="card-delegate"></div></div>
+      <div class="giga-policy__row"><div class="card-resource card-resource-money">4</div><div class="card-special card-red-arrow"></div><div class="card-delegate"></div><div class="card-delegate"></div></div>
     </template>
     <template v-else-if="id === 'Pp03'">
       <div class="giga-policy__row"><div class="card-resource-tag tag-event"></div><div class="card-special card-colon">:</div><div class="card-resource card-card"></div></div>

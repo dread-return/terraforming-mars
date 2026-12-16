@@ -1,3 +1,4 @@
+import {TileType} from '../../common/TileType';
 import {getMilestoneAwardLimits} from '../../common/ma/MilestoneAwardLimits';
 import {EpicHooks} from '../cards/epic/EpicHooks';
 import {Postludes} from '../postludes/Postludes';
@@ -66,6 +67,11 @@ export function calculateVictoryPoints(player: IPlayer) {
     // Victory points for greenery tiles
     if (Board.isGreenerySpace(space) && Board.spaceOwnedBy(space, player)) {
       builder.setVictoryPoints('greenery', 1);
+    }
+
+    // Giga Turmoil: a Spome town tile is worth 1 VP.
+    if (space.tile?.tileType === TileType.TOWN && Board.spaceOwnedBy(space, player)) {
+      builder.setVictoryPoints('victoryPoints', 1, 'Town tile');
     }
 
     // Victory points for greenery tiles adjacent to cities

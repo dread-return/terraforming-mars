@@ -7,7 +7,6 @@ import {IPlayer} from '../../IPlayer';
 import {IProjectCard} from '../IProjectCard';
 import {OrOptions} from '../../inputs/OrOptions';
 import {PlaceOceanTile} from '../../deferredActions/PlaceOceanTile';
-import {Resource} from '../../../common/Resource';
 import {SelectOption} from '../../inputs/SelectOption';
 import {Tag} from '../../../common/cards/Tag';
 import {digit} from '../Options';
@@ -41,11 +40,11 @@ export class LivingEnergyStructures extends Card implements IProjectCard {
     return Math.floor(player.production.energy / 3);
   }
   public canAct(player: IPlayer) {
-    return player.energy >= 5;
+    return player.availableEnergy() >= 5;
   }
   public action(player: IPlayer) {
     const game = player.game;
-    const pay = () => player.stock.deduct(Resource.ENERGY, 5);
+    const pay = () => player.payEnergy(5);
     const options = [
       new SelectOption('Raise temperature 1 step').andThen(() => {
         pay(); game.increaseTemperature(player, 1); return undefined;

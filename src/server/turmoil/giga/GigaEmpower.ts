@@ -18,12 +18,14 @@ const BONUS_B = new MegacreditBonus('Eb02', PartyName.EMPOWER,
   'Gain 1 M€ for every energy production you have and 2 M€ for every industry you own',
   (player) => player.production.energy + 2 * Industries.owned(player));
 
-// TODO(Leo): the second half of this policy ("2 M€ can be used as energy resources") is not implemented. Energy can be
-// spent as 2 M€ each, but M€ cannot be spent to pay energy costs yet.
+// Both ways (Leo, 2026-12-16): energy pays for things as 2 M€, and whenever a card, action or trade costs energy, the
+// player may pay 2 M€ for any of it instead (Player.availableEnergy / Player.payEnergy). Effects that turn any amount of
+// energy into something else (Power Infrastructure...) still take energy only: with M€ they would be plain conversions.
 const POLICY_1: IPolicy = {
   id: 'Ep01',
-  description: 'Energy resources can be used as 2 M€ each',
+  description: 'Energy resources can be used as 2 M€ each, and 2 M€ can be paid in place of each energy you spend',
   energyValue: 2,
+  megacreditsPerEnergy: 2,
 };
 
 const POLICY_2: IPolicy = {

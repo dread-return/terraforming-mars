@@ -13,6 +13,8 @@ import {testGame} from '../TestGame';
 import {TestPlayer} from '../TestPlayer';
 import {fakeCard, runAllActions, setRulingParty} from '../TestingUtils';
 import {cast} from '@/common/utils/utils';
+import {SelectAmount} from '../../src/server/inputs/SelectAmount';
+import {DevelopmentCenter} from '../../src/server/cards/base/DevelopmentCenter';
 import {Payment} from '../../src/common/inputs/Payment';
 import {Phase} from '../../src/common/Phase';
 import {BONUS_IDS, POLICY_IDS, isGigaAgendaId} from '../../src/common/turmoil/Types';
@@ -146,14 +148,12 @@ describe('Giga Turmoil', () => {
       }
     });
 
-    it('every party has a full set of options except Spome', () => {
+    it('every party has a full set of options', () => {
       const count = (name: PartyName) => {
         const party = new ALL_GIGA_PARTIES[name]();
         return [party.bonuses.length, party.policies.length];
       };
-      // Spome policy 4 needs town tiles, held for later (see claude/giga-turmoil.md).
-      expect(count(PartyName.SPOME)).deep.eq([2, 3]);
-      for (const name of [PartyName.KELVINISTS, PartyName.POPULISTS, PartyName.TRANSHUMANISTS, PartyName.MARS, PartyName.SCIENTISTS, PartyName.UNITY, PartyName.GREENS, PartyName.REDS, PartyName.BUREAUCRATS, PartyName.CENTRISTS, PartyName.EMPOWER]) {
+      for (const name of [PartyName.SPOME, PartyName.KELVINISTS, PartyName.POPULISTS, PartyName.TRANSHUMANISTS, PartyName.MARS, PartyName.SCIENTISTS, PartyName.UNITY, PartyName.GREENS, PartyName.REDS, PartyName.BUREAUCRATS, PartyName.CENTRISTS, PartyName.EMPOWER]) {
         expect(count(name), name).deep.eq([2, 4]);
       }
     });
@@ -1000,6 +1000,41 @@ describe('Giga Turmoil', () => {
       expect(player.canUseEnergyAsMegaCredits).is.false;
       expect(player.energyValue).eq(1);
     }));
+
+    it('Empower 1: an energy cost can be paid with 2 M€ per energy', () => tilePolicyTest(PartyName.EMPOWER, 'Ep01', (game, player) => {
+      const center = new DevelopmentCenter();
+      player.energy = 0;
+      player.megaCredits = 1;
+      expect(center.canAct(player)).is.false;
+      player.megaCredits = 5;
+      expect(player.availableEnergy()).eq(2);
+      expect(center.canAct(player)).is.true;
+      center.action(player);
+      runAllActions(game);
+      expect(player.megaCredits).eq(3);
+      expect(player.cardsInHand).has.length(1);
+    }));
+
+    it('Empower 1: with energy and M€, the player chooses how to pay', () => tilePolicyTest(PartyName.EMPOWER, 'Ep01', (game, player) => {
+      player.energy = 1;
+      player.megaCredits = 10;
+      player.payEnergy(1);
+      runAllActions(game);
+      const amount = cast(player.popWaitingFor(), SelectAmount);
+      expect(amount.min).eq(0);
+      expect(amount.max).eq(1);
+      amount.cb(1);
+      expect(player.energy).eq(1);
+      expect(player.megaCredits).eq(8);
+    }));
+
+    it('Empower 1: energy costs take energy only when Empower is not ruling', () => {
+      const [/* game */, player] = gigaGame(PartyName.EMPOWER);
+      player.energy = 0;
+      player.megaCredits = 20;
+      expect(player.availableEnergy()).eq(0);
+      expect(new DevelopmentCenter().canAct(player)).is.false;
+    });
 
     it('Empower 2: 2 energy whenever energy production changes', () => tilePolicyTest(PartyName.EMPOWER, 'Ep02', (_game, player) => {
       player.production.add(Resource.ENERGY, 1);

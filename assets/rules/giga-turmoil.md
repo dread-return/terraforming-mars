@@ -157,7 +157,10 @@ Every party has two bonuses and four policies. A few depend on other options; wh
 - **Transhumanists bonus B** also pays 2 M€ per postlude you played (Postludes only).
 - **Transhumanists policy 3:** pay 5 M€ to gain a postlude (draw 4, keep 1). Without Postludes: pay 4 M€ to buy the first card with a tag requirement.
 - **Transhumanists policy 4:** spend 10 M€ to draw 2 milestones or 2 awards that aren't in the game, put one in place of one nobody has claimed or funded, then claim or fund it at once if you can.
-- **Populists bonus B and policy 2** are printed for Populations and Factions, which this game doesn't have. Instead: **bonus B**, 1 M€ per card with VP you have played; **policy 2**, pay 4 M€ to send a delegate from your reserve to any party.
+- **Populists bonus B and policy 2** are printed for Populations and Factions, which this game doesn't have. Instead: **bonus B**, 1 M€ per card with VP you have played; **policy 2**, pay 4 M€ to send 2 delegates from your reserve to one party.
 - **Overpopulation** draws you a postlude, and **Mariner's Agreements** draws 1 postlude per influence, then you discard as many postludes from your hand (Postludes only).
 
-Not built yet: Spome policy 4 (town tiles), the postlude part of Transhumanists bonus A, and Empower policy 1's "M€ can be spent as energy" (energy is worth 2 M€, but not the other way round). Spome policy 3 and Unity policy 2 need Colonies.
+- **Spome policy 4:** pay 5 M€ to place a town tile on any free land space on Mars (normal placement bonuses; it is not a city). Each town is worth 1 VP, and with individual tracks it also moves you 1 step up the city track. It counts as one of your 3 party actions per generation.
+- **Empower policy 1** works both ways: energy can pay for things as 2 M€, and whenever a card, action, trade or the Delta Project costs energy, you may pay 2 M€ for any of that energy instead (you're asked how much when you have both). Effects that turn any amount of energy into something else (Power Infrastructure and the like) still take energy only.
+
+Spome policy 3 and Unity policy 2 need Colonies.

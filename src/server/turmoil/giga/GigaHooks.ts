@@ -81,6 +81,11 @@ export class GigaHooks {
     return this.activePolicy(player)?.energyValue;
   }
 
+  /** M€ a player may pay in place of each energy they spend (Empower policy 1), or undefined. */
+  public static megacreditsPerEnergy(player: IPlayer): number | undefined {
+    return this.activePolicy(player)?.megacreditsPerEnergy;
+  }
+
   public static titaniumValueBonus(player: IPlayer): number {
     return this.activePolicy(player)?.titaniumValueBonus ?? 0;
   }

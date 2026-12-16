@@ -8,7 +8,6 @@ import {CardRenderer} from '../render/CardRenderer';
 import {CardResource} from '../../../common/CardResource';
 import {IPlayer} from '../../IPlayer';
 import {SelectCard} from '../../inputs/SelectCard';
-import {Resource} from '../../../common/Resource';
 
 export class Mothership extends Card implements IActionCard, IProjectCard {
   constructor() {
@@ -35,12 +34,12 @@ export class Mothership extends Card implements IActionCard, IProjectCard {
   }
 
   public canAct(player: IPlayer): boolean {
-    return player.energy >= 1;
+    return player.availableEnergy() >= 1;
   }
 
   public action(player: IPlayer) {
     const cards = player.getResourceCards(CardResource.FIGHTER);
-    player.stock.deduct(Resource.ENERGY, 1);
+    player.payEnergy(1);
     if (cards.length === 1) {
       player.addResourceTo(cards[0], {qty: 1, log: true});
       return undefined;

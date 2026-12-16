@@ -30,6 +30,8 @@ export interface IPolicy {
   tagBonus?(player: IPlayer, tag: Tag): number;
   /** Giga Turmoil: how many M€ a unit of energy is worth when paying. When set, energy may be spent as M€. */
   readonly energyValue?: number;
+  /** Giga Turmoil: M€ a player may pay in place of each energy an action or card costs. */
+  readonly megacreditsPerEnergy?: number;
   /** Giga Turmoil: titanium is worth this many more M€. */
   readonly titaniumValueBonus?: number;
   /** Giga Turmoil: global parameter requirements are adjustable by this much. */

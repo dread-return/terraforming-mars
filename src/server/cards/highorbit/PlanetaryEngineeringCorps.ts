@@ -1,6 +1,5 @@
 import {CardName} from '../../../common/cards/CardName';
 import {Tag} from '../../../common/cards/Tag';
-import {Resource} from '../../../common/Resource';
 import {CardRenderer} from '../render/CardRenderer';
 import {CorporationCard} from '../corporation/CorporationCard';
 import {ICorporationCard} from '../corporation/ICorporationCard';
@@ -63,7 +62,7 @@ export class PlanetaryEngineeringCorps extends CorporationCard implements ICorpo
 
   /** The discounted standard project menu, or undefined when it can't be used now. */
   public standardProjectOption(player: IPlayer): PlayerInput | undefined {
-    if (player.energy < PEC_ENERGY || player.cardsInHand.length === 0) {
+    if (player.availableEnergy() < PEC_ENERGY || player.cardsInHand.length === 0) {
       return undefined;
     }
     const projects = this.affordableProjects(player);
@@ -76,7 +75,7 @@ export class PlanetaryEngineeringCorps extends CorporationCard implements ICorpo
       player.cardsInHand)
       .andThen(([card]) => {
         player.discardCardFromHand(card, {log: true});
-        player.stock.deduct(Resource.ENERGY, PEC_ENERGY, {log: true});
+        player.payEnergy(PEC_ENERGY);
         return new SelectStandardProjectToPlay(player, projects, {
           title: 'Standard projects (15 M€ discount)',
           buttonLabel: 'Confirm',

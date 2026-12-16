@@ -39,7 +39,7 @@ function playedCardsWithVP(player: IPlayer): number {
 
 const POLICY_2: IPolicy = {
   id: 'Pp02',
-  description: 'Action: pay 4 M€ to place a delegate from your reserve in any party',
+  description: 'Action: pay 4 M€ to send 2 delegates from your reserve to one party',
   canAct(player: IPlayer) {
     const turmoil = player.game.turmoil;
     return turmoil !== undefined && canUsePartyAction(player) && player.canAfford(4) && turmoil.delegateReserve.has(player);
@@ -47,7 +47,9 @@ const POLICY_2: IPolicy = {
   action(player: IPlayer) {
     logPartyAction(player, PartyName.POPULISTS);
     player.politicalAgendasActionUsedCount++;
-    player.game.defer(new SendDelegateToArea(player, 'Select where to send a delegate', {cost: 4}));
+    // Stand-in for the printed "gain one population" (Leo, 2026-12-16: a cheap mass rally). Two if the reserve has them.
+    const count = Math.min(2, player.game.turmoil?.delegateReserve.get(player) ?? 0);
+    player.game.defer(new SendDelegateToArea(player, `Select where to send ${count} delegate(s)`, {cost: 4, count}));
     return undefined;
   },
 };

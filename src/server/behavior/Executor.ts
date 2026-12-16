@@ -172,13 +172,19 @@ export class Executor implements BehaviorExecutor {
         if (!required) {
           continue;
         }
-        const available = unit === 'heat' ? player.availableHeat() : player[unit];
+        // Energy may be paid with M€ left after the M€ cost (Giga Turmoil, Empower policy 1).
+        const available = unit === 'heat' ? player.availableHeat() : unit === 'energy' ? player.availableEnergy(megacredits) : player[unit];
         if (available < required) {
           return false;
         }
+        // Energy the player doesn't have is paid in M€ (Empower policy 1): reserve that instead.
+        const shortfall = unit === 'energy' ? Math.max(0, required - player.energy) : 0;
+        const reserve = shortfall > 0 ?
+          Units.of({energy: required - shortfall, megacredits: shortfall * (player.megacreditsPerEnergy() ?? 0)}) :
+          Units.of({[unit]: required});
         if (!player.canAfford({
           cost: 0,
-          reserveUnits: Units.of({[unit]: required}),
+          reserveUnits: reserve,
           tr: asTrSource,
         })) {
           return false;
@@ -439,7 +445,7 @@ export class Executor implements BehaviorExecutor {
         player.stock.deduct(Resource.PLANTS, spend.plants);
       }
       if (spend.energy) {
-        player.stock.deduct(Resource.ENERGY, spend.energy);
+        player.payEnergy(spend.energy);
       }
       if (spend.heat) {
         player.defer(player.spendHeat(spend.heat, () => {

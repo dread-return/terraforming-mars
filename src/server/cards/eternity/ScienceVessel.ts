@@ -34,14 +34,14 @@ export class ScienceVessel extends Card implements IProjectCard {
   }
 
   public canAct(player: IPlayer) {
-    return player.energy > 0 || player.steel > 0 || player.titanium > 0;
+    return player.availableEnergy() > 0 || player.steel > 0 || player.titanium > 0;
   }
   public action(player: IPlayer) {
     const game = player.game;
     const opts = [];
-    if (player.energy > 0) {
+    if (player.availableEnergy() > 0) {
       opts.push(new SelectOption('Spend 1 energy: add 1 floater to any card and draw a card').andThen(() => {
-        player.stock.deduct(Resource.ENERGY, 1);
+        player.payEnergy(1);
         game.defer(new AddResourcesToCard(player, CardResource.FLOATER, {count: 1}));
         player.drawCard();
         return undefined;

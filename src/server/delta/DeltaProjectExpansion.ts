@@ -90,7 +90,7 @@ export class DeltaProjectExpansion {
     }
 
     const result: number[] = [];
-    const maxByEnergy = Math.min(player.energy, MAX_TRACK_POSITION - currentPos);
+    const maxByEnergy = Math.min(player.availableEnergy(), MAX_TRACK_POSITION - currentPos);
 
     for (let steps = 1; steps <= maxByEnergy; steps++) {
       const newPos = currentPos + steps;
@@ -140,7 +140,7 @@ export class DeltaProjectExpansion {
     const currentPos = progress.position;
     const newPos = currentPos + steps;
 
-    player.stock.deduct(Resource.ENERGY, steps);
+    player.payEnergy(steps);
     progress.position = newPos;
 
     DeltaProjectExpansion.resolveReward(player, newPos);

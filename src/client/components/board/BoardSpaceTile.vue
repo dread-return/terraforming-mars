@@ -98,6 +98,7 @@ const tileTypeToCssClass: Record<TileType, string> = {
   [TileType.OCEAN_GREENERY]: 'wetlands',
   [TileType.THOLUS_METROPOLIS]: 'tholus-metropolis',
   [TileType.THOLUS_MEGALOPOLIS]: 'tholus-megalopolis',
+  [TileType.TOWN]: 'town',
 };
 
 const tileTypeToCssClassAresOverride = new Map<TileType, string>([
@@ -172,6 +173,7 @@ const descriptions: Record<TileType, string> = {
   [TileType.OCEAN_GREENERY]: 'Babylonia greenery: counts as a greenery and an ocean (and toward 9 oceans).',
   [TileType.THOLUS_METROPOLIS]: 'Metropolis (Tholus): a city worth 2 VP per adjacent greenery.',
   [TileType.THOLUS_MEGALOPOLIS]: 'Megalopolis (Tholus): a city worth 3 VP per adjacent greenery.',
+  [TileType.TOWN]: 'Town (Spome policy): worth 1 VP. Not a city.',
   [TileType.SEDIMENT]: 'Sediment: any player may place a city here, ignoring placement rules, and gain 3 M€. Adjacency bonus: 1 titanium.',
 };
 

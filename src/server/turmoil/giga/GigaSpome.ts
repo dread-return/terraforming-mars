@@ -11,7 +11,8 @@ import {MoonExpansion} from '../../moon/MoonExpansion';
 import {BuildColony} from '../../deferredActions/BuildColony';
 import {SelectPaymentDeferred} from '../../deferredActions/SelectPaymentDeferred';
 import {TITLES} from '../../inputs/titles';
-import {logPartyAction, MegacreditBonus, tilesNextToCities} from './GigaHelpers';
+import {canUsePartyAction, logPartyAction, MegacreditBonus, tilesNextToCities} from './GigaHelpers';
+import {PlaceTile} from '../../deferredActions/PlaceTile';
 import {IndividualTracks} from '../../individualTracks/IndividualTracks';
 
 const from = {partyName: PartyName.SPOME};
@@ -71,11 +72,36 @@ const POLICY_3: IPolicy = {
   },
 };
 
-// TODO(Leo): Spome policy 4 ("pay 5 M€ to place a town tile on Mars and advance the individual city track, worth 1 VP")
-// needs town tiles and the individual city track. Spome has policies 1 to 3 until then.
+/**
+ * Pay 5 M€ to place a town tile on Mars. The Epic rulebook says no more than the policy and "1 VP for each Spome town
+ * tile" at the end, so (Claude's reading, 2026-12-16): any free land space, no city placement rules, placement bonuses
+ * as usual, not a city; one step on the individual city track when individual tracks are on. A party action, so it
+ * counts toward the 3 uses per generation.
+ */
+const POLICY_4: IPolicy = {
+  id: 'Op04',
+  description: 'Action: pay 5 M€ to place a town tile on Mars (1 VP) and advance your individual city track 1 step',
+  canAct(player: IPlayer) {
+    return canUsePartyAction(player) && player.canAfford(5) &&
+      player.game.board.getAvailableSpacesOnLand(player, {cost: 5}).length > 0;
+  },
+  action(player: IPlayer) {
+    logPartyAction(player, PartyName.SPOME);
+    player.politicalAgendasActionUsedCount++;
+    const game = player.game;
+    game.defer(new SelectPaymentDeferred(player, 5, {title: TITLES.payForPartyAction(PartyName.SPOME)}))
+      .andThen(() => game.defer(new PlaceTile(player, {tile: {tileType: TileType.TOWN}, on: 'land', title: 'Select space for a town tile'}))
+        .andThen(() => {
+          if (IndividualTracks.enabled(game)) {
+            IndividualTracks.advance(player, 'cities', 1);
+          }
+        }));
+    return undefined;
+  },
+};
 
 export class GigaSpome extends Party implements IParty {
   readonly name = PartyName.SPOME;
   readonly bonuses = [BONUS_A, BONUS_B];
-  readonly policies = [POLICY_1, POLICY_2, POLICY_3];
+  readonly policies = [POLICY_1, POLICY_2, POLICY_3, POLICY_4];
 }

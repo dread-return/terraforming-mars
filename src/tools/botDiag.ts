@@ -88,8 +88,8 @@ async function main() {
     player.botDifficulty = 'medium';
     return player;
   });
-  const game = Game.newInstance(safeCast(generateRandomId('g'), isGameId), players, players[0],
-    safeCast(generateRandomId('s'), isSpectatorId), gameOptionsFromConfig(config, arg('board', BoardName.THARSIS) as BoardName), rng.next());
+  const game = Game.newInstance(safeCast(generateRandomId('g'), isGameId), players, players[0].id,
+    safeCast(generateRandomId('s'), isSpectatorId), gameOptionsFromConfig(config, arg('board', BoardName.THARSIS) as BoardName), new SeededRandom(rng.next()));
   const bot = new HeuristicBot(rng, Infinity);
   const driver = new BotDriver(() => bot);
 

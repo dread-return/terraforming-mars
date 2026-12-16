@@ -33,7 +33,7 @@ export class AchievementUnlocked extends CorporationCard {
   /** With Prelude: draw 1 more prelude, then discard 1 of them. */
   public override bespokePlay(player: IPlayer) {
     const game = player.game;
-    if (!game.gameOptions.preludeExtension || player.preludeCardsInHand.length === 0) {
+    if (!game.gameOptions.expansions.prelude || player.preludeCardsInHand.length === 0) {
       return undefined;
     }
     const drawn = game.preludeDeck.draw(game);

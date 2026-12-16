@@ -12,6 +12,7 @@ export type SerializedVenusMapData = {
   board: SerializedBoard;
 }
 
+// eslint-disable-next-line @typescript-eslint/no-namespace
 export namespace VenusMapData {
   export function serialize(data: VenusMapData | undefined): SerializedVenusMapData | undefined {
     if (data === undefined) {

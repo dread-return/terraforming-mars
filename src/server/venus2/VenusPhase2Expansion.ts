@@ -30,8 +30,8 @@ export const VENUS_FLOATER_VALUE = 3;
  * Whether the game uses Venus Phase 2's 24-step Venus track (to 48%), which replaces the map's
  * Venus track and the Alt. Venus board. The GIGA board keeps its own 30-step track.
  */
-export function isVenusPhase2Track(gameOptions: Pick<GameOptions, 'venusPhase2Expansion' | 'venusNextExtension'> & Partial<Pick<GameOptions, 'boardName'>>): boolean {
-  return gameOptions.venusPhase2Expansion === true && gameOptions.venusNextExtension === true && gameOptions.boardName !== BoardName.GIGA;
+export function isVenusPhase2Track(gameOptions: Pick<GameOptions, 'expansions'> & Partial<Pick<GameOptions, 'boardName'>>): boolean {
+  return gameOptions.expansions.venusphase2 === true && gameOptions.expansions.venus === true && gameOptions.boardName !== BoardName.GIGA;
 }
 
 export class VenusPhase2Expansion {
@@ -43,7 +43,7 @@ export class VenusPhase2Expansion {
   }
 
   public static isActive(game: IGame): boolean {
-    return game.gameOptions.venusPhase2Expansion === true && game.venusMapData !== undefined;
+    return game.gameOptions.expansions.venusphase2 === true && game.venusMapData !== undefined;
   }
 
   /** Returns the Venus map, or throws when Venus Phase 2 is not in the game. */

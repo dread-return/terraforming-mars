@@ -19,7 +19,7 @@ describe('Uncopyable preludes', () => {
   });
 
   it('Double Down cannot copy Merger or Delta Project', () => {
-    const [/* game */, player] = testGame(2, {preludeExtension: true, promoCardsOption: true, eternityExpansion: true});
+    const [/* game */, player] = testGame(2, {expansions: {prelude: true, promo: true, eternity: true}});
     player.playedCards.push(new Merger(), new DeltaProject(), new DomeValley(), new Biofuels());
     const doubleDown = new DoubleDown();
     expect(doubleDown.canPlay(player)).is.true;
@@ -28,13 +28,13 @@ describe('Uncopyable preludes', () => {
   });
 
   it('Double Down has nothing to copy with only Merger and Delta Project', () => {
-    const [/* game */, player] = testGame(2, {preludeExtension: true, promoCardsOption: true});
+    const [/* game */, player] = testGame(2, {expansions: {prelude: true, promo: true}});
     player.playedCards.push(new Merger(), new DeltaProject());
     expect(new DoubleDown().canPlay(player)).is.false;
   });
 
   it('Cloned Workforce cannot replay Merger or Delta Project', () => {
-    const [/* game */, player] = testGame(2, {preludeExtension: true, promoCardsOption: true, eternityExpansion: true});
+    const [/* game */, player] = testGame(2, {expansions: {prelude: true, promo: true, eternity: true}});
     player.playedCards.push(new Merger(), new DeltaProject(), new Biofuels());
     const replayable = (new ClonedWorkforce() as unknown as {replayable(p: unknown): Array<IPreludeCard>}).replayable(player);
     expect(replayable.map((c) => c.name)).deep.eq([CardName.BIOFUELS]);

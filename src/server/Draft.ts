@@ -1,4 +1,4 @@
-import {inplaceRemove, copyAndClear as copyAndEmpty, zip} from '../common/utils/utils';
+import {inplaceRemove, copyAndClear as copyAndEmpty, sum, zip} from '../common/utils/utils';
 import {CardName} from '../common/cards/CardName';
 import {IGame} from './IGame';
 import {IPlayer} from './IPlayer';
@@ -37,6 +37,15 @@ export abstract class Draft {
   protected abstract endRound(): void;
 
   /**
+   * Deals each player's hand at the start of the iteration.
+   *
+   * Returns undefined when there are so few cards, there's not even enough for a bare minimum deal.
+   */
+  protected dealHands(): Array<Array<IProjectCard>> | undefined {
+    return this.game.players.map((player) => this.draw(player));
+  }
+
+  /**
    * Start an entire draft iteration (or draft round). Saves the game, sets all the cards up, and asks players to make their first choice.
    *
    * When save is true or unspecified, the game is saved after set-up. It is not appropriate to save when restoring a game.
@@ -45,9 +54,13 @@ export abstract class Draft {
   public startDraft(save: boolean = true) {
     const arrays: Array<Array<IProjectCard>> = [];
     if (this.game.draftRound === 1) {
-      for (const player of this.game.players) {
-        arrays.push(this.draw(player));
+      const hands = this.dealHands();
+      if (hands === undefined) {
+        this.game.log('There are not enough cards left to draft. Skipping the draft.');
+        this.endRound();
+        return;
       }
+      arrays.push(...hands);
     } else {
       arrays.push(...this.game.players.map((player) => player.draftHand));
       if (this.passDirection() === 'after') {
@@ -186,6 +199,12 @@ export abstract class Draft {
       return;
     }
 
+    if (this.type === 'initial' && this.game.initialDraftIteration === 1 && this.game.draftRound === 1) {
+      for (const p of this.game.players) {
+        p.timer.enable();
+      }
+    }
+
     // Clear all pending Repick waitingFor.
     for (const p of this.game.players) {
       if (p.getWaitingFor() !== undefined) {
@@ -215,8 +234,28 @@ class StandardDraft extends Draft {
     super('standard', game);
   }
 
-  override draw(player: IPlayer) {
-    const cardsToDraw = this.cardsToDraw(player);
+  /**
+   * Deals each player's hand at the start of the iteration.
+   *
+   * When the deck is too short for every player's full hand, every hand is smaller by
+   * the same number of cards, so the hands stay the same size as they are passed around.
+   * Returns undefined when there are too few cards to deal everyone a hand.
+   */
+  override dealHands(): Array<Array<IProjectCard>> | undefined {
+    const players = this.game.players;
+    const missing = sum(players.map((player) => this.cardsToDraw(player))) - this.game.projectDeck.size();
+    const shortBy = Math.max(0, Math.ceil(missing / players.length));
+    if (players.some((player) => this.cardsToDraw(player) - shortBy < this.cardsToKeep(player))) {
+      return undefined;
+    }
+    if (shortBy > 0) {
+      this.game.log('There are not enough cards left for a complete draft. Dealing ${0} fewer card(s) to each player.', (b) => b.number(shortBy));
+    }
+    return players.map((player) => this.draw(player, shortBy));
+  }
+
+  override draw(player: IPlayer, shortBy: number = 0) {
+    const cardsToDraw = this.cardsToDraw(player) - shortBy;
     // Epic Corporations: Cloud Computing uses the cards it looked at last time, and draws next time's.
     const cloud = player.tableau.get(CardName.CLOUD_COMPUTING);
     if (cloud !== undefined) {
@@ -253,7 +292,7 @@ class StandardDraft extends Draft {
     return 1;
   }
 
-  /** Return whether passing this round goes to the player after (right, +1) or before (left, -1) */
+  /** Return whether passing this round goes to the player after (next player, +1) or before (previous player, -1) */
   override passDirection() {
     return this.game.generation % 2 === 0 ? 'after' : 'before';
   }
@@ -294,9 +333,9 @@ class InitialDraft extends Draft {
         player.dealtProjectCards = player.draftedCards;
         player.draftedCards = [];
       }
-      if (this.game.gameOptions.preludeExtension && this.game.gameOptions.preludeDraftVariant) {
+      if (this.game.gameOptions.expansions.prelude && this.game.gameOptions.preludeDraftVariant) {
         newPreludeDraft(this.game).startDraft();
-      } else if (this.game.gameOptions.ceoExtension && this.game.gameOptions.ceosDraftVariant) {
+      } else if (this.game.gameOptions.expansions.ceo && this.game.gameOptions.ceosDraftVariant) {
         this.game.initialDraftIteration++;
         newCEOsDraft(this.game).startDraft();
       } else {
@@ -333,7 +372,7 @@ class PreludeDraft extends Draft {
       player.dealtPreludeCards = player.draftedCards as Array<IPreludeCard>;
       player.draftedCards = [];
     }
-    if (this.game.gameOptions.ceoExtension && this.game.gameOptions.ceosDraftVariant) {
+    if (this.game.gameOptions.expansions.ceo && this.game.gameOptions.ceosDraftVariant) {
       this.game.draftRound = 1;
       newCEOsDraft(this.game).startDraft();
     } else {

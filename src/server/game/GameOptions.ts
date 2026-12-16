@@ -5,9 +5,10 @@ import {ColonyName} from '../../common/colonies/ColonyName';
 import {GameId} from '../../common/Types';
 import {RandomMAOptionType} from '../../common/ma/RandomMAOptionType';
 import {AgendaStyle} from '../../common/turmoil/Types';
-import {Expansion} from '../../common/cards/GameModule';
+import {DEFAULT_EXPANSIONS, Expansions} from '../../common/cards/GameModule';
 import {EscapeVelocityOptions} from '../../common/game/NewGameConfig';
 import {CustomMA} from '../../common/ma/CustomMA';
+import {ShowVP} from '../../common/game/ShowVP';
 
 export type GameOptions = {
   boardName: BoardName;
@@ -17,18 +18,9 @@ export type GameOptions = {
   undoOption: boolean;
   showTimers: boolean;
   fastModeOption: boolean;
-  showOtherPlayersVP: boolean;
+  showVP: ShowVP;
 
-  // Extensions -- Deprecated, except when importing JSON
-  corporateEra: boolean;
-  venusNextExtension: boolean;
-  coloniesExtension: boolean;
-  preludeExtension: boolean;
-  prelude2Expansion: boolean;
-  turmoilExtension: boolean;
-  promoCardsOption: boolean;
-  communityCardsOption: boolean;
-  aresExtension: boolean;
+  // Expansion options
   aresHazards: boolean;
   aresExtremeVariant: boolean;
   politicalAgendasExtension: AgendaStyle;
@@ -70,33 +62,8 @@ export type GameOptions = {
   officialMilestoneAwardCount: boolean;
   solarPhaseOption: boolean;
   removeNegativeGlobalEventsOption: boolean;
-  moonExpansion: boolean;
-  pathfindersExpansion: boolean;
-  ceoExtension: boolean;
-  starWarsExpansion: boolean;
-  underworldExpansion: boolean;
-  deltaProjectExpansion: boolean;
-  bettermentsExpansion: boolean;
-  robAntillesExpansion: boolean;
-  solarisExpansion: boolean;
-  idesofmarsExpansion: boolean;
-  nuclearExpansion: boolean;
-  /** Venus Phase 2 (GIGA): the Venus map, Venus standard projects and cards. Needs Venus Next. */
-  venusPhase2Expansion: boolean;
-  /** Eternity: fan-made cards, corporations and preludes. Cards that need another expansion only join with it. */
-  eternityExpansion: boolean;
-  /** Industries (GIGA): industry tiles bought as standard projects, in their own sub-menu. */
-  industriesExpansion: boolean;
-  postludesExpansion: boolean;
-  /** High Orbit (Epic rules): infrastructure (silver) cards bought from six stacks, and five corporations. */
-  highOrbitExpansion: boolean;
-  mercuryExpansion: boolean;
-  /** Epic Corporations (fan set; was part of Corporate Era in this fork until 2026-11-27). */
-  epicCorporations: boolean;
-  /** French Open (fan set): cards designed by winners of the French Terraforming Mars championship. */
-  frenchOpenExpansion: boolean;
 
-  expansions: Record<Expansion, boolean>,
+  expansions: Expansions,
 
   // Variants
   draftVariant: boolean;
@@ -146,17 +113,12 @@ export const DEFAULT_GAME_OPTIONS: GameOptions = {
   altVenusBoard: false,
   altContaminationTrack: false,
   mergerPlus2P: false,
-  aresExtension: false,
   aresHazards: true,
   aresExtremeVariant: false,
   boardName: BoardName.THARSIS,
   bannedCards: [],
   includedCards: [],
-  ceoExtension: false,
   clonedGamedId: undefined,
-  coloniesExtension: false,
-  communityCardsOption: false,
-  corporateEra: true,
   customCeos: [],
   customColoniesList: [],
   customCorporationsList: [],
@@ -164,45 +126,14 @@ export const DEFAULT_GAME_OPTIONS: GameOptions = {
   customPreludes: [],
   draftVariant: false,
   escapeVelocity: undefined,
-  expansions: {
-    corpera: false,
-    promo: false,
-    venus: false,
-    colonies: false,
-    prelude: false,
-    prelude2: false,
-    turmoil: false,
-    community: false,
-    ares: false,
-    moon: false,
-    pathfinders: false,
-    ceo: false,
-    starwars: false,
-    underworld: false,
-    deltaProject: false,
-    betterments: false,
-    robantilles: false,
-    solaris: false,
-    idesofmars: false,
-    nuclear: false,
-    venusphase2: false,
-    eternity: false,
-    industries: false,
-    postludes: false,
-    highorbit: false,
-    mercury: false,
-    epic: false,
-    frenchopen: false,
-  },
+  expansions: {...DEFAULT_EXPANSIONS},
   fastModeOption: false,
   includeFanMA: false,
   initialDraftVariant: false,
   modularMA: false,
-  moonExpansion: false,
   moonStandardProjectVariant: false,
   moonStandardProjectVariant1: false,
   coloniesTradeFleetProject: false,
-  pathfindersExpansion: false,
   politicalAgendasExtension: 'Standard',
   gigaTurmoil: false,
   crises: false,
@@ -215,14 +146,11 @@ export const DEFAULT_GAME_OPTIONS: GameOptions = {
   officialMilestoneAwardCount: false,
   preludeDraftVariant: false,
   ceosDraftVariant: false,
-  preludeExtension: false,
-  prelude2Expansion: false,
-  promoCardsOption: false,
   randomMA: RandomMAOptionType.NONE,
   requiresMoonTrackCompletion: false,
   removeNegativeGlobalEventsOption: false,
   requiresVenusTrackCompletion: false,
-  showOtherPlayersVP: false,
+  showVP: 'yours',
   showTimers: true,
   shuffleMapOption: false,
   solarPhaseOption: false,
@@ -230,25 +158,7 @@ export const DEFAULT_GAME_OPTIONS: GameOptions = {
   startingCeos: constants.CEO_CARDS_DEALT_PER_PLAYER,
   startingCorporations: constants.CORPORATION_CARDS_DEALT_PER_PLAYER,
   startingPreludes: constants.PRELUDE_CARDS_DEALT_PER_PLAYER,
-  starWarsExpansion: false,
-  turmoilExtension: false,
-  underworldExpansion: false,
-  deltaProjectExpansion: false,
-  bettermentsExpansion: false,
-  robAntillesExpansion: false,
-  solarisExpansion: false,
-  idesofmarsExpansion: false,
-  nuclearExpansion: false,
-  venusPhase2Expansion: false,
-  eternityExpansion: false,
-  industriesExpansion: false,
-  postludesExpansion: false,
-  highOrbitExpansion: false,
-  mercuryExpansion: false,
-  epicCorporations: false,
-  frenchOpenExpansion: false,
   automa: false,
   undoOption: false,
-  venusNextExtension: false,
   twoCorpsVariant: false,
 };

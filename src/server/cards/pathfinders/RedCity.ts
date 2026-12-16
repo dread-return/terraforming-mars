@@ -36,6 +36,7 @@ export class RedCity extends Card implements IProjectCard {
         }),
         description: 'Requires that Reds are ruling or that you have 2 delegates there. Place the special tile on Mars ADJACENT TO NO GREENERY. NO GREENERY MAY BE PLACED NEXT TO THIS TILE. Decrease your energy production 1 step and increase your M€ production 2 steps. 1 VP per empty space (or hazard) next to this tile.',
         victoryPoints: questionmark(),
+        helpText: 'PolderTech can override Red City\'s greenery-placement restrictions',
       },
     });
   }

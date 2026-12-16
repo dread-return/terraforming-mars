@@ -1683,7 +1683,7 @@ export class EpicHooks {
       if (!p.tableau.has(CardName.ARES_TECHNOLOGY)) {
         continue;
       }
-      const deck = turmoil.globalEventDealer.deck;
+      const deck = turmoil.globalEventDealer.deck.drawPile;
       const n = Math.min(3, deck.length);
       if (n < 2) {
         continue;

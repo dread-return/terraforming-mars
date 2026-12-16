@@ -3,3 +3,4 @@
 *.vue text eol=lf
 # Help pages are checked for their first line; keep Unix line endings on Windows too.
 *.md text eol=lf
+*.less text eol=lf

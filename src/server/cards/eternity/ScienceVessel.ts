@@ -78,7 +78,7 @@ export class ScienceVessel extends Card implements IProjectCard {
         game.defer(new PlaceOceanTile(player)); return undefined;
       }),
     ];
-    if (game.gameOptions.venusNextExtension) {
+    if (game.gameOptions.expansions.venus) {
       opts.push(new SelectOption('Raise Venus 1 step').andThen(() => {
         game.increaseVenusScaleLevel(player, 1); return undefined;
       }));

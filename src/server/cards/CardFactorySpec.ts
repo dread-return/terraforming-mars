@@ -1,4 +1,4 @@
-import {Expansion, GameModule} from '../../common/cards/GameModule';
+import {Expansion} from '@/common/cards/GameModule';
 import {OneOrArray} from '../../common/utils/types';
 import {asArray} from '../../common/utils/utils';
 import {GameOptions} from '../game/GameOptions';
@@ -27,7 +27,7 @@ export type CardFactorySpec<T> = {
   domesWilderness?: boolean;
 }
 
-export function isCompatibleWith(cf: CardFactorySpec<any>, gameOptions: GameOptions): boolean {
+export function isCompatibleWith(cf: CardFactorySpec<unknown>, gameOptions: GameOptions): boolean {
   if (cf.gigaTurmoil === true && gameOptions.gigaTurmoil !== true) {
     return false;
   }
@@ -37,58 +37,5 @@ export function isCompatibleWith(cf: CardFactorySpec<any>, gameOptions: GameOpti
   if (cf.compatibility === undefined) {
     return true;
   }
-  const expansions: Array<GameModule> = asArray(cf.compatibility);
-  return expansions.every((expansion) => {
-    switch (expansion) {
-    case 'venus':
-      return gameOptions.venusNextExtension;
-    case 'colonies':
-      return gameOptions.coloniesExtension;
-    case 'turmoil':
-      return gameOptions.turmoilExtension;
-    case 'prelude':
-      return gameOptions.preludeExtension;
-    case 'prelude2':
-      return gameOptions.prelude2Expansion;
-    case 'moon':
-      return gameOptions.moonExpansion;
-    case 'pathfinders':
-      return gameOptions.pathfindersExpansion;
-    case 'ares':
-      return gameOptions.aresExtension;
-    case 'ceo':
-      return gameOptions.ceoExtension;
-    case 'starwars':
-      return gameOptions.starWarsExpansion;
-    case 'underworld':
-      return gameOptions.underworldExpansion;
-    case 'betterments':
-      return gameOptions.bettermentsExpansion;
-    case 'robantilles':
-      return gameOptions.robAntillesExpansion;
-    case 'solaris':
-      return gameOptions.solarisExpansion;
-    case 'idesofmars':
-      return gameOptions.idesofmarsExpansion;
-    case 'nuclear':
-      return gameOptions.nuclearExpansion;
-    case 'venusphase2':
-      return gameOptions.venusPhase2Expansion;
-    case 'eternity':
-      return gameOptions.eternityExpansion;
-    case 'industries':
-      return gameOptions.industriesExpansion;
-    case 'postludes':
-      return gameOptions.postludesExpansion;
-    case 'highorbit':
-      return gameOptions.highOrbitExpansion;
-    case 'mercury':
-      return gameOptions.mercuryExpansion;
-    case 'epic':
-      return gameOptions.epicCorporations;
-    case 'frenchopen':
-      return gameOptions.frenchOpenExpansion;
-    }
-    throw new Error(`Unhandled expansion type ${expansion}`);
-  });
+  return asArray(cf.compatibility).every((expansion) => gameOptions.expansions[expansion]);
 }

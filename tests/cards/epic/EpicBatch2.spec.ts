@@ -211,7 +211,7 @@ describe('Epic Corporations batch 2', () => {
   });
 
   it('Chaang Fuels Inc. and Solar Enterprises: trade income', () => {
-    const [game, trader, chaang] = testGame(2, {coloniesExtension: true});
+    const [game, trader, chaang] = testGame(2, {expansions: {colonies: true}});
     chaang.playCorporationCard(new ChaangFuelsInc());
     trader.playCorporationCard(new SolarEnterprises());
     runAllActions(game);
@@ -228,8 +228,8 @@ describe('Epic Corporations batch 2', () => {
   });
 
   it('Ares Technology: reorders the top 3 global events', () => {
-    const [game, player] = withCorp(new AresTechnology(), {turmoilExtension: true});
-    const deck = game.turmoil!.globalEventDealer.deck;
+    const [game, player] = withCorp(new AresTechnology(), {expansions: {turmoil: true}});
+    const deck = game.turmoil!.globalEventDealer.deck.drawPile;
     const top = deck[deck.length - 1];
     EpicHooks.beforeTurmoilPhase(game);
     runAllActions(game);
@@ -355,7 +355,7 @@ describe('Epic Corporations batch 2', () => {
     const [game, player] = withCorp(new Blizzcorp());
     const card = fakeCard({name: 'x' as CardName, cost: 10});
     expect(player.getCardCost(card)).eq(9);
-    (game as any).temperature = 0;
+    (game as unknown as {temperature: number}).temperature = 0;
     expect(player.getCardCost(card)).eq(12);
   });
 

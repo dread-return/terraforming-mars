@@ -9,6 +9,7 @@ import {Reds} from '../../../../src/server/turmoil/parties/Reds';
 import {MAX_OXYGEN_LEVEL} from '../../../../src/common/constants';
 import {SelectSpace} from '../../../../src/server/inputs/SelectSpace';
 import {cast} from '../../../../src/common/utils/utils';
+import {DEFAULT_EXPANSIONS} from '@/common/cards/GameModule';
 
 describe('ConvertPlants', () => {
   let card: ConvertPlants;
@@ -18,7 +19,7 @@ describe('ConvertPlants', () => {
     card = new ConvertPlants();
     player = TestPlayer.BLUE.newPlayer();
     const player2 = TestPlayer.RED.newPlayer();
-    Game.newInstance('gameid', [player, player2], player, 'spectatorid', {turmoilExtension: true});
+    Game.newInstance('gameid', [player, player2], player.id, 'spectatorid', {expansions: {...DEFAULT_EXPANSIONS, turmoil: true}});
   });
 
   it('Can not act without plants', () => {

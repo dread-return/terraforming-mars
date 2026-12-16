@@ -16,7 +16,7 @@ describe('ExpeditionVehicles', () => {
   for (const run of onTilePlacedRuns) {
     it('onTilePlaced ' + run.idx, () => {
       const card = new ExpeditionVehicles();
-      const [game, player, player2] = testGame(2, {underworldExpansion: true});
+      const [game, player, player2] = testGame(2, {expansions: {underworld: true}});
 
       const spaces = game.board.getAvailableSpacesOnLand(player);
       const neighbor = spaces[0];
@@ -35,7 +35,7 @@ describe('ExpeditionVehicles', () => {
 
   it('onTilePlaced on the Venus Phase 2 map does not crash and draws for an isolated tile', () => {
     const card = new ExpeditionVehicles();
-    const [game, player] = testGame(2, {underworldExpansion: true, venusNextExtension: true, venusPhase2Expansion: true});
+    const [game, player] = testGame(2, {expansions: {underworld: true, venus: true, venusphase2: true}});
     player.playedCards.push(card);
 
     const [space] = VenusPhase2Expansion.availableSpaces(player, TileType.CITY);
@@ -47,7 +47,7 @@ describe('ExpeditionVehicles', () => {
 
   it('A neutral cube is not an adjacent tile', () => {
     const card = new ExpeditionVehicles();
-    const [game, player] = testGame(2, {underworldExpansion: true});
+    const [game, player] = testGame(2, {expansions: {underworld: true}});
 
     const spaces = game.board.getAvailableSpacesOnLand(player);
     const neighbor = spaces[0];
@@ -67,7 +67,7 @@ describe('ExpeditionVehicles', () => {
   ] as const) {
     it('Does not draw during WGT' + JSON.stringify(run), () => {
       const card = new ExpeditionVehicles();
-      const [game, player] = testGame(2, {underworldExpansion: true});
+      const [game, player] = testGame(2, {expansions: {underworld: true}});
 
       const spaces = game.board.getAvailableSpacesForOcean(player);
       const space = spaces[0];

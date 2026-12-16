@@ -98,7 +98,7 @@ describe('IndividualTracks', () => {
 
     it('does not move once oxygen is maxed out', () => {
       game.increaseOxygenLevel(player, 2);
-      (game as any).oxygenLevel = game.max.oxygen;
+      (game as unknown as {oxygenLevel: number}).oxygenLevel = game.max.oxygen;
       game.increaseOxygenLevel(player, 1);
       expect(positions(player).oxygen).eq(2);
     });

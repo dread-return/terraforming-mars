@@ -98,7 +98,7 @@ async function main() {
       const player = this.player;
       const game = player.game;
       if (game === currentGame) {
-        const open = game.colonies.filter((c) => c.isActive && c.visitor === undefined);
+        const open = game.colonies.filter((c) => c.isActive && c.visitors.length === 0);
         const cost = (base: number) => base - player.colonies.tradeDiscount;
         trades.push({
           player: player.name, gen: game.generation, colony: colony.name, track: colony.trackPosition,
@@ -131,8 +131,8 @@ async function main() {
       player.botDifficulty = 'medium';
       return player;
     });
-    const game = Game.newInstance(safeCast(generateRandomId('g'), isGameId), players, players[0],
-      safeCast(generateRandomId('s'), isSpectatorId), gameOptionsFromConfig(config, BoardName.THARSIS), rng.next());
+    const game = Game.newInstance(safeCast(generateRandomId('g'), isGameId), players, players[0].id,
+      safeCast(generateRandomId('s'), isSpectatorId), gameOptionsFromConfig(config, BoardName.THARSIS), new SeededRandom(rng.next()));
     currentGame = game;
     trades = [];
     const bot = new HeuristicBot(rng, Infinity);

@@ -52,8 +52,8 @@ export const PaymentWidgetMixin = defineComponent({
     ): Ledger {
       const ledger = newDefaultLedger();
 
-      function isStandardResource(x: any): x is keyof Units {
-        return ALL_RESOURCES.includes(x);
+      function isStandardResource(x: unknown): x is keyof Units {
+        return typeof x === 'string' && (ALL_RESOURCES as ReadonlyArray<string>).includes(x);
       }
 
       const available = this.getAvailableUnits();
@@ -68,7 +68,7 @@ export const PaymentWidgetMixin = defineComponent({
         // Epic Corporations: show the corporation's own resource (robots, alloy, science...).
         const epicType = this.playerinput.epicResourceType;
         if (unit === 'epicResources' && epicType !== undefined) {
-          ledger[unit].icon = 'resource_icon--epic-' + epicType.toLowerCase().replace(/ /g, '-');
+          ledger[unit].icon = 'resource-icon--epic-' + epicType.toLowerCase().replace(/ /g, '-');
           ledger[unit].label = epicType;
         }
       }
@@ -94,35 +94,39 @@ export const PaymentWidgetMixin = defineComponent({
       return true;
     },
 
+    /** The card being paid for, in the components that have one (SelectProjectCardToPlay). */
+    paymentCard(): CardModel | undefined {
+      return (this as unknown as {card?: CardModel}).card;
+    },
     getResourceRate(unit: SpendableResource): number {
       switch (unit) {
       case 'steel':
         // Epic Corporations (Vanguard): steel can be worth more for this card.
-        return (this as any).card?.paymentOverrides?.steelValue ?? this.playerView.thisPlayer.steelValue;
+        return this.paymentCard()?.paymentOverrides?.steelValue ?? this.playerView.thisPlayer.steelValue;
       case 'titanium':
         return this.getTitaniumResourceRate();
       case 'energy':
         // Epic Corporations (Milky Skyway): energy is worth 2 M€ for city cards and the city standard project.
         // Giga Turmoil (Empower policy 1): energy is worth more than 1 M€.
-        return (this as any).card?.paymentOverrides?.energyValue ??
-          (this as any).card?.standardProjectCanPayWith?.energyValue ??
+        return this.paymentCard()?.paymentOverrides?.energyValue ??
+          this.paymentCard()?.standardProjectCanPayWith?.energyValue ??
           this.playerView.thisPlayer.energyValue ?? DEFAULT_PAYMENT_VALUES[unit];
       case 'plants':
         // Epic Corporations (OmniDrone Labs): plants are worth 2 M€ for science cards.
-        return (this as any).card?.paymentOverrides?.plantsValue ?? DEFAULT_PAYMENT_VALUES[unit];
+        return this.paymentCard()?.paymentOverrides?.plantsValue ?? DEFAULT_PAYMENT_VALUES[unit];
       case 'epicResources':
         // Epic Corporations: each corporation resource's value depends on the card.
-        return (this as any).card?.paymentOverrides?.epicValue ??
-          (this as any).card?.standardProjectCanPayWith?.epicValue ??
+        return this.paymentCard()?.paymentOverrides?.epicValue ??
+          this.paymentCard()?.standardProjectCanPayWith?.epicValue ??
           (this.playerinput.type === 'payment' ? this.playerinput.epicValue : undefined) ?? DEFAULT_PAYMENT_VALUES[unit];
       case 'heat': {
         // Eternity (Venusia): heat pays for standard projects at its own rate.
-        const heatValue = (this as any).card?.standardProjectCanPayWith?.heatValue;
+        const heatValue = this.paymentCard()?.standardProjectCanPayWith?.heatValue;
         return typeof heatValue === 'number' ? heatValue : DEFAULT_PAYMENT_VALUES[unit];
       }
       case 'graphene':
         // Epic Corporations (Carbon Nanosystems): graphene can be worth more.
-        return (this as any).card?.paymentOverrides?.grapheneValue ?? DEFAULT_PAYMENT_VALUES[unit];
+        return this.paymentCard()?.paymentOverrides?.grapheneValue ?? DEFAULT_PAYMENT_VALUES[unit];
       case 'floaters':
         // Venus Phase 2: floaters paying for Venus standard projects (Negative Mass Fluids makes them worth more).
         return (this.playerinput.type === 'projectCard' ? this.playerinput.floaterValue : undefined) ?? DEFAULT_PAYMENT_VALUES[unit];

@@ -22,7 +22,7 @@ describe('Omegalaxy', () => {
 
 describe('Solaris deck', () => {
   it('includes Self-Replicating Robots without Promos, and Omegalaxy', () => {
-    const cards = new GameCards({...DEFAULT_GAME_OPTIONS, solarisExpansion: true});
+    const cards = new GameCards({...DEFAULT_GAME_OPTIONS, expansions: {...DEFAULT_GAME_OPTIONS.expansions, solaris: true}});
     expect(cards.getProjectCards().map((c) => c.name)).includes(CardName.SELF_REPLICATING_ROBOTS);
     expect(cards.getProjectCards().map((c) => c.name)).includes(CardName.STELLAR_ENGINE);
     expect(cards.getProjectCards().map((c) => c.name)).not.includes(CardName.WISH_MACHINE);

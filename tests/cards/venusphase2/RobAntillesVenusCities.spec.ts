@@ -16,15 +16,15 @@ describe('Rob Antilles Venus cities (Venus Phase 2)', () => {
   it('join the deck only with Venus Phase 2', () => {
     const inDeck = (game: ReturnType<typeof testGame>[0]) =>
       [...game.projectDeck.drawPile, ...game.players.flatMap((p) => p.dealtProjectCards)].map((c) => c.name);
-    const [without] = testGame(2, {robAntillesExpansion: true, venusNextExtension: true});
+    const [without] = testGame(2, {expansions: {robantilles: true, venus: true}});
     expect(inDeck(without)).does.not.include(CardName.CLOUD_CITY_RA);
-    const [withVenus] = testGame(2, {robAntillesExpansion: true, venusNextExtension: true, venusPhase2Expansion: true});
+    const [withVenus] = testGame(2, {expansions: {robantilles: true, venus: true, venusphase2: true}});
     expect(inDeck(withVenus)).includes(CardName.CLOUD_CITY_RA);
     expect(inDeck(withVenus)).includes(CardName.TROPOSPHERIC_CITY);
   });
 
   it('Cloud City: 12% Venus, a city on a non-Gas-Mine Venus space, floater action and VP', () => {
-    const [game, player] = testGame(2, {robAntillesExpansion: true, venusNextExtension: true, venusPhase2Expansion: true});
+    const [game, player] = testGame(2, {expansions: {robantilles: true, venus: true, venusphase2: true}});
     const card = new CloudCity();
     expect(card.canPlay(player)).is.false;
     setVenusScaleLevel(game, 12);
@@ -50,7 +50,7 @@ describe('Rob Antilles Venus cities (Venus Phase 2)', () => {
   });
 
   it('Tropospheric City: a city on Venus, 1 VP per 2 Venus tags', () => {
-    const [game, player] = testGame(2, {robAntillesExpansion: true, venusNextExtension: true, venusPhase2Expansion: true});
+    const [game, player] = testGame(2, {expansions: {robantilles: true, venus: true, venusphase2: true}});
     const card = new TroposphericCity();
     player.playCard(card);
     runAllActions(game);

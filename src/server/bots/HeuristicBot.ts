@@ -458,7 +458,7 @@ export class HeuristicBot implements IBot {
     if (option instanceof SelectCardToPlay) {
       const responses: Array<InputResponse> = [];
       option.cards.forEach((card, i) => {
-        if (option.enabled?.[i] === false) {
+        if (option.config?.enabled?.[i] === false) {
           return;
         }
         // Two ways to pay: spending steel, titanium, heat and card resources first, or M€ first. Usually the first is
@@ -644,7 +644,7 @@ export class HeuristicBot implements IBot {
       }
     }
     if (input instanceof SelectCardToPlay) {
-      const candidates = input.cards.filter((_, i) => input.enabled?.[i] !== false);
+      const candidates = input.cards.filter((_, i) => input.config?.enabled?.[i] !== false);
       if (candidates.length > 0) {
         // Cheapest first: the likeliest to be affordable and the least to give up.
         const card = [...candidates].sort((a, b) => (a.cost ?? 0) - (b.cost ?? 0))[0];
@@ -654,7 +654,7 @@ export class HeuristicBot implements IBot {
     if (input instanceof SelectCard && input.config.max > 0) {
       const chosen = this.chooseCards(input, player);
       if (chosen !== undefined) {
-        return {type: 'card', cards: chosen as Array<any>};
+        return {type: 'card', cards: chosen as Array<CardName>};
       }
     }
     return this.random.decide(input, player, attempt);
@@ -824,7 +824,7 @@ export class HeuristicBot implements IBot {
   }
 
   /** Cards to choose, for the kinds of choice where a rule beats a coin flip. Undefined leaves it to the random bot. */
-  private chooseCards(input: SelectCard<any>, player: IPlayer): Array<string> | undefined {
+  private chooseCards(input: SelectCard<ICard>, player: IPlayer): Array<string> | undefined {
     const title = titleOf(input).toLowerCase();
     const enabled = input.cards.filter((_, i) => input.config.enabled?.[i] !== false) as Array<ICard>;
     if (enabled.length === 0) {
@@ -955,7 +955,7 @@ export class HeuristicBot implements IBot {
    * Research: buy the cards that are worth more than the 3 M€ to buy them, best first, as many as there's money for
    * (keeping some to play them) and time to play.
    */
-  private cardsToBuy(input: SelectCard<any>, cards: ReadonlyArray<ICard>, player: IPlayer): Array<string> {
+  private cardsToBuy(input: SelectCard<ICard>, cards: ReadonlyArray<ICard>, player: IPlayer): Array<string> {
     const left = this.values.generationsLeft(player.game);
     const buyCost = CARD_BUY_COST * moneyRate(player, CARD_BUY_COST, left);
     const priced = cards.map((card) => ({card, net: this.netPrice(card, player)}))

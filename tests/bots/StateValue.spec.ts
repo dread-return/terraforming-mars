@@ -167,8 +167,8 @@ describe('StateValue', () => {
   });
 
   it('counts the Moon rates when the Moon has to be finished', () => {
-    const [moon, moonPlayer] = testGame(2, {moonExpansion: true, requiresMoonTrackCompletion: true});
-    const [plain] = testGame(2, {moonExpansion: true});
+    const [moon, moonPlayer] = testGame(2, {expansions: {moon: true}, requiresMoonTrackCompletion: true});
+    const [plain] = testGame(2, {expansions: {moon: true}});
     expect(expectedLength(moon)).gt(expectedLength(plain));
 
     setOxygenLevel(moon, 14);
@@ -179,13 +179,13 @@ describe('StateValue', () => {
   });
 
   it('having to finish Venus adds about a generation, not one per Venus step', () => {
-    const [plain] = testGame(2, {venusNextExtension: true, solarPhaseOption: true});
-    const [required] = testGame(2, {venusNextExtension: true, requiresVenusTrackCompletion: true});
+    const [plain] = testGame(2, {expansions: {venus: true}, solarPhaseOption: true});
+    const [required] = testGame(2, {expansions: {venus: true}, requiresVenusTrackCompletion: true});
     expect(expectedLength(required) - expectedLength(plain)).closeTo(WEIGHTS.planetLength, 1e-9);
   });
 
   it('Venus steps that catch up with Mars are worth extra, steps beyond that are not', () => {
-    const [game] = testGame(2, {venusNextExtension: true, requiresVenusTrackCompletion: true});
+    const [game] = testGame(2, {expansions: {venus: true}, requiresVenusTrackCompletion: true});
     setOxygenLevel(game, 7);
     setTemperature(game, -12);
     const at = (venus: number) => {

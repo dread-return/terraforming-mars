@@ -1,12 +1,12 @@
 import {expect} from 'chai';
-import {testGame} from '../../TestGame';
+import {testGame, TestGameOptions} from '../../TestGame';
 import {addCity, addGreenery, addOcean, fakeCard, runAllActions, setOxygenLevel, setTemperature, setVenusScaleLevel} from '../../TestingUtils';
 import {cast} from '../../../src/common/utils/utils';
 import {TestPlayer} from '../../TestPlayer';
 import {IGame} from '../../../src/server/IGame';
 import {EPIC_CARD_MANIFEST} from '../../../src/server/cards/epic/EpicCardManifest';
 import {GameCards} from '../../../src/server/GameCards';
-import {DEFAULT_GAME_OPTIONS, GameOptions} from '../../../src/server/game/GameOptions';
+import {DEFAULT_GAME_OPTIONS} from '../../../src/server/game/GameOptions';
 import {CardName} from '../../../src/common/cards/CardName';
 import {Tag} from '../../../src/common/cards/Tag';
 import {CardType} from '../../../src/common/cards/CardType';
@@ -42,8 +42,8 @@ import {TileType} from '../../../src/common/TileType';
 import {Tardigrades} from '../../../src/server/cards/base/Tardigrades';
 import {Birds} from '../../../src/server/cards/base/Birds';
 
-function corpNames(options: Partial<GameOptions>): Array<CardName> {
-  return new GameCards({...DEFAULT_GAME_OPTIONS, ...options}).getCorporationCards().map((c) => c.name);
+function corpNames(options: Partial<TestGameOptions>): Array<CardName> {
+  return new GameCards({...DEFAULT_GAME_OPTIONS, ...options, expansions: {...DEFAULT_GAME_OPTIONS.expansions, ...options.expansions}}).getCorporationCards().map((c) => c.name);
 }
 
 function playCorp(player: TestPlayer, corp: ICorporationCard) {
@@ -54,14 +54,14 @@ function playCorp(player: TestPlayer, corp: ICorporationCard) {
 describe('Epic Corporations', () => {
   describe('Epic Corporations expansion gating', () => {
     it('are in the deck with Epic Corporations, and not with Corporate Era alone', () => {
-      expect(corpNames({epicCorporations: true})).to.include(CardName.BIOME);
-      expect(corpNames({corporateEra: true})).to.not.include(CardName.BIOME);
+      expect(corpNames({expansions: {epic: true}})).to.include(CardName.BIOME);
+      expect(corpNames({expansions: {corpera: true}})).to.not.include(CardName.BIOME);
       // Corporate Era is back to its own corporations.
-      expect(corpNames({corporateEra: true})).to.include(CardName.CREDICOR);
+      expect(corpNames({expansions: {corpera: true}})).to.include(CardName.CREDICOR);
     });
 
     it('corps that need another expansion only join with it', () => {
-      const plain = corpNames({epicCorporations: true});
+      const plain = corpNames({expansions: {epic: true}});
       expect(plain).to.not.include(CardName.HARBINGER);
       expect(plain).to.not.include(CardName.LOBOS_DEL_CIELO);
       expect(plain).to.not.include(CardName.TEPCO);
@@ -69,8 +69,7 @@ describe('Epic Corporations', () => {
       expect(plain).to.not.include(CardName.SPARTANS_SECURITY);
       expect(plain).to.not.include(CardName.PSI_CORPS);
 
-      const full = corpNames({epicCorporations: true, coloniesExtension: true, venusNextExtension: true, nuclearExpansion: true,
-        solarisExpansion: true, pathfindersExpansion: true, preludeExtension: true});
+      const full = corpNames({expansions: {epic: true, colonies: true, venus: true, nuclear: true, solaris: true, pathfinders: true, prelude: true}});
       expect(full).to.include.members([CardName.HARBINGER, CardName.LOBOS_DEL_CIELO, CardName.TEPCO, CardName.GALACTICER,
         CardName.SPARTANS_SECURITY, CardName.PSI_CORPS]);
     });
@@ -273,10 +272,7 @@ describe('Epic Corporations', () => {
 
 function richGame(): [IGame, TestPlayer, TestPlayer] {
   const [game, player, other] = testGame(2, {
-    corporateEra: true,
-    venusNextExtension: true, coloniesExtension: true, preludeExtension: true,
-    nuclearExpansion: true, solarisExpansion: true, promoCardsOption: true,
-    turmoilExtension: true, pathfindersExpansion: true, mercuryExpansion: true,
+    expansions: {corpera: true, venus: true, colonies: true, prelude: true, nuclear: true, solaris: true, promo: true, turmoil: true, pathfinders: true, mercury: true},
   });
   setTemperature(game, 0);
   setOxygenLevel(game, 8);

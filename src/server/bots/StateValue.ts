@@ -153,7 +153,7 @@ function tracks(game: IGame): Array<Track> {
     },
     {done: game.board.getOceanSpaces().length, total: max.oceans},
   ];
-  if (game.gameOptions.venusNextExtension && game.gameOptions.requiresVenusTrackCompletion) {
+  if (game.gameOptions.expansions.venus && game.gameOptions.requiresVenusTrackCompletion) {
     result.push({done: game.getVenusScaleLevel() / max.venusStep, total: max.venus / max.venusStep, planet: true});
   }
   // The Moon's three rates, when the game only ends once they are maxed too.
@@ -357,7 +357,7 @@ export function playerValue(game: IGame, player: IPlayer, left: number = generat
   }
 
   // Colonies: each owned colony pays its colony bonus whenever anyone trades there, and extra trade fleets trade.
-  if (game.gameOptions.coloniesExtension) {
+  if (game.gameOptions.expansions.colonies) {
     const future = annuity(left - 1);
     for (const colony of game.colonies) {
       const mine = colony.colonies.filter((id) => id === player.id).length;

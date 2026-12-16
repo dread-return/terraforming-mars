@@ -9,6 +9,7 @@ import {Resource} from '../Resource';
  * fight it: pay 5 M€ + the generation + the player cubes already on it, place a cube and gain 1 TR. Some assets can be
  * traded in for M€ that only pay for that cube.
  */
+// eslint-disable-next-line no-restricted-syntax
 export enum CrisisName {
   AI_DANGERS = 'AI Dangers',
   ATMOSPHERE_THINNING = 'Atmosphere Thinning',

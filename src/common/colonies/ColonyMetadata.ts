@@ -39,7 +39,7 @@ export type ColonyMetadata = Readonly<{
   colonySpaces?: number,
 }>;
 
-type InputBenefit<T extends Benefit<any, any>> = {
+type InputBenefit<T extends Benefit<unknown, unknown>> = {
   description: string,
   type: ColonyBenefit,
   quantity?: T['quantity'],

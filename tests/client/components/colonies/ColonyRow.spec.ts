@@ -16,7 +16,7 @@ describe('ColonyRow', () => {
           isActive: false,
           name: ColonyName.GANYMEDE,
           trackPosition: 1,
-          visitor: undefined,
+          visitors: [],
         },
       },
     });
@@ -28,7 +28,7 @@ describe('ColonyRow', () => {
       ...globalConfig,
       props: {
         metadata: getColonyOrThrow(name),
-        colony: {colonies: [], isActive: true, name, trackPosition: 1, visitor: undefined},
+        colony: {colonies: [], isActive: true, name, trackPosition: 1, visitors: []},
       },
     });
     return wrapper.findAllComponents({name: 'ColonySpace'}).filter((s) => s.props('marker') === true);

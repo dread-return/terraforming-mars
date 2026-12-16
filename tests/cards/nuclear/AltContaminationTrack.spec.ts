@@ -20,7 +20,7 @@ describe('Alt. Contamination track', () => {
   });
 
   it('gives heat at 2, a Nuclear Zone at 4 and energy at 6', () => {
-    const [game, player] = testGame(2, {nuclearExpansion: true, altContaminationTrack: true});
+    const [game, player] = testGame(2, {expansions: {nuclear: true}, altContaminationTrack: true});
     player.onCardPlayed(radioactive(2));
     runAllActions(game);
     expect(player.heat).eq(1);
@@ -39,7 +39,7 @@ describe('Alt. Contamination track', () => {
   });
 
   it('gives 2 data at 14 and a science resource at 18', () => {
-    const [game, player] = testGame(2, {nuclearExpansion: true, altContaminationTrack: true});
+    const [game, player] = testGame(2, {expansions: {nuclear: true}, altContaminationTrack: true});
     const dataCard = fakeCard({resourceType: CardResource.DATA});
     const scienceCard = fakeCard({resourceType: CardResource.SCIENCE});
     player.playedCards.push(dataCard, scienceCard);
@@ -54,7 +54,7 @@ describe('Alt. Contamination track', () => {
   });
 
   it('stops at 20, where it gives 2 radiation', () => {
-    const [game, player] = testGame(2, {nuclearExpansion: true, altContaminationTrack: true});
+    const [game, player] = testGame(2, {expansions: {nuclear: true}, altContaminationTrack: true});
     const holder = fakeCard({resourceType: CardResource.RADIATION});
     player.playedCards.push(holder);
     game.contamination = 19;
@@ -65,7 +65,7 @@ describe('Alt. Contamination track', () => {
   });
 
   it('the standard track is unchanged without the option', () => {
-    const [game, player] = testGame(2, {nuclearExpansion: true});
+    const [game, player] = testGame(2, {expansions: {nuclear: true}});
     player.onCardPlayed(radioactive(2));
     runAllActions(game);
     expect(player.heat).eq(0);

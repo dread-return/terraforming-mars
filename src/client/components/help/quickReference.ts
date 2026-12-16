@@ -101,6 +101,7 @@ export const QUICK_REFERENCE: ReadonlyArray<QuickReferenceEntry> = [
   expansion('deltaProject', 'Delta Project', [
     'Everyone has the Delta Project card. Spend energy to move up its track; each step needs the matching tags. You gain what\'s next to your position.',
   ]),
+  expansion('extras', 'Extras', ['The Dutch Open cards (Floyd Continuum, New Holland, Polder Tech Dutch, Quantum Research), which the official game moved out of Promos.']),
   expansion('betterments', 'Corporate Betterments', ['A card pack: many cards reward one kind of tag, and some share their payout with the other players.'], rulesUrl('corporate-betterments')),
   expansion('robantilles', 'Rob Antilles', ['A card pack with special tiles: build next to one to collect its bonus, and its owner gets 1 M€.'], rulesUrl('rob-antilles')),
   expansion('solaris', 'Solaris', [

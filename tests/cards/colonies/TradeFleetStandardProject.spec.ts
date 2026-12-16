@@ -31,13 +31,13 @@ describe('TradeFleetStandardProject', () => {
   }
 
   beforeEach(() => {
-    [game, player, player2] = testGame(2, {coloniesExtension: true, coloniesTradeFleetProject: true});
+    [game, player, player2] = testGame(2, {expansions: {colonies: true}, coloniesTradeFleetProject: true});
   });
 
   it('is offered only with Colonies and the option', () => {
     expect(game.standardProjects.map(toName)).includes(CardName.TRADE_FLEET_STANDARD_PROJECT);
 
-    const [noOption] = testGame(2, {coloniesExtension: true});
+    const [noOption] = testGame(2, {expansions: {colonies: true}});
     expect(noOption.standardProjects.map(toName)).does.not.include(CardName.TRADE_FLEET_STANDARD_PROJECT);
 
     const [noColonies] = testGame(2, {coloniesTradeFleetProject: true});

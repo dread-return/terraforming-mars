@@ -81,7 +81,7 @@ describe('Ides of Mars production and simple cards', () => {
 
   it('Museum of Terraformation: 1 TR per maxed parameter', () => {
     const card = new MuseumOfTerraformation();
-    const [game, player] = testGame(2, {venusNextExtension: true});
+    const [game, player] = testGame(2, {expansions: {venus: true}});
     setTemperature(game, 8);
     setOxygenLevel(game, 14);
     const tr = player.terraformRating;
@@ -104,7 +104,7 @@ describe('Ides of Mars production and simple cards', () => {
 
   it('Three Planets System', () => {
     const card = new ThreePlanetsSystem();
-    const [game, player] = testGame(2, {venusNextExtension: true});
+    const [game, player] = testGame(2, {expansions: {venus: true}});
     expect(card.canPlay(player)).is.false;
     setOxygenLevel(game, 6);
     expect(card.canPlay(player)).is.true;
@@ -166,7 +166,7 @@ describe('Ides of Mars production and simple cards', () => {
 
   it('Venusian Ground Laboratory: X M€ + X steel to X titanium', () => {
     const card = new VenusianGroundLaboratory();
-    const [game, player] = testGame(2, {venusNextExtension: true});
+    const [game, player] = testGame(2, {expansions: {venus: true}});
     expect(card.canPlay(player)).is.false;
     setVenusScaleLevel(game, 8);
     expect(card.canPlay(player)).is.true;
@@ -221,7 +221,7 @@ describe('Ides of Mars production and simple cards', () => {
 
   it('Floating Rig', () => {
     const card = new FloatingRig();
-    const [game, player] = testGame(2, {venusNextExtension: true});
+    const [game, player] = testGame(2, {expansions: {venus: true}});
     expect(card.canPlay(player)).is.true;
     setVenusScaleLevel(game, 18);
     expect(card.canPlay(player)).is.false;

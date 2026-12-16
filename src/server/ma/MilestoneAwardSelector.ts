@@ -11,7 +11,8 @@ import {AwardName, awardNames} from '../../common/ma/AwardName';
 import {synergies} from './MilestoneAwardSynergies';
 import {isCompatible, MAManifest} from './MAManifest';
 import {intersection} from '../../common/utils/utils';
-import {validateCustomMA} from '../../common/ma/CustomMA';
+import {CustomMA, validateCustomMA} from '../../common/ma/CustomMA';
+import {Expansions, MODULE_NAMES} from '../../common/cards/GameModule';
 
 type DrawnMilestonesAndAwards = {
   milestones: Array<MilestoneName>,
@@ -92,11 +93,11 @@ export function chooseMilestonesAndAwards(gameOptions: GameOptions): DrawnMilest
     case BoardName.ELYSIUM:
     case BoardName.UTOPIA_PLANITIA:
     case BoardName.ARABIA_TERRA:
-    case BoardName.AMAZONIS:
+    case BoardName.AMAZONIS_PLANITIA_FAN:
+    case BoardName.TERRA_CIMMERIA_FAN:
     case BoardName.TERRA_CIMMERIA:
-    case BoardName.TERRA_CIMMERIA_NOVA:
+    case BoardName.VASTITAS_BOREALIS_FAN:
     case BoardName.VASTITAS_BOREALIS:
-    case BoardName.VASTITAS_BOREALIS_NOVA:
     case BoardName.AMAZONIS_PLANITIA:
       board.milestones.push(...milestoneManifest.boards[boardName]);
       board.awards.push(...awardManifest.boards[gameOptions.boardName]);
@@ -104,19 +105,19 @@ export function chooseMilestonesAndAwards(gameOptions: GameOptions): DrawnMilest
     default:
       return getRandomMilestonesAndAwards(gameOptions, requiredQty, LIMITED_SYNERGY);
     }
-    if (gameOptions.venusNextExtension) {
+    if (gameOptions.expansions.venus) {
       push(milestoneManifest.expansions['venus'], awardManifest.expansions['venus']);
     }
-    if (gameOptions.aresExtension) {
+    if (gameOptions.expansions.ares) {
       push(milestoneManifest.expansions['ares'], awardManifest.expansions['ares']);
     }
-    if (gameOptions.mercuryExpansion) {
+    if (gameOptions.expansions.mercury) {
       // Mercury vs Mars: one of its milestones and one of its awards, at random. Solarist needs Pathfinders.
-      const milestones: Array<MilestoneName> = gameOptions.pathfindersExpansion ? ['Solarist', 'Opportunist', 'Starman'] : ['Opportunist', 'Starman'];
+      const milestones: Array<MilestoneName> = gameOptions.expansions.pathfinders ? ['Solarist', 'Opportunist', 'Starman'] : ['Opportunist', 'Starman'];
       const awards: Array<AwardName> = ['Tycoonist', 'Daedalus', 'Colonist'];
       push([milestones[Math.floor(Math.random() * milestones.length)]], [awards[Math.floor(Math.random() * awards.length)]]);
     }
-    if (gameOptions.moonExpansion) {
+    if (gameOptions.expansions.moon) {
       // One MA will reward moon tags, the other will reward moon tiles.
       if (Math.random() > 0.5) {
         push(['One Giant Step'], ['Lunar Magnate']);
@@ -148,7 +149,8 @@ export function chooseMilestonesAndAwards(gameOptions: GameOptions): DrawnMilest
     if (gameOptions.customMA === undefined) {
       throw new Error('Manual milestones and awards require customMA');
     }
-    validateCustomMA(gameOptions.customMA, gameOptions.randomMA, gameOptions.venusNextExtension);
+    validateCustomMA(gameOptions.customMA, gameOptions.randomMA);
+    validateCustomMAExpansions(gameOptions.customMA, gameOptions.expansions);
     drawnMilestonesAndAwards = {
       milestones: [...gameOptions.customMA.milestones],
       awards: [...gameOptions.customMA.awards],
@@ -162,8 +164,8 @@ export function chooseMilestonesAndAwards(gameOptions: GameOptions): DrawnMilest
 }
 
 /** How many milestones, and how many awards, the official game shows: 5, or 6 with Venus Next. */
-export function officialCount(gameOptions: Pick<GameOptions, 'venusNextExtension'>): number {
-  return gameOptions.venusNextExtension ? 6 : 5;
+export function officialCount(gameOptions: Pick<GameOptions, 'expansions'>): number {
+  return gameOptions.expansions.venus ? 6 : 5;
 }
 
 /** `count` entries of `list` at random, in their original order. */
@@ -178,6 +180,31 @@ function pickSome<T>(list: ReadonlyArray<T>, count: number): Array<T> {
   inplaceShuffle(chosen, UnseededRandom.INSTANCE);
   const keep = new Set(chosen.slice(0, count));
   return list.filter((entry) => keep.has(entry));
+}
+
+/**
+ * Throws an Error when a hand-picked milestone or award needs an expansion that isn't in the game.
+ *
+ * Without it, the game can't be shown, such as the Politician award without Turmoil. `validateCustomMA` does the
+ * other checks.
+ */
+export function validateCustomMAExpansions(customMA: CustomMA | undefined, expansions: Readonly<Expansions>): void {
+  if (customMA === undefined) {
+    return;
+  }
+  for (const name of customMA.milestones) {
+    maybeThrowMissingExpansion(name, milestoneManifest, expansions);
+  }
+  for (const name of customMA.awards) {
+    maybeThrowMissingExpansion(name, awardManifest, expansions);
+  }
+}
+
+function maybeThrowMissingExpansion<T extends string>(name: T, manifest: MAManifest<T, unknown>, expansions: Readonly<Expansions>): void {
+  const expansion = manifest.all[name].compatibility;
+  if (expansion !== undefined && expansions[expansion] !== true) {
+    throw new Error(`${name} needs the ${MODULE_NAMES[expansion]} expansion`);
+  }
 }
 
 /** Boards with no volcanic spaces. Exported for tests. */
@@ -197,7 +224,7 @@ export const BOARDS_WITHOUT_VOLCANIC_SPACES: ReadonlyArray<BoardName> = [
  * exported for tests
  */
 export function getCandidates(gameOptions: GameOptions): [Array<MilestoneName>, Array<AwardName>] {
-  function include<T extends string>(name: T, manifest: MAManifest<T, any>): boolean {
+  function include<T extends string>(name: T, manifest: MAManifest<T, unknown>): boolean {
     // Never include deprecated MAs in random candidates.  They generally have "more official" versions that will be
     // considered for inclusion.
     if (manifest.all[name].deprecated) {

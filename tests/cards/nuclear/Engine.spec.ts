@@ -44,7 +44,7 @@ function placeZones(game: IGame, player: TestPlayer) {
 
 describe('Nuclear engine', () => {
   it('Radioactive tags move the contamination track, only with Nuclear on', () => {
-    const [game, player] = testGame(2, {nuclearExpansion: true});
+    const [game, player] = testGame(2, {expansions: {nuclear: true}});
     player.onCardPlayed(radioactive(2));
     expect(game.contamination).eq(2);
 
@@ -54,7 +54,7 @@ describe('Nuclear engine', () => {
   });
 
   it('step 3 places a Nuclear Zone owned by the player', () => {
-    const [game, player] = testGame(2, {nuclearExpansion: true});
+    const [game, player] = testGame(2, {expansions: {nuclear: true}});
     player.onCardPlayed(radioactive(3));
     runAllActions(game);
     const select = cast(player.popWaitingFor(), SelectSpace);
@@ -65,7 +65,7 @@ describe('Nuclear engine', () => {
   });
 
   it('steps 5 and 13 give radiation', () => {
-    const [game, player] = testGame(2, {nuclearExpansion: true});
+    const [game, player] = testGame(2, {expansions: {nuclear: true}});
     const card = new UraniumEnrichmentHolder();
     player.playedCards.push(card);
     player.onCardPlayed(radioactive(5));
@@ -78,21 +78,21 @@ describe('Nuclear engine', () => {
   });
 
   it('the track stops at 19', () => {
-    const [game, player] = testGame(2, {nuclearExpansion: true});
+    const [game, player] = testGame(2, {expansions: {nuclear: true}});
     game.contamination = 18;
     player.onCardPlayed(radioactive(4));
     expect(game.contamination).eq(19);
   });
 
   it('the contamination level survives a save and reload', () => {
-    const [game] = testGame(2, {nuclearExpansion: true});
+    const [game] = testGame(2, {expansions: {nuclear: true}});
     game.contamination = 7;
     const serialized = game.serialize();
     expect(serialized.contamination).eq(7);
   });
 
   it('placing next to a Nuclear Zone costs 2 M€ without Ares', () => {
-    const [game, player] = testGame(2, {nuclearExpansion: true});
+    const [game, player] = testGame(2, {expansions: {nuclear: true}});
     const zone = game.board.getAvailableSpacesOnLand(player)[10];
     game.addTile(player, zone, {tileType: TileType.NUCLEAR_ZONE});
     const next = game.board.getAdjacentSpaces(zone).find((s) => s.tile === undefined && s.spaceType === 'land')!;
@@ -105,7 +105,7 @@ describe('Nuclear engine', () => {
   });
 
   it('the base Nuclear Zone also costs 2 M€ to place next to in Nuclear games', () => {
-    const [game, player] = testGame(2, {nuclearExpansion: true});
+    const [game, player] = testGame(2, {expansions: {nuclear: true}});
     new NuclearZone().play(player);
     runAllActions(game);
     const select = cast(player.popWaitingFor(), SelectSpace);
@@ -120,7 +120,7 @@ describe('Nuclear engine', () => {
   });
 
   it('Radioactive Deflux takes an animal from whoever places next to it', () => {
-    const [game, player, opponent] = testGame(2, {nuclearExpansion: true});
+    const [game, player, opponent] = testGame(2, {expansions: {nuclear: true}});
     new RadioactiveDeflux().play(player);
     runAllActions(game);
     const select = cast(player.popWaitingFor(), SelectSpace);
@@ -137,7 +137,7 @@ describe('Nuclear engine', () => {
   });
 
   it('Evacuation Zone covers a greenery, keeps its owner, and costs a plant and a microbe nearby', () => {
-    const [game, player, opponent] = testGame(2, {nuclearExpansion: true});
+    const [game, player, opponent] = testGame(2, {expansions: {nuclear: true}});
     const greenery = addGreenery(opponent);
     const card = new EvacuationZone();
     expect(card.canPlay(player)).is.true;
@@ -158,7 +158,7 @@ describe('Nuclear engine', () => {
   });
 
   it('Aerosol Isotopes: an opponent raising oxygen loses a resource; its owner adds radiation', () => {
-    const [game, player, opponent] = testGame(2, {nuclearExpansion: true});
+    const [game, player, opponent] = testGame(2, {expansions: {nuclear: true}});
     player.playedCards.push(new AerosolIsotopes());
     const holder = new UraniumEnrichmentHolder();
     player.playedCards.push(holder);
@@ -175,7 +175,7 @@ describe('Nuclear engine', () => {
   });
 
   it('Free Radicals lets steel pay for radioactive cards', () => {
-    const [, player] = testGame(2, {nuclearExpansion: true});
+    const [, player] = testGame(2, {expansions: {nuclear: true}});
     const card = new ParticleAccelerator();
     expect(Nuclear.canUseSteel(player, card)).is.false;
     player.playedCards.push(new FreeRadicals());
@@ -184,7 +184,7 @@ describe('Nuclear engine', () => {
   });
 
   it('Nuclear Classified Laboratory: titanium pays for science cards; titanium only adds a radiation', () => {
-    const [game, player] = testGame(2, {nuclearExpansion: true});
+    const [game, player] = testGame(2, {expansions: {nuclear: true}});
     const lab = new NuclearClassifiedLaboratory();
     player.playedCards.push(lab);
     const holder = new UraniumEnrichmentHolder();
@@ -200,7 +200,7 @@ describe('Nuclear engine', () => {
   });
 
   it('Radiation Shielding: steel worth 1 more with 5 radiation', () => {
-    const [, player] = testGame(2, {nuclearExpansion: true});
+    const [, player] = testGame(2, {expansions: {nuclear: true}});
     const card = new RadiationShielding();
     player.playedCards.push(card);
     card.resourceCount = 4;
@@ -210,7 +210,7 @@ describe('Nuclear engine', () => {
   });
 
   it('Water Reservoir Analysis: opponents\' next space card costs 5 more, next building card 2 more', () => {
-    const [game, player, opponent] = testGame(2, {nuclearExpansion: true});
+    const [game, player, opponent] = testGame(2, {expansions: {nuclear: true}});
     const card = new WaterReservoirAnalysis();
     card.play(player);
     player.playedCards.push(card);
@@ -229,7 +229,7 @@ describe('Nuclear engine', () => {
   });
 
   it('False Flag Operations: marked tag costs opponents 1 more; circled tags hit everyone', () => {
-    const [, player, opponent] = testGame(2, {nuclearExpansion: true});
+    const [, player, opponent] = testGame(2, {expansions: {nuclear: true}});
     const card = new FalseFlagOperations();
     player.playedCards.push(card);
     card.data = {tag: Tag.EARTH};

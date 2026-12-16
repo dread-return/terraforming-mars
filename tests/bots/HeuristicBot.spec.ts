@@ -1,4 +1,5 @@
 import {expect} from 'chai';
+import {OrOptionsResponse} from '../../src/common/inputs/InputResponse';
 import {BoardName} from '../../src/common/boards/BoardName';
 import {Phase} from '../../src/common/Phase';
 import {PLAYER_COLORS} from '../../src/common/Color';
@@ -37,8 +38,8 @@ function newBotGame(levels: ReadonlyArray<BotDifficulty>): IGame {
     return player;
   });
   return Game.newInstance(
-    safeCast(generateRandomId('g'), isGameId), players, players[0], safeCast(generateRandomId('s'), isSpectatorId),
-    gameOptionsFromConfig(config, BoardName.THARSIS), 0.42);
+    safeCast(generateRandomId('g'), isGameId), players, players[0].id, safeCast(generateRandomId('s'), isSpectatorId),
+    gameOptionsFromConfig(config, BoardName.THARSIS), new SeededRandom(0.42));
 }
 
 function isActionMenu(player: IPlayer): boolean {
@@ -67,7 +68,7 @@ function gameAtAMediumMenu(): {game: IGame, player: IPlayer, driver: BotDriver} 
 
 describe('HeuristicBot', () => {
   it('tries every menu entry before a second variant of any, so one entry with many free variants cannot crowd out the rest', () => {
-    const or = (index: number, card: string) => ({type: 'or', index, response: {type: 'card', cards: [card]}} as any);
+    const or = (index: number, card: string) => ({type: 'or', index, response: {type: 'card', cards: [card]}} as unknown as OrOptionsResponse);
     // 30 free ways to take entry 8 (one per card to discard), and one standard project that costs 14.
     const trials = [
       ...Array.from({length: 30}, (_, i) => ({response: or(8, `card ${i}`), cost: 0})),
@@ -76,7 +77,7 @@ describe('HeuristicBot', () => {
     const ordered = HeuristicBot.roundRobin(trials).slice(0, 24);
     expect(ordered.map((t) => (t.response as {index: number}).index)).includes(7);
     expect(ordered[0].cost).eq(0);
-    expect(ordered[1].response.index).eq(7);
+    expect((ordered[1].response as {index: number}).index).eq(7);
   });
 
   it('answers the copy\'s menu by entry name when the copy lists its entries differently', () => {
@@ -93,10 +94,10 @@ describe('HeuristicBot', () => {
   });
 
   it('takes a pending first action even when it gains nothing, instead of passing every generation', () => {
-    const [game, player] = testGame(2, {eternityExpansion: true, preludeExtension: true});
+    const [game, player] = testGame(2, {expansions: {eternity: true, prelude: true}});
     game.phase = Phase.ACTION;
     // Nothing for Relativistic Reverberation to copy, so its first action is worth nothing.
-    player.pendingInitialActions.push(new RelativisticReverberation() as any);
+    player.pendingInitialActions.push(new RelativisticReverberation() as never);
     player.takeAction();
     const menu = player.getWaitingFor() as OrOptions;
     const first = menu.options.findIndex((o) => o instanceof SelectOption && typeof o.title !== 'string' && o.title.message.startsWith('Take first action'));
@@ -239,7 +240,7 @@ describe('bots and double preludes', () => {
       new HeuristicBot(new SeededRandom(0.5), 50);
 
     it(`${level}: never gives up Merger to a double prelude`, () => {
-      const [/* game */, player] = testGame(2, {eternityExpansion: true, preludeExtension: true});
+      const [/* game */, player] = testGame(2, {expansions: {eternity: true, prelude: true}});
       const merger = new Merger();
       const donation = new Donation();
       const input = new SelectCard('Select the prelude you give up (this card counts as 2 preludes)', 'Discard', [merger, donation]);
@@ -248,7 +249,7 @@ describe('bots and double preludes', () => {
     });
 
     it(`${level}: plays Merger before a double prelude`, () => {
-      const [/* game */, player] = testGame(2, {eternityExpansion: true, preludeExtension: true});
+      const [/* game */, player] = testGame(2, {expansions: {eternity: true, prelude: true}});
       const cards: Array<IPreludeCard> = [new DomeValley(), new Merger(), new Donation()];
       player.preludeCardsInHand.push(...cards);
       const input = PreludesExpansion.selectPreludeToPlay(player, cards);

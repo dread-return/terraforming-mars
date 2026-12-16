@@ -9,7 +9,7 @@ import {cast} from '../../../src/common/utils/utils';
 describe('SmugglingOperations', () => {
   it('gains the trade and colony bonus without moving the track', () => {
     const card = new SmugglingOperations();
-    const [game, player, player2] = testGame(2, {coloniesExtension: true});
+    const [game, player, player2] = testGame(2, {expansions: {colonies: true}});
     const luna = new Luna();
     game.colonies.splice(0, game.colonies.length, luna);
     luna.colonies.push(player2.id);

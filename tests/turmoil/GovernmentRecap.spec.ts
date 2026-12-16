@@ -14,7 +14,7 @@ function linesOfGeneration(game: IGame, generation: number): Array<string> {
 
 describe('Government recap at the start of a generation', () => {
   it('repeats the ruling party, bonus and policy under the new generation', () => {
-    const [game] = testGame(2, {turmoilExtension: true});
+    const [game] = testGame(2, {expansions: {turmoil: true}});
     finishGeneration(game);
     const lines = linesOfGeneration(game, 2);
     const party = game.turmoil!.rulingParty.name;
@@ -24,7 +24,7 @@ describe('Government recap at the start of a generation', () => {
   });
 
   it('lists the crises in play', () => {
-    const [game] = testGame(2, {turmoilExtension: true, crises: true});
+    const [game] = testGame(2, {expansions: {turmoil: true}, crises: true});
     const name = CRISES[0].name;
     game.turmoil!.crises!.active.push({name, playerCubes: [], silverCubes: 0});
     finishGeneration(game);

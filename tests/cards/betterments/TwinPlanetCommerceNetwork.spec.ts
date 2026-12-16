@@ -9,7 +9,7 @@ import {TileType} from '../../../src/common/TileType';
 describe('TwinPlanetCommerceNetwork', () => {
   it('requires a floater, raises TR per off-Mars city, adds 3 floaters', () => {
     const card = new TwinPlanetCommerceNetwork();
-    const [game, player, player2] = testGame(2, {venusNextExtension: true});
+    const [game, player, player2] = testGame(2, {expansions: {venus: true}});
     const dirigibles = new Dirigibles();
     player.playedCards.push(dirigibles);
     expect(card.canPlay(player)).is.false;

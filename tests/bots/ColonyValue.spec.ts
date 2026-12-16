@@ -22,14 +22,14 @@ describe('Bots and colonies', () => {
   });
 
   it('a colony built early is worth more than one built late', () => {
-    const [/* game */, player] = testGame(2, {coloniesExtension: true});
+    const [/* game */, player] = testGame(2, {expansions: {colonies: true}});
     const luna = new Luna();
     expect(buildValue(luna, player, 10, 0.7)).gt(buildValue(luna, player, 2, 0.7));
     expect(colonyBonusValue(luna)).gt(0);
   });
 
   it('owning a colony is worth something for the generations left', () => {
-    const [game, player] = testGame(2, {coloniesExtension: true});
+    const [game, player] = testGame(2, {expansions: {colonies: true}});
     const ceres = new Ceres();
     game.colonies = [ceres];
     const before = playerValue(game, player);
@@ -38,7 +38,7 @@ describe('Bots and colonies', () => {
   });
 
   it('pays a trade with energy rather than M€, and trades with the colony worth most', () => {
-    const [game, player] = testGame(2, {coloniesExtension: true});
+    const [game, player] = testGame(2, {expansions: {colonies: true}});
     const luna = new Luna();
     const io = new Io();
     luna.trackPosition = 5;
@@ -58,7 +58,7 @@ describe('Bots and colonies', () => {
   });
 
   it('builds a colony where it pays most', () => {
-    const [game, player] = testGame(2, {coloniesExtension: true});
+    const [game, player] = testGame(2, {expansions: {colonies: true}});
     const luna = new Luna();
     const pluto = new Pluto();
     game.colonies = [pluto, luna];

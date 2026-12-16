@@ -1,3 +1,4 @@
+import {GoalSettings} from './goals/types';
 import {BoardName} from '@/common/boards/BoardName';
 import {Expansion} from '@/common/cards/GameModule';
 import {AgendaStyle} from '@/common/turmoil/Types';
@@ -65,7 +66,7 @@ export const RECOMMENDED_SETUPS: ReadonlyArray<RecommendedSetup> = [
     id: 'more-cards',
     name: 'More cards, same rules',
     description: 'Hundreds of fan-made cards and corporations on top of the core game, with no new rules to learn.',
-    expansions: ['corpera', 'prelude', 'venus', 'colonies', 'promo', 'community', 'starwars', 'betterments', 'robantilles', 'solaris', 'idesofmars', 'eternity', 'frenchopen'],
+    expansions: ['corpera', 'prelude', 'venus', 'colonies', 'promo', 'extras', 'community', 'starwars', 'betterments', 'robantilles', 'solaris', 'idesofmars', 'eternity', 'frenchopen'],
     options: {},
   },
   {
@@ -109,7 +110,7 @@ export const RECOMMENDED_SETUPS: ReadonlyArray<RecommendedSetup> = [
     name: 'Everything (experts)',
     description: 'All of it but Underworld. For players who know every expansion already.',
     expansions: ['corpera', 'prelude', 'prelude2', 'venus', 'colonies', 'turmoil', 'promo', 'community', 'ares', 'moon', 'pathfinders', 'ceo', 'starwars',
-      'deltaProject', 'betterments', 'robantilles', 'solaris', 'idesofmars', 'nuclear', 'venusphase2', 'eternity', 'industries', 'postludes', 'highorbit',
+      'deltaProject', 'extras', 'betterments', 'robantilles', 'solaris', 'idesofmars', 'nuclear', 'venusphase2', 'eternity', 'industries', 'postludes', 'highorbit',
       'mercury', 'epic', 'frenchopen'],
     options: {gigaTurmoil: true, crises: true, politicalAgendasExtension: 'Chairman', aresExtremeVariant: true, domesWilderness: true, individualTracks: true,
       mergerPlus2P: true, includeFanMA: true},
@@ -152,13 +153,14 @@ export function randomSetup(random: () => number = Math.random): RecommendedSetu
 /** Every expansion, for the random setup (a Record so a new expansion can't be forgotten). */
 const EXPANSION_ORDER: Record<Expansion, true> = {
   corpera: true, promo: true, venus: true, colonies: true, prelude: true, prelude2: true, turmoil: true, community: true,
-  ares: true, moon: true, pathfinders: true, ceo: true, starwars: true, underworld: true, deltaProject: true,
+  ares: true, moon: true, pathfinders: true, ceo: true, starwars: true, underworld: true, deltaProject: true, extras: true,
   betterments: true, robantilles: true, solaris: true, idesofmars: true, nuclear: true, venusphase2: true, eternity: true,
   industries: true, postludes: true, highorbit: true, mercury: true, epic: true, frenchopen: true,
 };
 
-/** The form fields a setup sets. */
-export type SetupTarget = SetupOptions & {
+/** The form's options the setups set. `includeFanMA` is not a form field: it is read from and written to `goals`. */
+export type SetupTarget = Omit<SetupOptions, 'includeFanMA'> & {
+  goals: GoalSettings,
   expansions: Record<Expansion, boolean>,
   boards: Array<BoardName>,
   draftVariant: boolean,
@@ -172,9 +174,15 @@ export function applySetup(setup: RecommendedSetup, form: SetupTarget): void {
   for (const key of Object.keys(form.expansions) as Array<Expansion>) {
     form.expansions[key] = setup.expansions.includes(key);
   }
-  const options = {...SETUP_OPTION_DEFAULTS, ...setup.options};
-  for (const key of Object.keys(options) as Array<keyof SetupOptions>) {
-    (form as Record<keyof SetupOptions, unknown>)[key] = options[key];
+  const {includeFanMA, ...options} = {...SETUP_OPTION_DEFAULTS, ...setup.options};
+  for (const key of Object.keys(options) as Array<keyof typeof options>) {
+    (form as Record<keyof typeof options, unknown>)[key] = options[key];
+  }
+  // Fan milestones and awards: random goals drawn from the official and fan maps' goals.
+  if (includeFanMA) {
+    form.goals = {...form.goals, type: 'random', random: {pool: 'maps-fan', randomness: 'limited'}};
+  } else if (usesFanGoals(form)) {
+    form.goals = {...form.goals, random: {...form.goals.random, pool: 'maps'}};
   }
   if (setup.board !== undefined) {
     form.boards = [setup.board];
@@ -187,11 +195,17 @@ export function applySetup(setup: RecommendedSetup, form: SetupTarget): void {
   form.ceosDraftVariant = true;
 }
 
+/** True when `form` draws random milestones and awards that include the fan maps'. */
+function usesFanGoals(form: SetupTarget): boolean {
+  return form.goals.type === 'random' && form.goals.random.pool === 'maps-fan';
+}
+
 /** The setup `form` matches exactly, if any (to highlight it). */
 export function matchingSetup(form: SetupTarget): RecommendedSetup | undefined {
   return RECOMMENDED_SETUPS.find((setup) => {
     const expansions = (Object.keys(form.expansions) as Array<Expansion>).every((key) => form.expansions[key] === setup.expansions.includes(key));
-    const options = {...SETUP_OPTION_DEFAULTS, ...setup.options};
-    return expansions && (Object.keys(options) as Array<keyof SetupOptions>).every((key) => form[key] === options[key]);
+    const {includeFanMA, ...options} = {...SETUP_OPTION_DEFAULTS, ...setup.options};
+    return expansions && includeFanMA === usesFanGoals(form) &&
+      (Object.keys(options) as Array<keyof typeof options>).every((key) => form[key] === options[key]);
   });
 }

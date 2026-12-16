@@ -9,7 +9,7 @@ import {MoonExpansion} from '../../../src/server/moon/MoonExpansion';
 describe('MoonMineralMetropolis', () => {
   it('raises steel production and places a habitat on the Moon', () => {
     const card = new MoonMineralMetropolis();
-    const [game, player] = testGame(2, {moonExpansion: true});
+    const [game, player] = testGame(2, {expansions: {moon: true}});
     player.titanium = 1; // Moon habitats cost 1 titanium.
     card.play(player);
     runAllActions(game);

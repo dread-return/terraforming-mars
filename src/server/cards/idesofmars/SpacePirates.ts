@@ -28,7 +28,7 @@ export class SpacePirates extends Card implements IProjectCard {
   }
 
   private tradeable(player: IPlayer): Array<IColony> {
-    return player.game.colonies.filter((colony) => colony.isActive && colony.visitor === undefined);
+    return player.game.colonies.filter((colony) => colony.isActive && colony.visitors.length === 0);
   }
 
   public override bespokeCanPlay(player: IPlayer) {
@@ -40,7 +40,7 @@ export class SpacePirates extends Card implements IProjectCard {
       .andThen((colony) => {
         colony.trade(player, {selfishTrade: true, usesTradeFleet: false});
         // The neutral fleet stays on the tile until the end of the generation.
-        colony.visitor = player.id;
+        colony.visitors.push(player.id);
         player.game.log('${0} sent a pirate fleet to ${1}', (b) => b.player(player).colony(colony));
         return undefined;
       });

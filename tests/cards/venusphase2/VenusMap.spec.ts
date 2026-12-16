@@ -1,5 +1,5 @@
 import {expect} from 'chai';
-import {testGame} from '../../TestGame';
+import {testGame, TestGameOptions} from '../../TestGame';
 import {cast} from '../../../src/common/utils/utils';
 import {runAllActions, setVenusScaleLevel} from '../../TestingUtils';
 import {SelectSpace} from '../../../src/server/inputs/SelectSpace';
@@ -20,14 +20,14 @@ import {VeneraBase} from '../../../src/server/cards/pathfinders/VeneraBase';
 import {SeededRandom} from '../../../src/common/utils/Random';
 import {VenusBoard} from '../../../src/server/venus2/VenusBoard';
 
-function venusGame(players = 2, options = {}) {
-  return testGame(players, {venusNextExtension: true, venusPhase2Expansion: true, ...options});
+function venusGame(players = 2, options: Partial<TestGameOptions> = {}) {
+  return testGame(players, {...options, expansions: {...options.expansions, venus: true, venusphase2: true}});
 }
 
 describe('Venus Phase 2 map', () => {
   it('only exists with Venus Next and Venus Phase 2', () => {
     expect(testGame(2)[0].venusMapData).is.undefined;
-    const [noVenus] = testGame(2, {venusPhase2Expansion: true});
+    const [noVenus] = testGame(2, {expansions: {venusphase2: true}});
     expect(noVenus.venusMapData).is.undefined;
     const [game] = venusGame();
     expect(game.venusMapData).is.not.undefined;
@@ -147,7 +147,7 @@ describe('Venus Phase 2 map', () => {
   });
 
   it('leaves Stratopolis, Maxwell Base, Dyson Screens and Venera Base off the Mars board', () => {
-    const options = {pathfindersExpansion: true, turmoilExtension: true};
+    const options = {expansions: {pathfinders: true, turmoil: true}};
     const [game] = venusGame(2, options);
     const ids = game.board.spaces.map((s) => s.id);
     for (const space of [SpaceName.STRATOPOLIS, SpaceName.MAXWELL_BASE, SpaceName.DYSON_SCREENS, SpaceName.VENERA_BASE]) {
@@ -157,7 +157,7 @@ describe('Venus Phase 2 map', () => {
     expect(ids).includes(SpaceName.DAWN_CITY);
     expect(ids).includes(SpaceName.CERES_SPACEPORT);
 
-    const [plain] = testGame(2, {venusNextExtension: true, ...options});
+    const [plain] = testGame(2, {...options, expansions: {...options.expansions, venus: true}});
     const plainIds = plain.board.spaces.map((s) => s.id);
     expect(plainIds).includes(SpaceName.STRATOPOLIS);
     expect(plainIds).includes(SpaceName.DYSON_SCREENS);
@@ -165,7 +165,7 @@ describe('Venus Phase 2 map', () => {
   });
 
   it('Dyson Screens and Venera Base put their cities on any non-Gas-Mine Venus space', () => {
-    const [game, player] = venusGame(2, {pathfindersExpansion: true, turmoilExtension: true});
+    const [game, player] = venusGame(2, {expansions: {pathfinders: true, turmoil: true}});
     player.playCard(new DysonScreens());
     runAllActions(game);
     const select = cast(player.popWaitingFor(), SelectSpace);
@@ -187,7 +187,7 @@ describe('Venus Phase 2 map', () => {
   });
 
   it('can\'t play Dyson Screens with no Venus space left', () => {
-    const [game, player] = venusGame(2, {pathfindersExpansion: true});
+    const [game, player] = venusGame(2, {expansions: {pathfinders: true}});
     for (const space of VenusPhase2Expansion.availableSpaces(player, TileType.CITY)) {
       VenusPhase2Expansion.addTile(player, space.id, {tileType: TileType.VENUS_FLOATING_ARRAY});
     }

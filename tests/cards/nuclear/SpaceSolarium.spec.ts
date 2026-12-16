@@ -13,16 +13,16 @@ import {Units} from '../../../src/common/Units';
 
 describe('SpaceSolarium', () => {
   it('is on the board only with Nuclear and Prelude', () => {
-    const [game] = testGame(2, {nuclearExpansion: true, preludeExtension: true});
+    const [game] = testGame(2, {expansions: {nuclear: true, prelude: true}});
     expect(game.board.getSpaceOrThrow(SpaceName.SPACE_SOLARIUM).spaceType).eq(SpaceType.COLONY);
-    const [noPrelude] = testGame(2, {nuclearExpansion: true});
+    const [noPrelude] = testGame(2, {expansions: {nuclear: true}});
     expect(noPrelude.board.spaces.find((s) => s.id === SpaceName.SPACE_SOLARIUM)).is.undefined;
-    const [noNuclear] = testGame(2, {preludeExtension: true});
+    const [noNuclear] = testGame(2, {expansions: {prelude: true}});
     expect(noNuclear.board.spaces.find((s) => s.id === SpaceName.SPACE_SOLARIUM)).is.undefined;
   });
 
   it('places a greenery next to a reserved city area that is not built yet', () => {
-    const [game, player] = testGame(2, {nuclearExpansion: true, preludeExtension: true, pathfindersExpansion: true});
+    const [game, player] = testGame(2, {expansions: {nuclear: true, prelude: true, pathfinders: true}});
     const card = new SpaceSolarium();
     expect(card.canPlay(player)).is.true;
 
@@ -55,7 +55,7 @@ describe('SpaceSolarium', () => {
   });
 
   it('can go next to a built city, but not next to an off-world greenery', () => {
-    const [game, player] = testGame(2, {nuclearExpansion: true, preludeExtension: true});
+    const [game, player] = testGame(2, {expansions: {nuclear: true, prelude: true}});
     const ganymede = game.board.getSpaceOrThrow(SpaceName.GANYMEDE_COLONY);
     game.addCity(player, ganymede, CardName.GANYMEDE_COLONY);
     const ids = SpaceSolarium.reservedCitySpaces(player).map((s) => s.id);

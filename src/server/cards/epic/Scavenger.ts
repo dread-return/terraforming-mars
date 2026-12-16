@@ -61,7 +61,7 @@ export class Scavenger extends CorporationCard {
   }
 
   private playPreludes(player: IPlayer, cards: Array<IPreludeCard>, left: number): PlayerInput | undefined {
-    if (left === 0 || cards.length === 0 || !player.game.gameOptions.preludeExtension) {
+    if (left === 0 || cards.length === 0 || !player.game.gameOptions.expansions.prelude) {
       return undefined;
     }
     // The standard prelude picker (warnings, fizzling) plays the card; this picker wraps it, because an input's

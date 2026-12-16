@@ -200,7 +200,7 @@ export default defineComponent({
       return PRODUCTION_ICONS[reward] !== undefined;
     },
     productionIcon(reward: IndividualTrackReward): string {
-      return 'resource_icon resource_icon--' + PRODUCTION_ICONS[reward];
+      return 'resource-icon resource-icon--' + PRODUCTION_ICONS[reward];
     },
     numberStyle(track: TrackView, step: number): Record<string, string> {
       if (track.name !== 'temperature' || step === 0) {
@@ -286,19 +286,19 @@ export default defineComponent({
 }
 
 .individual-track__symbol--oxygen {
-  background: url(./assets/global-parameters/oxygen.png) center / 46px no-repeat, radial-gradient(circle at 40% 35%, #4a4a4a, #151515);
+  background: url(/assets/global-parameters/oxygen.png) center / 46px no-repeat, radial-gradient(circle at 40% 35%, #4a4a4a, #151515);
 }
 
 .individual-track__symbol--temperature {
-  background: url(./assets/global-parameters/temperature.png) center / 40px no-repeat, radial-gradient(circle at 40% 35%, #4a4a4a, #151515);
+  background: url(/assets/global-parameters/temperature.png) center / 40px no-repeat, radial-gradient(circle at 40% 35%, #4a4a4a, #151515);
 }
 
 .individual-track__symbol--oceans {
-  background: url(./assets/tiles/ocean.png) center / 40px 46px no-repeat, radial-gradient(circle at 40% 35%, #4a4a4a, #151515);
+  background: url(/assets/tiles/ocean.png) center / 40px 46px no-repeat, radial-gradient(circle at 40% 35%, #4a4a4a, #151515);
 }
 
 .individual-track__symbol--cities {
-  background: url(./assets/tiles/city.png) center / 40px 46px no-repeat, radial-gradient(circle at 40% 35%, #4a4a4a, #151515);
+  background: url(/assets/tiles/city.png) center / 40px 46px no-repeat, radial-gradient(circle at 40% 35%, #4a4a4a, #151515);
 }
 
 .individual-track__name {
@@ -422,14 +422,14 @@ export default defineComponent({
 .individual-track__icon--postlude {
   width: 30px;
   height: 43px;
-  background-image: url(./assets/individual-tracks/postlude-card.png);
+  background-image: url(/assets/individual-tracks/postlude-card.png);
   border-radius: 3px;
 }
 
 .individual-track__icon--ocean {
   width: 34px;
   height: 40px;
-  background-image: url(./assets/tiles/ocean.png);
+  background-image: url(/assets/tiles/ocean.png);
 }
 
 // The winged "!" of the printed board, on the award wings of the game's milestone and award art.
@@ -437,7 +437,7 @@ export default defineComponent({
   width: 62px;
   height: 22px;
   margin: 0 -9px;
-  background-image: url(./assets/individual-tracks/extra-milestone-award.png);
+  background-image: url(/assets/individual-tracks/extra-milestone-award.png);
 }
 
 .individual-track__icon--small {
@@ -454,9 +454,9 @@ export default defineComponent({
   border-left: 2px solid #ddd;
   border-bottom: 2px solid #898989;
   border-right: 2px solid #898989;
-  background: url(./assets/misc/production.png) center / cover;
+  background: url(/assets/misc/production.png) center / cover;
 
-  .resource_icon {
+  .resource-icon {
     width: 28px;
     height: 28px;
   }
@@ -483,10 +483,10 @@ export default defineComponent({
   color: #000;
 }
 
-.individual-track__leader-resource--plants { background-image: url(./assets/resources/plant.png); }
-.individual-track__leader-resource--heat { background-image: url(./assets/resources/heat.png); }
-.individual-track__leader-resource--steel { background-image: url(./assets/resources/steel.png); }
-.individual-track__leader-resource--megacredits { background-image: url(./assets/resources/megacredit.png); }
+.individual-track__leader-resource--plants { background-image: url(/assets/resources/plant.png); }
+.individual-track__leader-resource--heat { background-image: url(/assets/resources/heat.png); }
+.individual-track__leader-resource--steel { background-image: url(/assets/resources/steel.png); }
+.individual-track__leader-resource--megacredits { background-image: url(/assets/resources/megacredit.png); }
 
 .individual-track__number--end {
   gap: 3px;
@@ -506,7 +506,7 @@ export default defineComponent({
 .individual-track__crown {
   width: 22px;
   height: 22px;
-  background: url(./assets/pathfinders/crown_a.png) center / contain no-repeat;
+  background: url(/assets/pathfinders/crown_a.png) center / contain no-repeat;
   filter: drop-shadow(0 1px 2px #000);
 }
 

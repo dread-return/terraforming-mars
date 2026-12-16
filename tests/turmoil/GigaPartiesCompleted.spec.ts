@@ -9,7 +9,7 @@ import {BOARD_ORDER, Turmoil} from '../../src/server/turmoil/Turmoil';
 import {OrOptions} from '../../src/server/inputs/OrOptions';
 import {SelectOption} from '../../src/server/inputs/SelectOption';
 import {SelectCard} from '../../src/server/inputs/SelectCard';
-import {testGame} from '../TestGame';
+import {testGame, TestGameOptions} from '../TestGame';
 import {TestPlayer} from '../TestPlayer';
 import {runAllActions} from '../TestingUtils';
 import {cast} from '@/common/utils/utils';
@@ -20,11 +20,11 @@ import {isPostludeCard} from '../../src/server/cards/postludes/IPostludeCard';
 import {Overpopulation} from '../../src/server/turmoil/giga/events/Overpopulation';
 import {MarinersAgreements} from '../../src/server/turmoil/giga/events/MarinersAgreements';
 
-const GIGA = {turmoilExtension: true, gigaTurmoil: true, politicalAgendasExtension: 'Chairman'} as const;
+const GIGA = {expansions: {turmoil: true}, gigaTurmoil: true, politicalAgendasExtension: 'Chairman'} as const;
 
 /** A Giga Turmoil game past its party draft with these parties in play, in the action phase. */
-function gigaGame(options: object, ...names: Array<PartyName>): [IGame, TestPlayer, TestPlayer] {
-  const [game, player, player2] = testGame(2, {...GIGA, ...options});
+function gigaGame(options: Partial<TestGameOptions>, ...names: Array<PartyName>): [IGame, TestPlayer, TestPlayer] {
+  const [game, player, player2] = testGame(2, {...GIGA, ...options, expansions: {...GIGA.expansions, ...options.expansions}});
   const turmoil = Turmoil.getTurmoil(game);
   const rest = BOARD_ORDER.filter((n) => !names.includes(n));
   turmoil.startGigaGovernment(game, [...names, ...rest].slice(0, GIGA_PARTIES_IN_PLAY));
@@ -88,7 +88,7 @@ describe('Giga Turmoil parties, completed 2026-12-16', () => {
   });
 
   it('Transhumanists: postludes count for bonus B, and policy 3 gains one', () => {
-    const [game, player] = gigaGame({postludesExpansion: true, individualTracks: true}, PartyName.TRANSHUMANISTS);
+    const [game, player] = gigaGame({expansions: {postludes: true}, individualTracks: true}, PartyName.TRANSHUMANISTS);
     player.megaCredits = 10;
     const p3 = policy(game, PartyName.TRANSHUMANISTS, 'Tp03');
     expect(p3.canAct!(player)).is.true;
@@ -130,7 +130,7 @@ describe('Giga Turmoil parties, completed 2026-12-16', () => {
   });
 
   it('Overpopulation draws a postlude, Mariner\'s Agreements draws and discards one per influence', () => {
-    const [game, player] = gigaGame({postludesExpansion: true, individualTracks: true}, PartyName.POPULISTS);
+    const [game, player] = gigaGame({expansions: {postludes: true}, individualTracks: true}, PartyName.POPULISTS);
     new Overpopulation().resolve(game);
     runAllActions(game);
     for (const p of game.players) {

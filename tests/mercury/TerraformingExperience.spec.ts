@@ -20,7 +20,7 @@ describe('TerraformingExperience', () => {
 
   beforeEach(() => {
     card = new TerraformingExperience();
-    [game, player, player2] = testGame(2, {mercuryExpansion: true});
+    [game, player, player2] = testGame(2, {expansions: {mercury: true}});
     player.playedCards.push(card);
   });
 

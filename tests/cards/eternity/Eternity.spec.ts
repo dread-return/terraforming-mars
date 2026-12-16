@@ -45,7 +45,7 @@ describe('Eternity', () => {
   let other: TestPlayer;
 
   beforeEach(() => {
-    [game, player, other] = testGame(2, {eternityExpansion: true, preludeExtension: true});
+    [game, player, other] = testGame(2, {expansions: {eternity: true, prelude: true}});
   });
 
   describe('manifest and expansion gating', () => {
@@ -55,7 +55,7 @@ describe('Eternity', () => {
     }
 
     it('no Eternity cards when the module is off', () => {
-      const [g] = testGame(2, {venusNextExtension: true, coloniesExtension: true});
+      const [g] = testGame(2, {expansions: {venus: true, colonies: true}});
       expect(inDeck(g)).is.empty;
     });
 
@@ -66,7 +66,7 @@ describe('Eternity', () => {
       expect(plain).does.not.include(CardName.THE_CRASH_OF_ELARA);
       expect(plain).does.not.include(CardName.RADIOACTIVE_ASTEROID);
       expect(plain).includes(CardName.DOLPHINS);
-      const [all] = testGame(2, {eternityExpansion: true, venusNextExtension: true, coloniesExtension: true, nuclearExpansion: true});
+      const [all] = testGame(2, {expansions: {eternity: true, venus: true, colonies: true, nuclear: true}});
       const full = inDeck(all);
       expect(full).includes(CardName.ATMOSPHERIC_VIABILITY_TESTING);
       expect(full).includes(CardName.PRIVATE_COLONY);
@@ -75,7 +75,7 @@ describe('Eternity', () => {
     });
 
     it('the Interstella project card never goes in the deck', () => {
-      const [all] = testGame(2, {eternityExpansion: true, venusNextExtension: true, coloniesExtension: true});
+      const [all] = testGame(2, {expansions: {eternity: true, venus: true, colonies: true}});
       expect(inDeck(all)).does.not.include(CardName.INTERSTELLA_PROJECT);
     });
   });
@@ -178,7 +178,7 @@ describe('Eternity', () => {
 
   it('Science Mission: titanium pays for science cards', () => {
     player.playedCards.push(new ScienceMission());
-    const opts = (player as any).paymentOptionsForCard(new MechanizedWorldMaker());
+    const opts = player.paymentOptionsForCard(new MechanizedWorldMaker());
     expect(opts.titanium).is.true;
   });
 

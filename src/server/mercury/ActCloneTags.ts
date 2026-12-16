@@ -13,7 +13,7 @@ const PLANET_TAGS = [Tag.MERCURY, Tag.VENUS, Tag.EARTH, Tag.MARS, Tag.JOVIAN, Ta
  * The owner chooses a planet tag; then the card counts as played, so its tags trigger the owner's cards.
  */
 export function declareActCloneTags(player: IPlayer, card: ICard & {cloneTag: Tag}, then: () => void): void {
-  const tags = PLANET_TAGS.filter((tag) => tag !== Tag.MOON || player.game.gameOptions.moonExpansion);
+  const tags = PLANET_TAGS.filter((tag) => tag !== Tag.MOON || player.game.gameOptions.expansions.moon);
   player.defer(new OrOptions(...tags.map((tag) => new SelectOption(tag, 'Choose').andThen(() => {
     player.playedCards.retagCard(card, () => card.cloneTag = tag);
     player.game.log('${0} turned the planet tag of choice on ${1} into a ${2} tag', (b) => b.player(player).card(card).string(tag));

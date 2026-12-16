@@ -74,23 +74,23 @@ describe('French Open', () => {
       const inDeck = (game: ReturnType<typeof testGame>[0]) =>
         [...game.projectDeck.drawPile, ...game.players.flatMap((p) => p.dealtProjectCards)].filter((c) => projectNames.has(c.name));
       expect(inDeck(testGame(2)[0])).has.length(0);
-      expect(inDeck(testGame(2, {frenchOpenExpansion: true})[0])).has.length(15);
+      expect(inDeck(testGame(2, {expansions: {frenchopen: true}})[0])).has.length(15);
     });
 
     it('First Colony needs Colonies; the preludes need Prelude', () => {
       const preludes = (game: ReturnType<typeof testGame>[0]) => new GameCards(game.gameOptions).getPreludeCards().map((c) => c.name);
-      const withoutColonies = preludes(testGame(2, {frenchOpenExpansion: true, preludeExtension: true})[0]);
+      const withoutColonies = preludes(testGame(2, {expansions: {frenchopen: true, prelude: true}})[0]);
       expect(withoutColonies).includes(CardName.EBONY_PROJECT);
       expect(withoutColonies).does.not.include(CardName.FIRST_COLONY);
-      const withColonies = preludes(testGame(2, {frenchOpenExpansion: true, preludeExtension: true, coloniesExtension: true})[0]);
+      const withColonies = preludes(testGame(2, {expansions: {frenchopen: true, prelude: true, colonies: true}})[0]);
       expect(withColonies).includes(CardName.FIRST_COLONY);
       // Without Prelude, nobody is dealt preludes, so none of these appear.
-      const [game] = testGame(2, {frenchOpenExpansion: true});
+      const [game] = testGame(2, {expansions: {frenchopen: true}});
       expect(game.players.flatMap((p) => p.dealtPreludeCards)).has.length(0);
     });
 
     it('corporations join the corporation deck', () => {
-      const [game] = testGame(2, {frenchOpenExpansion: true});
+      const [game] = testGame(2, {expansions: {frenchopen: true}});
       const corps = new GameCards(game.gameOptions).getCorporationCards().map((c) => c.name);
       expect(corps).includes(CardName.DESERTRON);
       expect(corps).includes(CardName.WORLD_SERIES_OF_MARS);

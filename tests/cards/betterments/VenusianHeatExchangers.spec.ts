@@ -8,7 +8,7 @@ import {cast} from '../../../src/common/utils/utils';
 describe('VenusianHeatExchangers', () => {
   it('requires 14% Venus', () => {
     const card = new VenusianHeatExchangers();
-    const [game, player] = testGame(2, {venusNextExtension: true});
+    const [game, player] = testGame(2, {expansions: {venus: true}});
     setVenusScaleLevel(game, 12);
     expect(card.canPlay(player)).is.false;
     setVenusScaleLevel(game, 14);
@@ -17,7 +17,7 @@ describe('VenusianHeatExchangers', () => {
 
   it('trades 2 heat production for 1 TR', () => {
     const card = new VenusianHeatExchangers();
-    const [game, player] = testGame(2, {venusNextExtension: true});
+    const [game, player] = testGame(2, {expansions: {venus: true}});
     expect(card.canAct(player)).is.false;
     player.production.override({heat: 2});
     const tr = player.terraformRating;

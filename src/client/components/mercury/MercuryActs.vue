@@ -6,9 +6,9 @@
     <div class="mercury-acts__list">
       <div v-for="dev in model.developments" :key="dev.card" class="mercury-acts__act" :class="'mercury-acts__act--' + dev.kind" data-test="mercury-act">
         <div class="mercury-acts__players">
-          <span class="mercury-acts__player" :class="'player_bg_color_' + dev.initiator">{{ playerName(dev.initiator) }}</span>
+          <span class="mercury-acts__player" :class="'player-bg-color-' + dev.initiator">{{ playerName(dev.initiator) }}</span>
           <span class="mercury-acts__versus" v-i18n>{{ dev.kind === 'treaty' ? 'with' : 'vs' }}</span>
-          <span class="mercury-acts__player" :class="'player_bg_color_' + dev.partner">{{ playerName(dev.partner) }}</span>
+          <span class="mercury-acts__player" :class="'player-bg-color-' + dev.partner">{{ playerName(dev.partner) }}</span>
         </div>
         <div class="mercury-acts__progress">
           <span v-for="side in (dev.kind === 'treaty' ? [0] : [0, 1])" :key="side" data-test="act-progress">{{ dev.progress[side] }} / {{ dev.steps[side] }}</span>

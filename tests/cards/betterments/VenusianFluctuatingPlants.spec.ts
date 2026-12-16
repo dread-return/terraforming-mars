@@ -8,7 +8,7 @@ import {cast} from '../../../src/common/utils/utils';
 describe('VenusianFluctuatingPlants', () => {
   it('spends 3 plants to add 2 floaters', () => {
     const card = new VenusianFluctuatingPlants();
-    const [game, player] = testGame(2, {venusNextExtension: true});
+    const [game, player] = testGame(2, {expansions: {venus: true}});
     player.playedCards.push(card);
     player.plants = 3;
     card.action(player);

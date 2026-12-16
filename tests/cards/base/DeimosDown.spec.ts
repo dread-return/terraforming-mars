@@ -148,7 +148,7 @@ describe('DeimosDown', () => {
   });
 
   it('Ares games use the same card', () => {
-    const [aresGame] = testGame(2, {aresExtension: true, promoCardsOption: true});
+    const [aresGame] = testGame(2, {expansions: {ares: true, promo: true}});
     const names = aresGame.projectDeck.drawPile.concat(aresGame.projectDeck.discardPile).map((c) => c.name);
     const all = [...names, ...aresGame.players.flatMap((p) => p.cardsInHand.map((c) => c.name))];
     expect(all.filter((n) => n.startsWith('Deimos Down'))).deep.eq([CardName.DEIMOS_DOWN]);

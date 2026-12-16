@@ -37,7 +37,7 @@ export class Nuclear {
   // ---- Contamination track ------------------------------------------------
 
   public static isActive(game: IGame): boolean {
-    return game.gameOptions.nuclearExpansion;
+    return game.gameOptions.expansions.nuclear;
   }
 
   /** Radioactive tags printed on `card` (wild tags don't count). */

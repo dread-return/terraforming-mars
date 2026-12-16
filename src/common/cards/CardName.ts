@@ -1,3 +1,4 @@
+// eslint-disable-next-line no-restricted-syntax
 export enum CardName {
   // Standard projects:
   SELL_PATENTS_STANDARD_PROJECT = 'Sell Patents',
@@ -585,10 +586,12 @@ export enum CardName {
   BOOM_TOWN = 'Boom Town',
   SHIPMENT_TO_EARTH = 'Shipment to Earth',
 
+  // Extras
   // Promo cards from Dutch Open
   FLOYD_CONTINUUM = 'Floyd Continuum',
   NEW_HOLLAND = 'New Holland',
   POLDERTECH_DUTCH = 'PolderTECH Dutch',
+  QUANTUM_RESEARCH = 'Quantum Research',
 
   // End of promo cards
 
@@ -623,15 +626,6 @@ export enum CardName {
   // Proxy for when Executor is used for Global Events.
   GLOBAL_EVENT_PROXY = 'Global Event Proxy',
 
-  // Automa
-  AUTOMA_METEOR_SHOWER = 'Meteor Shower:automa',
-  AUTOMA_INVASIVE_SPECIES = 'Invasive Species:automa',
-  AUTOMA_RESEARCH_AND_DEVELOPMENT = 'Research and Development:automa',
-  AUTOMA_OVERACHIEVEMENT = 'Overachievement:automa',
-  AUTOMA_EXPEDITED_CONSTRUCTION = 'Expedited Construction:automa',
-  AUTOMA_LOBBYISTS = 'Lobbyists:automa',
-  AUTOMA_LOCAL_NEURAL_INSTANCE = 'Local Neural Instance:automa',
-  AUTOMA_CORPORATE_COMPETITION = 'Corporate Competition:automa',
 
   // Ares expansion.
   BIOENGINEERING_ENCLOSURE = 'Bioengineering Enclosure',

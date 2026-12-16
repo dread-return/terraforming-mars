@@ -59,7 +59,7 @@ const POLICY_3: IPolicy = {
   id: 'Op03',
   description: 'Action: pay 15 M€ (titanium can be used) to place a colony (Colonies). Repeatable',
   canAct(player: IPlayer) {
-    return player.game.gameOptions.coloniesExtension &&
+    return player.game.gameOptions.expansions.colonies &&
       player.canAfford({cost: 15, titanium: true}) &&
       player.colonies.getPlayableColonies().length > 0;
   },

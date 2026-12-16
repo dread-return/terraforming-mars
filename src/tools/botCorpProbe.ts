@@ -76,8 +76,8 @@ async function main() {
         player.botDifficulty = 'medium';
         return player;
       });
-      const game = Game.newInstance(safeCast(generateRandomId('g'), isGameId), players, players[0],
-        safeCast(generateRandomId('s'), isSpectatorId), gameOptionsFromConfig(config, BoardName.THARSIS), rng.next());
+      const game = Game.newInstance(safeCast(generateRandomId('g'), isGameId), players, players[0].id,
+        safeCast(generateRandomId('s'), isSpectatorId), gameOptionsFromConfig(config, BoardName.THARSIS), new SeededRandom(rng.next()));
       const me = players[0];
       const card = newCorporationCard(corp);
       if (card === undefined) {

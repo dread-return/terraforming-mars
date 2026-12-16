@@ -73,7 +73,7 @@ describe('HighOrbit', () => {
   let player2: TestPlayer;
 
   beforeEach(() => {
-    [game, player, player2] = testGame(2, {highOrbitExpansion: true, coloniesExtension: true});
+    [game, player, player2] = testGame(2, {expansions: {highorbit: true, colonies: true}});
   });
 
   it('is off by default', () => {
@@ -94,8 +94,8 @@ describe('HighOrbit', () => {
   });
 
   it('deals expansion cards only with their expansion', () => {
-    const base = {...DEFAULT_GAME_OPTIONS, highOrbitExpansion: true};
-    const all = {...base, coloniesExtension: true, moonExpansion: true, venusNextExtension: true};
+    const base = {...DEFAULT_GAME_OPTIONS, expansions: {...DEFAULT_GAME_OPTIONS.expansions, highorbit: true}};
+    const all = {...base, expansions: {...base.expansions, colonies: true, moon: true, venus: true}};
     const seen = new Set<CardName>();
     for (let seed = 1; seed <= 80; seed++) {
       const without = Object.values(HighOrbit.newState(base, new SeededRandom(seed / 100)).sectors).flat();
@@ -131,7 +131,7 @@ describe('HighOrbit', () => {
   });
 
   it('keeps silver cards out of the project deck', () => {
-    const cards = new GameCards({...DEFAULT_GAME_OPTIONS, highOrbitExpansion: true}).getProjectCards();
+    const cards = new GameCards({...DEFAULT_GAME_OPTIONS, expansions: {...DEFAULT_GAME_OPTIONS.expansions, highorbit: true}}).getProjectCards();
     expect(cards.some((c) => c.type === CardType.INFRASTRUCTURE)).is.false;
     expect(game.projectDeck.drawPile.some((c) => c.type === CardType.INFRASTRUCTURE)).is.false;
   });
@@ -266,7 +266,7 @@ describe('HighOrbit', () => {
   describe('cards', () => {
     it('every card can be played and acted on without errors', () => {
       for (const design of INFRASTRUCTURE_DESIGNS) {
-        const [g, p] = testGame(2, {highOrbitExpansion: true, coloniesExtension: true, moonExpansion: true, venusNextExtension: true});
+        const [g, p] = testGame(2, {expansions: {highorbit: true, colonies: true, moon: true, venus: true}});
         p.titanium = 20;
         p.energy = 10;
         p.heat = 10;
@@ -711,9 +711,9 @@ describe('HighOrbit', () => {
 
   describe('held features unlocked', () => {
     it('Ore Refinery is dealt only with High Orbit', () => {
-      const without = new GameCards({...DEFAULT_GAME_OPTIONS, postludesExpansion: true}).getPostludeCards();
+      const without = new GameCards({...DEFAULT_GAME_OPTIONS, expansions: {...DEFAULT_GAME_OPTIONS.expansions, postludes: true}}).getPostludeCards();
       expect(without.map((c) => c.name)).not.includes(CardName.ORE_REFINERY);
-      const withHO = new GameCards({...DEFAULT_GAME_OPTIONS, postludesExpansion: true, highOrbitExpansion: true}).getPostludeCards();
+      const withHO = new GameCards({...DEFAULT_GAME_OPTIONS, expansions: {...DEFAULT_GAME_OPTIONS.expansions, postludes: true, highorbit: true}}).getPostludeCards();
       expect(withHO.map((c) => c.name)).includes(CardName.ORE_REFINERY);
     });
 
@@ -729,7 +729,7 @@ describe('HighOrbit', () => {
     });
 
     it('Ore Refinery: 1 ore per infrastructure tag, including its own', () => {
-      const [g, p1, p2] = testGame(2, {highOrbitExpansion: true, postludesExpansion: true, individualTracks: true});
+      const [g, p1, p2] = testGame(2, {expansions: {highorbit: true, postludes: true}, individualTracks: true});
       give(p1, CardName.HYDROPONICS);
       p1.individualTracksData!.positions.oceans = 1;
       p1.megaCredits = 20;
@@ -746,7 +746,7 @@ describe('HighOrbit', () => {
     });
 
     it("Kuiper's Expansion counts infrastructure tags", () => {
-      const [g, p] = testGame(2, {highOrbitExpansion: true, turmoilExtension: true, gigaTurmoil: true});
+      const [g, p] = testGame(2, {expansions: {highorbit: true, turmoil: true}, gigaTurmoil: true});
       p.tagsForTest = {infrastructure: 2};
       const turmoil = Turmoil.getTurmoil(g);
       const influence = turmoil.getInfluence(p);
@@ -767,7 +767,7 @@ describe('HighOrbit', () => {
     });
 
     it('Construction of the Dyson Swarm: 2 M€ per infrastructure; TR for the most and second most', () => {
-      const [g, p1, p2, p3] = testGame(3, {highOrbitExpansion: true, turmoilExtension: true, gigaTurmoil: true});
+      const [g, p1, p2, p3] = testGame(3, {expansions: {highorbit: true, turmoil: true}, gigaTurmoil: true});
       p1.tagsForTest = {infrastructure: 3};
       p2.tagsForTest = {infrastructure: 1};
       p3.tagsForTest = {};

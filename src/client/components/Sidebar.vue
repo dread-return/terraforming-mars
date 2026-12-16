@@ -1,5 +1,5 @@
 <template>
-  <div class="sidebar_cont sidebar" :class="sideBarClass">
+  <div class="sidebar-cont sidebar" :class="sideBarClass">
     <!-- Everything above the language/info/help/settings buttons, which are pinned to the bottom of the window.
          On a short window this part is shrunk just enough not to run into them (see fitTop). -->
     <div ref="top" class="sidebar_top">
@@ -10,7 +10,7 @@
       <div v-if="gameOptions.expansions.turmoil" :title="$t('Ruling Party')">
         <div class="party-name party-name-indicator" :class="rulingPartyClass"> <span v-i18n>{{ rulingParty }}</span></div>
       </div>
-      <div class="global_params">
+      <div class="global-params">
         <!-- Proxima (Legacy of Mars) has no temperature track. -->
         <GlobalParameterValue v-if="!trackMissing('temperature', maximums)" :param="globalParameter.TEMPERATURE" :value="temperature" :boardName="gameOptions.boardName" />
         <GlobalParameterValue :param="globalParameter.OXYGEN" :value="oxygen" :boardName="gameOptions.boardName" />
@@ -20,53 +20,53 @@
         <MoonGlobalParameterValue v-if="moonData" :moonData="moonData" />
         <div v-if="maximums.radiation !== undefined && radiation !== undefined" :title="$t('Radiation protection (µT)')" data-test="radiation">
           <div class="radiation-tile"></div>
-          <div class="global_params_value">
+          <div class="global-params-value">
             <img v-if="radiation >= maximums.radiation.max" src="assets/misc/checkmark.png" class="checkmark" :alt="$t('Completed!')">
             <template v-else>{{ radiation }}</template>
           </div>
         </div>
         <div v-if="contamination !== undefined" :title="contaminationTitle" data-test="contamination">
           <div class="contamination-tile"></div>
-          <div class="global_params_value">{{ contamination }}</div>
+          <div class="global-params-value">{{ contamination }}</div>
         </div>
       </div>
-      <div class="sidebar_item preferences_player" :title="$t('Player Color Cube')">
-        <div class="preferences_player_inner" :class="[`player_bg_color_${playerColor}`, {active: isAnimated}]"></div>
+      <div class="sidebar-item preferences-player" :title="$t('Player Color Cube')">
+        <div class="preferences-player-inner" :class="[`player-bg-color-${playerColor}`, {active: isAnimated}]"></div>
       </div>
 
       <JumpMenu />
       <a href="#actions" :title="$t('Jump to actions')">
-        <div class="sidebar_item sidebar_item_shortcut">
-          <i class="sidebar_icon sidebar_icon--actions"></i>
+        <div class="sidebar-item sidebar-item-shortcut">
+          <i class="sidebar-icon sidebar-icon--actions"></i>
         </div>
       </a>
       <a href="#cards" :title="$t('Jump to cards')">
-        <div class="sidebar_item goto-cards sidebar_item_shortcut-long">
-          <i class="sidebar_icon sidebar_icon--cards">
+        <div class="sidebar-item goto-cards sidebar-item-shortcut-long">
+          <i class="sidebar-icon sidebar-icon--cards">
             <div class="deck-size">🂠{{ deckSize }}<br>🗑{{ discardPileSize }}</div>
           </i>
         </div>
       </a>
       <a v-if="coloniesCount > 0" href="#colonies" :title="$t('Jump to colonies')">
-        <div class="sidebar_item sidebar_item_shortcut">
-          <i class="sidebar_icon sidebar_icon--colonies"></i>
+        <div class="sidebar-item sidebar-item-shortcut">
+          <i class="sidebar-icon sidebar-icon--colonies"></i>
         </div>
       </a>
     </div>
 
     <LanguageIcon />
 
-    <div class="sidebar_item sidebar_item--info" :title="$t('Information panel')">
-      <i class="sidebar_icon sidebar_icon--info"
-        :class="{'sidebar_item--is-active': ui.gamesetup_detail_open}"
+    <div class="sidebar-item sidebar-item--info" :title="$t('Information panel')">
+      <i class="sidebar-icon sidebar-icon--info"
+        :class="{'sidebar-item--is-active': ui.gamesetup_detail_open}"
         @click="ui.gamesetup_detail_open = !ui.gamesetup_detail_open"
         :title="$t('game setup details')"></i>
       <InfoPanel v-if="ui.gamesetup_detail_open" :gameOptions="gameOptions" :playerNumber="playerNumber" :lastSoloGeneration="lastSoloGeneration" :deckSize="deckSize" :discardPileSize="discardPileSize" :otherDeckSizes="otherDeckSizes" @close="ui.gamesetup_detail_open=false" />
     </div>
 
     <a href="help" target="_blank">
-      <div class="sidebar_item sidebar_item--help">
-        <i class="sidebar_icon sidebar_icon--help" :title="$t('player aid')"></i>
+      <div class="sidebar-item sidebar-item--help">
+        <i class="sidebar-icon sidebar-icon--help" :title="$t('player aid')"></i>
       </div>
     </a>
 
@@ -208,7 +208,7 @@ export default defineComponent({
      */
     fitTop(): void {
       const top = this.$refs.top as HTMLElement | undefined;
-      const pinned = (this.$el as HTMLElement | undefined)?.querySelector?.('.sidebar_item--language');
+      const pinned = (this.$el as HTMLElement | undefined)?.querySelector?.('.sidebar-item--language');
       if (top === undefined || pinned === null || pinned === undefined) {
         return;
       }
@@ -241,7 +241,7 @@ export default defineComponent({
       return this.actingPlayer && getPreferences().hide_animated_sidebar === false;
     },
     sideBarClass(): string {
-      return this.isAnimated ? 'preferences_acting_player' : 'preferences_nonacting_player';
+      return this.isAnimated ? 'preferences-acting-player' : 'preferences-nonacting-player';
     },
     genMarker(): string {
       return `${this.generation}`;

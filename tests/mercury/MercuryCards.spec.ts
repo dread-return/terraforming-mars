@@ -98,7 +98,7 @@ describe('Mercury vs Mars cards', () => {
   let player2: TestPlayer;
 
   beforeEach(() => {
-    [game, player, player2] = testGame(3, {mercuryExpansion: true, venusNextExtension: true, pathfindersExpansion: true});
+    [game, player, player2] = testGame(3, {expansions: {mercury: true, venus: true, pathfinders: true}});
     // Mercury tags, a free trade fleet, cities, oceans and colonies, so most requirements are met.
     for (const p of game.players as Array<TestPlayer>) {
       rich(p);
@@ -143,12 +143,12 @@ describe('Mercury vs Mars cards', () => {
 
   it('corporations and preludes play without errors', () => {
     for (const spec of CardManifest.values(MERCURY_CARD_MANIFEST.corporationCards)) {
-      const [g, p] = testGame(2, {mercuryExpansion: true});
+      const [g, p] = testGame(2, {expansions: {mercury: true}});
       p.playCorporationCard(new spec.Factory());
       settle(g);
     }
     for (const spec of CardManifest.values(MERCURY_CARD_MANIFEST.preludeCards)) {
-      const [g, p] = testGame(2, {mercuryExpansion: true});
+      const [g, p] = testGame(2, {expansions: {mercury: true}});
       p.playCard(new spec.Factory());
       settle(g);
     }
@@ -251,7 +251,7 @@ describe('Shared City', () => {
   });
 
   it('places a city both players own, which each scores only for greeneries that are not their own', () => {
-    const [game, player, player2, player3] = testGame(3, {mercuryExpansion: true});
+    const [game, player, player2, player3] = testGame(3, {expansions: {mercury: true}});
     const card = new SharedCity();
     card.resolveTreaty(player, player2);
     runAllActions(game);
@@ -275,7 +275,7 @@ describe('Shared City', () => {
   });
 
   it('survives a save and reload', () => {
-    const [game, player, player2] = testGame(2, {mercuryExpansion: true});
+    const [game, player, player2] = testGame(2, {expansions: {mercury: true}});
     new SharedCity().resolveTreaty(player, player2);
     runAllActions(game);
     const select = cast(player.popWaitingFor(), SelectSpace);
@@ -291,7 +291,7 @@ describe('Shared City', () => {
 
 describe('Technology Acquisition', () => {
   it('does not offer a stolen postlude that has nowhere to be placed', () => {
-    const [game, victor, defeated] = testGame(2, {mercuryExpansion: true, postludesExpansion: true});
+    const [game, victor, defeated] = testGame(2, {expansions: {mercury: true, postludes: true}});
     const act = new TechnologyAcquisition();
     // Cloud Generator needs an ocean to sit on and there are none.
     defeated.playedCards.push(new CloudGenerator());

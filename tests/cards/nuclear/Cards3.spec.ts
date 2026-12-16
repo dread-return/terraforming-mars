@@ -1,5 +1,5 @@
 import {expect} from 'chai';
-import {testGame} from '../../TestGame';
+import {testGame, TestGameOptions} from '../../TestGame';
 import {addCity, fakeCard, maxOutOceans, runAllActions, setOxygenLevel, setTemperature} from '../../TestingUtils';
 import {Tag} from '../../../src/common/cards/Tag';
 import {Resource} from '../../../src/common/Resource';
@@ -40,8 +40,8 @@ import {UraniumMine} from '../../../src/server/cards/nuclear/UraniumMine';
 import {SelectProjectCardToPlay} from '../../../src/server/inputs/SelectProjectCardToPlay';
 import {cast} from '../../../src/common/utils/utils';
 
-function setup(options = {}): [IGame, TestPlayer, TestPlayer, RadiationShielding] {
-  const [game, player, opponent] = testGame(2, {nuclearExpansion: true, ...options});
+function setup(options: Partial<TestGameOptions> = {}): [IGame, TestPlayer, TestPlayer, RadiationShielding] {
+  const [game, player, opponent] = testGame(2, {...options, expansions: {...options.expansions, nuclear: true}});
   const holder = new RadiationShielding();
   player.playedCards.push(holder);
   return [game, player, opponent, holder];
@@ -242,7 +242,7 @@ describe('Nuclear cards 57-78 and preludes', () => {
   });
 
   it('Oberon Trading Station: trade fleet', () => {
-    const [, player] = setup({coloniesExtension: true});
+    const [, player] = setup({expansions: {colonies: true}});
     const card = new OberonTradingStation();
     player.production.add(Resource.STEEL, 1);
     player.playedCards.push(fakeCard({tags: [Tag.SPACE, Tag.SPACE, Tag.SPACE, Tag.JOVIAN, Tag.JOVIAN, Tag.JOVIAN]}));
@@ -313,7 +313,7 @@ describe('Nuclear cards 57-78 and preludes', () => {
   });
 
   it('EMF Connection: plays an event 11 M€ cheaper', () => {
-    const [game, player] = setup({preludeExtension: true});
+    const [game, player] = setup({expansions: {prelude: true}});
     const card = new EMFConnection();
     const event = fakeCard({cost: 12, type: CardType.EVENT});
     player.cardsInHand.push(event);
@@ -326,7 +326,7 @@ describe('Nuclear cards 57-78 and preludes', () => {
   });
 
   it('Callisto Field Arrays: plays a Jovian card 7 M€ cheaper', () => {
-    const [game, player] = setup({preludeExtension: true});
+    const [game, player] = setup({expansions: {prelude: true}});
     const card = new CallistoFieldArrays();
     const jovian = fakeCard({cost: 10, tags: [Tag.JOVIAN]});
     player.cardsInHand.push(jovian, fakeCard({cost: 1}));
@@ -339,7 +339,7 @@ describe('Nuclear cards 57-78 and preludes', () => {
   });
 
   it('Waste Burial: 4 radiation move to the first radiation card played', () => {
-    const [game, player] = setup({preludeExtension: true});
+    const [game, player] = setup({expansions: {prelude: true}});
     const card = new WasteBurial();
     const tr = player.terraformRating;
     player.playCard(card);
@@ -354,7 +354,7 @@ describe('Nuclear cards 57-78 and preludes', () => {
   });
 
   it('Artificial Sun and Elite Command Base', () => {
-    const [game, player] = setup({preludeExtension: true});
+    const [game, player] = setup({expansions: {prelude: true}});
     new ArtificialSun().play(player);
     runAllActions(game);
     expect(player.cardsInHand).has.length(2);

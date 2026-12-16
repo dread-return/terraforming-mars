@@ -61,7 +61,7 @@ export function fakeGameOptionsModel(overrides?: RecursivePartial<GameOptionsMod
     domesWilderness: false,
     individualTracks: false,
     removeNegativeGlobalEvents: false,
-    showOtherPlayersVP: false,
+    showVP: 'yours',
     showTimers: false,
     shuffleMapOption: false,
     solarPhaseOption: false,

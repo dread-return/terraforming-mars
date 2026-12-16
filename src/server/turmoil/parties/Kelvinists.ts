@@ -25,7 +25,7 @@ class KelvinistsBonus01 extends Bonus {
 
   getScore(player: IPlayer) {
     // Mercury vs Mars Turmoil overlay: Kelvinists also support Mercury tags.
-    const mercury = player.game.gameOptions.mercuryExpansion ? player.tags.count(Tag.MERCURY, 'raw') : 0;
+    const mercury = player.game.gameOptions.expansions.mercury ? player.tags.count(Tag.MERCURY, 'raw') : 0;
     return player.production.heat + mercury;
   }
 

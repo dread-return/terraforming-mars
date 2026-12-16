@@ -334,7 +334,7 @@ describe('Domes and Wilderness', () => {
     let ares: TestPlayer;
 
     beforeEach(() => {
-      [aresGame, ares] = testGame(2, {domesWilderness: true, aresExtension: true, aresHazards: false});
+      [aresGame, ares] = testGame(2, {expansions: {ares: true}, domesWilderness: true, aresHazards: false});
     });
 
     function hazardNextTo(space: Space): Space {
@@ -412,7 +412,7 @@ describe('Domes and Wilderness', () => {
     });
 
     it('collects adjacency bonuses from neighboring tiles (Ares)', () => {
-      const [aresGame, ares] = testGame(2, {domesWilderness: true, aresExtension: true, aresHazards: false});
+      const [aresGame, ares] = testGame(2, {expansions: {ares: true}, domesWilderness: true, aresHazards: false});
       const city = addCity(ares);
       city.bonus = [];
       const neighbor = aresGame.board.getAdjacentSpaces(city).find((s) => s.tile === undefined && s.spaceType === SpaceType.LAND)!;
@@ -436,7 +436,7 @@ describe('Domes and Wilderness', () => {
   });
 
   it('protectedFromHazards works for spaces on the Moon board', () => {
-    const [game, player] = testGame(2, {domesWilderness: true, moonExpansion: true});
+    const [game, player] = testGame(2, {expansions: {moon: true}, domesWilderness: true});
     const moon = MoonExpansion.moonData(game).moon;
     const [space] = moon.spaces.filter((s) => s.spaceType === SpaceType.LUNAR_MINE || s.spaceType === SpaceType.LAND);
     // These ids do not exist on the main board, which used to throw "Unexpected space ID".

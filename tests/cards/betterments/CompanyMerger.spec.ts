@@ -9,7 +9,7 @@ import {CardType} from '../../../src/common/cards/CardType';
 describe('CompanyMerger', () => {
   it('merges with a second corporation and plays a prelude', () => {
     const card = new CompanyMerger();
-    const [game, player] = testGame(2, {preludeExtension: true});
+    const [game, player] = testGame(2, {expansions: {prelude: true}});
     card.play(player);
     runAllActions(game);
     const corps = cast(player.popWaitingFor(), SelectCard);

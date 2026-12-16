@@ -52,7 +52,7 @@ function placeOn(spaceId: 'v02' | 'v03' | 'v08') {
 
 describe('Venus Phase 2 cards (50-67)', () => {
   beforeEach(() => {
-    [game, player, other] = testGame(2, {venusNextExtension: true, venusPhase2Expansion: true, coloniesExtension: true});
+    [game, player, other] = testGame(2, {expansions: {venus: true, venusphase2: true, colonies: true}});
   });
 
   it('Ovda Regio Mass Driver: 3 heat per Venus step you raise', () => {

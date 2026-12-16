@@ -8,7 +8,7 @@ import {cast} from '../../../src/common/utils/utils';
 describe('MarketManipulationCB', () => {
   it('moves a colony track marker up or down', () => {
     const card = new MarketManipulationCB();
-    const [game, player] = testGame(2, {coloniesExtension: true});
+    const [game, player] = testGame(2, {expansions: {colonies: true}});
     card.play(player);
     expect(player.production.megacredits).eq(2);
     expect(card.canAct(player)).is.true;

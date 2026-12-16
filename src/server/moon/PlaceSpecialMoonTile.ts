@@ -1,3 +1,4 @@
+import {Space} from '../boards/Space';
 import {DeferredAction} from '../deferredActions/DeferredAction';
 import {Priority} from '../deferredActions/Priority';
 import {SelectSpace} from '../inputs/SelectSpace';
@@ -8,7 +9,7 @@ import {Message} from '../../common/logs/Message';
 import {message} from '../logs/MessageBuilder';
 import {Crises} from '../turmoil/crises/Crises';
 
-export class PlaceSpecialMoonTile extends DeferredAction {
+export class PlaceSpecialMoonTile extends DeferredAction<Space> {
   constructor(
     player: IPlayer,
     public tile: Tile,
@@ -31,6 +32,7 @@ export class PlaceSpecialMoonTile extends DeferredAction {
     return new SelectSpace(this.title, spaces)
       .andThen((space) => {
         MoonExpansion.addTile(this.player, space.id, this.tile);
+        this.cb(space);
         return undefined;
       });
   }

@@ -36,7 +36,7 @@ describe('Mercury colony tiles', () => {
   let player2: TestPlayer;
 
   beforeEach(() => {
-    [game, player, player2] = testGame(2, {mercuryExpansion: true});
+    [game, player, player2] = testGame(2, {expansions: {mercury: true}});
     // Shadow Colonies and The Asteroid Belt can be dealt as random colonies; start without them.
     game.colonies = game.colonies.filter((c) => c.name !== ColonyName.SHADOW_COLONIES && c.name !== ColonyName.ASTEROID_BELT);
   });
@@ -47,7 +47,7 @@ describe('Mercury colony tiles', () => {
       MercuryColonies.addMarketColonies(game, () => new MarketColonies());
       expect(game.colonies).to.have.length(count);
 
-      const [plain] = testGame(2, {coloniesExtension: true});
+      const [plain] = testGame(2, {expansions: {colonies: true}});
       const before = plain.colonies.length;
       MercuryColonies.addMarketColonies(plain, () => new MarketColonies());
       expect(plain.colonies).to.have.length(before);
@@ -149,7 +149,7 @@ describe('Mercury colony tiles', () => {
     });
 
     it('building with Venus Next may raise Venus instead', () => {
-      const [venusGame, venusPlayer] = testGame(2, {mercuryExpansion: true, venusNextExtension: true});
+      const [venusGame, venusPlayer] = testGame(2, {expansions: {mercury: true, venus: true}});
       const venusBelt = new AsteroidBelt();
       venusGame.colonies.push(venusBelt);
       venusBelt.addColony(venusPlayer);

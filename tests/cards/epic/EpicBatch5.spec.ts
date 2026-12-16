@@ -46,7 +46,7 @@ function withCorp(corp: ICorporationCard, options = {}): [IGame, TestPlayer, Tes
 describe('Epic Corporations batch 5', () => {
   it('Vanguard: steel pays its usual 2 M€ for Venus cards; spend 3 steel to draw a Venus card', () => {
     const vanguard = new Vanguard();
-    const [game, player] = withCorp(vanguard, {venusNextExtension: true});
+    const [game, player] = withCorp(vanguard, {expansions: {venus: true}});
     expect(player.tags.count(Tag.BUILDING)).eq(1);
     const venus = fakeCard({name: 'v' as CardName, tags: [Tag.VENUS], cost: 9});
     const options = player.paymentOptionsForCard(venus);

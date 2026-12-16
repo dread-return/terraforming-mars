@@ -36,7 +36,7 @@ export class Eternity {
 
   /** Card cost changes from Astral Bog, Exoplanet Builders and Mars Conservationists (they hit every player). */
   public static cardCostAdjustment(player: IPlayer, card: IProjectCard): number {
-    if (!player.game.gameOptions.eternityExpansion) {
+    if (!player.game.gameOptions.expansions.eternity) {
       return 0;
     }
     let delta = 0;
@@ -58,7 +58,7 @@ export class Eternity {
   }
 
   public static standardProjectCostAdjustment(player: IPlayer, project: IStandardProjectCard): number {
-    if (!player.game.gameOptions.eternityExpansion) {
+    if (!player.game.gameOptions.expansions.eternity) {
       return 0;
     }
     if (project.name === CardName.CITY_STANDARD_PROJECT) {
@@ -187,7 +187,7 @@ export class Eternity {
 
   /** Exoplanet Builders' action: for the rest of the generation, all players gain 1 steel per tag they play. */
   public static onCardPlayed(player: IPlayer, card: ICard): void {
-    if (!player.game.gameOptions.eternityExpansion) {
+    if (!player.game.gameOptions.expansions.eternity) {
       return;
     }
     if (card.type === CardType.ACTIVE || card.type === CardType.AUTOMATED || card.type === CardType.EVENT) {
@@ -238,7 +238,7 @@ export class Eternity {
       return [];
     }
     return [{
-      canUse: () => player.game.colonies.some((c) => c.name === ColonyName.IO && c.isActive && c.visitor === undefined),
+      canUse: () => player.game.colonies.some((c) => c.name === ColonyName.IO && c.isActive && c.visitors.length === 0),
       optionText: () => message('Trade with Io for free (${0})', (b) => b.cardName(CardName.IOA)),
       trade: (colony: IColony) => {
         if (colony.name !== ColonyName.IO) {
@@ -332,7 +332,7 @@ export class Eternity {
   /** Big Cheats: generic hook for cards that waive tag requirements for a specific card. */
   public static ignoresTagRequirement(player: IPlayer, card: ICard): boolean {
     // Some unit tests use players without a game.
-    if (player.game === undefined || !player.game.gameOptions.eternityExpansion) {
+    if (player.game === undefined || !player.game.gameOptions.expansions.eternity) {
       return false;
     }
     for (const c of player.tableau) {
@@ -346,7 +346,7 @@ export class Eternity {
 
   /** Big Cheats: called before a project card is played (before its requirements change). */
   public static beforeCardPlayed(player: IPlayer, card: ICard): void {
-    if (!player.game.gameOptions.eternityExpansion) {
+    if (!player.game.gameOptions.expansions.eternity) {
       return;
     }
     for (const c of player.tableau.asArray().slice()) {
@@ -357,7 +357,7 @@ export class Eternity {
 
   /** Price Manipulation Subsidies: this generation's production pays 2 M€ per non-M€ resource. */
   public static priceManipulationActive(game: IGame): boolean {
-    if (!game.gameOptions.eternityExpansion) {
+    if (!game.gameOptions.expansions.eternity) {
       return false;
     }
     return game.players.some((p) => {
@@ -368,7 +368,7 @@ export class Eternity {
 
   /** Initiative Manipulator: the player who passed it last generation keeps the first player marker. */
   public static keptFirstPlayer(game: IGame): IPlayer | undefined {
-    if (!game.gameOptions.eternityExpansion) {
+    if (!game.gameOptions.expansions.eternity) {
       return undefined;
     }
     for (const p of game.players) {
@@ -383,7 +383,7 @@ export class Eternity {
 
   /** Thawing Glacier: when temperature maxes out, each glacier becomes an ocean. */
   public static onTemperatureMaxed(game: IGame): void {
-    if (!game.gameOptions.eternityExpansion) {
+    if (!game.gameOptions.expansions.eternity) {
       return;
     }
     for (const space of game.board.spaces) {
@@ -419,7 +419,7 @@ export class Eternity {
 
   /** Project Selection Device: whether `player` may draft an extra card this draft round. */
   public static canUseProjectSelectionDevice(player: IPlayer): boolean {
-    return player.game.gameOptions.eternityExpansion === true && player.playedCards.has(CardName.PROJECT_SELECTION_DEVICE);
+    return player.game.gameOptions.expansions.eternity === true && player.playedCards.has(CardName.PROJECT_SELECTION_DEVICE);
   }
 
   /** Project Selection Device: gain 3 M€ and put the device into the cards being passed on. */

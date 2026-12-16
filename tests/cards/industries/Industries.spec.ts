@@ -21,7 +21,7 @@ import {IndustryStandardProject} from '../../../src/server/cards/industries/Indu
 import {Tag} from '../../../src/common/cards/Tag';
 
 function industryGame(): [IGame, TestPlayer, TestPlayer] {
-  const [game, player, player2] = testGame(2, {industriesExpansion: true});
+  const [game, player, player2] = testGame(2, {expansions: {industries: true}});
   return [game, player, player2];
 }
 
@@ -235,7 +235,7 @@ describe('Industries', () => {
   });
 
   it('gain a prelude at step 9 of the industry track', () => {
-    const [game, player] = testGame(2, {industriesExpansion: true, preludeExtension: true});
+    const [game, player] = testGame(2, {expansions: {industries: true, prelude: true}});
     for (let i = 0; i < 9; i++) {
       giveIndustry(game, player);
     }

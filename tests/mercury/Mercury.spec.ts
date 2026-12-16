@@ -48,12 +48,12 @@ describe('Mercury vs Mars', () => {
   let player3: TestPlayer;
 
   beforeEach(() => {
-    [game, player, player2, player3] = testGame(3, {mercuryExpansion: true});
+    [game, player, player2, player3] = testGame(3, {expansions: {mercury: true}});
   });
 
   it('turns on Colonies and Turmoil, and adds Market Colonies on top of the random colonies', () => {
-    expect(game.gameOptions.coloniesExtension).is.true;
-    expect(game.gameOptions.turmoilExtension).is.true;
+    expect(game.gameOptions.expansions.colonies).is.true;
+    expect(game.gameOptions.expansions.turmoil).is.true;
     expect(game.turmoil).is.not.undefined;
     const names = game.colonies.map((c) => c.name);
     expect(names).includes(ColonyName.MARKET_COLONIES);
@@ -69,7 +69,7 @@ describe('Mercury vs Mars', () => {
   });
 
   it('has 55 Acts, and keeps the held ones and the Acts out of the project deck', () => {
-    const cards = new GameCards({...DEFAULT_GAME_OPTIONS, mercuryExpansion: true, venusNextExtension: true});
+    const cards = new GameCards({...DEFAULT_GAME_OPTIONS, expansions: {...DEFAULT_GAME_OPTIONS.expansions, mercury: true, venus: true}});
     const acts = cards.getActCards();
     expect(acts).to.have.length(55 - HELD_OUT_ACTS.size);
     expect(acts.filter((c) => c.kind === 'treaty')).to.have.length(32 - 1);

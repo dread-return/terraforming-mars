@@ -17,7 +17,7 @@ describe('Zan', () => {
 
   beforeEach(() => {
     card = new Zan();
-    [game, player] = testGame(2, {ceoExtension: true, turmoilExtension: true});
+    [game, player] = testGame(2, {expansions: {ceo: true, turmoil: true}});
 
     player.playedCards.push(card);
   });
@@ -55,7 +55,7 @@ describe('Zan', () => {
   });
 
   it('Cannot act when Giga Turmoil leaves Reds out, and never loops forever', () => {
-    const [gigaGame, gigaPlayer] = testGame(2, {ceoExtension: true, turmoilExtension: true, gigaTurmoil: true});
+    const [gigaGame, gigaPlayer] = testGame(2, {expansions: {ceo: true, turmoil: true}, gigaTurmoil: true});
     const zan = new Zan();
     gigaPlayer.playedCards.push(zan);
     const turmoil = Turmoil.getTurmoil(gigaGame);

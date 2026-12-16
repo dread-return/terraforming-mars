@@ -48,9 +48,7 @@ describe('ProjectCardOverlapRework', () => {
     }
     const options = {
       ...DEFAULT_GAME_OPTIONS,
-      coloniesExtension: true, turmoilExtension: true, venusNextExtension: true, gigaTurmoil: true,
-      idesofmarsExpansion: true, robAntillesExpansion: true, venusPhase2Expansion: true,
-      bettermentsExpansion: true, solarisExpansion: true,
+      expansions: {...DEFAULT_GAME_OPTIONS.expansions, colonies: true, turmoil: true, venus: true, idesofmars: true, robantilles: true, venusphase2: true, betterments: true, solaris: true}, gigaTurmoil: true,
     };
     const dealt = new GameCards(options).getProjectCards().map((c) => c.name);
     expect(dealt).not.to.include.any.members(RETIRED);
@@ -59,7 +57,7 @@ describe('ProjectCardOverlapRework', () => {
 
   it('Floating Rig: power tag, Venus 8% or lower', () => {
     const card = new FloatingRig();
-    const [game, player] = testGame(2, {venusNextExtension: true});
+    const [game, player] = testGame(2, {expansions: {venus: true}});
     expect(card.tags).deep.eq([Tag.VENUS, Tag.POWER]);
     setVenusScaleLevel(game, 8);
     expect(card.canPlay(player)).is.true;
@@ -145,7 +143,7 @@ describe('ProjectCardOverlapRework', () => {
 
   it('New Frontier offers 3 random colony tiles not in play', () => {
     const card = new NewFrontier();
-    const [game, player] = testGame(2, {coloniesExtension: true});
+    const [game, player] = testGame(2, {expansions: {colonies: true}});
     for (const colony of game.colonies) {
       colony.colonies.push(player.id);
     }
@@ -167,7 +165,7 @@ describe('ProjectCardOverlapRework', () => {
 
   it('New Horizons offers 3 random colony tiles not in play', () => {
     const card = new NewHorizons();
-    const [game, player] = testGame(2, {coloniesExtension: true, turmoilExtension: true});
+    const [game, player] = testGame(2, {expansions: {colonies: true, turmoil: true}});
     const tiles = game.colonies.length;
     card.play(player);
     runAllActions(game);
@@ -204,7 +202,7 @@ describe('ProjectCardOverlapRework', () => {
 
   it('Three Planets System still needs 6% oxygen', () => {
     const card = new ThreePlanetsSystem();
-    const [game, player] = testGame(2, {venusNextExtension: true});
+    const [game, player] = testGame(2, {expansions: {venus: true}});
     expect(card.canPlay(player)).is.false;
     setOxygenLevel(game, 6);
     expect(card.canPlay(player)).is.true;

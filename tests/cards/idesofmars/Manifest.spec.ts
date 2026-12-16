@@ -16,7 +16,7 @@ describe('Ides of Mars manifest', () => {
   });
 
   it('all cards but Mercurial Laboratory and the 3 fan-party cards join the deck with Colonies, Turmoil and Venus on', () => {
-    const [game] = testGame(3, {idesofmarsExpansion: true, coloniesExtension: true, turmoilExtension: true, venusNextExtension: true});
+    const [game] = testGame(3, {expansions: {idesofmars: true, colonies: true, turmoil: true, venus: true}});
     const inGame = idesCardsInGame(game).map((c) => c.name);
     // 3 retired (Patent Pooling, Patent Theft, Martian Hour; project card review 2026-12-01).
     expect(inGame).has.length(57);
@@ -25,14 +25,14 @@ describe('Ides of Mars manifest', () => {
   });
 
   it('Mercurial Laboratory joins with Mercury vs Mars', () => {
-    const [game] = testGame(3, {idesofmarsExpansion: true, coloniesExtension: true, turmoilExtension: true, venusNextExtension: true, mercuryExpansion: true});
+    const [game] = testGame(3, {expansions: {idesofmars: true, colonies: true, turmoil: true, venus: true, mercury: true}});
     const inGame = idesCardsInGame(game).map((c) => c.name);
     expect(inGame).has.length(58);
     expect(inGame).includes(CardName.MERCURIAL_LABORATORY);
   });
 
   it('the 3 fan-party cards join with Giga Turmoil', () => {
-    const [game] = testGame(3, {idesofmarsExpansion: true, coloniesExtension: true, turmoilExtension: true, venusNextExtension: true,
+    const [game] = testGame(3, {expansions: {idesofmars: true, colonies: true, turmoil: true, venus: true},
       gigaTurmoil: true, politicalAgendasExtension: 'Chairman'});
     const inGame = idesCardsInGame(game).map((c) => c.name);
     expect(inGame).has.length(60);
@@ -40,7 +40,7 @@ describe('Ides of Mars manifest', () => {
   });
 
   it('cards needing other expansions stay out without them', () => {
-    const [game] = testGame(2, {idesofmarsExpansion: true});
+    const [game] = testGame(2, {expansions: {idesofmars: true}});
     const inGame = idesCardsInGame(game).map((c) => c.name);
     // 12 cards need Colonies, Turmoil or Venus (Air Transport Company now too); Mercurial Laboratory needs Mercury vs Mars;
     // 3 need Giga Turmoil.

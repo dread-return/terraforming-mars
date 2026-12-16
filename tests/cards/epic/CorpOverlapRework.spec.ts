@@ -108,7 +108,7 @@ describe('Corporations reworked after the overlap review (2026-11-27)', () => {
   it('PolitiCorp: +1 influence, no first action, cards cost 1 less while chairman', () => {
     const corp = new PolitiCorp();
     expect(corp.firstAction).is.undefined;
-    const [game, player] = withCorp(corp, {turmoilExtension: true});
+    const [game, player] = withCorp(corp, {expansions: {turmoil: true}});
     const turmoil = Turmoil.getTurmoil(game);
     expect(turmoil.playersInfluenceBonus.get(player.id)).eq(1);
     const card = fakeCard({cost: 10});
@@ -153,14 +153,14 @@ describe('Corporations reworked after the overlap review (2026-11-27)', () => {
 
   it('Hephaestus Works and Planet Forge: first action takes a Mercury or a Venus card', () => {
     const heph = new HephaestusWorks();
-    const [game, player] = withCorp(heph, {mercuryExpansion: true});
+    const [game, player] = withCorp(heph, {expansions: {mercury: true}});
     expect(player.production.steel).eq(2);
     player.defer(heph.initialAction(player));
     runAllActions(game);
     expect(player.cardsInHand.at(-1)?.tags).contains(Tag.MERCURY);
 
     const forge = new PlanetForge();
-    const [game2, p2] = withCorp(forge, {venusNextExtension: true});
+    const [game2, p2] = withCorp(forge, {expansions: {venus: true}});
     p2.defer(forge.initialAction(p2));
     runAllActions(game2);
     expect(p2.cardsInHand.at(-1)?.tags).contains(Tag.VENUS);
@@ -248,7 +248,7 @@ describe('Corporations reworked after the overlap review (2026-11-27)', () => {
 
     it('Patient Zero puts a disease on each opponent; each disease costs them 1 M€ per card, shown on their corporation', () => {
       const corp = new PanaceaBiologics();
-      const [game, player, other, third] = testGame(3, {epicCorporations: true});
+      const [game, player, other, third] = testGame(3, {expansions: {epic: true}});
       player.playCorporationCard(corp);
       runAllActions(game);
       corp.initialAction(player);
@@ -336,9 +336,9 @@ describe('Corporations reworked after the overlap review (2026-11-27)', () => {
     });
 
     it('is never dealt in solo games', () => {
-      const [solo] = testGame(1, {epicCorporations: true});
+      const [solo] = testGame(1, {expansions: {epic: true}});
       expect(solo.corporationDeck.drawPile.map((c) => c.name)).not.contains(CardName.PANACEA_BIOLOGICS);
-      const [duo] = testGame(2, {epicCorporations: true});
+      const [duo] = testGame(2, {expansions: {epic: true}});
       expect(duo.corporationDeck.drawPile.map((c) => c.name)).contains(CardName.PANACEA_BIOLOGICS);
     });
   });
@@ -349,7 +349,7 @@ describe('Corporations reworked after the overlap review (2026-11-27)', () => {
     for (const name of retired) {
       expect(newCard(name).name).eq(name);
     }
-    const options = {...DEFAULT_GAME_OPTIONS, epicCorporations: true, eternityExpansion: true};
+    const options = {...DEFAULT_GAME_OPTIONS, expansions: {...DEFAULT_GAME_OPTIONS.expansions, epic: true, eternity: true}};
     const dealt = new GameCards(options).getCorporationCards().map((c) => c.name);
     expect(dealt).not.to.include.any.members(retired);
     const custom = new GameCards({...options, customCorporationsList: [CardName.QUASH, CardName.TOYITSU]}).getCorporationCards().map((c) => c.name);
@@ -372,7 +372,7 @@ describe('Corporations reworked after the overlap review (2026-11-27)', () => {
 
     it('Solar Voyager: action plays a Venus, Mercury or Jovian card ignoring its requirements', () => {
       const corp = new SolarVoyager();
-      const [game, player] = withCorp(corp, {venusNextExtension: true});
+      const [game, player] = withCorp(corp, {expansions: {venus: true}});
       const bacteria = new SulphurEatingBacteria();
       player.cardsInHand.push(bacteria);
       player.megaCredits = 20;

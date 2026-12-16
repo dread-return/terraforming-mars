@@ -14,7 +14,8 @@ import {
 } from '../../common/postludes/Postludes';
 import {Board} from '../boards/Board';
 import {Space} from '../boards/Space';
-import {Deck, PostludeDeck} from '../cards/Deck';
+import {Deck} from '../cards/Deck';
+import {PostludeDeck} from '../cards/Decks';
 import {IProjectCard} from '../cards/IProjectCard';
 import {IPostludeCard, isPostludeCard} from '../cards/postludes/IPostludeCard';
 import {SerializedDeck} from '../cards/SerializedDeck';

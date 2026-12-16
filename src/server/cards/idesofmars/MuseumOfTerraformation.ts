@@ -37,7 +37,7 @@ export class MuseumOfTerraformation extends Card implements IProjectCard {
     if (!game.canAddOcean()) {
       count++;
     }
-    if (game.gameOptions.venusNextExtension && game.getVenusScaleLevel() >= game.max.venus) {
+    if (game.gameOptions.expansions.venus && game.getVenusScaleLevel() >= game.max.venus) {
       count++;
     }
     return count;

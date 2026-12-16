@@ -19,13 +19,13 @@ describe('Venus Phase 2 manifest', () => {
   });
 
   it('all cards with Colonies and Turmoil', () => {
-    const [game] = testGame(3, {venusNextExtension: true, venusPhase2Expansion: true, coloniesExtension: true, turmoilExtension: true});
+    const [game] = testGame(3, {expansions: {venus: true, venusphase2: true, colonies: true, turmoil: true}});
     // Dyson-Harrop Satellite is retired (project card review 2026-12-01).
     expect(inGame(game)).has.length(44);
   });
 
   it('colony cards need Colonies, New Rome needs Turmoil', () => {
-    const [game] = testGame(2, {venusNextExtension: true, venusPhase2Expansion: true});
+    const [game] = testGame(2, {expansions: {venus: true, venusphase2: true}});
     const cards = inGame(game);
     expect(cards).has.length(39);
     expect(cards).does.not.include(CardName.SISTER_COLONIES);
@@ -33,7 +33,7 @@ describe('Venus Phase 2 manifest', () => {
   });
 
   it('no cards when the module is off', () => {
-    const [game] = testGame(2, {venusNextExtension: true});
+    const [game] = testGame(2, {expansions: {venus: true}});
     expect(inGame(game)).is.empty;
   });
 });

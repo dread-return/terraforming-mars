@@ -9,14 +9,14 @@
         <div v-for="step in trackCells" :key="step" class="orbit-track-cell" :class="{'orbit-track-cell--orbit': step === model.trackSteps}" :data-test="'orbit-step-' + step">
           <span v-if="step === model.trackSteps" class="orbit-track-label" v-i18n>Orbit</span>
           <span v-else class="orbit-track-label">{{ step }}</span>
-          <span v-for="ship in shipsAt(step)" :key="ship.color" class="orbit-ship" :class="'player_bg_color_' + ship.color" :data-test="'orbit-ship-' + ship.color"></span>
+          <span v-for="ship in shipsAt(step)" :key="ship.color" class="orbit-ship" :class="'player-bg-color-' + ship.color" :data-test="'orbit-ship-' + ship.color"></span>
         </div>
       </div>
     </template>
     <div v-for="entry in model.planets" :key="entry.planet" class="orbit-planet" :class="'orbit-planet--' + entry.planet" :data-test="'orbit-' + entry.planet">
       <div class="orbit-planet-header">
         <span class="orbit-planet-name" v-i18n>{{ name(entry.planet) }}</span>
-        <span v-if="entry.visitedBy !== undefined" class="orbit-planet-visitor" :class="'player_bg_color_' + entry.visitedBy" :title="$t('Visited this generation')"></span>
+        <span v-if="entry.visitedBy !== undefined" class="orbit-planet-visitor" :class="'player-bg-color-' + entry.visitedBy" :title="$t('Visited this generation')"></span>
       </div>
       <div class="orbit-planet-trade" v-i18n>{{ trade(entry.planet) }}</div>
     </div>

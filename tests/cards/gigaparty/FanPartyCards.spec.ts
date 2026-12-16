@@ -2,7 +2,7 @@ import {expect} from 'chai';
 import {GIGA_PARTIES_IN_PLAY, PartyName} from '../../../src/common/turmoil/PartyName';
 import {IGame} from '../../../src/server/IGame';
 import {BOARD_ORDER, Turmoil} from '../../../src/server/turmoil/Turmoil';
-import {testGame} from '../../TestGame';
+import {testGame, TestGameOptions} from '../../TestGame';
 import {TestPlayer} from '../../TestPlayer';
 import {addCity, addGreenery, runAllActions, setRulingParty, fakeCard} from '../../TestingUtils';
 import {cast} from '../../../src/common/utils/utils';
@@ -63,12 +63,11 @@ import {MoneyIndustryStandardProject} from '../../../src/server/cards/industries
 import {GanymedeColony} from '../../../src/server/cards/base/GanymedeColony';
 import {GeneRepair} from '../../../src/server/cards/base/GeneRepair';
 
-const GIGA = {turmoilExtension: true, gigaTurmoil: true, politicalAgendasExtension: 'Chairman',
-  robAntillesExpansion: true, solarisExpansion: true, idesofmarsExpansion: true} as const;
+const GIGA = {expansions: {turmoil: true, robantilles: true, solaris: true, idesofmars: true}, gigaTurmoil: true, politicalAgendasExtension: 'Chairman'} as const;
 
 /** A Giga Turmoil game past its party draft with these parties (filled up with the rest) in play. */
-function gigaGame(names: Array<PartyName>, options = {}): [IGame, TestPlayer, TestPlayer] {
-  const [game, player, player2] = testGame(2, {...GIGA, ...options});
+function gigaGame(names: Array<PartyName>, options: Partial<TestGameOptions> = {}): [IGame, TestPlayer, TestPlayer] {
+  const [game, player, player2] = testGame(2, {...GIGA, ...options, expansions: {...GIGA.expansions, ...options.expansions}});
   const turmoil = Turmoil.getTurmoil(game);
   const rest = BOARD_ORDER.filter((n) => !names.includes(n));
   turmoil.startGigaGovernment(game, [...names, ...rest].slice(0, GIGA_PARTIES_IN_PLAY));
@@ -86,10 +85,10 @@ function play(player: TestPlayer, card: {play: (p: TestPlayer) => unknown}) {
 }
 
 describe('Fan-party cards: dealing', () => {
-  const cardNames = (options: object) => new GameCards({...DEFAULT_GAME_OPTIONS, ...options}).getProjectCards().map((c) => c.name);
+  const cardNames = (options: Partial<TestGameOptions>) => new GameCards({...DEFAULT_GAME_OPTIONS, ...options, expansions: {...DEFAULT_GAME_OPTIONS.expansions, ...options.expansions}}).getProjectCards().map((c) => c.name);
 
   it('are only in games with Giga Turmoil', () => {
-    const plain = cardNames({turmoilExtension: true, robAntillesExpansion: true, solarisExpansion: true, idesofmarsExpansion: true});
+    const plain = cardNames({expansions: {turmoil: true, robantilles: true, solaris: true, idesofmars: true}});
     expect(plain).not.to.include(CardName.CYBORGS);
     expect(plain).not.to.include(CardName.TAX_THE_RICH);
     expect(plain).not.to.include(CardName.FREE_CITY);
@@ -99,7 +98,7 @@ describe('Fan-party cards: dealing', () => {
 
   it('cards with other requirements still need their expansion', () => {
     expect(cardNames(GIGA)).not.to.include(CardName.BUILDING_DEREGULATION);
-    expect(cardNames({...GIGA, industriesExpansion: true})).to.include(CardName.BUILDING_DEREGULATION);
+    expect(cardNames({...GIGA, expansions: {...GIGA.expansions, industries: true}})).to.include(CardName.BUILDING_DEREGULATION);
     expect(cardNames(GIGA)).not.to.include(CardName.WANDERING_STATION_HERMES);
   });
 
@@ -271,7 +270,7 @@ describe('Fan-party cards: Solaris', () => {
   });
 
   it('Building Deregulation: industries cost 2 M€ less', () => {
-    const [, player] = gigaGame([PartyName.EMPOWER], {industriesExpansion: true});
+    const [, player] = gigaGame([PartyName.EMPOWER], {expansions: {industries: true}});
     const industry = new MoneyIndustryStandardProject();
     const cost = industry.getAdjustedCost(player);
     player.playedCards.push(new BuildingDeregulation());
@@ -304,7 +303,7 @@ describe('Fan-party cards: Solaris', () => {
   });
 
   it('Redistribution of Wealth: needs titanium production, plays a prelude', () => {
-    const [game, player] = gigaGame([PartyName.POPULISTS], {preludeExtension: true});
+    const [game, player] = gigaGame([PartyName.POPULISTS], {expansions: {prelude: true}});
     setRulingParty(game, PartyName.POPULISTS);
     const card = new RedistributionOfWealth();
     expect(card.canPlay(player)).is.false;
@@ -378,7 +377,7 @@ describe('Fan-party cards: Solaris', () => {
   });
 
   it('Wandering Station Hermes: tags of the lowest planetary track', () => {
-    const [game, player] = testGame(2, {pathfindersExpansion: true, turmoilExtension: true});
+    const [game, player] = testGame(2, {expansions: {pathfinders: true, turmoil: true}});
     const data = game.pathfindersData!;
     data.earth = 5;
     data.mars = 2;
@@ -488,7 +487,7 @@ describe('Fan-party cards: Ides of Mars', () => {
   });
 
   it('Flying Garden space is only on the board with Giga Turmoil', () => {
-    const [game] = testGame(2, {idesofmarsExpansion: true, turmoilExtension: true});
+    const [game] = testGame(2, {expansions: {idesofmars: true, turmoil: true}});
     expect(game.board.spaces.some((s) => s.id === SpaceName.FLYING_GARDEN)).is.false;
   });
 

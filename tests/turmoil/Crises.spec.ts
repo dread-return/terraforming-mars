@@ -28,7 +28,7 @@ import {ColonizerTrainingCamp} from '../../src/server/cards/base/ColonizerTraini
 import {MAX_OXYGEN_LEVEL} from '../../src/common/constants';
 
 function setup(players = 2, options = {}): [IGame, TestPlayer, TestPlayer] {
-  const [game, player, player2] = testGame(players, {turmoilExtension: true, crises: true, ...options});
+  const [game, player, player2] = testGame(players, {expansions: {turmoil: true}, crises: true, ...options});
   game.phase = Phase.ACTION;
   return [game, player, player2 ?? player];
 }
@@ -53,13 +53,13 @@ function fightOption(player: TestPlayer): PlayerInput | undefined {
 
 describe('Crises', () => {
   it('is only set up with the option', () => {
-    const [game] = testGame(2, {turmoilExtension: true});
+    const [game] = testGame(2, {expansions: {turmoil: true}});
     expect(Crises.of(game)).is.undefined;
   });
 
   it('hides one crisis in each pile of four global events', () => {
     for (let seed = 0; seed < 20; seed++) {
-      const [game] = testGame(2, {turmoilExtension: true, crises: true}, `-seed${seed}`);
+      const [game] = testGame(2, {expansions: {turmoil: true}, crises: true}, `-seed${seed}`);
       const c = crises(game);
       const all = [...c.active.map((a) => a.name), ...c.resolved, ...c.pending.map((p) => p.name)];
       expect(all).has.length(3);
@@ -75,7 +75,7 @@ describe('Crises', () => {
   });
 
   it('works with Giga Turmoil: the crises wait for the party draft like the global events', () => {
-    const [game] = testGame(2, {turmoilExtension: true, crises: true, gigaTurmoil: true, politicalAgendasExtension: 'Chairman'});
+    const [game] = testGame(2, {expansions: {turmoil: true}, crises: true, gigaTurmoil: true, politicalAgendasExtension: 'Chairman'});
     const c = crises(game);
     expect(c.draws).eq(0);
     const turmoil = Turmoil.getTurmoil(game);
@@ -85,12 +85,12 @@ describe('Crises', () => {
   });
 
   it('leaves out Moonquakes without The Moon and Venus Lightning Storm without Venus Next', () => {
-    const [game] = testGame(2, {turmoilExtension: true, crises: true});
+    const [game] = testGame(2, {expansions: {turmoil: true}, crises: true});
     const eligible = Crises.eligible(game);
     expect(eligible).does.not.include(CrisisName.MOONQUAKES);
     expect(eligible).does.not.include(CrisisName.VENUS_LIGHTNING_STORM);
     expect(eligible).has.length(CRISES.length - 2);
-    const [game2] = testGame(2, {turmoilExtension: true, crises: true, moonExpansion: true, venusNextExtension: true});
+    const [game2] = testGame(2, {expansions: {turmoil: true, moon: true, venus: true}, crises: true});
     expect(Crises.eligible(game2)).has.length(CRISES.length);
   });
 
@@ -100,13 +100,13 @@ describe('Crises', () => {
     c.active = [];
     c.pending = [{name: CrisisName.BLIGHT, revealAt: c.draws}];
     const turmoil = Turmoil.getTurmoil(game);
-    const deckBefore = turmoil.globalEventDealer.deck.length;
+    const deckBefore = turmoil.globalEventDealer.deck.drawPile.length;
     turmoil.runTurmoilPhase(game);
     runAllActions(game);
     expect(c.active.map((a) => a.name)).deep.eq([CrisisName.BLIGHT]);
     expect(c.pending).is.empty;
     // A global event was still drawn for the distant slot.
-    expect(turmoil.globalEventDealer.deck.length).eq(deckBefore - 1);
+    expect(turmoil.globalEventDealer.deck.drawPile.length).eq(deckBefore - 1);
     expect(turmoil.distantGlobalEvent).is.not.undefined;
   });
 
@@ -281,7 +281,7 @@ describe('Crises', () => {
       expect(and.options).has.length(3);
       // energy, power tag, energy production
       player.setWaitingFor(and);
-      player.process({type: 'and', responses: [{type: 'amount', amount: 0}, {type: 'amount', amount: 0}, {type: 'amount', amount: 1}]} as any);
+      player.process({type: 'and', responses: [{type: 'amount', amount: 0}, {type: 'amount', amount: 0}, {type: 'amount', amount: 1}]} as never);
       runAllActions(game);
       expect(player.production.energy).eq(1);
       expect(crises(game).active[0].playerCubes).deep.eq([player.id]);
@@ -292,7 +292,7 @@ describe('Crises', () => {
       player.megaCredits = 0;
       player.playedCards.push(new IoMiningIndustries(), new ColonizerTrainingCamp());
       player.setWaitingFor(cast(fightOption(player), AndOptions));
-      player.process({type: 'and', responses: [{type: 'amount', amount: 2}]} as any);
+      player.process({type: 'and', responses: [{type: 'amount', amount: 2}]} as never);
       runAllActions(game);
       expect(player.tags.count(Tag.JOVIAN, 'raw')).eq(0);
       expect(player.tags.count(Tag.JOVIAN)).eq(0);
@@ -314,7 +314,7 @@ describe('Crises', () => {
       const option = cast(fightOption(player), AndOptions);
       expect(option.options.map((o) => cast(o, SelectAmount).max)).deep.eq([1, 2]);
       player.setWaitingFor(option);
-      player.process({type: 'and', responses: [{type: 'amount', amount: 1}, {type: 'amount', amount: 2}]} as any);
+      player.process({type: 'and', responses: [{type: 'amount', amount: 1}, {type: 'amount', amount: 2}]} as never);
       runAllActions(game);
       const select = cast(player.popWaitingFor(), SelectCard);
       select.cb([...player.cardsInHand.slice(0, 2)]);
@@ -331,7 +331,7 @@ describe('Crises', () => {
       player.production.override({steel: 1});
       const option = cast(fightOption(player), AndOptions);
       player.setWaitingFor(option);
-      expect(() => player.process({type: 'and', responses: [{type: 'amount', amount: 1}, {type: 'amount', amount: 0}]} as any)).to.throw(/remaining/);
+      expect(() => player.process({type: 'and', responses: [{type: 'amount', amount: 1}, {type: 'amount', amount: 0}]} as never)).to.throw(/remaining/);
       expect(player.steel).eq(3);
       expect(Resource.STEEL).eq('steel');
     });

@@ -1,28 +1,22 @@
-import {SerializedDeck} from './SerializedDeck';
-import {cardsFromJSON, ceosFromJSON, corporationCardsFromJSON, preludesFromJSON} from '../createCard';
-import {CardName} from '../../common/cards/CardName';
-import {Random} from '../../common/utils/Random';
-import {ICorporationCard} from './corporation/ICorporationCard';
-import {IProjectCard} from './IProjectCard';
-import {inplaceShuffle} from '../utils/shuffle';
-import {Logger} from '../logs/Logger';
-import {IPreludeCard} from './prelude/IPreludeCard';
-import {ICeoCard} from './ceos/ICeoCard';
-import {toName} from '../../common/utils/utils';
+import {SerializedDeck} from '@/server/cards/SerializedDeck';
+import {CardName} from '@/common/cards/CardName';
+import {Random} from '@/common/utils/Random';
+import {inplaceShuffle} from '@/server/utils/shuffle';
+import {Logger} from '@/server/logs/Logger';
+import {inplaceRemoveIf, toName} from '@/common/utils/utils';
 import {Named} from '@/common/Types';
-import {isPostludeName} from '../../common/postludes/Postludes';
 
 /**
  * A deck of cards to draw from, and also its discard pile.
  */
-export class Deck<T extends Named<CardName>> {
-  private readonly type: string;
+export class Deck<T extends Named<N>, N extends string = CardName> {
+  protected readonly type: string;
   public drawPile: Array<T>;
   public discardPile: Array<T>;
   private readonly random: Random;
 
   // Exposing shuffle so it can be replaced in tests.
-  public static shuffle(array: Array<any>, random: Random) {
+  public static shuffle(array: Array<unknown>, random: Random) {
     inplaceShuffle(array, random);
   }
 
@@ -61,6 +55,9 @@ export class Deck<T extends Named<CardName>> {
   }
 
   drawNOrThrow(logger: Logger, count: number): Array<T> {
+    if (!this.canDraw(count)) {
+      throw new Error(`${this.type} deck cannot draw ${count} cards`);
+    }
     const cards: Array<T> = [];
     for (let idx = 0; idx < count; idx++) {
       cards.push(this.drawOrThrow(logger));
@@ -91,30 +88,6 @@ export class Deck<T extends Named<CardName>> {
     return card;
   }
 
-  public drawByConditionOrThrow(logger: Logger, total: number, include: (card: T) => boolean) {
-    const result: Array<T> = [];
-    const discardedCards = new Array<CardName>();
-
-    while (result.length < total) {
-      if (discardedCards.length >= this.drawPile.length + this.discardPile.length) {
-        logger.log(`discarded every ${this.type} card without a match`);
-        break;
-      }
-      const projectCard = this.drawOrThrow(logger);
-      if (include(projectCard)) {
-        result.push(projectCard);
-      } else {
-        discardedCards.push(projectCard.name);
-        this.discard(projectCard);
-      }
-    }
-    if (discardedCards.length > 0) {
-      logger.log('Discarded ${0} cards ${1}', (b) => b.number(discardedCards.length).cardNames(discardedCards, {ellipsis: true}));
-    }
-
-    return result;
-  }
-
   /** Called after cards go to the discard pile (High Orbit's Salvage Depot listens on the project deck). Not saved. */
   public onDiscard: ((cards: ReadonlyArray<T>) => void) | undefined = undefined;
 
@@ -129,103 +102,34 @@ export class Deck<T extends Named<CardName>> {
     Deck.shuffle(this.drawPile, this.random);
   }
 
+  /**
+   * Removes the first card with this name from the discard pile.
+   *
+   * Returns undefined when the discard pile has no such card.
+   */
+  public removeFromDiscardPile(name: N): T | undefined {
+    return inplaceRemoveIf(this.discardPile, (card) => card.name === name);
+  }
+
+  /**
+   * Adds a card to the draw pile and shuffles the draw pile.
+   *
+   * The discard pile stays as it is.
+   */
+  public addAndShuffle(card: T): void {
+    this.drawPile.push(card);
+    Deck.shuffle(this.drawPile, this.random);
+  }
+
   // For Junk Ventures
   public shuffleDiscardPile(): void {
     Deck.shuffle(this.discardPile, this.random);
   }
 
-  public serialize(): SerializedDeck {
+  public serialize(): SerializedDeck<N> {
     return {
       drawPile: this.drawPile.map(toName),
       discardPile: this.discardPile.map(toName),
     };
-  }
-}
-
-export class CorporationDeck extends Deck<ICorporationCard> {
-  public constructor(deck: Array<ICorporationCard>, discarded: Array<ICorporationCard>, random: Random) {
-    super('corporation', deck, discarded, random);
-  }
-
-  public static deserialize(d: SerializedDeck, random: Random): Deck<ICorporationCard> {
-    const deck = corporationCardsFromJSON(d.drawPile);
-    const discarded = corporationCardsFromJSON(d.discardPile);
-    return new CorporationDeck(deck, discarded, random);
-  }
-}
-
-export class ProjectDeck extends Deck<IProjectCard> {
-  /** Postludes: where discarded postludes go instead of the project discard pile. */
-  public postludeSink: ((card: IProjectCard) => void) | undefined = undefined;
-
-  public constructor(deck: Array<IProjectCard>, discarded: Array<IProjectCard>, random: Random) {
-    super('project', deck, discarded, random);
-  }
-
-  public override discard(...cards: Array<IProjectCard>): void {
-    const sink = this.postludeSink;
-    if (sink === undefined) {
-      super.discard(...cards);
-      return;
-    }
-    for (const card of cards) {
-      if (isPostludeName(card.name)) {
-        sink(card);
-      } else {
-        super.discard(card);
-      }
-    }
-  }
-
-  public static deserialize(d: SerializedDeck, random: Random): ProjectDeck {
-    const deck = cardsFromJSON(d.drawPile);
-    const discarded = cardsFromJSON(d.discardPile);
-    return new ProjectDeck(deck, discarded, random);
-  }
-}
-
-const INCOMPATIBLE_PRELUDES = [CardName.BY_ELECTION, CardName.THE_NEW_SPACE_RACE] as const;
-export class PreludeDeck extends Deck<IPreludeCard> {
-  public constructor(deck: Array<IPreludeCard>, discarded: Array<IPreludeCard>, random: Random) {
-    const copy = [...deck];
-    const indexes = INCOMPATIBLE_PRELUDES.map((name) => deck.findIndex((c) => c.name === name));
-    if (indexes[0] >= 0 && indexes[1] >= 0) {
-      // Remove one from the game, randomly
-      const target = random.nextInt(2);
-      const indexToRemove = indexes[target];
-      copy.splice(indexToRemove, 1);
-    }
-
-    super('prelude', copy, discarded, random);
-  }
-
-  public static deserialize(d: SerializedDeck, random: Random): Deck<IPreludeCard> {
-    const deck = preludesFromJSON(d.drawPile);
-    const discarded = preludesFromJSON(d.discardPile);
-    return new PreludeDeck(deck, discarded, random);
-  }
-}
-
-export class PostludeDeck extends Deck<IProjectCard> {
-  public constructor(deck: Array<IProjectCard>, discarded: Array<IProjectCard>, random: Random) {
-    super('postlude', deck, discarded, random);
-  }
-
-  public static deserialize(d: SerializedDeck, random: Random): PostludeDeck {
-    const deck = cardsFromJSON(d.drawPile);
-    const discarded = cardsFromJSON(d.discardPile);
-    return new PostludeDeck(deck, discarded, random);
-  }
-}
-
-export class CeoDeck extends Deck<ICeoCard> {
-  public constructor(deck: Array<ICeoCard>, discarded: Array<ICeoCard>, random: Random) {
-    super('ceo', deck, discarded, random);
-  }
-
-  public static deserialize(d: SerializedDeck, random: Random): Deck<ICeoCard> {
-    const deck = ceosFromJSON(d.drawPile);
-    const discarded = ceosFromJSON(d.discardPile);
-    return new CeoDeck(deck, discarded, random);
   }
 }

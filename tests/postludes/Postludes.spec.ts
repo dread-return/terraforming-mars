@@ -24,7 +24,7 @@ describe('Postludes', () => {
   let player2: TestPlayer;
 
   beforeEach(() => {
-    [game, player, player2] = testGame(2, {postludesExpansion: true, individualTracks: true});
+    [game, player, player2] = testGame(2, {expansions: {postludes: true}, individualTracks: true});
   });
 
   it('is off by default', () => {
@@ -46,7 +46,7 @@ describe('Postludes', () => {
     for (const count of Object.values(game.postludes!.cubes)) {
       expect(count).eq(1);
     }
-    const [game3] = testGame(3, {postludesExpansion: true, individualTracks: true});
+    const [game3] = testGame(3, {expansions: {postludes: true}, individualTracks: true});
     const counts = Object.values(game3.postludes!.cubes);
     expect(counts.filter((c) => c === 2)).has.length(4);
     expect(counts.filter((c) => c === 1)).has.length(3);
@@ -211,7 +211,7 @@ describe('Postludes', () => {
       player.playedCards.push(hq);
       Postludes.place(player, hq, city);
       for (const space of game.board.getAdjacentSpaces(city).slice(0, 2)) {
-        game.simpleAddTile(player2, space, {tileType: 2 as any});
+        game.simpleAddTile(player2, space, {tileType: 2 as never});
       }
       player.steel = 5;
       player.stock.add(Resource.STEEL, -1, {from: {player: player2}});

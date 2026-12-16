@@ -3,9 +3,9 @@ import {CardName} from '../../src/common/cards/CardName';
 import {SpaceBonus} from '../../src/common/boards/SpaceBonus';
 import {TileType} from '../../src/common/TileType';
 import {GameCards} from '../../src/server/GameCards';
-import {DEFAULT_GAME_OPTIONS, GameOptions} from '../../src/server/game/GameOptions';
+import {DEFAULT_GAME_OPTIONS} from '../../src/server/game/GameOptions';
 import {newCard} from '../../src/server/createCard';
-import {testGame} from '../TestGame';
+import {testGame, TestGameOptions} from '../TestGame';
 import {CapitalAres} from '../../src/server/cards/ares/CapitalAres';
 import {GreatDamAres} from '../../src/server/cards/ares/GreatDamAres';
 import {MiningRightsAres} from '../../src/server/cards/ares/MiningRightsAres';
@@ -22,13 +22,13 @@ describe('AresVersionsEverywhere', () => {
     CardName.NUCLEAR_ZONE, CardName.RESTRICTED_AREA,
   ];
 
-  function projectNames(options: Partial<GameOptions>): Array<CardName> {
-    return new GameCards({...DEFAULT_GAME_OPTIONS, ...options}).getProjectCards().map((c) => c.name);
+  function projectNames(options: Partial<TestGameOptions>): Array<CardName> {
+    return new GameCards({...DEFAULT_GAME_OPTIONS, ...options, expansions: {...DEFAULT_GAME_OPTIONS.expansions, ...options.expansions}}).getProjectCards().map((c) => c.name);
   }
 
-  for (const options of [{}, {aresExtension: true}, {promoCardsOption: true}, {aresExtension: true, promoCardsOption: true}]) {
+  for (const options of [{}, {expansions: {ares: true}}, {expansions: {promo: true}}, {expansions: {ares: true, promo: true}}]) {
     it(`one version of each card, under the base name: ${JSON.stringify(options)}`, () => {
-      const names = projectNames({corporateEra: true, ...options});
+      const names = projectNames({...options, expansions: {...options.expansions, corpera: true}});
       for (const base of BASES) {
         expect(names.filter((n) => n === base || n.startsWith(base + ':'))).deep.eq([base]);
       }
@@ -71,9 +71,9 @@ describe('AresVersionsEverywhere', () => {
   });
 
   it('only the Pathfinders Research Grant and Valuable Gases are dealt', () => {
-    const preludes = (options: Partial<GameOptions>) =>
-      new GameCards({...DEFAULT_GAME_OPTIONS, preludeExtension: true, venusNextExtension: true, ...options}).getPreludeCards().map((c) => c.name);
-    for (const options of [{communityCardsOption: true}, {pathfindersExpansion: true}, {communityCardsOption: true, pathfindersExpansion: true}]) {
+    const preludes = (options: Partial<TestGameOptions>) =>
+      new GameCards({...DEFAULT_GAME_OPTIONS, ...options, expansions: {...DEFAULT_GAME_OPTIONS.expansions, prelude: true, venus: true, ...options.expansions}}).getPreludeCards().map((c) => c.name);
+    for (const options of [{expansions: {community: true}}, {expansions: {pathfinders: true}}, {expansions: {community: true, pathfinders: true}}]) {
       const names = preludes(options);
       expect(names.filter((n) => n.startsWith('Research Grant')), JSON.stringify(options)).deep.eq([CardName.RESEARCH_GRANT_PATHFINDERS]);
       expect(names.filter((n) => n.startsWith('Valuable Gases')), JSON.stringify(options)).deep.eq([CardName.VALUABLE_GASES_PATHFINDERS]);

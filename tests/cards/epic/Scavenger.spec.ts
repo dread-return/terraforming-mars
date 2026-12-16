@@ -21,7 +21,7 @@ describe('Scavenger', () => {
 
   beforeEach(() => {
     card = new Scavenger();
-    [game, player] = testGame(2, {preludeExtension: true});
+    [game, player] = testGame(2, {expansions: {prelude: true}});
     player.playCorporationCard(card);
     runAllActions(game);
     game.projectDeck.discardPile.length = 0;

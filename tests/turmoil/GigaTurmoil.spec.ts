@@ -34,7 +34,7 @@ import {SelectInitialCards} from '../../src/server/inputs/SelectInitialCards';
 import {SelectCard} from '../../src/server/inputs/SelectCard';
 import {IProjectCard} from '../../src/server/cards/IProjectCard';
 
-const GIGA_OPTIONS = {turmoilExtension: true, gigaTurmoil: true, politicalAgendasExtension: 'Chairman'} as const;
+const GIGA_OPTIONS = {expansions: {turmoil: true}, gigaTurmoil: true, politicalAgendasExtension: 'Chairman'} as const;
 
 /** Gets a Giga Turmoil game past its party draft with exactly these parties (the rest are filled in) in play. */
 function gigaGame(...names: Array<PartyName>): [IGame, TestPlayer, TestPlayer] {
@@ -173,7 +173,7 @@ describe('Giga Turmoil', () => {
 
   describe('party draft', () => {
     it('a standard Turmoil game has the six standard parties and no draft', () => {
-      const [game] = testGame(2, {turmoilExtension: true});
+      const [game] = testGame(2, {expansions: {turmoil: true}});
       const turmoil = Turmoil.getTurmoil(game);
       expect(turmoil.gigaTurmoil).is.false;
       expect(turmoil.partyDraft).is.undefined;
@@ -462,7 +462,7 @@ describe('Giga Turmoil', () => {
     });
 
     it('the chairman wheel is not used without Giga Turmoil', () => {
-      const [game, player] = testGame(2, {turmoilExtension: true});
+      const [game, player] = testGame(2, {expansions: {turmoil: true}});
       const turmoil = Turmoil.getTurmoil(game);
       const tr = player.terraformRating;
       turmoil.setNewChairman(player, game, false);
@@ -627,7 +627,7 @@ describe('Giga Turmoil', () => {
       game.addTile(player, plainSpace(game, player), {tileType: TileType.CITY});
       expect(player.steel).eq(0);
 
-      const [standard, p] = testGame(2, {turmoilExtension: true});
+      const [standard, p] = testGame(2, {expansions: {turmoil: true}});
       standard.phase = Phase.ACTION;
       expect(GigaHooks.activePolicy(p)).is.undefined;
     });
@@ -720,7 +720,7 @@ describe('Giga Turmoil', () => {
     }));
 
     it('Unity 2: spend 10 M€ to gain a trade fleet, with Colonies', () => {
-      const [game, player] = testGame(2, {...GIGA_OPTIONS, coloniesExtension: true});
+      const [game, player] = testGame(2, {...GIGA_OPTIONS, expansions: {...GIGA_OPTIONS.expansions, colonies: true}});
       startWith(game, PartyName.UNITY);
       setRulingParty(game, PartyName.UNITY, 'Up02');
       const policy = policyOf(game, PartyName.UNITY, 'Up02');

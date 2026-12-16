@@ -191,7 +191,7 @@ describe('Epic Corporations batch 4', () => {
 
   it('Space Guild: event tags count; an event can be discarded to trade', () => {
     const guild = new SpaceGuild();
-    const [, player] = withCorp(guild, {coloniesExtension: true});
+    const [, player] = withCorp(guild, {expansions: {colonies: true}});
     const event = fakeCard({name: 'ev' as CardName, type: CardType.EVENT, tags: [Tag.SPACE]});
     player.playedCards.push(event);
     expect(player.tags.count(Tag.SPACE, 'raw')).eq(2);

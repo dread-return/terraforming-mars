@@ -103,7 +103,11 @@ describe('ApiGameLogs', () => {
     expect(messages).is.empty;
   });
 
-  [{idx: 0, color: 'Yellow'}, {idx: 1, color: 'Orange'}, {idx: 2, color: 'Blue'}].forEach((entry) => {
+  [
+    {idx: 0, color: 'Yellow'},
+    {idx: 1, color: 'Orange'},
+    {idx: 2, color: 'Blue'},
+  ].forEach((entry) => {
     it('omits private logs for other players: ' + entry.color, async () => {
       const yellowPlayer = TestPlayer.YELLOW.newPlayer();
       const orangePlayer = TestPlayer.ORANGE.newPlayer();
@@ -112,7 +116,7 @@ describe('ApiGameLogs', () => {
       const players = [yellowPlayer, orangePlayer, bluePlayer];
       const playerUnderTest = players[entry.idx];
 
-      const game = Game.newInstance('game-id', players, yellowPlayer, 'spectatorid');
+      const game = Game.newInstance('game-id', players, yellowPlayer.id, 'spectatorid');
       await scaffolding.ctx.gameLoader.add(game);
 
       // Remove logs to-date to simplify the test

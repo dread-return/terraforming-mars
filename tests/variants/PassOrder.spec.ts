@@ -97,7 +97,7 @@ describe('Players\' order (pass order)', () => {
       for (const p of [cleo, ann, bob]) {
         game.playerHasPassed(p);
       }
-      (game as any).lastPassOrder = [cleo.id, ann.id, bob.id];
+      (game as unknown as {lastPassOrder: Array<string>}).lastPassOrder = [cleo.id, ann.id, bob.id];
       const midway = Game.deserialize(game.serialize());
       expect(names(midway.playersInGenerationOrder)).deep.eq(names([bob, ann, cleo]));
     });

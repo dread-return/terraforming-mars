@@ -3,7 +3,7 @@
   and over it, by the section dock.
 -->
 <template>
-  <div v-if="sectionKey === 'milestones-awards'" class="player_home_block--milestones-and-awards">
+  <div v-if="sectionKey === 'milestones-awards'" class="player-home-block--milestones-and-awards">
     <Milestones :milestones="game.milestones" :boardName="game.gameOptions.boardName" />
     <Awards :awards="game.awards" :boardName="game.gameOptions.boardName" />
   </div>

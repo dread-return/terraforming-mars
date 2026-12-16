@@ -174,17 +174,17 @@ describe('fitCardContent', () => {
   describe('fitCardContentWhenVisible', () => {
     it('does nothing where the browser has no IntersectionObserver', () => {
       const {card} = makeCard(100);
-      const saved = (window as any).IntersectionObserver;
-      delete (window as any).IntersectionObserver;
+      const saved = (window as unknown as {IntersectionObserver?: unknown}).IntersectionObserver;
+      delete (window as unknown as {IntersectionObserver?: unknown}).IntersectionObserver;
       expect(() => fitCardContentWhenVisible(card)).not.to.throw();
-      (window as any).IntersectionObserver = saved;
+      (window as unknown as {IntersectionObserver?: unknown}).IntersectionObserver = saved;
     });
 
     it('fits a card once it comes into view', () => {
       let callback: ((entries: Array<{isIntersecting: boolean, target: Element}>) => void) | undefined;
       const observed: Array<Element> = [];
-      const saved = (window as any).IntersectionObserver;
-      (window as any).IntersectionObserver = class {
+      const saved = (window as unknown as {IntersectionObserver?: unknown}).IntersectionObserver;
+      (window as unknown as {IntersectionObserver?: unknown}).IntersectionObserver = class {
         constructor(cb: (entries: Array<{isIntersecting: boolean, target: Element}>) => void) {
           callback = cb;
         }
@@ -206,7 +206,7 @@ describe('fitCardContent', () => {
         expect(observed).is.empty;
         expect(content.classList.contains('card-content--fit')).is.true;
       } finally {
-        (window as any).IntersectionObserver = saved;
+        (window as unknown as {IntersectionObserver?: unknown}).IntersectionObserver = saved;
       }
     });
   });

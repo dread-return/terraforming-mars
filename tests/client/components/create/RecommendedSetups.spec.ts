@@ -26,7 +26,7 @@ function blankForm(): SetupTarget {
     epicGlaciers: false,
     mergerPlus2P: false,
     twoCorpsVariant: false,
-    includeFanMA: false,
+    goals: {type: 'board', random: {pool: 'maps', randomness: 'limited'}, selected: {milestones: [], awards: []}},
   };
 }
 

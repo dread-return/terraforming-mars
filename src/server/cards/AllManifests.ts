@@ -31,6 +31,7 @@ import {DOMES_WILDERNESS_CARD_MANIFEST} from './domeswilderness/DomesWildernessC
 import {DELTA_PROJECT_CARD_MANIFEST} from './delta/DeltaProjectCardManifest';
 import {EPIC_CARD_MANIFEST} from './epic/EpicCardManifest';
 import {FRENCH_OPEN_CARD_MANIFEST} from './frenchopen/FrenchOpenCardManifest';
+import {EXTRAS_CARD_MANIFEST} from '@/server/cards/extras/ExtrasCardManifest';
 
 export const ALL_MODULE_MANIFESTS: Array<ModuleManifest> = [
   BASE_CARD_MANIFEST,
@@ -58,6 +59,7 @@ export const ALL_MODULE_MANIFESTS: Array<ModuleManifest> = [
   INDUSTRIES_CARD_MANIFEST,
   DOMES_WILDERNESS_CARD_MANIFEST,
   DELTA_PROJECT_CARD_MANIFEST,
+  EXTRAS_CARD_MANIFEST,
   POSTLUDES_CARD_MANIFEST,
   HIGH_ORBIT_CARD_MANIFEST,
   MERCURY_CARD_MANIFEST,

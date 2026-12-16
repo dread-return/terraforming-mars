@@ -45,7 +45,7 @@ describe('Eternity changes from the 2026-11-11 review', () => {
   let other: TestPlayer;
 
   beforeEach(() => {
-    [game, player, other] = testGame(2, {eternityExpansion: true, preludeExtension: true, venusNextExtension: true});
+    [game, player, other] = testGame(2, {expansions: {eternity: true, prelude: true, venus: true}});
   });
 
   it('removed cards are gone', () => {

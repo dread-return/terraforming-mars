@@ -41,7 +41,7 @@ describe('Tile stacking', () => {
   });
 
   it('a postlude never goes on an ocean city', () => {
-    const [game, player] = testGame(2, {postludesExpansion: true});
+    const [game, player] = testGame(2, {expansions: {postludes: true}});
     const plain = addCity(player);
     const ocean = addOcean(player);
     game.addTile(player, ocean, {tileType: TileType.OCEAN_CITY, covers: ocean.tile});

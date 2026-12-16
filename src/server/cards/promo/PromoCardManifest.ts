@@ -31,11 +31,10 @@ import {EnergyMarket} from './EnergyMarket';
 import {EstablishedMethods} from './EstablishedMethods';
 import {Factorum} from './Factorum';
 import {FieldCappedCity} from './FieldCappedCity';
-import {FloydContinuum} from './FloydContinuum';
 import {GiantSolarCollector} from './GiantSolarCollector';
 import {GreatDamPromo} from './GreatDamPromo';
 import {Harvest} from './Harvest';
-// import {HeadStart} from './HeadStart';
+import {HeadStart} from './HeadStart';
 import {HermeticOrderOfMars} from './HermeticOrderofMars';
 import {HiTechLab} from './HiTechLab';
 import {HomeostasisBureau} from './HomeostasisBureau';
@@ -63,7 +62,6 @@ import {OutdoorSports} from './OutdoorSports';
 import {Penguins} from './Penguins';
 import {PharmacyUnion} from './PharmacyUnion';
 import {Philares} from './Philares';
-import {PolderTechDutch} from './PolderTechDutch';
 import {Potatoes} from './Potatoes';
 import {ProjectInspection} from './ProjectInspection';
 import {ProtectedGrowth} from './ProtectedGrowth';
@@ -93,7 +91,6 @@ import {TopsoilContract} from './TopsoilContract';
 import {TychoMagnetics} from './TychoMagnetics';
 import {StrategicBasePlanning} from './StrategicBasePlanning';
 import {Hospitals} from './Hospitals';
-import {NewHolland} from './NewHolland';
 import {Vermin} from './Vermin';
 import {WeatherBalloons} from './WeatherBalloons';
 import {ShipmentToEarth} from './ShipmentToEarth';
@@ -147,7 +144,6 @@ export const PROMO_CARD_MANIFEST = new ModuleManifest({
     [CardName.PSYCHE]: {Factory: Psyche},
     [CardName.ROBOT_POLLINATORS]: {Factory: RobotPollinators},
     [CardName.SUPERCAPACITORS]: {Factory: Supercapacitors},
-    [CardName.FLOYD_CONTINUUM]: {Factory: FloydContinuum},
     [CardName.AQUEDUCT_SYSTEMS]: {Factory: AqueductSystems},
     [CardName.ASTRA_MECHANICA]: {Factory: AstraMechanica},
     [CardName.ST_JOSEPH_OF_CUPERTINO_MISSION]: {Factory: StJosephOfCupertinoMission},
@@ -171,7 +167,6 @@ export const PROMO_CARD_MANIFEST = new ModuleManifest({
     [CardName.CASINOS]: {Factory: Casinos},
     [CardName.PUBLIC_BATHS]: {Factory: PublicBaths},
     [CardName.PROTECTED_GROWTH]: {Factory: ProtectedGrowth},
-    [CardName.NEW_HOLLAND]: {Factory: NewHolland},
     [CardName.VERMIN]: {Factory: Vermin},
     [CardName.PUBLIC_PLANS]: {Factory: PublicPlans},
     [CardName.STATIC_HARVESTING]: {Factory: StaticHarvesting},
@@ -185,10 +180,7 @@ export const PROMO_CARD_MANIFEST = new ModuleManifest({
     [CardName.MERGER]: {Factory: Merger},
     [CardName.CORPORATE_ARCHIVES]: {Factory: CorporateArchives},
     [CardName.DOUBLE_DOWN]: {Factory: DoubleDown, compatibility: 'prelude'},
-
-    // https://github.com/terraforming-mars/terraforming-mars/issues/5852
-    // [CardName.HEAD_START]: {Factory: HeadStart}, // Head Start is disabled because it's not working well.
-
+    [CardName.HEAD_START]: {Factory: HeadStart},
     [CardName.ANTI_DESERTIFICATION_TECHNIQUES]: {Factory: AntidesertificationTechniques},
     [CardName.ESTABLISHED_METHODS]: {Factory: EstablishedMethods},
     [CardName.GIANT_SOLAR_COLLECTOR]: {Factory: GiantSolarCollector, compatibility: 'venus'},
@@ -211,6 +203,5 @@ export const PROMO_CARD_MANIFEST = new ModuleManifest({
     [CardName.SPLICE]: {Factory: Splice},
     [CardName.TYCHO_MAGNETICS]: {Factory: TychoMagnetics},
     [CardName.KUIPER_COOPERATIVE]: {Factory: KuiperCooperative},
-    [CardName.POLDERTECH_DUTCH]: {Factory: PolderTechDutch},
   },
 });

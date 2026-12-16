@@ -30,11 +30,9 @@ import {GIGA_PARTIES_IN_PLAY} from '../../src/common/turmoil/PartyName';
 import {startPartyDraft} from '../../src/server/turmoil/giga/PartyDraft';
 
 const OPTIONS = {
-  turmoilExtension: true,
+  expansions: {turmoil: true, colonies: true, venus: true},
   gigaTurmoil: true,
   politicalAgendasExtension: 'Chairman',
-  coloniesExtension: true,
-  venusNextExtension: true,
 } as const;
 
 function event(name: GlobalEventName): IGlobalEvent {
@@ -113,7 +111,7 @@ describe('Giga global events', () => {
 
   describe('the deck', () => {
     const giga = new Set(GlobalEventManifest.keys(GIGA_GLOBAL_EVENTS));
-    const gigaIn = (game: IGame) => GlobalEventDealer.newInstance(game).deck.filter((e) => giga.has(e.name));
+    const gigaIn = (game: IGame) => GlobalEventDealer.newInstance(game).deck.drawPile.filter((e) => giga.has(e.name));
 
     it('has every Giga event in a Giga Turmoil game with Colonies and Venus Next', () => {
       const [game] = testGame(2, OPTIONS);
@@ -121,7 +119,7 @@ describe('Giga global events', () => {
     });
 
     it('leaves out the events that need Colonies or Venus Next when those are off', () => {
-      const [game] = testGame(2, {turmoilExtension: true, gigaTurmoil: true, politicalAgendasExtension: 'Chairman'});
+      const [game] = testGame(2, {expansions: {turmoil: true}, gigaTurmoil: true, politicalAgendasExtension: 'Chairman'});
       const names = gigaIn(game).map((e) => e.name);
       expect(names).has.length(26);
       expect(names).not.includes(GlobalEventName.POPULATION_COLLAPSES);
@@ -131,7 +129,7 @@ describe('Giga global events', () => {
     });
 
     it('has no Giga event without Giga Turmoil', () => {
-      const [game] = testGame(2, {turmoilExtension: true, coloniesExtension: true, venusNextExtension: true});
+      const [game] = testGame(2, {expansions: {turmoil: true, colonies: true, venus: true}});
       expect(gigaIn(game)).is.empty;
     });
 
@@ -166,13 +164,13 @@ describe('Giga global events', () => {
     it('serializes and restores a game with Giga events in the deck', () => {
       const [game] = setup();
       const turmoil = Turmoil.getTurmoil(game);
-      turmoil.globalEventDealer.deck.push(event(GlobalEventName.FAVORITISM));
+      turmoil.globalEventDealer.deck.drawPile.push(event(GlobalEventName.FAVORITISM));
       turmoil.comingGlobalEvent = event(GlobalEventName.LIFE_EXTENSION);
 
       const copy = Turmoil.getTurmoil(Game.deserialize(game.serialize()));
 
       expect(copy.comingGlobalEvent?.name).eq(GlobalEventName.LIFE_EXTENSION);
-      expect(copy.globalEventDealer.deck.map((e) => e.name)).includes(GlobalEventName.FAVORITISM);
+      expect(copy.globalEventDealer.deck.drawPile.map((e) => e.name)).includes(GlobalEventName.FAVORITISM);
     });
   });
 
@@ -184,7 +182,7 @@ describe('Giga global events', () => {
       // initGlobalEvent also draws a distant event: make it one that adds no delegate, so the test doesn't depend on the shuffle.
       const distant = event(GlobalEventName.INTERSTELLAR_SIGNAL);
       Object.defineProperty(distant, 'revealedDelegate', {value: distantRevealed});
-      turmoil.globalEventDealer.deck.push(distant, e);
+      turmoil.globalEventDealer.deck.drawPile.push(distant, e);
       turmoil.initGlobalEvent(game);
       return turmoil;
     }
@@ -626,7 +624,7 @@ describe('Giga global events', () => {
     });
 
     it('Digitalization: the first card\'s own prompt is answered before the second card is chosen', () => {
-      const [game, player] = testGame(2, {...OPTIONS, deltaProjectExpansion: true});
+      const [game, player] = testGame(2, {...OPTIONS, expansions: {...OPTIONS.expansions, deltaProject: true}});
       Turmoil.getTurmoil(game).startGigaGovernment(game, BOARD_ORDER.slice(0, GIGA_PARTIES_IN_PLAY));
       for (const p of game.players) {
         (p as TestPlayer).popWaitingFor();

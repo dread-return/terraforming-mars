@@ -7,7 +7,7 @@ import {Dirigibles} from '../../../src/server/cards/venusNext/Dirigibles';
 describe('VenusianCollaboration', () => {
   it('raises TR and heat production per 10% Venus', () => {
     const card = new VenusianCollaboration();
-    const [game, player] = testGame(2, {venusNextExtension: true});
+    const [game, player] = testGame(2, {expansions: {venus: true}});
     const dirigibles = new Dirigibles();
     player.playedCards.push(dirigibles);
     expect(card.canPlay(player)).is.false;

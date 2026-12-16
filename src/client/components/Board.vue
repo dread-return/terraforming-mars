@@ -209,42 +209,42 @@
           </g>
         </template>
 
-        <template v-if="boardName === BoardName.VASTITAS_BOREALIS_NOVA">
-          <g id="hecates_tholus_vastitas_borealis_novus" transform="translate(270, 70)">
+        <template v-if="boardName === BoardName.VASTITAS_BOREALIS">
+          <g id="hecates_tholus_vastitas_borealis" transform="translate(270, 70)">
             <text class="board-caption">
               <tspan dy="15">Hecates</tspan>
               <tspan x="5" dy="12">Tholus</tspan>
             </text>
           </g>
 
-          <g id="elysium_mons_vastitas_borealis_novus" transform="translate(480, 145)">
+          <g id="elysium_mons_vastitas_borealis" transform="translate(480, 145)">
             <text class="board-caption">
               <tspan x="-5" dy="15">Elysium</tspan>
               <tspan x="4" dy="12">Mons</tspan>
             </text>
           </g>
 
-          <g id="alba_mons_vastitas_borealis_novus" transform="translate(105, 230)">
+          <g id="alba_mons_vastitas_borealis" transform="translate(105, 230)">
             <text class="board-caption">
               <tspan x="0" dy="15">Alba</tspan>
               <tspan x="-1" dy="12">Mons</tspan>
             </text>
           </g>
 
-          <g id="viking_2_vastitas_borealis_novus" transform="translate(530, 235)">
+          <g id="viking_2_vastitas_borealis" transform="translate(530, 235)">
             <text class="board-caption">
               <tspan x="-5" dy="15">Viking 2</tspan>
             </text>
           </g>
 
-          <g id="uranius_tholus_vastitas_borealis_novus" transform="translate(115, 370)">
+          <g id="uranius_tholus_vastitas_borealis" transform="translate(115, 370)">
             <text class="board-caption">
               <tspan x="0" dy="0">Uranius</tspan>
               <tspan x="2" dy="12">Tholus</tspan>
             </text>
           </g>
 
-          <g id="viking_1_vastitas_borealis_novus" transform="translate(164, 445)">
+          <g id="viking_1_vastitas_borealis" transform="translate(164, 445)">
             <text class="board-caption">
               <tspan x="-5" dy="15">Viking 1</tspan>
             </text>
@@ -282,7 +282,7 @@
           </g>
         </template>
 
-        <template v-if="boardName === BoardName.AMAZONIS">
+        <template v-if="boardName === BoardName.AMAZONIS_PLANITIA_FAN">
           <g id="albor_tholus" transform="translate(85, 175)">
             <text class="board-caption" dx="47">
               <tspan dy="-7">Albor</tspan>
@@ -317,8 +317,8 @@
           </g>
         </template>
 
-        <template v-if="boardName === BoardName.VASTITAS_BOREALIS">
-          <g id="elysium_mons_vastitas_borealis" transform="translate(410, 70)">
+        <template v-if="boardName === BoardName.VASTITAS_BOREALIS_FAN">
+          <g id="elysium_mons_vastitas_borealis_fan" transform="translate(410, 70)">
             <text class="board-caption">
               <tspan dy="15">Elysium</tspan>
               <tspan x="5" dy="12">Mons</tspan>
@@ -350,7 +350,7 @@
           </g>
         </template>
 
-        <template v-if="boardName === BoardName.TERRA_CIMMERIA">
+        <template v-if="boardName === BoardName.TERRA_CIMMERIA_FAN">
           <g id="albor_tholus" transform="translate(260, 70)">
             <text class="board-caption">
               <tspan dy="15">Albor</tspan>
@@ -412,8 +412,8 @@ import {MAX_INDUSTRIES} from '@/common/industries/Industries';
 import {temperatureValues} from '@/common/boards/temperatureTrack';
 import {SpaceBonus} from '@/common/boards/SpaceBonus';
 import {LEGENDS} from '@/client/components/Legends';
-import {Expansion} from '@/common/cards/GameModule';
 import {SpaceName} from '@/common/boards/SpaceName';
+import {Expansions} from '@/common/cards/GameModule';
 
 const LEGACY_SLUGS: Partial<Record<BoardName, string>> = {
   [BoardName.LEGACY_MARS]: 'mars',
@@ -474,7 +474,7 @@ export default defineComponent({
       default: undefined,
     },
     expansions: {
-      type: Object as () => Record<Expansion, boolean>,
+      type: Object as () => Expansions,
       required: true,
     },
     aresData: {

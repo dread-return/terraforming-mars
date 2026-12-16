@@ -47,7 +47,7 @@ import {Birds} from '../../../src/server/cards/base/Birds';
 import {IGame} from '../../../src/server/IGame';
 
 function setup(): [IGame, TestPlayer, TestPlayer, RadiationShielding] {
-  const [game, player, opponent] = testGame(2, {nuclearExpansion: true});
+  const [game, player, opponent] = testGame(2, {expansions: {nuclear: true}});
   const holder = new RadiationShielding();
   player.playedCards.push(holder);
   return [game, player, opponent, holder];

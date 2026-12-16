@@ -65,27 +65,27 @@ const boxClass = computed(() => {
   background-position: center;
   background-size: @icon;
 
-  &--megacredit { background-image: url(./assets/misc/1mc.png); }
-  &--2mc { background-image: url(./assets/misc/2mc.png); }
-  &--lose2mc { background-image: url(./assets/misc/lose2mc.png); }
-  &--steel { background-image: url(./assets/resources/steel.png); }
-  &--titanium { background-image: url(./assets/resources/titanium.png); }
-  &--plant { background-image: url(./assets/resources/plant.png); }
-  &--energy { background-image: url(./assets/resources/power.png); }
-  &--heat { background-image: url(./assets/resources/heat.png); }
-  &--animal { background-image: url(./assets/resources/animal.png); }
-  &--microbe { background-image: url(./assets/resources/microbe.png); }
-  &--science { background-image: url(./assets/resources/science.png); }
-  &--data { background-image: url(./assets/resources/data.png); }
-  &--floater { background-image: url(./assets/resources/floater.png); }
-  &--ore { background-image: url(./assets/resources/ore.png); }
-  &--asteroid { background-image: url(./assets/resources/asteroid.png); }
-  &--asset { background-image: url(./assets/mercury/asset.png); }
-  &--standard-resource { background-image: url(./assets/resources/wild.png); }
+  &--megacredit { background-image: url(/assets/misc/1mc.png); }
+  &--2mc { background-image: url(/assets/misc/2mc.png); }
+  &--lose2mc { background-image: url(/assets/misc/lose2mc.png); }
+  &--steel { background-image: url(/assets/resources/steel.png); }
+  &--titanium { background-image: url(/assets/resources/titanium.png); }
+  &--plant { background-image: url(/assets/resources/plant.png); }
+  &--energy { background-image: url(/assets/resources/power.png); }
+  &--heat { background-image: url(/assets/resources/heat.png); }
+  &--animal { background-image: url(/assets/resources/animal.png); }
+  &--microbe { background-image: url(/assets/resources/microbe.png); }
+  &--science { background-image: url(/assets/resources/science.png); }
+  &--data { background-image: url(/assets/resources/data.png); }
+  &--floater { background-image: url(/assets/resources/floater.png); }
+  &--ore { background-image: url(/assets/resources/ore.png); }
+  &--asteroid { background-image: url(/assets/resources/asteroid.png); }
+  &--asset { background-image: url(/assets/mercury/asset.png); }
+  &--standard-resource { background-image: url(/assets/resources/wild.png); }
   // A card is portrait: as tall as the other icons, but narrower.
   &--card {
     width: 8px;
-    background-image: url(./assets/resources/card.png);
+    background-image: url(/assets/resources/card.png);
     background-size: auto @icon;
   }
 }

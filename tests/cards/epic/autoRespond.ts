@@ -79,7 +79,7 @@ function answer(player: TestPlayer, input: PlayerInput): PlayerInput | undefined
     return input.cb(Payment.of({megacredits: input.amount})) ?? undefined;
   }
   if (input instanceof SelectResource) {
-    return input.cb(Resource.MEGACREDITS as any) ?? undefined;
+    return input.cb(Resource.MEGACREDITS as never) ?? undefined;
   }
   if (input instanceof SelectResources) {
     return input.cb(Units.of({megacredits: input.count})) ?? undefined;

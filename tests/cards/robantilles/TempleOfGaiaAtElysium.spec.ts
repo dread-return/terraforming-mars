@@ -7,7 +7,7 @@ import {PartyName} from '../../../src/common/turmoil/PartyName';
 describe('TempleOfGaiaAtElysium', () => {
   it('requires the Greens, and pays out per greenery', () => {
     const card = new TempleOfGaiaAtElysium();
-    const [game, player] = testGame(2, {turmoilExtension: true});
+    const [game, player] = testGame(2, {expansions: {turmoil: true}});
     setRulingParty(game, PartyName.MARS);
     expect(card.canPlay(player)).is.false;
     setRulingParty(game, PartyName.GREENS);

@@ -16,7 +16,7 @@ describe('Venus Phase 2 Venus track', () => {
   let player: TestPlayer;
 
   function vp2Game(options: Partial<GameOptions> = {}) {
-    return testGame(2, {venusNextExtension: true, venusPhase2Expansion: true, ...options});
+    return testGame(2, {...options, expansions: {...options.expansions, venus: true, venusphase2: true}});
   }
 
   function resourceBonus() {
@@ -41,9 +41,9 @@ describe('Venus Phase 2 Venus track', () => {
   });
 
   it('keeps the map maximums without Venus Phase 2', () => {
-    const [plain] = testGame(2, {venusNextExtension: true});
+    const [plain] = testGame(2, {expansions: {venus: true}});
     expect(plain.max.venus).eq(30);
-    const [vp2WithoutVenus] = testGame(2, {venusPhase2Expansion: true});
+    const [vp2WithoutVenus] = testGame(2, {expansions: {venusphase2: true}});
     expect(vp2WithoutVenus.max.venus).eq(30);
   });
 

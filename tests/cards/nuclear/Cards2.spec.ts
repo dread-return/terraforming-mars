@@ -45,7 +45,7 @@ import {SpaceName} from '../../../src/common/boards/SpaceName';
 import {addCity} from '../../TestingUtils';
 
 function setup(): [IGame, TestPlayer, TestPlayer, RadiationShielding] {
-  const [game, player, opponent] = testGame(2, {nuclearExpansion: true});
+  const [game, player, opponent] = testGame(2, {expansions: {nuclear: true}});
   const holder = new RadiationShielding();
   player.playedCards.push(holder);
   return [game, player, opponent, holder];

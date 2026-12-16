@@ -25,7 +25,7 @@ describe('BotDriver', () => {
     const log: Array<string> = [];
     const driver = new BotDriver({easy: fakeBot(log, 'easy'), medium: fakeBot(log, 'medium')});
 
-    a.setWaitingFor({type: 'option', title: 'a', buttonLabel: 'ok', process: () => undefined, toModel: () => ({}), cb: () => undefined} as any, () => {});
+    a.setWaitingFor({type: 'option', title: 'a', buttonLabel: 'ok', process: () => undefined, toModel: () => ({}), cb: () => undefined} as never, () => {});
     expect(BotDriver.waitingBot(game)).eq(a);
     try {
       driver.step(game);

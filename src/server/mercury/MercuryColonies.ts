@@ -20,7 +20,7 @@ export const MERCURY_COLONY_NAMES: ReadonlyArray<ColonyName> = [ColonyName.MARKE
 export class MercuryColonies {
   /** Market Colonies joins every Mercury game, on top of the random colonies. */
   public static addMarketColonies(game: IGame, marketColonies: () => IColony): void {
-    if (!game.gameOptions.mercuryExpansion || game.colonies.some((c) => c.name === ColonyName.MARKET_COLONIES)) {
+    if (!game.gameOptions.expansions.mercury || game.colonies.some((c) => c.name === ColonyName.MARKET_COLONIES)) {
       return;
     }
     game.colonies.push(marketColonies());
@@ -64,7 +64,7 @@ export class MercuryColonies {
       });
   }
 
-  public static computeBonus(player: IPlayer, bonusType: ColonyBenefit, quantity: number, trackPosition: number): DeferredAction<any> | undefined {
+  public static computeBonus(player: IPlayer, bonusType: ColonyBenefit, quantity: number, trackPosition: number): DeferredAction<unknown> | undefined {
     switch (bonusType) {
     case ColonyBenefit.GAIN_ASSETS:
       Mercury.gainAssets(player, quantity);
@@ -90,7 +90,7 @@ export class MercuryColonies {
     case ColonyBenefit.VENUS_STEP_OR_ASTEROID:
       return new SimpleDeferredAction(player, () => {
         const options = new OrOptions().setTitle('The Asteroid Belt colony bonus');
-        if (player.game.gameOptions.venusNextExtension) {
+        if (player.game.gameOptions.expansions.venus) {
           options.options.push(new SelectOption('Raise Venus 1 step').andThen(() => {
             player.game.increaseVenusScaleLevel(player, 1);
             return undefined;
@@ -112,7 +112,7 @@ export class MercuryColonies {
   }
 
   /** The Asteroid Belt trade income, step by step. */
-  private static asteroidBeltTrade(player: IPlayer, position: number): DeferredAction<any> | undefined {
+  private static asteroidBeltTrade(player: IPlayer, position: number): DeferredAction<unknown> | undefined {
     const game = player.game;
     const standard = (count: number) => {
       for (let i = 0; i < count; i++) {

@@ -9,7 +9,7 @@
   >
     <template #item="{ itemName, icon }">
       <span v-i18n>{{ itemName }}</span>
-      <div v-for="m in compatibility(itemName)" :key="m" :class="icon(m)"></div>
+      <div v-for="m in compatibility(itemName)" :key="m" :class="icon(m as GameModule)"></div>
     </template>
   </ModuleItemFilter>
 </template>
@@ -18,7 +18,7 @@
 import {defineComponent} from 'vue';
 import ModuleItemFilter from './ModuleItemFilter.vue';
 import {CardName} from '@/common/cards/CardName';
-import {Expansion, GameModule, GAME_MODULES, MODULE_NAMES} from '@/common/cards/GameModule';
+import {Expansion, Expansions, GameModule, GAME_MODULES, MODULE_NAMES} from '@/common/cards/GameModule';
 import {byModule, byType, getCard, getCards} from '@/client/cards/ClientCardManifest';
 import {CardType} from '@/common/cards/CardType';
 import {toName} from '@/common/utils/utils';
@@ -46,7 +46,7 @@ export default defineComponent({
   components: {ModuleItemFilter},
   emits: ['corporation-list-changed', 'close'],
   props: {
-    expansions: {type: Object as () => Record<Expansion, boolean>, required: true},
+    expansions: {type: Object as () => Expansions, required: true},
     selected: {type: Array as () => Array<CardName>, required: true},
   },
   data() {

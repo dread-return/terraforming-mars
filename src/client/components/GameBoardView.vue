@@ -36,7 +36,7 @@
       </div>
 
       <div ref="mars" class="boards-row__mars">
-        <a name="board" class="player_home_anchor hotkey-target"></a>
+        <a name="board" class="player-home-anchor hotkey-target"></a>
         <Board
           :spaces="game.spaces"
           :expansions="game.gameOptions.expansions"

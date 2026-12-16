@@ -34,7 +34,7 @@ describe('Eternity corporations', () => {
   let other: TestPlayer;
 
   beforeEach(() => {
-    [game, player, other] = testGame(2, {eternityExpansion: true});
+    [game, player, other] = testGame(2, {expansions: {eternity: true}});
   });
 
   it('DGT Mars Crew: passing only ends the turn while others still play; 8 M€ to be first player next generation', () => {
@@ -89,7 +89,7 @@ describe('Eternity corporations', () => {
   });
 
   it('IOA adds Io, builds a colony there, and trades with Io for free', () => {
-    const [g, p] = testGame(2, {eternityExpansion: true, coloniesExtension: true, venusNextExtension: true});
+    const [g, p] = testGame(2, {expansions: {eternity: true, colonies: true, venus: true}});
     const ioa = new IOA();
     p.playCorporationCard(ioa);
     ioa.initialAction(p);
@@ -139,7 +139,7 @@ describe('Eternity corporations', () => {
   });
 
   it('Venusia: heat pays 2 M€ each for standard projects', () => {
-    const [g, p] = testGame(2, {eternityExpansion: true, venusNextExtension: true});
+    const [g, p] = testGame(2, {expansions: {eternity: true, venus: true}});
     p.playCorporationCard(new Venusia());
     p.megaCredits = 0;
     p.heat = 9;

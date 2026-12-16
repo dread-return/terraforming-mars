@@ -19,6 +19,7 @@ import {SpendableResource, SPENDABLE_RESOURCES, SPENDABLE_CARD_RESOURCES, Spenda
 import {IAward} from './awards/IAward';
 import {ICard, isIActionCard, IActionCard} from './cards/ICard';
 import {IMilestone} from './milestones/IMilestone';
+import {BaseMerchant} from '@/server/milestones/BaseMerchant';
 import {IProjectCard} from './cards/IProjectCard';
 import {OrOptions} from './inputs/OrOptions';
 import {PartyHooks} from './turmoil/parties/PartyHooks';
@@ -59,6 +60,7 @@ import {UndoActionOption} from './inputs/UndoActionOption';
 import {PathfindersExpansion} from './pathfinders/PathfindersExpansion';
 import {ColoniesHandler} from './colonies/ColoniesHandler';
 import {MonsInsurance} from './cards/promo/MonsInsurance';
+import {HeadStart} from './cards/promo/HeadStart';
 import {InputResponse} from '../common/inputs/InputResponse';
 import {Tags} from './player/Tags';
 import {Colonies} from './player/Colonies';
@@ -73,7 +75,7 @@ import {VictoryPointsBreakdown} from '../common/game/VictoryPointsBreakdown';
 import {Supercapacitors} from './cards/promo/Supercapacitors';
 import {CanAffordOptions, CardAction, ExtraPaymentValues, IPlayer} from './IPlayer';
 import {IPreludeCard} from './cards/prelude/IPreludeCard';
-import {copyAndClear, inplaceRemove, sum, toName} from '../common/utils/utils';
+import {copyAndClear, inplaceRemove, oneWayDifference, sum, toName} from '../common/utils/utils';
 import {generateRandomId} from './utils/server-ids';
 import {PreludesExpansion} from './preludes/PreludesExpansion';
 import {ChooseCards} from './deferredActions/ChooseCards';
@@ -103,8 +105,9 @@ import {EpicHooks} from './cards/epic/EpicHooks';
 import {FrenchOpen} from './cards/frenchopen/FrenchOpen';
 import {BotDifficulty} from '../common/game/NewGameConfig';
 import {Crises} from './turmoil/crises/Crises';
+import {stringToBoolean} from './database/utils';
 
-const THROW_STATE_ERRORS = Boolean(process.env.THROW_STATE_ERRORS);
+const THROW_STATE_ERRORS = stringToBoolean(process.env.THROW_STATE_ERRORS, false);
 const DEFAULT_GLOBAL_PARAMETER_STEPS = {
   [GlobalParameter.OCEANS]: 0,
   [GlobalParameter.OXYGEN]: 0,
@@ -227,6 +230,10 @@ export class Player implements IPlayer {
   public requestId?: string;
   public clock: Clock = new Clock();
 
+  public get isMarsBot(): boolean {
+    return this === this.game.marsBotPlayer;
+  }
+
   public get megaCredits(): number {
     return this.stock.megacredits;
   }
@@ -321,10 +328,6 @@ export class Player implements IPlayer {
   public setup(game: IGame) {
     this.game = game;
     (this.opponents as Array<IPlayer>).push(...game.players.filter((p) => p !== this));
-  }
-
-  public tearDown() {
-    this.game = undefined as unknown as Game;
   }
 
   /**
@@ -544,8 +547,22 @@ export class Player implements IPlayer {
     monsInsurance?.payDebt(this, undefined);
   }
 
+  public resolveNeutralPlayerAttack(
+    title: string | Message,
+    options?: {buttonLabel?: string, onAttack?: () => void}): SelectOption | undefined {
+    const attack = () => {
+      options?.onAttack?.();
+      this.resolveInsuranceInSoloGame();
+      return undefined;
+    };
+    if (this.game.monsInsuranceOwner !== this) {
+      return attack();
+    }
+    return new SelectOption(title, options?.buttonLabel).andThen(attack);
+  }
+
   public getColoniesCount() {
-    if (!this.game.gameOptions.coloniesExtension) {
+    if (!this.game.gameOptions.expansions.colonies) {
       return 0;
     }
 
@@ -1392,7 +1409,7 @@ export class Player implements IPlayer {
   }
 
   /** Epic Corporations: Achievement Unlocked can always claim milestones it hasn't claimed itself. */
-  private canClaimAnyMilestone(): boolean {
+  public canClaimAnyMilestone(): boolean {
     return this.tableau.has(CardName.ACHIEVEMENT_UNLOCKED);
   }
 
@@ -1420,36 +1437,14 @@ export class Player implements IPlayer {
       throw new Error(milestone.name + ' is already claimed');
     }
 
-    const recordClaim = () => {
-      this.game.log('${0} claimed ${1} milestone', (b) => b.player(this).milestone(milestone));
-      if (this.game.allMilestonesClaimed() && !this.canClaimAnyMilestone()) {
-        IndividualTracks.spendExtraClaim(this);
-      }
-      this.game.claimedMilestones.push({
-        player: this,
-        milestone: milestone,
-      });
-      EpicHooks.onMilestoneOrAward(this);
-      // VanAllen CEO Hook for Milestones
-      const vanAllen = this.game.getCardPlayerOrUndefined(CardName.VANALLEN);
-      if (vanAllen !== undefined) {
-        vanAllen.stock.add(Resource.MEGACREDITS, 3, {log: true, from: {card: CardName.VANALLEN}});
-      }
-    };
-
     if (this.playedCards.has(CardName.VANALLEN)) {
-      recordClaim();
+      this.game.claimMilestone(this, milestone);
     } else {
       const baseCost = this.milestoneCost();
       const cost = baseCost + ((milestone.name === 'Briber') ? 12 : 0);
-      let reserveUnits = Units.EMPTY;
-      if (milestone.name === 'Merchant') {
-        reserveUnits = Units.every(2);
-      } else if (milestone.name === 'Merchant3') {
-        reserveUnits = Units.every(3);
-      }
+      const reserveUnits = (milestone instanceof BaseMerchant) ? milestone.reserveUnits : Units.EMPTY;
       this.game.defer(new SelectPaymentDeferred(this, cost, {title: 'Select how to pay for milestone', reserveUnits: reserveUnits})).andThen(() => {
-        recordClaim();
+        this.game.claimMilestone(this, milestone);
       });
     }
   }
@@ -1565,7 +1560,7 @@ export class Player implements IPlayer {
     });
   }
 
-  public getPlayableCards(): Array<IProjectCard> {
+  private getCandidateCardsToPlay() {
     const candidateCards: Array<IProjectCard> = [...this.cardsInHand];
     // Self Replicating robots check
     const card = this.tableau.get(CardName.SELF_REPLICATING_ROBOTS);
@@ -1577,7 +1572,11 @@ export class Player implements IPlayer {
       candidateCards.push(...organicWasteRecycling.targetCards);
     }
     candidateCards.push(...this.tyrellTargetCards());
+    return candidateCards;
+  }
 
+  public getPlayableCards(): Array<IProjectCard> {
+    const candidateCards = this.getCandidateCardsToPlay();
     const playableCards: Array<IProjectCard> = [];
     for (const card of candidateCards) {
       card.clearWarnings();
@@ -1794,12 +1793,7 @@ export class Player implements IPlayer {
   }
 
   private headStartIsInEffect() {
-    if (this.game.phase === Phase.PRELUDES && this.playedCards.has(CardName.HEAD_START)) {
-      if (this.actionsTakenThisRound < 2) {
-        return true;
-      }
-    }
-    return false;
+    return HeadStart.actionsRemaining(this) > 0;
   }
 
   /**
@@ -1909,22 +1903,51 @@ export class Player implements IPlayer {
         }
 
         this.setWaitingFor(orOptions, () => game.drainQueue(() => {
-          if (this.pendingInitialActions.length === 0) {
-            this.incrementActionsTaken();
-          }
           this.timer.rebate(constants.BONUS_SECONDS_PER_ACTION * 1000);
-          this.takeAction();
+          // All of the corporations' first actions together make one action.
+          if (this.pendingInitialActions.length > 0) {
+            this.takeAction();
+          } else {
+            this.finishAction(headStartIsInEffect);
+          }
         }));
         return;
       }
 
-      this.setWaitingFor(this.getActions(), () => game.drainQueue(() => {
-        // Epic Corporations: Kong.Inc pays 1 plant per action (not blue-card actions).
-        EpicHooks.afterAction(this);
-        this.incrementActionsTaken();
-        this.takeAction();
-      }));
+      const actions = this.getActions();
+      // Head Start's actions are not optional, so one is only lost when there is nothing to do.
+      if (headStartIsInEffect && actions.options.length === 0) {
+        game.log('${0} had no action to take for Head Start', (b) => b.player(this));
+        this.finishHeadStartAction();
+        return;
+      }
+
+      this.setWaitingFor(actions, () => game.drainQueue(() => this.finishAction(headStartIsInEffect)));
     });
+  }
+
+  /** Counts the action the player just took and moves on to their next one. */
+  private finishAction(headStartAction: boolean): void {
+    // Epic Corporations: Kong.Inc pays 1 plant per action (not blue-card actions).
+    EpicHooks.afterAction(this);
+    if (headStartAction) {
+      this.actionsTakenThisGame++;
+      this.finishHeadStartAction();
+    } else {
+      this.incrementActionsTaken();
+      this.takeAction();
+    }
+  }
+
+  /** Uses up one Head Start action and moves on to the player's next action. */
+  private finishHeadStartAction(): void {
+    HeadStart.useAction(this);
+    // Head Start was the last prelude: hand the turn on rather than falling into the action phase.
+    if (this.game.phase === Phase.PRELUDES && !this.headStartIsInEffect() && this.preludeCardsInHand.length === 0) {
+      this.game.playerIsFinishedTakingActions();
+      return;
+    }
+    this.takeAction();
   }
 
   private incrementActionsTaken(): void {
@@ -1938,8 +1961,10 @@ export class Player implements IPlayer {
   }
 
   public /* for testing */ getActions() {
+    const headStartInEffect = this.headStartIsInEffect();
+    const firstAction = headStartInEffect ? HeadStart.actionsRemaining(this) >= 2 : this.actionsTakenThisRound === 0;
     const action = new OrOptions()
-      .setTitle(this.actionsTakenThisRound === 0 ? 'Take your first action' : 'Take your next action')
+      .setTitle(firstAction ? 'Take your first action' : 'Take your next action')
       .setButtonLabel('Take action');
 
     const claimableMilestones = this.claimableMilestones();
@@ -2012,7 +2037,12 @@ export class Player implements IPlayer {
     // Playable cards
     const playableCards = this.getPlayableCards();
     if (playableCards.length !== 0) {
-      action.options.push(new SelectProjectCardToPlay(this, playableCards));
+      const unplayableCards = oneWayDifference(this.getCandidateCardsToPlay(), playableCards);
+      const cards = [...playableCards, ...unplayableCards];
+      const enabled = [...Array(playableCards.length).fill(true), ...Array(unplayableCards.length).fill(false)];
+      action.options.push(new SelectProjectCardToPlay(this, cards, {
+        enabled: enabled,
+      }));
     }
 
     // High Orbit: another player's Spacetek action.
@@ -2055,7 +2085,8 @@ export class Player implements IPlayer {
     if (this.game.players.length > 1 &&
       this.actionsTakenThisRound > 0 &&
       !this.game.gameOptions.fastModeOption &&
-      this.allOtherPlayersHavePassed() === false) {
+      this.allOtherPlayersHavePassed() === false &&
+      !headStartInEffect) {
       action.options.push(this.endTurnOption());
     }
 
@@ -2095,8 +2126,11 @@ export class Player implements IPlayer {
       action.options.push(infrastructures);
     }
 
-    // Standard Projects
-    action.options.push(this.getStandardProjectOption());
+    // Standard Projects. During Head Start, only options the player can take are offered.
+    const standardProjects = this.getStandardProjectOption();
+    if (standardProjects.config?.enabled?.includes(true) || !headStartInEffect) {
+      action.options.push(standardProjects);
+    }
 
     // High Orbit: Planetary Engineering Corps' discounted standard projects.
     const pecOption = HighOrbit.pecOption(this);
@@ -2104,8 +2138,10 @@ export class Player implements IPlayer {
       action.options.push(pecOption);
     }
 
-    // Pass
-    action.options.push(this.passOption());
+    // Pass. Head Start's actions can't be passed.
+    if (!headStartInEffect) {
+      action.options.push(this.passOption());
+    }
 
     // Sell patents
     const sellPatents = new SellPatentsStandardProject();
@@ -2114,7 +2150,7 @@ export class Player implements IPlayer {
     }
 
     // Propose undo action only if you have done one action this turn
-    if (this.actionsTakenThisRound > 0 && this.game.gameOptions.undoOption) {
+    if (this.actionsTakenThisRound > 0 && this.game.gameOptions.undoOption && !headStartInEffect) {
       action.options.push(new UndoActionOption());
     }
 
@@ -2402,16 +2438,14 @@ export class Player implements IPlayer {
     player.deltaProjectData = d.deltaProject;
     player.individualTracksData = d.individualTracks;
     player.cardsInHand = cardsFromJSON(d.cardsInHand);
-    // I don't like "as IPreludeCard" but this is pretty safe.
-    player.preludeCardsInHand = cardsFromJSON(d.preludeCardsInHand) as Array<IPreludeCard>;
+    player.preludeCardsInHand = preludesFromJSON(d.preludeCardsInHand);
     player.actCardsInHand = cardsFromJSON(d.actCardsInHand ?? []).filter(isActCard);
     player.ceoCardsInHand = new Set(ceosFromJSON(d.ceoCardsInHand));
     player.playedCards.deserialize(d.playedCards);
     player.draftedCards = cardsFromJSON(d.draftedCards);
     player.autopass = d.autoPass ?? false;
     player.preservationProgram = d.preservationProgram ?? false;
-    // TODO(kberg): remove ?? 0 by 2026-11-01
-    player.trThisGeneration = d.trThisGeneration ?? 0;
+    player.trThisGeneration = d.trThisGeneration;
 
     player.timer = Timer.deserialize(d.timer);
     // Older saved games only have afterFirstAction, which is false for a player who has a corporation but hasn't acted yet.

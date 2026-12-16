@@ -35,12 +35,14 @@ import {IndividualTracksPlayerModel} from '../common/models/IndividualTracksPlay
 import {AlliedParty} from '../common/turmoil/Types';
 import {IParty} from './turmoil/parties/IParty';
 import {Message} from '../common/logs/Message';
+import {SelectOption} from '@/server/inputs/SelectOption';
 import {DiscordId} from './server/auth/discord';
 import {PlayedCards} from './cards/PlayedCards';
 import {From} from './logs/From';
 import {Tag} from '../common/cards/Tag';
 import {SelectStandardProjectToPlay} from './inputs/SelectStandardProjectToPlay';
 import {BotDifficulty} from '../common/game/NewGameConfig';
+import {isObject} from '@/common/utils/utils';
 
 /**
  * Represents additional costs a player must pay to execute an action.
@@ -92,6 +94,8 @@ export interface IPlayer {
   handicap: number;
 
   readonly game: IGame;
+  /** True for the player MarsBot plays as. */
+  readonly isMarsBot: boolean;
   tags: Tags;
   colonies: Colonies;
   readonly production: Production;
@@ -236,8 +240,6 @@ export interface IPlayer {
   individualTracksData?: IndividualTracksPlayerModel;
   readonly alliedParty?: AlliedParty;
 
-  tearDown(): void;
-
   // When set, this player can only be accessed by the user.
   user?: DiscordId;
 
@@ -316,6 +318,15 @@ export interface IPlayer {
    * disappears.
    */
   resolveInsuranceInSoloGame(): void;
+  /**
+   * An attack on the neutral player in a solo game, offered as an option to a Mons Insurance owner.
+   *
+   * Attacking the neutral player only costs a Mons Insurance owner, so only they get a choice. Anyone else
+   * attacks immediately, and this returns `undefined`. Callers supply their own skip option.
+   */
+  resolveNeutralPlayerAttack(
+    title: string | Message,
+    options?: {buttonLabel?: string, onAttack?: () => void}): SelectOption | undefined;
   /**
    * Returns the number of colonies this player has on all the colony types.
    *
@@ -432,6 +443,8 @@ export interface IPlayer {
   milestoneCost(): number;
   /** Claims `milestone` now, paying for it (Transhumanists policy 4 claims a milestone it just put in). */
   claimMilestone(milestone: IMilestone): void;
+  /** True when the player could claim a milestone with the usual claims left (not counting an Individual tracks extra claim). */
+  canClaimAnyMilestone(): boolean;
   claimableMilestones(): Array<IMilestone>;
   /** The input that funds `award`, paying for it. */
   fundAward(award: IAward): PlayerInput;
@@ -442,6 +455,8 @@ export interface IPlayer {
   setAlliedParty(party: IParty): void;
 }
 
-export function isIPlayer(object: any): object is IPlayer {
-  return object !== undefined && object.hasOwnProperty('id') && isPlayerId(object.id) && isIGame(object.game);
+export function isIPlayer(object: unknown): object is IPlayer {
+  return isObject(object) &&
+    'id' in object && isPlayerId(object.id) &&
+    'game' in object && isIGame(object.game);
 }

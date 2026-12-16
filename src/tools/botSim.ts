@@ -242,7 +242,7 @@ async function runJob(job: Job, index: number): Promise<JobResult> {
   const lists = new Set(['getGameIds', 'getSaveIds', 'getParticipants', 'getSessions', 'purgeUnfinishedGames']);
   // The most recent save the engine made: what a server restarted right now would load.
   let lastSave: string | undefined;
-  const fakeDatabase: any = new Proxy({}, {
+  const fakeDatabase: object = new Proxy({}, {
     get: (_, name: string) => {
       if (name === 'saveGame') {
         return (saved: {serialize(): unknown}) => {
@@ -255,7 +255,7 @@ async function runJob(job: Job, index: number): Promise<JobResult> {
       return () => Promise.resolve(lists.has(name) ? [] : undefined);
     },
   });
-  Database.getInstance = () => fakeDatabase;
+  Database.getInstance = () => fakeDatabase as ReturnType<typeof Database.getInstance>;
 
   // The engine calls Math.random in places the game seed doesn't reach. Seeding it makes a game replay exactly, which
   // is what --repro relies on.
@@ -286,7 +286,7 @@ async function runJob(job: Job, index: number): Promise<JobResult> {
     });
     const options = gameOptionsFromConfig(config, config.boards[0]);
     let game: ReturnType<typeof Game.deserialize> = Game.newInstance(
-      safeCast(generateRandomId('g'), isGameId), players, players[0], safeCast(generateRandomId('s'), isSpectatorId), options, job.seed);
+      safeCast(generateRandomId('g'), isGameId), players, players[0].id, safeCast(generateRandomId('s'), isSpectatorId), options, new SeededRandom(job.seed));
 
     const isOver = () => game.phase === Phase.END;
     while (!isOver() && game.generation <= job.maxGen) {

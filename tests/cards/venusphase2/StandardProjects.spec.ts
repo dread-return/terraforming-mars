@@ -21,7 +21,7 @@ import {ImprovedFloatingSystems} from '../../../src/server/cards/venusphase2/Imp
 import {toName} from '../../../src/common/utils/utils';
 
 function venusGame() {
-  return testGame(2, {venusNextExtension: true, venusPhase2Expansion: true});
+  return testGame(2, {expansions: {venus: true, venusphase2: true}});
 }
 
 describe('Venus Phase 2 standard projects', () => {
@@ -31,7 +31,7 @@ describe('Venus Phase 2 standard projects', () => {
     expect(names).includes(CardName.FLOATING_ARRAY_STANDARD_PROJECT);
     expect(names).includes(CardName.GAS_MINE_STANDARD_PROJECT);
     expect(names).includes(CardName.CLOUD_CITY_STANDARD_PROJECT);
-    const [plain] = testGame(2, {venusNextExtension: true});
+    const [plain] = testGame(2, {expansions: {venus: true}});
     expect(plain.standardProjects.map(toName)).does.not.include(CardName.GAS_MINE_STANDARD_PROJECT);
   });
 

@@ -1,10 +1,12 @@
 <template>
-  <div class="payments_cont">
+  <div class="payments-cont">
     <div v-if="showtitle === true">{{ $t(playerinput.title) }}</div>
-    <label v-for="availableCard in regularCards" class="payments_cards" :key="availableCard.name">
-      <input v-if="!availableCard.isDisabled" class="hidden" type="radio" v-model="cardName" :value="availableCard.name">
-      <Card class="cardbox" :card="availableCard" />
-    </label>
+    <template v-for="availableCard in regularCards" :key="availableCard.name">
+      <label v-if="isVisible(availableCard)" class="payments_cards">
+        <input v-if="!availableCard.isDisabled" class="hidden" type="radio" v-model="cardName" :value="availableCard.name">
+        <Card class="cardbox" :card="availableCard" />
+      </label>
+    </template>
     <!-- Standard projects from some expansions get their own titled group below the others (Industries last). -->
     <div v-for="group in projectGroups" :key="group.title" class="standard-project-group" :data-test="'sp-group-' + group.id">
       <div class="standard-project-group-title">
@@ -89,6 +91,7 @@ export function projectGroupOf(card: CardModel): ProjectGroupId | undefined {
   default: return undefined;
   }
 }
+import {getPreferences} from '@/client/utils/PreferencesManager';
 
 export default defineComponent({
   name: 'SelectProjectCardToPlay',
@@ -169,6 +172,9 @@ export default defineComponent({
           this.playerView.thisPlayer.lastCardPlayed === CardName.LAST_RESORT_INGENUITY ||
           this.card?.paymentOverrides?.titanium === true;
     },
+    experimentalUI(): boolean {
+      return getPreferences().experimental_ui;
+    },
   },
   watch: {
     // Vue runs watchers before re-rendering the component that owns them, so
@@ -213,6 +219,10 @@ export default defineComponent({
     this.updateAvailableUnits();
   },
   methods: {
+    /* Disabled hand cards are shown only in the experimental UI. Standard projects are always shown. */
+    isVisible(card: CardModel): boolean {
+      return this.experimentalUI || !card.isDisabled || card.standardProjectCanPayWith !== undefined;
+    },
     getCard() {
       const card = this.cards.find((c) => c.name === this.cardName);
       if (card === undefined) {

@@ -65,7 +65,7 @@ describe('Ides of Mars cards with engine hooks', () => {
 
   it('Backstabbing: a delegate in the winning party becomes chairman', () => {
     const card = new Backstabbing();
-    const [game, player, opponent] = testGame(2, {turmoilExtension: true});
+    const [game, player, opponent] = testGame(2, {expansions: {turmoil: true}});
     const turmoil = Turmoil.getTurmoil(game);
     turmoil.sendDelegateToParty(opponent, PartyName.GREENS, game);
     turmoil.sendDelegateToParty(opponent, PartyName.GREENS, game);
@@ -141,7 +141,7 @@ describe('Ides of Mars cards with engine hooks', () => {
   });
 
   it('Martian Infrastructures: card actions that place a tile on Mars cost 2 M€ less', () => {
-    const [game, player] = testGame(2, {underworldExpansion: true});
+    const [game, player] = testGame(2, {expansions: {underworld: true}});
     const aquifer = new AquiferPumping();
     const foundations = new DeepFoundations();
     player.megaCredits = 6;

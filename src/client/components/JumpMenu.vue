@@ -6,13 +6,13 @@
 <template>
   <div ref="root" class="jump-menu" data-test="jump-menu">
     <a href="#board" :title="$t('Jump to board')" @click="onGlobeClick">
-      <div class="sidebar_item sidebar_item_shortcut">
-        <i class="sidebar_icon sidebar_icon--board" :class="{'sidebar_item--is-active': open}"></i>
+      <div class="sidebar-item sidebar-item-shortcut">
+        <i class="sidebar-icon sidebar-icon--board" :class="{'sidebar-item--is-active': open}"></i>
       </div>
     </a>
     <!-- In <body>, so a zoomed-out sidebar (on a short window) doesn't shrink or move it. -->
     <Teleport to="body">
-      <div v-if="open" ref="panel" class="preferences_panel jump-menu__panel" :style="panelStyle" data-test="jump-menu-panel">
+      <div v-if="open" ref="panel" class="preferences-panel jump-menu__panel" :style="panelStyle" data-test="jump-menu-panel">
         <div class="jump-menu__title" v-i18n>Jump to</div>
         <a
           v-for="target in available"

@@ -1,3 +1,4 @@
+import {CardName} from '../../common/cards/CardName';
 import {AresGlobalParametersResponse} from '../../common/inputs/AresGlobalParametersResponse';
 import {InputResponse} from '../../common/inputs/InputResponse';
 import {Payment} from '../../common/inputs/Payment';
@@ -182,7 +183,7 @@ export class RandomBot implements IBot {
     return 1;
   }
 
-  private decideCard(input: SelectCard<any>): InputResponse {
+  private decideCard(input: SelectCard<ICard>): InputResponse {
     const available: Array<string> = [];
     input.cards.forEach((card, i) => {
       if (input.config.enabled?.[i] !== false) {
@@ -192,11 +193,11 @@ export class RandomBot implements IBot {
     const max = Math.min(input.config.max, available.length);
     const min = Math.min(input.config.min, max);
     const count = min + this.rng.nextInt(max - min + 1);
-    return {type: 'card', cards: this.sample(available, count) as Array<any>};
+    return {type: 'card', cards: this.sample(available, count) as Array<CardName>};
   }
 
-  private decideCardToPlay(input: SelectCardToPlay<any>, player: IPlayer, attempt: number): InputResponse {
-    const candidates = input.cards.filter((_, i) => input.enabled?.[i] !== false);
+  private decideCardToPlay(input: SelectCardToPlay<IProjectCard | IStandardProjectCard>, player: IPlayer, attempt: number): InputResponse {
+    const candidates = input.cards.filter((_, i) => input.config?.enabled?.[i] !== false);
     if (candidates.length === 0) {
       throw new InputError('No card is playable');
     }
@@ -204,7 +205,7 @@ export class RandomBot implements IBot {
   }
 
   /** Plays `card`, paying with whatever covers the cost. */
-  public cardToPlay(input: SelectCardToPlay<any>, player: IPlayer, card: ICard, attempt: number, spendOthersFirst: boolean = false): InputResponse {
+  public cardToPlay(input: SelectCardToPlay<IProjectCard | IStandardProjectCard>, player: IPlayer, card: ICard, attempt: number, spendOthersFirst: boolean = false): InputResponse {
     const cost = input.toModel(player).cards.find((c) => c.name === card.name)?.calculatedCost ?? card.cost ?? 0;
     const options = input instanceof SelectStandardProjectToPlay ?
       input.paymentRulesFor(card as IStandardProjectCard).paymentOptions :

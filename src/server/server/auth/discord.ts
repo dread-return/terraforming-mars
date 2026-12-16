@@ -19,17 +19,30 @@ export type DiscordUser = {
   flags?: number // the flags on a user's account identify
   premium_type?: number // the type of Nitro subscription on a user's account identify
   public_flags?: number // the public flags on a user's account identify
-  avatar_decoration_data?: any // data for the user's avatar decoration
+  avatar_decoration_data?: Record<string, unknown> // data for the user's avatar decoration
 };
 
 const URL_ROOT = process.env.URL_ROOT || DEFAULT_URL_ROOT;
+const REDIRECT_URI = `${URL_ROOT}/auth/discord/callback`;
+
+/** Builds the URL of Discord's login page, which sends the user back to this server's callback with `state`. */
+export function discordAuthorizeUrl(state: string): string {
+  const params = new URLSearchParams({
+    client_id: process.env['DISCORD_CLIENT_ID'] || '',
+    response_type: 'code',
+    scope: 'identify',
+    redirect_uri: REDIRECT_URI,
+    state,
+  });
+  return 'https://discord.com/oauth2/authorize?' + params.toString();
+}
 
 export async function getDiscordUser(code: string): Promise<DiscordUser> {
   const data = {
     client_id: process.env['DISCORD_CLIENT_ID'] || '',
     client_secret: process.env['DISCORD_CLIENT_SECRET'] || '',
     grant_type: 'authorization_code',
-    redirect_uri: `${URL_ROOT}/auth/discord/callback`,
+    redirect_uri: REDIRECT_URI,
     code: code,
     scope: 'identify',
   };

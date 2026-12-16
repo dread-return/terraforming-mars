@@ -72,10 +72,10 @@ export class Crises {
   public static eligible(game: IGame): Array<CrisisName> {
     const o = game.gameOptions;
     return CRISES.filter((c) => {
-      if (c.requires === 'moon' && !o.moonExpansion) {
+      if (c.requires === 'moon' && !o.expansions.moon) {
         return false;
       }
-      if (c.requires === 'venus' && !o.venusNextExtension) {
+      if (c.requires === 'venus' && !o.expansions.venus) {
         return false;
       }
       return true;

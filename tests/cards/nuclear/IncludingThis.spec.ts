@@ -14,7 +14,7 @@ import {SelectCard} from '../../../src/server/inputs/SelectCard';
 // Leo, 2026-11-08: cards with "when you play a ... tag" effects count their own tags too.
 describe('Effects that include the card itself', () => {
   function game() {
-    return testGame(2, {nuclearExpansion: true, idesofmarsExpansion: true});
+    return testGame(2, {expansions: {nuclear: true, idesofmars: true}});
   }
 
   it('Particle Accelerator: 2 radiation for its own science and power tags', () => {

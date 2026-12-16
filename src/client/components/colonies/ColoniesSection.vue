@@ -9,8 +9,8 @@
         <div :class="'colonies-fleet colonies-fleet-' + player.color" v-for="idx in freeFleets(player)" :key="idx"></div>
       </div>
     </div>
-    <div class="player_home_colony_cont">
-      <div class="player_home_colony" v-for="colony in colonies" :key="colony.name">
+    <div class="player-home-colony-cont">
+      <div class="player-home-colony" v-for="colony in colonies" :key="colony.name">
         <Colony :colony="colony" :active="colony.isActive" :market="market" />
       </div>
     </div>

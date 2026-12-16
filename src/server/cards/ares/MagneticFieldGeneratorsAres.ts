@@ -19,7 +19,7 @@ export class MagneticFieldGeneratorsAres extends MagneticFieldGeneratorsPromo {
             pb.plus().plants(2);
           }).br;
           b.tr(3, {digit});
-          b.tile(TileType.MAGNETIC_FIELD_GENERATORS, false, true).asterix().br;
+          b.tile(TileType.MAGNETIC_FIELD_GENERATORS, false, true).br;
         }),
         description: 'Place this tile, which provides an ADJACENCY BONUS of 1 plant and 1 microbe. Raise your TR 3 steps. Decrease your energy production 4 steps and increase your plant production 2 steps.',
       });

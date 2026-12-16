@@ -26,7 +26,7 @@ class MarsFirstBonus01 extends Bonus {
 
   getScore(player: IPlayer) {
     // Mercury vs Mars Turmoil overlay: Mars First also supports Mars tags.
-    const mars = player.game.gameOptions.mercuryExpansion ? player.tags.count(Tag.MARS, 'raw') : 0;
+    const mars = player.game.gameOptions.expansions.mercury ? player.tags.count(Tag.MARS, 'raw') : 0;
     return player.tags.count(Tag.BUILDING, 'raw') + mars;
   }
 

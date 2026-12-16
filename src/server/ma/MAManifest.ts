@@ -29,7 +29,7 @@ export type MAManifest<K extends string, V> = {
   createOrThrow(name: string): V;
 }
 
-export function isCompatible<T extends string>(name: T, manifest: MAManifest<T, any>, gameOptions: GameOptions) {
+export function isCompatible<T extends string>(name: T, manifest: MAManifest<T, unknown>, gameOptions: GameOptions) {
   const spec = manifest.all[name];
   const needed = [spec.compatibility, spec.alsoNeeds].filter((e) => e !== undefined);
   for (const expansion of EXPANSIONS) {

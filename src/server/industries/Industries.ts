@@ -48,7 +48,7 @@ export class Industries {
   private constructor() {}
 
   public static isActive(game: IGame): boolean {
-    return game.gameOptions.industriesExpansion === true;
+    return game.gameOptions.expansions.industries === true;
   }
 
   /** The kind of industry for an industry tile, or `undefined` for any other tile. */

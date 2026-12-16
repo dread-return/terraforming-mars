@@ -5,6 +5,7 @@ import {Response} from '../Response';
 import {statusCode} from '../../common/http/statusCode';
 import {AppError} from './AppError';
 import {AppErrorResponse} from '@/common/app/AppErrorId';
+import {asArray} from '@/common/utils/utils';
 
 export function badRequest(req: Request, res: Response, err?: string): void {
   console.warn('bad request', req.url);
@@ -22,7 +23,10 @@ export function badInputRequest(_req: Request, res: Response, e: unknown) {
     'Content-Type': 'application/json',
   });
   const id = e instanceof AppError ? e.id : undefined;
-  const message = e instanceof Error ? e.message : String(e);
+  const message = e instanceof Error ? e.message : 'Invalid input';
+  if (!(e instanceof Error)) {
+    console.warn('bad input', e);
+  }
   const response: AppErrorResponse = {id, message};
   res.write(JSON.stringify(response));
   res.end();
@@ -41,12 +45,23 @@ export function notFound(req: Request, res: Response, err?: string): void {
   res.end();
 }
 
-export function setCookie(res: Response, key: string, value: string, lifetimeSeconds: number) {
-  res.setHeader('Set-Cookie', `${key}=${value}; HttpOnly; Secure; SameSite=Strict; Max-Age=${lifetimeSeconds}; Path=/`);
+/** Adds `cookie` as a `Set-Cookie` header, keeping any cookies already set on `res`. */
+function appendSetCookie(res: Response, cookie: string) {
+  const existing = res.getHeader('Set-Cookie');
+  if (existing === undefined) {
+    res.setHeader('Set-Cookie', cookie);
+  } else {
+    res.setHeader('Set-Cookie', asArray(existing).map(String).concat(cookie));
+  }
+}
+
+export function setCookie(res: Response, key: string, value: string, options: {maxAge: number, sameSite?: 'Strict' | 'Lax'}) {
+  const sameSite = options.sameSite ?? 'Strict';
+  appendSetCookie(res, `${key}=${value}; HttpOnly; Secure; SameSite=${sameSite}; Max-Age=${options.maxAge}; Path=/`);
 }
 
 export function clearCookie(res: Response, key: string) {
-  res.setHeader('Set-Cookie', `${key}=deleted; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT`);
+  appendSetCookie(res, `${key}=deleted; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT`);
 }
 
 export function redirect(res: Response, destination: string) {
@@ -100,10 +115,10 @@ export function downgradeRedirect(_req: Request, res: Response, ctx: Context): v
   res.end();
 }
 
-export function writeJson(res: Response, ctx: Context, json: any, space?: string | number | undefined) {
+export function writeJson(res: Response, ctx: Context, json: object, space?: string | number | undefined) {
   res.setHeader('Content-Type', 'application/json');
   if (ctx.user) {
-    json._user = {userid: ctx.user.global_name};
+    Object.assign(json, {_user: {userid: ctx.user.global_name}});
   }
   const s = JSON.stringify(json, undefined, space);
   res.setHeader('Content-Length', Buffer.byteLength(s));

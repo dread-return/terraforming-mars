@@ -84,7 +84,7 @@ function answer(player: TestPlayer, input: PlayerInput): PlayerInput | undefined
     return input.cb(Payment.of({megacredits: input.amount})) ?? undefined;
   }
   if (input instanceof SelectResource) {
-    return input.cb(Resource.MEGACREDITS as any) ?? undefined;
+    return input.cb(Resource.MEGACREDITS as never) ?? undefined;
   }
   if (input instanceof SelectResources) {
     return input.cb(Units.of({megacredits: input.count})) ?? undefined;
@@ -105,8 +105,7 @@ function answer(player: TestPlayer, input: PlayerInput): PlayerInput | undefined
 
 function richGame(): [IGame, TestPlayer, TestPlayer] {
   const [game, player, other] = testGame(2, {
-    venusNextExtension: true, coloniesExtension: true, preludeExtension: true, turmoilExtension: false,
-    pathfindersExpansion: true, nuclearExpansion: true, eternityExpansion: true, promoCardsOption: true,
+    expansions: {venus: true, colonies: true, prelude: true, turmoil: false, pathfinders: true, nuclear: true, eternity: true, promo: true},
   });
   setTemperature(game, 0);
   setOxygenLevel(game, 8);
@@ -122,7 +121,7 @@ function richGame(): [IGame, TestPlayer, TestPlayer] {
     p.production.adjust(Units.of({megacredits: 5, steel: 3, titanium: 3, plants: 3, energy: 3, heat: 3}));
   }
   // Wild tags meet tag requirements; a played card fills the discard pile.
-  player.playedCards.push(fakeCard({name: 'wild' as any, tags: Array(8).fill(Tag.WILD)}));
+  player.playedCards.push(fakeCard({name: 'wild' as never, tags: Array(8).fill(Tag.WILD)}));
   game.projectDeck.discard(game.projectDeck.drawOrThrow(game));
   return [game, player, other];
 }
@@ -140,26 +139,26 @@ describe('Eternity smoke test: every card plays, acts and renders', () => {
       expect(card.metadata.renderData).is.instanceOf(Object);
       expect(() => CardRenderer.builder).not.to.throw;
       if (card.type === CardType.CORPORATION) {
-        player.playCorporationCard(card as any);
+        player.playCorporationCard(card as never);
       } else {
         if (card.type === CardType.PRELUDE) {
-          player.preludeCardsInHand.push(card as any);
+          player.preludeCardsInHand.push(card as never);
         } else {
-          player.cardsInHand.push(card as any);
+          player.cardsInHand.push(card as never);
         }
-        if ((card as any).canPlay(player) === false) {
+        if ((card as unknown as {canPlay(p: unknown): boolean}).canPlay(player) === false) {
           if (process.env.SHOW_SKIPPED) {
             console.log('SKIPPED ' + card.name);
           }
           return;
         }
-        player.playCard(card as any);
+        player.playCard(card as never);
       }
       autoRespond(game, player);
       if (isIActionCard(card) && card.canAct(player)) {
         autoRespond(game, player, card.action(player));
       }
-      card.getVictoryPoints(player, 'projectWorkshop' as any);
+      card.getVictoryPoints(player, 'projectWorkshop' as never);
     });
   }
 });

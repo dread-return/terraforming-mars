@@ -24,7 +24,7 @@ import {Payment} from '../../../src/common/inputs/Payment';
 describe('Solaris cards with official party requirements', () => {
   it('Condensation Plant: extra heat for energy converted in production', () => {
     const card = new CondensationPlant();
-    const [game, player] = testGame(2, {turmoilExtension: true});
+    const [game, player] = testGame(2, {expansions: {turmoil: true}});
     expect(card.canPlay(player)).is.false;
     setRulingParty(game, PartyName.KELVINISTS);
     expect(card.canPlay(player)).is.true;
@@ -36,7 +36,7 @@ describe('Solaris cards with official party requirements', () => {
   });
 
   it('Condensation Plant works with Supercapacitors', () => {
-    const [game, player] = testGame(2, {turmoilExtension: true});
+    const [game, player] = testGame(2, {expansions: {turmoil: true}});
     player.playedCards.push(new CondensationPlant(), new Supercapacitors());
     player.energy = 4;
     player.runProductionPhase();
@@ -47,7 +47,7 @@ describe('Solaris cards with official party requirements', () => {
   });
 
   it('Waste Incinerator and Giant Industrial Complex', () => {
-    const [game, player] = testGame(2, {turmoilExtension: true});
+    const [game, player] = testGame(2, {expansions: {turmoil: true}});
     const incinerator = new WasteIncinerator();
     const complex = new GiantIndustrialComplex();
     setRulingParty(game, PartyName.KELVINISTS);
@@ -63,7 +63,7 @@ describe('Solaris cards with official party requirements', () => {
 
   it('Wish Machine: adds 1 resource to a card that already has one', () => {
     const card = new WishMachine();
-    const [game, player] = testGame(2, {turmoilExtension: true});
+    const [game, player] = testGame(2, {expansions: {turmoil: true}});
     setRulingParty(game, PartyName.SCIENTISTS);
     expect(card.canPlay(player)).is.true;
     const a = fakeCard({resourceType: CardResource.ANIMAL});
@@ -81,7 +81,7 @@ describe('Solaris cards with official party requirements', () => {
 
   it('Company Nationalization: pick one reward and lose the corporation', () => {
     const card = new CompanyNationalization();
-    const [game, player] = testGame(2, {turmoilExtension: true});
+    const [game, player] = testGame(2, {expansions: {turmoil: true}});
     setRulingParty(game, PartyName.REDS);
     const teractor = new Teractor();
     player.playedCards.push(teractor);
@@ -96,7 +96,7 @@ describe('Solaris cards with official party requirements', () => {
 
   it('Terrain Lease: 1 M€ whenever any player uses a standard project, but not Sell Patents', () => {
     const card = new TerrainLease();
-    const [game, player, player2] = testGame(2, {turmoilExtension: true});
+    const [game, player, player2] = testGame(2, {expansions: {turmoil: true}});
     setRulingParty(game, PartyName.REDS);
     expect(card.canPlay(player)).is.true;
     player.playedCards.push(card);
@@ -112,7 +112,7 @@ describe('Solaris cards with official party requirements', () => {
 
   it('Synergistic Forests: 1 plant for each tile you place next to your greenery', () => {
     const card = new SynergisticForests();
-    const [game, player, player2] = testGame(2, {turmoilExtension: true});
+    const [game, player, player2] = testGame(2, {expansions: {turmoil: true}});
     setRulingParty(game, PartyName.GREENS);
     expect(card.canPlay(player)).is.true;
     player.playedCards.push(card);

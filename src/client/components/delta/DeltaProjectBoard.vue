@@ -80,20 +80,20 @@ const STEPS: ReadonlyArray<DeltaBoardStep> = [
     tag: Tag.BUILDING,
     dynamicSlots: true,
     rewardIcons: [
-      {cssClass: 'resource_icon resource_icon--steel'},
-      {cssClass: 'resource_icon resource_icon--steel'},
+      {cssClass: 'resource-icon resource-icon--steel'},
+      {cssClass: 'resource-icon resource-icon--steel'},
       {cssClass: '', or: true},
-      {cssClass: 'resource_icon resource_icon--plants'},
-      {cssClass: 'resource_icon resource_icon--plants'},
+      {cssClass: 'resource-icon resource-icon--plants'},
+      {cssClass: 'resource-icon resource-icon--plants'},
     ],
   },
   {
     tag: Tag.POWER,
     dynamicSlots: true,
     rewardIcons: [
-      {cssClass: 'resource_icon resource_icon--energy', production: true},
+      {cssClass: 'resource-icon resource-icon--energy', production: true},
       {cssClass: '', or: true},
-      {cssClass: 'resource_icon resource_icon--heat', production: true},
+      {cssClass: 'resource-icon resource-icon--heat', production: true},
     ],
   },
   {
@@ -106,7 +106,7 @@ const STEPS: ReadonlyArray<DeltaBoardStep> = [
   {
     tag: Tag.SPACE,
     dynamicSlots: true,
-    rewardIcons: [{cssClass: 'resource_icon resource_icon--titanium', production: true}],
+    rewardIcons: [{cssClass: 'resource-icon resource-icon--titanium', production: true}],
   },
   {
     tag: Tag.SCIENCE,
@@ -122,7 +122,7 @@ const STEPS: ReadonlyArray<DeltaBoardStep> = [
     tag: Tag.PLANT,
     dynamicSlots: true,
     rewardIcons: [
-      {cssClass: 'resource_icon resource_icon--plants'},
+      {cssClass: 'resource-icon resource-icon--plants'},
       {cssClass: '', separator: true},
       {cssClass: 'resource-tag tag-plant delta-project-board__reward-tag'},
     ],
@@ -377,7 +377,7 @@ export default defineComponent({
   color: #c5c5c5;
 }
 
-.delta-project-board__reward :deep(.resource_icon) {
+.delta-project-board__reward :deep(.resource-icon) {
   display: block;
   width: 28px;
   height: 28px;
@@ -398,7 +398,7 @@ export default defineComponent({
   filter: drop-shadow(0 1px 2px #000);
 }
 
-.delta-project-board__prod-box :deep(.resource_icon) {
+.delta-project-board__prod-box :deep(.resource-icon) {
   filter: none;
 }
 
@@ -430,6 +430,7 @@ export default defineComponent({
 .delta-project-board__reward :deep(.red-arrow) {
   filter: drop-shadow(0 1px 2px #000);
 }
+
 
 .delta-project-board__card-icon {
   background: url(/assets/resources/card.png) no-repeat;

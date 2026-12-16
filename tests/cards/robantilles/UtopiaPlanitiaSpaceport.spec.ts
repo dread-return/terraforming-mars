@@ -12,7 +12,7 @@ describe('UtopiaPlanitiaSpaceport', () => {
   it('stores a space event and replays it for 8 M€ less, gaining TR per VP', () => {
     const card = new UtopiaPlanitiaSpaceport();
     const meteor = new MeteorShower();
-    const [game, player] = testGame(2, {turmoilExtension: true});
+    const [game, player] = testGame(2, {expansions: {turmoil: true}});
     setRulingParty(game, PartyName.UNITY);
     expect(card.canPlay(player)).is.true;
     player.playedCards.push(card);

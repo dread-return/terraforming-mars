@@ -72,7 +72,7 @@ function placeFirst() {
 
 describe('Venus Phase 2 cards (68-96)', () => {
   beforeEach(() => {
-    [game, player, other] = testGame(2, {venusNextExtension: true, venusPhase2Expansion: true, coloniesExtension: true, turmoilExtension: true});
+    [game, player, other] = testGame(2, {expansions: {venus: true, venusphase2: true, colonies: true, turmoil: true}});
   });
 
   it('Outskirts: city next to a city; that owner loses 1 energy production', () => {

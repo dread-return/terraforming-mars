@@ -27,7 +27,7 @@ const POLICY_2: IPolicy = {
   id: 'Up02',
   description: 'Action: spend 10 M€ to gain a trade fleet (Colonies)',
   canAct(player: IPlayer) {
-    return player.game.gameOptions.coloniesExtension && player.canAfford(10) && canUsePartyAction(player);
+    return player.game.gameOptions.expansions.colonies && player.canAfford(10) && canUsePartyAction(player);
   },
   action(player: IPlayer) {
     logPartyAction(player, PartyName.UNITY);

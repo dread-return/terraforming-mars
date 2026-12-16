@@ -124,7 +124,7 @@ async function main() {
       return player;
     });
     const options = gameOptionsFromConfig(config, board);
-    const game = Game.newInstance(safeCast(generateRandomId('g'), isGameId), players, players[0], safeCast(generateRandomId('s'), isSpectatorId), options, rng.next());
+    const game = Game.newInstance(safeCast(generateRandomId('g'), isGameId), players, players[0].id, safeCast(generateRandomId('s'), isSpectatorId), options, new SeededRandom(rng.next()));
     const bots: Record<string, InstanceType<typeof RandomBot> | InstanceType<typeof HeuristicBot>> = {
       'easy': new HeuristicBot(rng, Infinity, StateValue, EASY_STYLE),
       'random': new RandomBot(rng),

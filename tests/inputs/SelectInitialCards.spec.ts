@@ -69,7 +69,7 @@ describe('SelectInitialCards', () => {
   });
 
   it('Full', () => {
-    const [/* game */, player] = testGame(1, {ceoExtension: true, preludeExtension: true});
+    const [/* game */, player] = testGame(1, {expansions: {ceo: true, prelude: true}});
     player.game.projectDeck.discardPile.length = 0; // Emptying the discard pile, which has 4 cards setting up the solo opponent.
     player.game.corporationDeck.discardPile.length = 0;
     player.dealtCorporationCards = corporationCardsFromJSON([CardName.INVENTRIX, CardName.HELION]);
@@ -98,7 +98,7 @@ describe('SelectInitialCards', () => {
   });
 
   it('Merger+2P: choose 2 preludes and also get Merger', () => {
-    const [game, player] = testGame(1, {preludeExtension: true, mergerPlus2P: true});
+    const [game, player] = testGame(1, {expansions: {prelude: true}, mergerPlus2P: true});
     expect(game.gameOptions.twoCorpsVariant).is.true;
     player.dealtCorporationCards = corporationCardsFromJSON([CardName.INVENTRIX, CardName.HELION]);
     player.dealtProjectCards = cardsFromJSON([CardName.ANTS]);
@@ -116,7 +116,7 @@ describe('SelectInitialCards', () => {
   });
 
   it('Merger (classic): Merger is one of the 2 choices', () => {
-    const [/* game */, player] = testGame(1, {preludeExtension: true, twoCorpsVariant: true});
+    const [/* game */, player] = testGame(1, {expansions: {prelude: true}, twoCorpsVariant: true});
     player.dealtCorporationCards = corporationCardsFromJSON([CardName.INVENTRIX, CardName.HELION]);
     player.dealtProjectCards = cardsFromJSON([CardName.ANTS]);
     player.dealtPreludeCards = preludesFromJSON([CardName.LOAN, CardName.BIOLAB, CardName.DONATION, CardName.SUPPLIER]);
@@ -131,7 +131,7 @@ describe('SelectInitialCards', () => {
   });
 
   it('A failed selection leaves the hands unchanged', () => {
-    const [/* game */, player] = testGame(1, {ceoExtension: true, preludeExtension: true});
+    const [/* game */, player] = testGame(1, {expansions: {ceo: true, prelude: true}});
     player.dealtCorporationCards = corporationCardsFromJSON([CardName.INVENTRIX, CardName.HELION]);
     player.dealtProjectCards = cardsFromJSON([CardName.ANTS, CardName.BACTOVIRAL_RESEARCH, CardName.COMET_AIMING, CardName.DIRIGIBLES]);
     player.dealtPreludeCards = preludesFromJSON([CardName.LOAN, CardName.BIOLAB, CardName.DONATION, CardName.SUPPLIER]);

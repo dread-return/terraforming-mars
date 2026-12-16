@@ -36,7 +36,7 @@ describe('Eternity preludes (second batch)', () => {
   let other: TestPlayer;
 
   beforeEach(() => {
-    [game, player, other] = testGame(2, {eternityExpansion: true, preludeExtension: true, venusNextExtension: true});
+    [game, player, other] = testGame(2, {expansions: {eternity: true, prelude: true, venus: true}});
   });
 
   it('Acquisition Target swaps your corporation', () => {
@@ -79,7 +79,7 @@ describe('Eternity preludes (second batch)', () => {
     runAllActions(game);
     setTemperature(game, -6);
     player.megaCredits = 50;
-    other.production.add('plants' as any, 1);
+    other.production.add('plants' as never, 1);
     expect(fish.canPlay(player)).is.true;
     setTemperature(game, -10);
     expect(fish.canPlay(player)).is.false;
@@ -108,7 +108,7 @@ describe('Eternity preludes (second batch)', () => {
     runAllActions(game);
     cast(player.popWaitingFor(), SelectCard).cb([birds]);
     expect(player.getCardCost(birds)).eq(0);
-    other.production.add('plants' as any, 2);
+    other.production.add('plants' as never, 2);
     player.megaCredits = 0;
     expect(birds.canPlay(player)).is.true;
     game.generation++;

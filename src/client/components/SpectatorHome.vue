@@ -2,7 +2,7 @@
   <div id="spectator-home" :class="(game.turmoil ? 'with-turmoil': '')">
 
     <div v-if="game.phase === 'end'">
-      <div class="player_home_block">
+      <div class="player-home-block">
         <DynamicTitle title="This game is over!" :color="spectator.color" />
         <a :href="'the-end?id='+ spectator.id" v-i18n>Go to game results</a>
       </div>
@@ -36,11 +36,11 @@
       @toggleTileView="cycleTileView()"
       @toggleAdjacencyView="cycleAdjacencyView()" />
 
-    <div class="player_home_block nofloat">
+    <div class="player-home-block nofloat">
       <LogPanel :viewModel="spectator" :step="game.step" @spaceClicked="onSpaceClicked" />
     </div>
 
-    <PlayersOverview class="player_home_block player_home_block--players nofloat" :playerView="spectator" id="shortkey-playersoverview" />
+    <PlayersOverview class="player-home-block player-home-block--players nofloat" :playerView="spectator" id="shortkey-playersoverview" />
 
     <GameBoardView
       ref="gameBoardView"
@@ -53,8 +53,8 @@
       @toggleAdjacencyView="cycleAdjacencyView()"
     />
 
-    <div v-if="game.colonies.length > 0" class="player_home_block" ref="colonies">
-      <a name="colonies" class="player_home_anchor"></a>
+    <div v-if="game.colonies.length > 0" class="player-home-block" ref="colonies">
+      <a name="colonies" class="player-home-anchor"></a>
       <BoardSection sectionKey="colonies">
         <ColoniesSection :colonies="game.colonies" :players="spectator.players" :market="game.mercury?.market" />
       </BoardSection>
@@ -85,6 +85,7 @@ import PlayersOverview from '@/client/components/overview/PlayersOverview.vue';
 import PurgeWarning from '@/client/components/common/PurgeWarning.vue';
 import KeyboardShortcuts from '@/client/components/KeyboardShortcuts.vue';
 import {HomeMixin} from '@/client/mixins/HomeMixin';
+import {setDocumentTitle} from '@/client/utils/documentTitle';
 
 export default defineComponent({
   name: 'SpectatorHome',
@@ -112,6 +113,9 @@ export default defineComponent({
     PurgeWarning,
     Sidebar,
     WaitingFor,
+  },
+  mounted() {
+    setDocumentTitle(this.game.name);
   },
 });
 </script>

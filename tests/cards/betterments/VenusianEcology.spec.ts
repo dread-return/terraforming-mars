@@ -6,7 +6,7 @@ import {runAllActions, setVenusScaleLevel} from '../../TestingUtils';
 describe('VenusianEcology', () => {
   it('spends 3 plants to raise Venus', () => {
     const card = new VenusianEcology();
-    const [game, player] = testGame(2, {venusNextExtension: true});
+    const [game, player] = testGame(2, {expansions: {venus: true}});
     setVenusScaleLevel(game, 12);
     expect(card.canPlay(player)).is.true;
     player.plants = 3;

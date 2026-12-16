@@ -30,7 +30,7 @@ describe('PreludeOverlapRework', () => {
   let player: TestPlayer;
 
   beforeEach(() => {
-    [game, player] = testGame(2, {eternityExpansion: true, preludeExtension: true, venusNextExtension: true});
+    [game, player] = testGame(2, {expansions: {eternity: true, prelude: true, venus: true}});
   });
 
   it('Retired preludes still load from saved games, but are never dealt or picked from a custom list', () => {
@@ -38,7 +38,7 @@ describe('PreludeOverlapRework', () => {
     for (const name of retired) {
       expect(newCard(name).name).eq(name);
     }
-    const options = {...DEFAULT_GAME_OPTIONS, preludeExtension: true, eternityExpansion: true, frenchOpenExpansion: true};
+    const options = {...DEFAULT_GAME_OPTIONS, expansions: {...DEFAULT_GAME_OPTIONS.expansions, prelude: true, eternity: true, frenchopen: true}};
     const dealt = new GameCards(options).getPreludeCards().map((c) => c.name);
     expect(dealt).not.to.include.any.members(retired);
     expect(dealt).to.include(CardName.FLOOD_IRRIGATION);

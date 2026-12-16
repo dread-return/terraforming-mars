@@ -26,12 +26,12 @@ import {CardName} from '../../common/cards/CardName';
 import {AwardScorer} from '../awards/AwardScorer';
 import {SpaceId} from '../../common/Types';
 import {cardsToModel, coloniesToModel} from './ModelUtils';
-import {runId} from '../utils/server-ids';
 import {toName} from '../../common/utils/utils';
 import {getMilestoneAwardLimits} from '../../common/ma/MilestoneAwardLimits';
 import {DomesWilderness} from '../domesWilderness/DomesWilderness';
 import {IndividualTracks} from '../individualTracks/IndividualTracks';
 import {Mercury} from '../mercury/Mercury';
+import {escapeVelocityPenalty} from '../game/calculateVictoryPoints';
 
 export class Server {
   public static getSimpleGameModel(game: IGame): SimpleGameModel {
@@ -61,9 +61,9 @@ export class Server {
     const dealer = game.turmoil?.globalEventDealer;
     return {
       corporations: sizes(game.corporationDeck),
-      preludes: options.preludeExtension ? sizes(game.preludeDeck) : undefined,
-      ceos: options.ceoExtension ? sizes(game.ceoDeck) : undefined,
-      globalEvents: dealer === undefined ? undefined : {drawPile: dealer.deck.length, discardPile: dealer.discards.length},
+      preludes: options.expansions.prelude ? sizes(game.preludeDeck) : undefined,
+      ceos: options.expansions.ceo ? sizes(game.ceoDeck) : undefined,
+      globalEvents: dealer === undefined ? undefined : sizes(dealer.deck),
     };
   }
 
@@ -92,7 +92,7 @@ export class Server {
       oxygenLevel: game.getOxygenLevel(),
       passedPlayers: game.getPassedPlayers(),
       pathfinders: createPathfindersModel(game),
-      contamination: game.gameOptions.nuclearExpansion ? game.contamination : undefined,
+      contamination: game.gameOptions.expansions.nuclear ? game.contamination : undefined,
       orbit: Orbit.model(game),
       radiation: game.max.radiation === undefined ? undefined : game.radiation,
       mercury: Mercury.model(game),
@@ -127,7 +127,6 @@ export class Server {
       game: this.getGameModel(player.game),
       id: player.id,
       color: player.color,
-      runId: runId,
       pickedCorporationCard: player.pickedCorporationCard ? cardsToModel(player, [player.pickedCorporationCard]) : [],
       preludeCardsInHand: cardsToModel(player, player.preludeCardsInHand),
       actCardsInHand: player.actCardsInHand.length > 0 ? cardsToModel(player, player.actCardsInHand) : undefined,
@@ -147,7 +146,6 @@ export class Server {
       game: this.getGameModel(game),
       players: game.playersInGenerationOrder.map((p) => this.getPlayer(p, false)),
       thisPlayer: undefined,
-      runId: runId,
     };
   }
 
@@ -314,11 +312,16 @@ export class Server {
       globalParameterSteps: {},
     };
 
-    if (game.phase === Phase.END || game.isSoloMode() ||
-        game.gameOptions.showOtherPlayersVP === true || modelIsForThisPlayer) {
+    if (Server.isVictoryPointsVisible(game, modelIsForThisPlayer)) {
       model.victoryPointsBreakdown = player.getVictoryPoints();
       model.victoryPointsByGeneration = player.victoryPointsByGeneration;
       model.globalParameterSteps = player.globalParameterSteps;
+    } else {
+      // The clock and the action count are public, so the time penalty shows even while the rest of the VP is hidden.
+      const penalty = escapeVelocityPenalty(player);
+      if (penalty > 0) {
+        model.victoryPointsBreakdown.escapeVelocity = -penalty;
+      }
     }
 
     model.deltaProject = player.deltaProjectData;
@@ -328,6 +331,21 @@ export class Server {
     }
 
     return model;
+  }
+
+  /** Returns true when the player's victory points may be sent in this model. */
+  private static isVictoryPointsVisible(game: IGame, modelIsForThisPlayer: boolean): boolean {
+    if (game.phase === Phase.END) {
+      return true;
+    }
+    switch (game.gameOptions.showVP) {
+    case 'all':
+      return true;
+    case 'yours':
+      return modelIsForThisPlayer || game.isSoloMode();
+    case 'none':
+      return false;
+    }
   }
 
   private static getResourceProtections(player: IPlayer) {
@@ -550,36 +568,7 @@ export class Server {
       bannedCards: options.bannedCards,
       draftVariant: options.draftVariant,
       escapeVelocity: options.escapeVelocity,
-      expansions: {
-        corpera: options.corporateEra,
-        promo: options.promoCardsOption,
-        venus: options.venusNextExtension,
-        colonies: options.coloniesExtension,
-        prelude: options.preludeExtension,
-        prelude2: options.prelude2Expansion,
-        turmoil: options.turmoilExtension,
-        community: options.communityCardsOption,
-        ares: options.aresExtension,
-        moon: options.moonExpansion,
-        pathfinders: options.pathfindersExpansion,
-        ceo: options.ceoExtension,
-        starwars: options.starWarsExpansion,
-        underworld: options.underworldExpansion,
-        deltaProject: options.deltaProjectExpansion,
-        betterments: options.bettermentsExpansion,
-        robantilles: options.robAntillesExpansion,
-        solaris: options.solarisExpansion,
-        idesofmars: options.idesofmarsExpansion,
-        nuclear: options.nuclearExpansion,
-        venusphase2: options.venusPhase2Expansion,
-        eternity: options.eternityExpansion,
-        industries: options.industriesExpansion,
-        postludes: options.postludesExpansion,
-        highorbit: options.highOrbitExpansion,
-        mercury: options.mercuryExpansion,
-        epic: options.epicCorporations,
-        frenchopen: options.frenchOpenExpansion,
-      },
+      expansions: options.expansions,
       fastModeOption: options.fastModeOption,
       includedCards: options.includedCards,
       includeFanMA: options.includeFanMA,
@@ -596,7 +585,7 @@ export class Server {
       domesWilderness: options.domesWilderness,
       individualTracks: options.individualTracks,
       removeNegativeGlobalEvents: options.removeNegativeGlobalEventsOption,
-      showOtherPlayersVP: options.showOtherPlayersVP,
+      showVP: options.showVP,
       showTimers: options.showTimers,
       shuffleMapOption: options.shuffleMapOption,
       solarPhaseOption: options.solarPhaseOption,

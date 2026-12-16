@@ -55,8 +55,11 @@ export class ChooseCards extends DeferredAction {
       const spendableMegacredits = this.player.spendableMegacredits();
       // NOJO (Epic) buys Jovian cards for free; the exact total is checked once cards are picked.
       const freeToBuy = cards.filter((c) => EpicHooks.cardBuyCost(player, c) === 0).length;
-      const affordableCards = Math.floor(spendableMegacredits / this.player.cardCost) + (options.freeCards ?? 0) + freeToBuy;
-      max = Math.min(max, affordableCards);
+      // Cards may cost nothing (upstream guard against dividing by 0).
+      if (player.cardCost > 0) {
+        const affordableCards = Math.floor(spendableMegacredits / player.cardCost) + (options.freeCards ?? 0) + freeToBuy;
+        max = Math.min(max, affordableCards);
+      }
       // French Open: Planning Restriction charges 5 M€ more for keeping more than one card.
       if (options.researchPhase === true) {
         while (max > 1 && EpicHooks.cardBuyTotal(player, cards.slice(0, max), options.freeCards ?? 0) + FrenchOpen.researchAdjustment(player, max) > spendableMegacredits) {

@@ -96,7 +96,7 @@ describe('Epic Corporations batch 15', () => {
 
   it('Moar: global events and colonies give 1 more', () => {
     const corp = new Moar();
-    const [game, player] = withCorp(corp, {turmoilExtension: true, coloniesExtension: true});
+    const [game, player] = withCorp(corp, {expansions: {turmoil: true, colonies: true}});
     player.production.add('steel', 2);
     const steel = player.steel;
     // Resolve the event directly through the same hook path as Turmoil.
@@ -126,7 +126,7 @@ describe('Epic Corporations batch 15', () => {
 
   it('General Alliance: draws 2 preludes each research phase and plays one for 18 M€', () => {
     const corp = new GeneralAlliance();
-    const [game, player] = withCorp(corp, {preludeExtension: true});
+    const [game, player] = withCorp(corp, {expansions: {prelude: true}});
     expect(corp.canAct(player)).is.false;
     game.preludeDeck.drawPile.push(new Donation(), new Donation());
     EpicHooks.onResearchPhaseStart(player);
@@ -150,7 +150,7 @@ describe('Epic Corporations batch 15', () => {
 
   it('Imakita Industrial: 6 preludes, free starting cards, only passing before generation 3', () => {
     const corp = new ImakitaIndustrial();
-    const [game, player] = testGame(2, {preludeExtension: true});
+    const [game, player] = testGame(2, {expansions: {prelude: true}});
     player.preludeCardsInHand.push(new Donation(), new Donation());
     player.megaCredits = 0;
     for (let i = 0; i < 10; i++) {

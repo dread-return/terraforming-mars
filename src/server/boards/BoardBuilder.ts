@@ -20,7 +20,7 @@ export function colonySpace(id: SpaceId): Space {
 export function expansionColonySpaces(gameOptions: GameOptions): Array<Space> {
   const spaces: Array<Space> = [];
   // Venus Phase 2 moves these cities onto the Venus map.
-  const venusMapInPlay = gameOptions.venusPhase2Expansion && gameOptions.venusNextExtension;
+  const venusMapInPlay = gameOptions.expansions.venusphase2 && gameOptions.expansions.venus;
 
   // Include space colonies if the expansion is included, or if the card is included.
   for (const entry of expansionSpaceColonies) {
@@ -29,7 +29,7 @@ export function expansionColonySpaces(gameOptions: GameOptions): Array<Space> {
     }
     // Special case for Venera Base when Pathfinders is included, but Turmoil or Venus is not
     if (entry.card === CardName.VENERA_BASE) {
-      const pathfindersTurmoilVenusInPlay = gameOptions.pathfindersExpansion && gameOptions.turmoilExtension && gameOptions.venusNextExtension;
+      const pathfindersTurmoilVenusInPlay = gameOptions.expansions.pathfinders && gameOptions.expansions.turmoil && gameOptions.expansions.venus;
       if (gameOptions.includedCards.includes(entry.card) || pathfindersTurmoilVenusInPlay) {
         spaces.push(colonySpace(entry.name));
       }

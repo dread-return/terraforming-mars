@@ -1,5 +1,5 @@
 <template>
-  <div class="player_home_block player_home_block--setup nofloat">
+  <div class="player-home-block player-home-block--setup nofloat">
     <template v-if="isInitialDraftingPhase">
       <div v-for="card in playerView.dealtCorporationCards" :key="card.name" class="cardbox">
         <Card :card="card" />
@@ -17,7 +17,7 @@
         <Card :card="card" />
       </div>
     </template>
-    <div class="player_home_block player_home_block--hand" v-if="playerView.draftedCards.length > 0">
+    <div class="player-home-block player-home-block--hand" v-if="playerView.draftedCards.length > 0">
       <DynamicTitle title="Drafted Cards" :color="thisPlayer.color" />
       <div v-for="card in playerView.draftedCards" :key="card.name" class="cardbox">
         <Card :card="card" />
@@ -30,11 +30,9 @@
         <div class="cardbox">
           <Card :card="playerView.pickedCorporationCard[0]" />
         </div>
-        <template v-if="game.gameOptions.expansions.prelude">
-          <div v-for="card in playerView.preludeCardsInHand" :key="card.name" class="cardbox">
-            <Card :card="card" />
-          </div>
-        </template>
+        <div v-for="card in playerView.preludeCardsInHand" :key="card.name" class="cardbox">
+          <Card :card="card" />
+        </div>
         <template v-if="game.gameOptions.expansions.ceo">
           <div v-for="card in playerView.ceoCardsInHand" :key="card.name" class="cardbox">
             <Card :card="card" />
@@ -54,20 +52,20 @@
     <DynamicTitle title="Game details" :color="thisPlayer.color" />
 
     <!-- The same foldable sections as during the game (BoardSection.vue), so they can be folded away while drafting. -->
-    <div class="player_home_block" v-if="playerView.players.length > 1">
+    <div class="player-home-block" v-if="playerView.players.length > 1">
       <BoardSection sectionKey="milestones-awards">
         <Milestones :showScores="false" :milestones="game.milestones" :boardName="game.gameOptions.boardName" />
         <Awards :show-scores="false" :awards="game.awards" :boardName="game.gameOptions.boardName" />
       </BoardSection>
     </div>
 
-    <div class="player_home_block player_home_block--turnorder nofloat" v-if="playerView.players.length>1">
+    <div class="player-home-block player-home-block--turnorder nofloat" v-if="playerView.players.length>1">
       <DynamicTitle title="Turn order" :color="thisPlayer.color" />
-      <div class="player_item" v-for="(p, idx) in playerView.players" :key="idx">
-        <div class="player_name_cont" :class="getPlayerCssForTurnOrder(p, true)">
-          <span class="player_number">{{ idx+1 }}.</span><span class="player_name" :class="getPlayerCssForTurnOrder(p, false)" href="#">{{ p.name }}</span>
+      <div class="player-item" v-for="(p, idx) in playerView.players" :key="idx">
+        <div class="player-name-cont" :class="getPlayerCssForTurnOrder(p, true)">
+          <span class="player-number">{{ idx+1 }}.</span><span class="player-name" :class="getPlayerCssForTurnOrder(p, false)" href="#">{{ p.name }}</span>
         </div>
-        <div class="player_separator" v-if="idx !== playerView.players.length - 1">⟶</div>
+        <div class="player-separator" v-if="idx !== playerView.players.length - 1">⟶</div>
       </div>
     </div>
 
@@ -102,7 +100,7 @@
           </div>
           <div v-if="game.venusMap !== undefined || game.moon !== undefined || game.mercury !== undefined" class="boards-row__planets">
             <VenusMapBoard v-if="game.venusMap !== undefined" :model="game.venusMap" :tileView="tileView" :venusScaleLevel="game.venusScaleLevel" :boardName="game.gameOptions.boardName" :venusPhase2Track="game.gameOptions.expansions.venusphase2 && game.gameOptions.expansions.venus" :altVenusBoard="game.gameOptions.altVenusBoard" />
-            <a name="moonBoard" class="player_home_anchor"></a>
+            <a name="moonBoard" class="player-home-anchor"></a>
             <MoonBoard v-if="game.moon !== undefined" :model="game.moon" :tileView="tileView" />
             <MercuryBoard v-if="game.mercury !== undefined" :model="game.mercury" :spaces="game.spaces" :hideTrack="game.gameOptions.expansions.pathfinders" />
           </div>
@@ -207,10 +205,10 @@ export default defineComponent({
       player: PublicPlayerModel,
       highlightActive: boolean,
     ): string => {
-      const classes = ['highlighter_box'];
+      const classes = ['highlighter-box'];
       if (highlightActive) {
         if (player.needsToDraft || (player.needsToDraft === undefined && player.isActive)) {
-          classes.push('player_is_active');
+          classes.push('player-is-active');
         }
         classes.push(playerColorClass(player.color, 'bg'));
       }

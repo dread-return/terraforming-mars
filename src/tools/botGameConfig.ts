@@ -20,7 +20,7 @@ export function baseConfig(playerCount: number, botDifficulty: BotDifficulty = '
     undoOption: false,
     showTimers: false,
     fastModeOption: false,
-    showOtherPlayersVP: false,
+    showVP: 'yours',
     aresExtremeVariant: false,
     politicalAgendasExtension: 'Standard',
     gigaTurmoil: false,

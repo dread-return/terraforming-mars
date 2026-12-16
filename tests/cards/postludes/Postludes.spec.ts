@@ -72,7 +72,7 @@ describe('Postlude cards', () => {
   let player2: TestPlayer;
 
   beforeEach(() => {
-    [game, player, player2] = testGame(2, {postludesExpansion: true, individualTracks: true});
+    [game, player, player2] = testGame(2, {expansions: {postludes: true}, individualTracks: true});
   });
 
   /** A land space whose six neighbours are all plain land, so there is room to build around it. */
@@ -737,7 +737,7 @@ describe('Postlude cards', () => {
     });
 
     it('lets an industry standard project take steel next to the Factory, and only place it there', () => {
-      const [industryGame, industryPlayer] = testGame(2, {postludesExpansion: true, individualTracks: true, industriesExpansion: true});
+      const [industryGame, industryPlayer] = testGame(2, {expansions: {postludes: true, industries: true}, individualTracks: true});
       const board = industryGame.board;
       const space = board.spaces.find((s) =>
         s.spaceType === SpaceType.LAND && s.tile === undefined &&

@@ -279,7 +279,7 @@ describe('Ides of Mars interaction cards', () => {
 
   it('Great Leap Forward: requires the chairman', () => {
     const card = new GreatLeapForward();
-    const [game, player] = testGame(2, {turmoilExtension: true});
+    const [game, player] = testGame(2, {expansions: {turmoil: true}});
     expect(card.canPlay(player)).is.false;
     Turmoil.getTurmoil(game).chairman = player;
     expect(card.canPlay(player)).is.true;

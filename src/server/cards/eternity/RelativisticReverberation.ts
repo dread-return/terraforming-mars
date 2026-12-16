@@ -1,4 +1,5 @@
 import {CardName} from '../../../common/cards/CardName';
+import {ICorporationCard} from '../corporation/ICorporationCard';
 import {CardRenderer} from '../render/CardRenderer';
 import {IPlayer} from '../../IPlayer';
 import {IPreludeCard} from './../prelude/IPreludeCard';
@@ -28,7 +29,7 @@ export class RelativisticReverberation extends PreludeCard {
   }
   public override bespokePlay(player: IPlayer) {
     // Resolved as your first action, once every player's preludes are out.
-    player.pendingInitialActions.push(this as any);
+    player.pendingInitialActions.push(this as unknown as ICorporationCard);
     return undefined;
   }
   public initialAction(player: IPlayer) {

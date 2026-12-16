@@ -156,12 +156,6 @@
   gap:10px;
 }
 
-.board-party {
-  width: 160px;
-  height: 160px;
-  border-radius: 0 0 10px 10px;
-}
-
 .grid-delegates {
   display: grid;
   grid-template-columns: auto auto auto;
@@ -195,13 +189,16 @@
 @all-parties: mars_first, scientists, unity, greens, reds, kelvinists, spome, bureaucrats, empower, populists, centrists, transhumanists;
 each(@all-parties, {
   .party-container.party-background--@{value},
-  .board-party.board-party--@{value}::before {
-    background: url("./assets/parties/panels/@{value}.png") no-repeat;
-  }
+.board-party.board-party--@{value}::before {
+  background: url("./assets/parties/panels/@{value}.png") no-repeat;
+}
 });
 
 // The panel is drawn behind the party's delegates, name and bonus, and lines up with the board art underneath.
 .board-party {
+  width: 160px;
+  height: 160px;
+  border-radius: 0 0 10px 10px;
   position: relative;
   z-index: 0;
 
@@ -754,7 +751,7 @@ each(@giga-parties, {
   text-align: center;
 }
 
-input[type="radio"]:checked + .party-container.filterDiv {
+input[type="radio"]:checked + .party-container.filter-div {
   box-shadow: none;
 }
 

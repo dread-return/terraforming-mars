@@ -8,7 +8,7 @@ import {Tag} from '../../../src/common/cards/Tag';
 describe('TharsisColossus', () => {
   it('requires Mars First and scores 1 VP per 3 building tags', () => {
     const card = new TharsisColossus();
-    const [game, player] = testGame(2, {turmoilExtension: true});
+    const [game, player] = testGame(2, {expansions: {turmoil: true}});
     setRulingParty(game, PartyName.GREENS);
     expect(card.canPlay(player)).is.false;
     setRulingParty(game, PartyName.MARS);

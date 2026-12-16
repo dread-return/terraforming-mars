@@ -16,7 +16,8 @@
         <a v-if="gameOptions.expansions.ceo" :href="rulebookUrls.ceo" class="tooltip" data-tooltip="CEOs rules" target="_blank"><div class="create-game-expansion-icon expansion-icon-ceo"></div></a>
         <a v-if="gameOptions.expansions.underworld" :href="rulebookUrls.underworld" class="tooltip" data-tooltip="Underworld rules" target="_blank"><div class="create-game-expansion-icon expansion-icon-underworld"></div></a>
         <a v-if="gameOptions.expansions.starwars" :href="rulebookUrls.starwars" class="tooltip" data-tooltip="Star Wars rules" target="_blank"><div class="create-game-expansion-icon expansion-icon-starwars"></div></a>
-        <a v-if="gameOptions.expansions.deltaProject" :href="rulebookUrls.deltaProject" class="tooltip" data-tooltip="Delta Project rules" target="_blank"><div class="create-game-expansion-icon expansion-icon-deltaProject"></div></a>
+        <a v-if="gameOptions.expansions.deltaProject" :href="rulebookUrls.deltaProject" class="tooltip" data-tooltip="Delta Project rules" target="_blank"><div class="create-game-expansion-icon expansion-icon-deltaproject"></div></a>
+        <a v-if="gameOptions.expansions.extras" :href="rulebookUrls.extras" class="tooltip" data-tooltip="Extras rules" target="_blank"><div class="create-game-expansion-icon expansion-icon-extras"></div></a>
         <a v-if="gameOptions.expansions.betterments" :href="rulebookUrls.betterments" class="tooltip" data-tooltip="Corporate Betterments rules" target="_blank"><div class="create-game-expansion-icon expansion-icon-betterments"></div></a>
         <a v-if="gameOptions.expansions.robantilles" :href="rulebookUrls.robantilles" class="tooltip" data-tooltip="Rob Antilles rules" target="_blank"><div class="create-game-expansion-icon expansion-icon-robantilles"></div></a>
         <a v-if="gameOptions.expansions.solaris" :href="rulebookUrls.solaris" class="tooltip" data-tooltip="Solaris rules" target="_blank"><div class="create-game-expansion-icon expansion-icon-solaris"></div></a>
@@ -33,7 +34,7 @@
       </li>
 
       <li><div class="setup-item" v-i18n>Board:</div>
-        <span :class="boardColorClass" v-i18n>{{ gameOptions.boardName }}</span>
+        <span :class="boardColorClass" v-i18n>{{ boardDisplayName }}</span>
         <a v-if="boardRules !== undefined" :href="boardRules" class="tooltip" data-tooltip="Board rules" target="_blank">&nbsp;&#9432;</a>
         &nbsp;
         <span v-if="gameOptions.shuffleMapOption" class="game-config generic" v-i18n>(randomized tiles)</span>
@@ -101,7 +102,8 @@
       <li><div class="setup-item" v-i18n>Game configs:</div>
         <div v-if="gameOptions.fastModeOption" class="game-config fastmode" v-i18n>fast mode</div>
         <div v-if="gameOptions.showTimers" class="game-config timer" v-i18n>timer</div>
-        <div v-if="gameOptions.showOtherPlayersVP" class="game-config realtime-vp" v-i18n>real-time vp</div>
+        <div v-if="gameOptions.showVP === 'all'" class="game-config realtime-vp" v-i18n>real-time vp</div>
+        <div v-if="gameOptions.showVP === 'none'" class="game-config hidden-vp" v-i18n>hidden vp</div>
         <div v-if="gameOptions.undoOption" class="game-config undo" v-i18n>undo</div>
       </li>
       <li v-if="gameOptions.mergerPlus2P"><div class="setup-item" v-i18n>Merger+2P</div></li>
@@ -115,31 +117,12 @@
 
 import {defineComponent} from 'vue';
 import {GameOptionsModel} from '@/common/models/GameOptionsModel';
-import {BoardName} from '@/common/boards/BoardName';
+import {boardNameToString} from '@/common/boards/BoardName';
 import {boardRulesUrl} from '@/common/rules/RulesPages';
 import {RandomMAOptionType} from '@/common/ma/RandomMAOptionType';
 import {translateTextWithParams} from '@/client/directives/i18n';
 import {RULEBOOK_URLS, WIKI_URLS} from '@/client/utils/WikiLinks';
-
-const boardColorClass: Record<BoardName, string> = {
-  [BoardName.THARSIS]: 'game-config board-tharsis map',
-  [BoardName.HELLAS]: 'game-config board-hellas map',
-  [BoardName.ELYSIUM]: 'game-config board-elysium map',
-  [BoardName.UTOPIA_PLANITIA]: 'game-config board-utopia-planitia map',
-  [BoardName.VASTITAS_BOREALIS_NOVA]: 'game-config board-vastitas_borealis_nova map',
-  [BoardName.TERRA_CIMMERIA_NOVA]: 'game-config board-terra_cimmeria_nova map',
-  [BoardName.AMAZONIS]: 'game-config board-amazonis map',
-  [BoardName.ARABIA_TERRA]: 'game-config board-arabia_terra map',
-  [BoardName.VASTITAS_BOREALIS]: 'game-config board-vastitas_borealis map',
-  [BoardName.TERRA_CIMMERIA]: 'game-config board-terra_cimmeria map',
-  [BoardName.HOLLANDIA]: 'game-config board-hollandia map',
-  [BoardName.AMAZONIS_PLANITIA]: 'game-config board-amazonis_planitia map',
-  [BoardName.GIGA]: 'game-config board-giga map',
-  [BoardName.LEGACY_MARS]: 'game-config board-legacy-mars map',
-  [BoardName.LEGACY_GANYMEDE]: 'game-config board-legacy-ganymede map',
-  [BoardName.LEGACY_MEDEA]: 'game-config board-legacy-medea map',
-  [BoardName.LEGACY_PROXIMA]: 'game-config board-legacy-proxima map',
-};
+import {gameSetupBoardClass} from '@/client/utils/boardColorClass';
 
 export default defineComponent({
   name: 'GameSetupDetail',
@@ -192,7 +175,10 @@ export default defineComponent({
       return (this.gameOptions.politicalAgendasExtension !== 'Standard');
     },
     boardColorClass(): string {
-      return boardColorClass[this.gameOptions.boardName];
+      return gameSetupBoardClass(this.gameOptions.boardName);
+    },
+    boardDisplayName(): string {
+      return boardNameToString(this.gameOptions.boardName);
     },
     escapeVelocityDescription(): string {
       if (this.gameOptions.escapeVelocity === undefined) {

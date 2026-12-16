@@ -9,7 +9,7 @@ describe('Clonation', () => {
   it('requires Scientists and adds an animal to each card with animals', () => {
     const card = new Clonation();
     const birds = new Birds();
-    const [game, player] = testGame(2, {turmoilExtension: true});
+    const [game, player] = testGame(2, {expansions: {turmoil: true}});
     setRulingParty(game, PartyName.GREENS);
     expect(card.canPlay(player)).is.false;
     setRulingParty(game, PartyName.SCIENTISTS);

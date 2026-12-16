@@ -15,9 +15,9 @@
     "Blue": "蓝色",
     "Black": "黑色",
 
-    "tharsis": "基础版图",
-    "hellas": "hellas版图",
-    "elysium": "elysium版图",
+    "Tharsis": "基础版图",
+    "Hellas": "hellas版图",
+    "Elysium": "elysium版图",
     "random": "随机地图",
 
     "Prelude": "前序",
@@ -494,7 +494,7 @@
     "Remove negative Global Events": "移除负面动荡事件",
     "Fast mode": "快速模式",
     "Beginner Options": "新手选项",
-    "Random Milestones/Awards": "随机里程碑/奖励",
+    "Milestones and Awards": "里程碑和奖项",
     "Limited synergy": "随机synergy",
     "Full random": "完全随机",
     "Mandatory Venus Terraforming": "必须完成金星改造",

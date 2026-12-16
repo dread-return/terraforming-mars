@@ -24,26 +24,26 @@ function optionTitles(or: OrOptions): Array<string> {
 
 describe('Nuclear with other modules', () => {
   it('Radioactive is one of the game\'s tags when Nuclear is on, and not otherwise', () => {
-    const [game] = testGame(2, {nuclearExpansion: true});
+    const [game] = testGame(2, {expansions: {nuclear: true}});
     expect(game.tags).includes(Tag.RADIOACTIVE);
     const [plain] = testGame(2);
     expect(plain.tags).does.not.include(Tag.RADIOACTIVE);
   });
 
   it('Public Sponsored Grant offers the radioactive tag', () => {
-    const [, player] = testGame(2, {nuclearExpansion: true, pathfindersExpansion: true});
+    const [, player] = testGame(2, {expansions: {nuclear: true, pathfinders: true}});
     const or = cast(new PublicSponsoredGrant().play(player), OrOptions);
     expect(optionTitles(or).some((t) => t.includes(Tag.RADIOACTIVE))).is.true;
   });
 
   it('Tate offers the radioactive tag', () => {
-    const [, player] = testGame(2, {nuclearExpansion: true, ceoExtension: true});
+    const [, player] = testGame(2, {expansions: {nuclear: true, ceo: true}});
     const or = cast(new Tate().action(player), OrOptions);
     expect(optionTitles(or).some((t) => t.includes(Tag.RADIOACTIVE))).is.true;
   });
 
   it('a wild tag counts as a radioactive tag for requirements', () => {
-    const [, player] = testGame(2, {nuclearExpansion: true});
+    const [, player] = testGame(2, {expansions: {nuclear: true}});
     const card = new ParticleAccelerator(); // needs 2 science tags
     player.playedCards.push(fakeCard({tags: [Tag.SCIENCE, Tag.WILD]}));
     expect(card.canPlay(player)).is.true;
@@ -52,7 +52,7 @@ describe('Nuclear with other modules', () => {
   });
 
   it('Diversifier counts the radioactive tag as a different tag', () => {
-    const [, player] = testGame(2, {nuclearExpansion: true});
+    const [, player] = testGame(2, {expansions: {nuclear: true}});
     player.playedCards.push(fakeCard({tags: [Tag.BUILDING, Tag.SPACE, Tag.SCIENCE, Tag.POWER, Tag.EARTH, Tag.JOVIAN, Tag.PLANT]}));
     expect(new Diversifier().getScore(player)).eq(7);
     player.playedCards.push(fakeCard({tags: [Tag.RADIOACTIVE]}));
@@ -60,7 +60,7 @@ describe('Nuclear with other modules', () => {
   });
 
   it('Radiation counts as a resource type for Trader and Tradesman', () => {
-    const [, player] = testGame(2, {nuclearExpansion: true});
+    const [, player] = testGame(2, {expansions: {nuclear: true}});
     const tardigrades = new Tardigrades();
     tardigrades.resourceCount = 1;
     const fish = new Fish();
@@ -75,7 +75,7 @@ describe('Nuclear with other modules', () => {
   });
 
   it('CEO\'s Favorite Project can add a radiation', () => {
-    const [game, player] = testGame(2, {nuclearExpansion: true});
+    const [game, player] = testGame(2, {expansions: {nuclear: true}});
     const lava = new EnergizingLava();
     lava.resourceCount = 1;
     player.playedCards.push(lava);
@@ -88,7 +88,7 @@ describe('Nuclear with other modules', () => {
   });
 
   it('Applied Science can add a radiation to a card with resources', () => {
-    const [game, player] = testGame(2, {nuclearExpansion: true});
+    const [game, player] = testGame(2, {expansions: {nuclear: true}});
     const lava = new EnergizingLava();
     lava.resourceCount = 1;
     const applied = new AppliedScience();

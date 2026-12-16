@@ -74,7 +74,7 @@ describe('Epic Corporations batch 16', () => {
 
   it('Dynamic Business Services: one effect per generation; its tag follows', () => {
     const corp = new DynamicBusinessServices();
-    const [game, player] = withCorp(corp, {coloniesExtension: true});
+    const [game, player] = withCorp(corp, {expansions: {colonies: true}});
     expect(corp.tags).deep.eq([Tag.CLONE]);
     expect(player.tags.distinctCount('default')).eq(0);
 

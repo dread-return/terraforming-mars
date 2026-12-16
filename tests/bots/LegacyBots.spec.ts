@@ -72,7 +72,7 @@ describe('World Government Terraforming on the radiation boards', () => {
 
 describe('Reds policy action on boards without an ocean track', () => {
   it('is not offered when the only thing below its maximum is oceans that can\'t be removed', () => {
-    const [game, player] = testGame(2, {boardName: BoardName.LEGACY_MEDEA, turmoilExtension: true});
+    const [game, player] = testGame(2, {expansions: {turmoil: true}, boardName: BoardName.LEGACY_MEDEA});
     setOxygenLevel(game, 23);
     setTemperature(game, 8);
     player.megaCredits = 10;

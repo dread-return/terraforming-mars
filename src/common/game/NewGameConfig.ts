@@ -5,8 +5,9 @@ import {Color} from '../Color';
 import {RandomMAOptionType} from '../ma/RandomMAOptionType';
 import {AgendaStyle} from '../turmoil/Types';
 import {GameId} from '../Types';
-import {Expansion} from '../cards/GameModule';
+import {Expansions} from '../cards/GameModule';
 import {CustomMA} from '../ma/CustomMA';
+import {ShowVP} from './ShowVP';
 
 /** How a bot seat plays. Both weigh their options; easy looks at fewer of them and misjudges them more. */
 export const BOT_DIFFICULTIES = ['easy', 'medium'] as const;
@@ -39,7 +40,7 @@ export type EscapeVelocityOptions = {
  */
 export type NewGameConfig = {
   players: Array<NewPlayerModel>;
-  expansions: Record<Expansion, boolean>,
+  expansions: Expansions,
   boards: Array<BoardName>;
   seed: number;
   randomFirstPlayer: boolean;
@@ -51,7 +52,7 @@ export type NewGameConfig = {
   undoOption: boolean;
   showTimers: boolean;
   fastModeOption: boolean;
-  showOtherPlayersVP: boolean;
+  showVP: ShowVP;
 
   // Extensions
   // aresHazards: boolean;

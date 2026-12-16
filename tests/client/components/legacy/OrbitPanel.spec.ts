@@ -12,7 +12,7 @@ describe('OrbitPanel', () => {
     expect(wrapper.findAll('.orbit-planet')).has.length(2);
     expect(wrapper.find('[data-test="orbit-venus"]').text()).contains('Discard 2 cards to gain 1 TR');
     expect(wrapper.find('[data-test="orbit-venus"] .orbit-planet-visitor').exists()).is.false;
-    expect(wrapper.find('[data-test="orbit-mars"] .orbit-planet-visitor').classes()).contains('player_bg_color_red');
+    expect(wrapper.find('[data-test="orbit-mars"] .orbit-planet-visitor').classes()).contains('player-bg-color-red');
   });
 });
 

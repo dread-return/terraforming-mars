@@ -119,7 +119,7 @@ describe('GIGA board rules', () => {
   let player2: TestPlayer;
 
   beforeEach(() => {
-    [game, player, player2] = testGame(2, {boardName: BoardName.GIGA, venusNextExtension: true});
+    [game, player, player2] = testGame(2, {expansions: {venus: true}, boardName: BoardName.GIGA});
   });
 
   it('global parameters move in half-size steps', () => {
@@ -180,8 +180,8 @@ describe('GIGA board rules', () => {
   });
 
   it('does not use the Venus Phase 2 track', () => {
-    expect(isVenusPhase2Track({...game.gameOptions, venusPhase2Expansion: true})).is.false;
-    const [game2] = testGame(2, {boardName: BoardName.GIGA, venusNextExtension: true, venusPhase2Expansion: true});
+    expect(isVenusPhase2Track({...game.gameOptions, expansions: {...game.gameOptions.expansions, venusphase2: true}})).is.false;
+    const [game2] = testGame(2, {expansions: {venus: true, venusphase2: true}, boardName: BoardName.GIGA});
     expect(game2.max.venus).eq(30);
   });
 

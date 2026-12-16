@@ -14,6 +14,7 @@ export const EXPANSIONS = [
   'starwars',
   'underworld',
   'deltaProject',
+  'extras',
   'betterments',
   'robantilles',
   'solaris',
@@ -33,9 +34,10 @@ export const GAME_MODULES = [
   'base',
   ...EXPANSIONS,
 ] as const;
-export type GameModule = typeof GAME_MODULES[number];
 
-export type Expansion = Exclude<GameModule, 'base'>;
+export type GameModule = typeof GAME_MODULES[number];
+export type Expansion = typeof EXPANSIONS[number];
+export type Expansions = Record<Expansion, boolean>;
 
 export const MODULE_NAMES = {
   base: 'Base',
@@ -54,6 +56,7 @@ export const MODULE_NAMES = {
   starwars: 'Star Wars',
   underworld: 'Underworld',
   deltaProject: 'Delta Project',
+  extras: 'Extras',
   betterments: 'Corporate Betterments',
   robantilles: 'Rob Antilles',
   solaris: 'Solaris',
@@ -67,7 +70,7 @@ export const MODULE_NAMES = {
   mercury: 'Mercury vs Mars',
   epic: 'Epic Corporations',
   frenchopen: 'French Open',
-} satisfies Record<GameModule, string>;
+} as const satisfies Record<GameModule, string>;
 
 export const DEFAULT_EXPANSIONS = {
   corpera: true,
@@ -85,6 +88,7 @@ export const DEFAULT_EXPANSIONS = {
   starwars: false,
   underworld: false,
   deltaProject: false,
+  extras: false,
   betterments: false,
   robantilles: false,
   solaris: false,
@@ -98,7 +102,7 @@ export const DEFAULT_EXPANSIONS = {
   mercury: false,
   epic: false,
   frenchopen: false,
-} satisfies Record<Expansion, boolean>;
+} as const satisfies Expansions;
 
 /**
  * Epic Corporations (fan set): the official expansions its corporations rely on. The create-game form ticks

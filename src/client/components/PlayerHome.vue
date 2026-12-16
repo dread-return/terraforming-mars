@@ -3,7 +3,7 @@
     <TopBar :playerView="playerView" />
 
     <div v-if="game.phase === 'end'">
-      <div class="player_home_block">
+      <div class="player-home-block">
         <DynamicTitle title="This game is over!" :color="thisPlayer.color" />
         <a :href="'the-end?id='+ playerView.id" v-i18n>Go to game results</a>
       </div>
@@ -38,7 +38,7 @@
       @toggleAdjacencyView="cycleAdjacencyView()" />
 
     <div v-if="thisPlayer.tableau.length > 0">
-      <div class="player_home_block">
+      <div class="player-home-block">
         <GameBoardView
           ref="gameBoardView"
           :game="game"
@@ -51,37 +51,37 @@
         />
       </div>
 
-      <div v-if="game.colonies.length > 0" class="player_home_block" ref="colonies">
-        <a name="colonies" class="player_home_anchor"></a>
+      <div v-if="game.colonies.length > 0" class="player-home-block" ref="colonies">
+        <a name="colonies" class="player-home-anchor"></a>
         <BoardSection sectionKey="colonies">
           <ColoniesSection :colonies="game.colonies" :players="playerView.players" :market="game.mercury?.market" />
         </BoardSection>
       </div>
 
       <a class="hotkey-target"></a>
-      <PlayersOverview class="player_home_block player_home_block--players nofloat" :playerView="playerView" id="shortkey-playersoverview" />
+      <PlayersOverview class="player-home-block player-home-block--players nofloat" :playerView="playerView" id="shortkey-playersoverview" />
 
       <a class="hotkey-target"></a>
-      <div class="player_home_block nofloat">
+      <div class="player-home-block nofloat">
         <LogPanel :viewModel="playerView" :step="game.step" @spaceClicked="onSpaceClicked" />
       </div>
 
       <a class="hotkey-target"></a>
-      <div class="player_home_block player_home_block--actions nofloat">
-        <a name="actions" class="player_home_anchor"></a>
+      <div class="player-home-block player-home-block--actions nofloat">
+        <a name="actions" class="player-home-anchor"></a>
         <DynamicTitle title="Actions" :color="thisPlayer.color" />
         <WaitingFor v-if="game.phase !== 'end'" :playerView="playerView" :waitingfor="playerView.waitingFor" :requestId="playerView.requestId" />
       </div>
 
-      <div class="player_home_block player_home_block--hand" v-if="playerView.draftedCards.length > 0">
+      <div class="player-home-block player-home-block--hand" v-if="playerView.draftedCards.length > 0">
         <DynamicTitle title="Drafted cards" :color="thisPlayer.color" />
         <div v-for="card in playerView.draftedCards" :key="card.name" class="cardbox">
           <Card :card="card" />
         </div>
       </div>
 
-      <a name="cards" class="player_home_anchor"></a>
-      <div class="player_home_block player_home_block--hand" v-if="cardsInHandCount > 0" id="shortkey-hand">
+      <a name="cards" class="player-home-anchor"></a>
+      <div class="player-home-block player-home-block--hand" v-if="cardsInHandCount > 0" id="shortkey-hand">
         <div class="hiding-card-button-row">
           <DynamicTitle title="Cards In Hand" :color="thisPlayer.color" />
           <div :class="getHideButtonClass('HAND')" @click.prevent="toggle('HAND')">
@@ -94,14 +94,14 @@
         <SortableCards v-show="isVisible('HAND')" :playerId="playerView.id" :cards="allCardsInHand" v-model:sortOrder="handSortOrder" />
       </div>
 
-      <div class="player_home_block player_home_block--hand" v-if="playerView.actCardsInHand !== undefined && playerView.actCardsInHand.length > 0" data-test="act-cards-in-hand">
+      <div class="player-home-block player-home-block--hand" v-if="playerView.actCardsInHand !== undefined && playerView.actCardsInHand.length > 0" data-test="act-cards-in-hand">
         <DynamicTitle title="Act Cards In Hand" :color="thisPlayer.color" />
         <div v-for="card in playerView.actCardsInHand" :key="card.name" class="cardbox">
           <Card :card="card" />
         </div>
       </div>
 
-      <div class="player_home_block player_home_block--cards">
+      <div class="player-home-block player-home-block--cards">
         <div class="hiding-card-button-row">
           <DynamicTitle title="Played Cards" :color="thisPlayer.color" />
           <div class="played-cards-filters">
@@ -136,7 +136,7 @@
 
       </div>
 
-      <div v-if="thisPlayer.selfReplicatingRobotsCards.length > 0" class="player_home_block">
+      <div v-if="thisPlayer.selfReplicatingRobotsCards.length > 0" class="player-home-block">
         <DynamicTitle title="Self-replicating Robots cards" :color="thisPlayer.color" />
         <div>
           <div v-for="card in thisPlayer.selfReplicatingRobotsCards" :key="card.name" class="cardbox">
@@ -155,8 +155,8 @@
       <PlayerSetupView :playerView="playerView" :tileView="tileView" :adjacencyView="adjacencyView" :toolsInDock="true" @toggleTileView="cycleTileView()" @toggleAdjacencyView="cycleAdjacencyView()" />
     </template>
 
-    <div v-if="game.colonies.length > 0 && thisPlayer.tableau.length === 0" class="player_home_block" ref="colonies">
-      <a name="colonies" class="player_home_anchor"></a>
+    <div v-if="game.colonies.length > 0 && thisPlayer.tableau.length === 0" class="player-home-block" ref="colonies">
+      <a name="colonies" class="player-home-anchor"></a>
       <BoardSection sectionKey="colonies">
         <ColoniesSection :colonies="game.colonies" :players="playerView.players" :market="game.mercury?.market" />
       </BoardSection>
@@ -201,6 +201,7 @@ import {sortActiveCards} from '@/client/utils/ActiveCardsSortingOrder';
 import {CardModel} from '@/common/models/CardModel';
 import {getCardOrThrow} from '../cards/ClientCardManifest';
 import {HomeMixin} from '@/client/mixins/HomeMixin';
+import {setDocumentTitle} from '@/client/utils/documentTitle';
 
 type PlayerHomeModel = {
   showHand: boolean;
@@ -359,6 +360,9 @@ export default defineComponent({
     isNotActive(cardModel: CardModel): boolean {
       return !getCardOrThrow(cardModel.name).hasAction;
     },
+  },
+  mounted() {
+    setDocumentTitle(this.game.name);
   },
 });
 

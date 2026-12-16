@@ -19,12 +19,12 @@ describe('Nuclear manifest', () => {
   });
 
   it('all cards join the deck with Colonies on', () => {
-    const [game] = testGame(3, {nuclearExpansion: true, coloniesExtension: true});
+    const [game] = testGame(3, {expansions: {nuclear: true, colonies: true}});
     expect(nuclearCardsInGame(game)).has.length(78);
   });
 
   it('Oberon Trading Station needs Colonies', () => {
-    const [game] = testGame(2, {nuclearExpansion: true});
+    const [game] = testGame(2, {expansions: {nuclear: true}});
     const inGame = nuclearCardsInGame(game).map((c) => c.name);
     expect(inGame).has.length(77);
     expect(inGame).does.not.include(CardName.OBERON_TRADING_STATION);
@@ -36,7 +36,7 @@ describe('Nuclear manifest', () => {
   });
 
   it('the Main Docking Station space only exists with Nuclear', () => {
-    const [game] = testGame(2, {nuclearExpansion: true});
+    const [game] = testGame(2, {expansions: {nuclear: true}});
     expect(game.board.getSpaceOrThrow('c80')).is.not.undefined;
     const [plain] = testGame(2);
     expect(plain.board.spaces.find((s) => s.id === 'c80')).is.undefined;

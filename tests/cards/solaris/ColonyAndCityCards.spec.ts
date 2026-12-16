@@ -14,7 +14,7 @@ import {addCity} from '../../TestingUtils';
 describe('Solaris colony and city cards', () => {
   it('Einstein-Rosen Gateway: trades for free but uses a trade fleet', () => {
     const card = new EinsteinRosenGateway();
-    const [game, player] = testGame(2, {coloniesExtension: true});
+    const [game, player] = testGame(2, {expansions: {colonies: true}});
     expect(card.canPlay(player)).is.false;
     player.playedCards.push(card);
     expect(card.canAct(player)).is.true;
@@ -28,7 +28,7 @@ describe('Solaris colony and city cards', () => {
 
   it('Trade Agreements: pay 2 steel or 2 plants to trade; 1 VP per colony', () => {
     const card = new TradeAgreements();
-    const [game, player] = testGame(2, {coloniesExtension: true, turmoilExtension: true});
+    const [game, player] = testGame(2, {expansions: {colonies: true, turmoil: true}});
     expect(card.canPlay(player)).is.false;
     setRulingParty(game, PartyName.UNITY);
     expect(card.canPlay(player)).is.true;
@@ -52,7 +52,7 @@ describe('Solaris colony and city cards', () => {
 
   it('Sideralis: needs an off-world city, goes on its reserved space', () => {
     const card = new Sideralis();
-    const [game, player] = testGame(2, {solarisExpansion: true});
+    const [game, player] = testGame(2, {expansions: {solaris: true}});
     expect(game.board.getSpaceOrThrow(SpaceName.SIDERALIS)).is.not.undefined;
     expect(card.canPlay(player)).is.false;
     addCity(player);

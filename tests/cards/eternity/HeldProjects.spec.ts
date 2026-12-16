@@ -56,7 +56,7 @@ describe('Eternity held project cards', () => {
   let other: TestPlayer;
 
   beforeEach(() => {
-    [game, player, other] = testGame(2, {eternityExpansion: true, preludeExtension: true});
+    [game, player, other] = testGame(2, {expansions: {eternity: true, prelude: true}});
   });
 
   it('Administrative Restructure: 1 action per turn for the rest of the generation', () => {
@@ -65,7 +65,7 @@ describe('Eternity held project cards', () => {
     expect(player.availableActionsThisRound).eq(1);
     expect(other.availableActionsThisRound).eq(1);
     expect(Eternity.actionsPerTurn(game)).eq(1);
-    (game as any).generation++;
+    (game as unknown as {generation: number}).generation++;
     expect(Eternity.actionsPerTurn(game)).eq(2);
   });
 
@@ -96,7 +96,7 @@ describe('Eternity held project cards', () => {
     expect(gestalt.canPlay(player)).is.true;
     player.playedCards.push(gestalt);
     expect(award.getScore(player)).eq(3); // science + 2 wild tags (incl. Gestalt)
-    (game as any).generation = 7;
+    (game as unknown as {generation: number}).generation = 7;
     expect(new GestaltIntelligence().canPlay(player)).is.false;
   });
 
@@ -116,11 +116,11 @@ describe('Eternity held project cards', () => {
   });
 
   it('Project Selection Device: draft 2, gain 3 M€ and pass the device on', () => {
-    const [g, a, b] = testGame(2, {eternityExpansion: true, draftVariant: true});
+    const [g, a, b] = testGame(2, {expansions: {eternity: true}, draftVariant: true});
     a.playedCards.push(new ProjectSelectionDevice());
     a.megaCredits = 0;
     g.generation = 2;
-    (g as any).gotoDraftPhase();
+    (g as unknown as {gotoDraftPhase(): void}).gotoDraftPhase();
     const input = cast(a.popWaitingFor(), SelectCard<IProjectCard>);
     expect(input.config.max).eq(2);
     const hand = input.cards;
@@ -144,7 +144,7 @@ describe('Eternity held project cards', () => {
     other.production.override({plants: 2});
     card.data = {card: birds.name, gen: game.generation};
     expect(birds.canPlay(player)).is.true;
-    (game as any).generation++;
+    (game as unknown as {generation: number}).generation++;
     expect(birds.canPlay(player)).is.false;
   });
 
@@ -253,7 +253,7 @@ describe('Eternity held project cards', () => {
   });
 
   it('Colony Cluster: a colony and a neutral colony, both bonuses to you', () => {
-    const [g, p] = testGame(2, {eternityExpansion: true, coloniesExtension: true});
+    const [g, p] = testGame(2, {expansions: {eternity: true, colonies: true}});
     const card = new ColonyCluster();
     expect(card.canPlay(p)).is.true;
     const select = cast(card.play(p), SelectColony);
@@ -313,13 +313,13 @@ describe('Eternity held project cards', () => {
     expect(other.playedCards.has(CardName.INITIATIVE_MANIPULATOR)).is.true;
     expect(player.playedCards.has(CardName.INITIATIVE_MANIPULATOR)).is.false;
     expect(card.getVictoryPoints(other)).eq(2);
-    (game as any).generation++;
-    (game as any).setNextFirstPlayer();
+    (game as unknown as {generation: number}).generation++;
+    (game as unknown as {setNextFirstPlayer(): void}).setNextFirstPlayer();
     expect(game.first).eq(player);
   });
 
   it('Interplanetary Domain: reveals cheap Mars, Earth and Venus cards to play or discard', () => {
-    const [g, p] = testGame(2, {eternityExpansion: true, venusNextExtension: true});
+    const [g, p] = testGame(2, {expansions: {eternity: true, venus: true}});
     p.playedCards.push(fakeCard({tags: [Tag.MARS, Tag.EARTH, Tag.VENUS]}));
     const card = new InterplanetaryDomain();
     expect(card.canPlay(p)).is.true;

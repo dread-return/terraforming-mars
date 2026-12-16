@@ -26,6 +26,7 @@ import {PartyDraftState} from './giga/PartyDraft';
 import {IGame} from '../IGame';
 import {GlobalEventDealer, getGlobalEventByName} from './globalEvents/GlobalEventDealer';
 import {IGlobalEvent} from './globalEvents/IGlobalEvent';
+import {Random} from '@/common/utils/Random';
 import {SerializedDelegate, SerializedTurmoil} from './SerializedTurmoil';
 import {DELEGATES_FOR_NEUTRAL_PLAYER, DELEGATES_PER_PLAYER} from '../../common/constants';
 import {PoliticalAgendasData, PoliticalAgendas} from './PoliticalAgendas';
@@ -237,7 +238,7 @@ export class Turmoil {
   /** Draws the next global event. With Crises, a crisis that comes up first is put into play and another event is drawn. */
   private drawGlobalEvent(game: IGame): IGlobalEvent | undefined {
     this.crises?.beforeGlobalEventDraw(game);
-    const event = this.globalEventDealer.draw();
+    const event = this.globalEventDealer.draw(game);
     this.crises?.afterGlobalEventDraw();
     return event;
   }
@@ -475,6 +476,7 @@ export class Turmoil {
     if (game.beholdTheEmperor !== true) {
       this.rulingParty = this.dominantParty;
     }
+    game.log('The ruling party is: ${0}', (b) => b.partyName(this.rulingParty.name));
 
     let newChairman = this.rulingParty.partyLeader || 'NEUTRAL';
     if (game.beholdTheEmperor === true && this.chairman !== undefined) {
@@ -763,8 +765,8 @@ export class Turmoil {
     return result;
   }
 
-  public static deserialize(d: SerializedTurmoil, players: ReadonlyArray<IPlayer>): Turmoil {
-    const dealer = GlobalEventDealer.deserialize(d.globalEventDealer);
+  public static deserialize(d: SerializedTurmoil, players: ReadonlyArray<IPlayer>, random: Random): Turmoil {
+    const dealer = GlobalEventDealer.deserialize(d.globalEventDealer, random);
     const chairman = deserializeDelegateOrUndefined(d.chairman, players);
     // The parties in play are the ones that were serialized. A standard game has the six official parties.
     const turmoil = new Turmoil(d.rulingParty, chairman || 'NEUTRAL', d.dominantParty, dealer, d.parties.map((p) => p.name), d.gigaTurmoil === true);

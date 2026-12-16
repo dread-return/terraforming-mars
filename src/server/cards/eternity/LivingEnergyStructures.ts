@@ -56,7 +56,7 @@ export class LivingEnergyStructures extends Card implements IProjectCard {
         pay(); game.defer(new PlaceOceanTile(player)); return undefined;
       }),
     ];
-    if (game.gameOptions.venusNextExtension) {
+    if (game.gameOptions.expansions.venus) {
       options.push(new SelectOption('Raise Venus 1 step').andThen(() => {
         pay(); game.increaseVenusScaleLevel(player, 1); return undefined;
       }));

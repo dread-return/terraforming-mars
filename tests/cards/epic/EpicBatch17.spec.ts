@@ -77,7 +77,7 @@ describe('Epic Corporations batch 17', () => {
 
   it('Achievement Unlocked: draws 1 prelude and discards 1 with Prelude', () => {
     const corp = new AchievementUnlocked();
-    const [game, player] = testGame(2, {preludeExtension: true});
+    const [game, player] = testGame(2, {expansions: {prelude: true}});
     player.preludeCardsInHand.push(new Donation(), new Donation());
     player.playedCards.push(corp);
     player.defer(corp.play(player));
@@ -90,7 +90,7 @@ describe('Epic Corporations batch 17', () => {
 
   it('UN Venus Initiative: 5 Venus funds each production; they only pay for Venus raising', () => {
     const corp = new UNVenusInitiative();
-    const [, player] = withCorp(corp, {venusNextExtension: true});
+    const [, player] = withCorp(corp, {expansions: {venus: true}});
     EpicHooks.afterProduction(player);
     expect(corp.resourceCount).eq(5);
     expect(EpicHooks.epicPayment(player, new GHGImportFromVenus())?.value).eq(1);

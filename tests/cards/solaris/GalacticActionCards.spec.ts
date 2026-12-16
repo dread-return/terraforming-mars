@@ -116,7 +116,7 @@ describe('Solaris galactic action cards', () => {
 
   it('Stellatron: requires 5 Venus tags, raises Venus', () => {
     const card = new Stellatron();
-    const [game, player] = testGame(2, {venusNextExtension: true});
+    const [game, player] = testGame(2, {expansions: {venus: true}});
     for (let i = 0; i < 4; i++) {
       player.playedCards.push(fakeCard({tags: [Tag.VENUS]}));
     }

@@ -1,4 +1,3 @@
-import {COLONIES_CARD_MANIFEST} from './cards/colonies/ColoniesCardManifest';
 import {PRELUDE_CARD_MANIFEST} from './cards/prelude/PreludeCardManifest';
 import {PROMO_CARD_MANIFEST} from './cards/promo/PromoCardManifest';
 import {BASE_CARD_MANIFEST, CORP_ERA_CARD_MANIFEST} from './cards/StandardCardManifests';
@@ -9,6 +8,9 @@ import {ARES_CARD_MANIFEST} from './cards/ares/AresCardManifest';
 import {MOON_CARD_MANIFEST} from './cards/moon/MoonCardManifest';
 import {PATHFINDERS_CARD_MANIFEST, PATHFINDERS_SHARED_PRELUDES} from './cards/pathfinders/PathfindersCardManifest';
 import {CEO_CARD_MANIFEST} from './cards/ceos/CeoCardManifest';
+import {COLONIES_CARD_MANIFEST} from './cards/colonies/ColoniesCardManifest';
+import {DELTA_PROJECT_CARD_MANIFEST} from './cards/delta/DeltaProjectCardManifest';
+import {EXTRAS_CARD_MANIFEST} from './cards/extras/ExtrasCardManifest';
 import {CardManifest, ModuleManifest} from './cards/ModuleManifest';
 import {CardName} from '../common/cards/CardName';
 import {ICard} from './cards/ICard';
@@ -69,40 +71,44 @@ export class GameCards {
   public constructor(gameOptions: GameOptions) {
     this.gameOptions = gameOptions;
 
+    const e = gameOptions.expansions;
+    // Fork: the manifests in deck order (as upstream's DECK_MODULE_ORDER), plus the fork's modules and options.
     const manifests: Array<[boolean, ModuleManifest]> = [
       [true, BASE_CARD_MANIFEST],
-      [gameOptions.corporateEra, CORP_ERA_CARD_MANIFEST],
-      [gameOptions.preludeExtension, PRELUDE_CARD_MANIFEST],
-      [gameOptions.prelude2Expansion, PRELUDE2_CARD_MANIFEST],
-      [gameOptions.venusNextExtension, VENUS_CARD_MANIFEST],
-      [gameOptions.coloniesExtension, COLONIES_CARD_MANIFEST],
-      [gameOptions.turmoilExtension, TURMOIL_CARD_MANIFEST],
-      [gameOptions.aresExtension, ARES_CARD_MANIFEST],
-      [gameOptions.promoCardsOption, PROMO_CARD_MANIFEST],
-      [gameOptions.communityCardsOption, COMMUNITY_CARD_MANIFEST],
-      [gameOptions.moonExpansion, MOON_CARD_MANIFEST],
-      [gameOptions.pathfindersExpansion, PATHFINDERS_CARD_MANIFEST],
+      [e.corpera, CORP_ERA_CARD_MANIFEST],
+      [e.prelude, PRELUDE_CARD_MANIFEST],
+      [e.prelude2, PRELUDE2_CARD_MANIFEST],
+      [e.venus, VENUS_CARD_MANIFEST],
+      [e.colonies, COLONIES_CARD_MANIFEST],
+      [e.turmoil, TURMOIL_CARD_MANIFEST],
+      [e.ares, ARES_CARD_MANIFEST],
+      [e.promo, PROMO_CARD_MANIFEST],
+      [e.community, COMMUNITY_CARD_MANIFEST],
+      [e.moon, MOON_CARD_MANIFEST],
+      [e.pathfinders, PATHFINDERS_CARD_MANIFEST],
       // Fork: the Pathfinders Research Grant and Valuable Gases replace the retired community ones.
-      [gameOptions.communityCardsOption && !gameOptions.pathfindersExpansion, PATHFINDERS_SHARED_PRELUDES],
-      [gameOptions.ceoExtension, CEO_CARD_MANIFEST],
-      [gameOptions.starWarsExpansion, STAR_WARS_CARD_MANIFEST],
-      [gameOptions.underworldExpansion, UNDERWORLD_CARD_MANIFEST],
-      [gameOptions.bettermentsExpansion, BETTERMENTS_CARD_MANIFEST],
-      [gameOptions.robAntillesExpansion, ROB_ANTILLES_CARD_MANIFEST],
-      [gameOptions.solarisExpansion, SOLARIS_CARD_MANIFEST],
-      [gameOptions.idesofmarsExpansion, IDES_OF_MARS_CARD_MANIFEST],
-      [gameOptions.nuclearExpansion, NUCLEAR_CARD_MANIFEST],
-      [gameOptions.venusPhase2Expansion, VENUS_PHASE_2_CARD_MANIFEST],
-      [gameOptions.eternityExpansion, ETERNITY_CARD_MANIFEST],
-      [gameOptions.industriesExpansion, INDUSTRIES_CARD_MANIFEST],
+      [e.community && !e.pathfinders, PATHFINDERS_SHARED_PRELUDES],
+      [e.ceo, CEO_CARD_MANIFEST],
+      [e.starwars, STAR_WARS_CARD_MANIFEST],
+      [e.underworld, UNDERWORLD_CARD_MANIFEST],
+      [e.deltaProject, DELTA_PROJECT_CARD_MANIFEST],
+      [e.extras, EXTRAS_CARD_MANIFEST],
+      [e.betterments, BETTERMENTS_CARD_MANIFEST],
+      [e.robantilles, ROB_ANTILLES_CARD_MANIFEST],
+      [e.solaris, SOLARIS_CARD_MANIFEST],
+      [e.idesofmars, IDES_OF_MARS_CARD_MANIFEST],
+      [e.nuclear, NUCLEAR_CARD_MANIFEST],
+      [e.venusphase2, VENUS_PHASE_2_CARD_MANIFEST],
+      [e.eternity, ETERNITY_CARD_MANIFEST],
+      [e.industries, INDUSTRIES_CARD_MANIFEST],
       [gameOptions.domesWilderness, DOMES_WILDERNESS_CARD_MANIFEST],
-      [gameOptions.postludesExpansion, POSTLUDES_CARD_MANIFEST],
-      [gameOptions.highOrbitExpansion, HIGH_ORBIT_CARD_MANIFEST],
-      [gameOptions.mercuryExpansion, MERCURY_CARD_MANIFEST],
+      [e.postludes, POSTLUDES_CARD_MANIFEST],
+      [e.highorbit, HIGH_ORBIT_CARD_MANIFEST],
+      [e.mercury, MERCURY_CARD_MANIFEST],
       // Epic Corporations (fan set). Corporations that need another expansion say so in their compatibility.
-      [gameOptions.epicCorporations, EPIC_CARD_MANIFEST],
+      [e.epic, EPIC_CARD_MANIFEST],
       // French Open (fan set). Cards that need another expansion say so in their compatibility.
-      [gameOptions.frenchOpenExpansion, FRENCH_OPEN_CARD_MANIFEST],
+      [e.frenchopen, FRENCH_OPEN_CARD_MANIFEST],
     ];
 
     this.moduleManifests = manifests
@@ -122,7 +128,7 @@ export class GameCards {
     const cards = this.getCards<IProjectCard>('projectCards');
     this.addCustomCards(cards, this.gameOptions.includedCards);
     // Solaris (GIGA) reprints the promo Self-Replicating Robots, so it joins the deck when Solaris is on.
-    if (this.gameOptions.solarisExpansion && !this.gameOptions.bannedCards.includes(CardName.SELF_REPLICATING_ROBOTS)) {
+    if (this.gameOptions.expansions.solaris && !this.gameOptions.bannedCards.includes(CardName.SELF_REPLICATING_ROBOTS)) {
       this.addCustomCards(cards, [CardName.SELF_REPLICATING_ROBOTS]);
     }
     // Postludes have their own deck.
@@ -131,7 +137,7 @@ export class GameCards {
 
   /** Mercury vs Mars: the Act cards. They have their own deck, and are never project cards. */
   public getActCards(): Array<IActCard> {
-    if (!this.gameOptions.mercuryExpansion) {
+    if (!this.gameOptions.expansions.mercury) {
       return [];
     }
     return this.getCards<IProjectCard>('projectCards')
@@ -141,14 +147,14 @@ export class GameCards {
 
   /** The postludes that are dealt in this game. Empty when Postludes are not in the game. */
   public getPostludeCards(): Array<IProjectCard> {
-    if (!this.gameOptions.postludesExpansion) {
+    if (!this.gameOptions.expansions.postludes) {
       return [];
     }
     return this.getCards<IProjectCard>('projectCards')
       .filter(isIProjectCard)
       .filter((card) => isPostludeName(card.name) && !HELD_OUT_POSTLUDES.has(card.name))
       // Ore Refinery needs the infrastructure tag and ore from High Orbit.
-      .filter((card) => this.gameOptions.highOrbitExpansion || !HIGH_ORBIT_POSTLUDES.has(card.name));
+      .filter((card) => this.gameOptions.expansions.highorbit || !HIGH_ORBIT_POSTLUDES.has(card.name));
   }
   public getStandardProjects() {
     return this.getCards<IStandardProjectCard>('standardProjects');
@@ -175,7 +181,8 @@ export class GameCards {
       // remove it from the deck to avoid possible conflicts (e.g. Valley Trust / New Partner)
       preludes = preludes.filter((c) => c.name !== CardName.MERGER);
     }
-    return preludes;
+    // Every player is dealt Delta Project during game setup, so it never belongs in the deck.
+    return preludes.filter((c) => c.name !== CardName.DELTA_PROJECT);
   }
 
   public getCeoCards() {

@@ -54,10 +54,10 @@ export type SerializedHighOrbit = HighOrbitState;
 
 /** Stacks that need another expansion. */
 const COMPATIBILITY: Partial<Record<CardName, (options: GameOptions) => boolean>> = {
-  [CardName.COMSAT]: (options) => options.coloniesExtension,
-  [CardName.FREIGHTERS]: (options) => options.coloniesExtension,
-  [CardName.MOONSAT]: (options) => options.moonExpansion,
-  [CardName.VENUS_SAT]: (options) => options.venusNextExtension,
+  [CardName.COMSAT]: (options) => options.expansions.colonies,
+  [CardName.FREIGHTERS]: (options) => options.expansions.colonies,
+  [CardName.MOONSAT]: (options) => options.expansions.moon,
+  [CardName.VENUS_SAT]: (options) => options.expansions.venus,
   // TODO(Leo): agents are not in the game, so Spysat is never dealt.
   [CardName.SPYSAT]: () => false,
 };

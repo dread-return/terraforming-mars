@@ -2,10 +2,11 @@ import {BoardName} from '../boards/BoardName';
 import {RandomMAOptionType} from '../ma/RandomMAOptionType';
 import {AgendaStyle} from '../turmoil/Types';
 import {CardName} from '../cards/CardName';
-import {Expansion} from '../cards/GameModule';
 import {EscapeVelocityOptions} from '../game/NewGameConfig';
 import {ColonyName} from '../colonies/ColonyName';
 import {GameId} from '../Types';
+import {ShowVP} from '../game/ShowVP';
+import {Expansions} from '@/common/cards/GameModule';
 
 export type GameOptionsModel = {
   aresExtremeVariant: boolean,
@@ -13,7 +14,7 @@ export type GameOptionsModel = {
   altContaminationTrack: boolean,
   boardName: BoardName,
   bannedCards: ReadonlyArray<CardName>;
-  expansions: Record<Expansion, boolean>,
+  expansions: Expansions,
   draftVariant: boolean,
   escapeVelocity?: EscapeVelocityOptions,
   fastModeOption: boolean,
@@ -32,7 +33,7 @@ export type GameOptionsModel = {
   domesWilderness: boolean,
   individualTracks: boolean,
   removeNegativeGlobalEvents: boolean,
-  showOtherPlayersVP: boolean,
+  showVP: ShowVP,
   showTimers: boolean,
   shuffleMapOption: boolean,
   solarPhaseOption: boolean,

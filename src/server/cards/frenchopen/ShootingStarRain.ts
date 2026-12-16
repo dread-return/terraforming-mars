@@ -54,7 +54,7 @@ export class ShootingStarRain extends Card implements IProjectCard {
         return undefined;
       }));
     }
-    if (game.gameOptions.venusNextExtension && game.getVenusScaleLevel() < game.max.venus) {
+    if (game.gameOptions.expansions.venus && game.getVenusScaleLevel() < game.max.venus) {
       options.options.push(new SelectOption('Raise Venus').andThen(() => {
         game.increaseVenusScaleLevel(player, 1);
         return undefined;

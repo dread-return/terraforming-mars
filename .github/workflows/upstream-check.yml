@@ -1,0 +1,111 @@
+name: Upstream check
+
+# Every Monday (and from the "Run workflow" button on the Actions tab), see how far layout-look is behind the
+# official game (terraforming-mars/terraforming-mars, branch main) and try merging it in.
+#
+# - Up to date: nothing happens.
+# - Merges cleanly: the merge is built and tested here, pushed to the branch `upstream-sync`, and a pull request
+#   into layout-look is opened (or updated) with the results. Nothing reaches layout-look until it's merged by hand.
+# - Conflicts: one issue titled "Upstream sync" is opened (or updated) listing the conflicting files.
+#
+# Pull requests need "Allow GitHub Actions to create and approve pull requests" ticked under
+# Settings -> Actions -> General -> Workflow permissions, and the issue needs Issues turned on under
+# Settings -> General -> Features (forks start with it off). Either way the run's summary page has the report.
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: upstream-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BASE: layout-look
+    steps:
+    - uses: actions/checkout@v5
+      with:
+        ref: layout-look
+        fetch-depth: 0
+
+    - name: Fetch the official code
+      run: |
+        git remote add upstream https://github.com/terraforming-mars/terraforming-mars.git
+        git fetch --quiet upstream main
+        echo "BEHIND=$(git rev-list --count HEAD..upstream/main)" >> "$GITHUB_ENV"
+
+    - name: Try the merge
+      if: env.BEHIND != '0'
+      run: |
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        if git merge --no-edit upstream/main > merge.log 2>&1; then
+          echo "MERGED=yes" >> "$GITHUB_ENV"
+        else
+          echo "MERGED=no" >> "$GITHUB_ENV"
+          git diff --name-only --diff-filter=U > conflicts.txt
+          git merge --abort
+        fi
+        git log --format='- %s' HEAD..upstream/main | head -n 60 > changes.txt || true
+
+    - uses: actions/setup-node@v5
+      if: env.MERGED == 'yes'
+      with:
+        node-version-file: package.json
+        cache: npm
+
+    - name: Build and test the merge
+      if: env.MERGED == 'yes'
+      run: |
+        set +e
+        npm ci > ci.log 2>&1 && npm run build >> ci.log 2>&1 && npm run test:server >> ci.log 2>&1
+        echo "TESTS=$([ $? -eq 0 ] && echo passed || echo failed)" >> "$GITHUB_ENV"
+        tail -n 40 ci.log > ci-tail.txt
+
+    - name: Open or update the pull request
+      if: env.MERGED == 'yes'
+      run: |
+        git push --force --quiet origin HEAD:refs/heads/upstream-sync
+        {
+          echo "Merges $BEHIND new commits from the official game. Build and server tests: **$TESTS**."
+          echo
+          echo "Recent upstream changes:"
+          git log --format='- %s' "origin/$BASE..upstream/main" | head -n 60
+          if [ "$TESTS" = failed ]; then echo; echo '```'; cat ci-tail.txt; echo '```'; fi
+        } > body.md
+        cat body.md >> "$GITHUB_STEP_SUMMARY"
+        PR=$(gh pr list --head upstream-sync --base "$BASE" --state open --json number --jq '.[0].number')
+        if [ -n "$PR" ]; then
+          gh pr edit "$PR" --body-file body.md --title "Upstream sync ($BEHIND commits, tests $TESTS)"
+        else
+          gh pr create --head upstream-sync --base "$BASE" --body-file body.md --title "Upstream sync ($BEHIND commits, tests $TESTS)"
+        fi
+
+    - name: Open or update the conflicts issue
+      if: env.MERGED == 'no'
+      run: |
+        {
+          echo "layout-look is $BEHIND commits behind the official game, and merging it conflicts in $(wc -l < conflicts.txt) files:"
+          echo
+          sed 's/^/- `/; s/$/`/' conflicts.txt
+          echo
+          echo "Recent upstream changes:"
+          cat changes.txt
+        } > body.md
+        cat body.md >> "$GITHUB_STEP_SUMMARY"
+        ISSUE=$(gh issue list --state open --search "Upstream sync in:title" --json number --jq '.[0].number')
+        if [ -n "$ISSUE" ]; then
+          gh issue edit "$ISSUE" --body-file body.md
+        else
+          gh issue create --title "Upstream sync" --body-file body.md
+        fi

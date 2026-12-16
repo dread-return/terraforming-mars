@@ -17,9 +17,13 @@ export class InsuranceHQ extends PostludeCard {
       metadata: {
         cardNumber: 'L06',
         renderData: CardRenderer.builder((b) => {
-          b.effect('When you lose a resource or production, get as many resources or productions (of that type) as the number of tiles adjacent to Insurance HQ.', (eb) => eb.minus().wild(1, {text: 'any'}).startEffect.plus().wild(1, {text: 'same'}).slash().emptyTile('normal', {size: Size.SMALL}).asterix());
+          b.effect('When you lose a resource or production, get as many resources or productions (of that type) as the number of tiles adjacent to Insurance HQ.', (eb) => {
+            // Lose a production or a resource: get the same back, per tile next to the HQ (drawn like Mons Insurance).
+            eb.production((pb) => pb.wild(-1)).or(Size.SMALL).wild(-1);
+            eb.startEffect.production((pb) => pb.wild(1)).or(Size.SMALL).wild(1).slash().emptyTile('normal', {size: Size.SMALL}).asterix();
+          });
         }),
-        description: 'Place the Insurance HQ tile on top of one of your cities. Effect: when you lose a resource or production, get as many resources or productions of the same type as the number of tiles adjacent to Insurance HQ.',
+        description: 'Place the Insurance HQ tile on top of one of your cities.',
       },
     });
   }

@@ -260,7 +260,8 @@ export function mergeRepeatedIcons(row: Array<ItemType>): Array<ItemType> {
 }
 
 /** Order group of a simple icon in a row: 0 tile, 1 global parameter, 2 production, 3 resource, or undefined. */
-function rowGroup(x: ItemType): number | undefined {
+/** Exported for src/tools/cardStyleAudit.ts. */
+export function rowGroup(x: ItemType): number | undefined {
   if (isICardRenderTile(x)) {
     return 0;
   }
@@ -283,7 +284,8 @@ function rowGroup(x: ItemType): number | undefined {
 }
 
 /** Standard resources in board order, then cards, then card resources (animals, microbes, ...). */
-function resourceRank(x: ItemType): number {
+/** Exported for src/tools/cardStyleAudit.ts. */
+export function resourceRank(x: ItemType): number {
   if (isICardRenderItem(x)) {
     const i = RESOURCE_ORDER.indexOf(x.type);
     if (i >= 0) {

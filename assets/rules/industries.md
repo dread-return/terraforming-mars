@@ -20,7 +20,7 @@ Industries are seven new standard projects. Each one builds a black industry til
 
 Tick **Industries** in the Options column of the create-game form. The GIGA board also ticks it.
 
-In the game, the seven industries are folded into an **Industries** group inside the standard projects list. Open it to see them.
+In the game, the seven industries are listed under an **Industries** title at the bottom of the standard projects.
 
 ## Building an industry
 

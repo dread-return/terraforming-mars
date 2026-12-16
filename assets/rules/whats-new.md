@@ -14,6 +14,15 @@ These changes don't have a page of their own.
 - **Special tiles from the card packs give adjacency bonuses in every game**, the Ares way: whoever builds next to one gets its bonus, and the tile's owner gains 1 M€.
 - **Card text in one house style:** most fan cards were reworded to read like the official ones.
 
+### Tiles
+
+- **A tile is only built on once.** Ocean cities, domes, wildernesses, postludes and the card packs' special tiles only go on a plain ocean (a glacier counts), city or greenery, never on top of a special tile or one that already has something on it.
+
+### Setting up a game
+
+- **Recommended setups** at the top of the create-game page tick a good group of expansions and options in one click.
+- **Venus and The Moon always have to be finished** to end the game when they're in play (the two Mandatory options are gone).
+
 ### Corporations and preludes
 
 - **Starting corporations** goes up to 8, for games with lots of corporation expansions.
@@ -24,4 +33,9 @@ These changes don't have a page of their own.
 
 - **A section bar** jumps to each part of the game page (the board, the players, your cards and so on), and most sections fold away. On a phone held upright it sits along the bottom of the screen.
 - **Turmoil and the Mercury board sit under Mars**, and the Mercury track joins the other planetary tracks.
+- **Fold all:** the button at the top of the section bar folds every section away at once (and shows them all again). Sections fold while you choose your starting cards too.
+- **Turmoil stays in sight when folded:** its header keeps the ruling party, the policy and any crises in play. The game log also repeats them at the start of every generation.
+- **Standard projects** from Venus Phase 2, The Moon and Industries are listed under their own titles.
+- **Small cards** are on by default (Settings, bottom left).
+- **Quick reference:** the **?** at the bottom right of the game page has a short reminder for every expansion and option in the game.
 - **In-game help:** the chairman rewards table for Giga Turmoil, the crisis panel, the Industries limit and the glacier rules each have their own panel or "?" tile in the game.

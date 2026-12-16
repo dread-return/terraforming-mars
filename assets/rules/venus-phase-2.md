@@ -45,6 +45,8 @@ The map has 35 areas. Placement bonuses on Venus are heat, energy and cards.
 - **Every Venus tile raises Venus 1 step** (2 %), whether it comes from a standard project or a card. Once Venus is maxed you can still place tiles; they just don't raise it.
 - **Floaters pay for Venus standard projects**: each floater from any of your cards is worth 3 M€.
 - You get the area's placement bonus as usual.
+- **There is no Air Scrapping** in games with Venus Phase 2: Venus is raised by building on it.
+- In the standard projects list, the three Venus projects are listed under a **Venus** title.
 
 ## Scoring
 
@@ -82,7 +84,7 @@ The Venus track has **24 steps of 2 %**, up to **48 %**. Printed requirements on
 | 36, 38, 40, 42, 44, 46 % | 1 standard resource of your choice (each) |
 | 48 % | 1 standard resource and 1 resource of any kind onto a card |
 
-Venus doesn't have to be maxed to end the game, unless **Mandatory Venus Terraforming** is ticked; then it must reach 48 %.
+Venus has to be maxed (48 %) to end the game, like the Mars parameters. In this fork that is always so when Venus is in play.
 
 ## How this differs from the printed rules
 

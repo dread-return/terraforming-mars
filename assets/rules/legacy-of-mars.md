@@ -38,7 +38,7 @@ Every board has a **"?" tile** next to **Show tiles**: hover over it (or click i
 
 On **Mars** and **Medea**, an ocean placed below **0 °C** goes down as a **glacier**, drawn frosted.
 
-- A glacier is **an ocean in every way**: it counts for ocean requirements, the 2 M€ ocean adjacency bonus and city points (Capital…). Tiles that go on oceans (Ocean City…) can cover it, and then it no longer melts.
+- A glacier is **an ocean in every way**: it counts for ocean requirements, the 2 M€ ocean adjacency bonus and city points (Capital…). Tiles that go on oceans (Ocean City…) can cover it, and then it no longer melts; nothing more can go on top of that tile.
 - **Every temperature raise that reaches 0 °C or higher melts one glacier**, also once the temperature is maxed (converting heat or a card that raises it still counts, with no TR).
 - **Melting:** whoever raised the temperature picks the glacier and gains 1 plant, and each tile next to it gives its owner 1 plant. No TR and no placement bonus.
 - **A melt is not an ocean placement:** cards and corporations that react to placing an ocean (Arctic Algae, Lakefront Resorts…) trigger when the glacier is placed, not again when it melts.

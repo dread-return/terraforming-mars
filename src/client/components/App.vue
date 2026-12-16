@@ -42,9 +42,10 @@
       <Help v-else-if="screen === 'help'" />
       <RulesPage v-else-if="screen === 'rules'" />
     </div>
-    <div class="notice" v-i18n>
+    <div class="notice" :class="{'notice--with-reference': gameOptions !== undefined}" v-i18n>
       Not affiliated with FryxGames, Asmodee Digital or Steam in any way.
     </div>
+    <QuickReference v-if="gameOptions !== undefined" :gameOptions="gameOptions" />
   </div>
 </template>
 
@@ -75,6 +76,8 @@ import {hasShowModal, showModal, windowHasHTMLDialogElement} from './HTMLDialogE
 
 import dialogPolyfill from 'dialog-polyfill';
 import {setDocumentTitle} from '../utils/documentTitle';
+import QuickReference from '@/client/components/help/QuickReference.vue';
+import {GameOptionsModel} from '@/common/models/GameOptionsModel';
 
 type Screen = 'admin' |
             'create-game-form' |
@@ -150,10 +153,18 @@ export default defineComponent({
     AdminHome,
     LoginHome,
     RulesPage,
+    QuickReference,
   },
   computed: {
     participant(): ViewModel | undefined {
       return this.playerView ?? this.spectator;
+    },
+    /** The game's options on the game pages, for the quick reference. */
+    gameOptions(): GameOptionsModel | undefined {
+      if (this.screen !== 'player-home' && this.screen !== 'spectator-home') {
+        return undefined;
+      }
+      return this.participant?.game.gameOptions;
     },
   },
   methods: {

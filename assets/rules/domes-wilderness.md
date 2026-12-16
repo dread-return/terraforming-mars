@@ -59,7 +59,7 @@ An upgrade is a new tile on top of the old one, so it collects the area's printe
 
 - An upgrade **pays no hazard or adjacency costs** (Ares, Nuclear).
 - **Cards that choose the exact space** (a list of spaces, or a fixed space like Noctis City) don't offer the upgrade, and neither do cards that place a city or greenery through their own prompt. Placements limited to isolated spaces or ocean-reserved spaces do check the upgraded tile.
-- **Any city tile of yours** on Mars can take a dome (Capital, Ocean City and Suburbs too), and any greenery-type tile a wilderness (Wetlands, Suburbs and Invak City too).
+- Only a **plain city** of yours can take a dome, and only a **plain greenery** a wilderness. Special tiles (Capital, Ocean City, Suburbs, Wetlands…) and tiles that already have something on them (a postlude, an upgrade) can't be upgraded: a tile is only ever built on once.
 - Dome and Wilderness show under "Base" in the card list, since this is a game option rather than an expansion.
 
 ## Compatibility

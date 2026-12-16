@@ -5,17 +5,15 @@
       <input v-if="!availableCard.isDisabled" class="hidden" type="radio" v-model="cardName" :value="availableCard.name">
       <Card class="cardbox" :card="availableCard" />
     </label>
-    <div v-if="industryCards.length > 0" class="industries-submenu" data-test="industries-submenu">
-      <button type="button" class="industries-submenu-toggle" data-test="industries-toggle" @click="toggleIndustries">
-        <span class="industries-submenu-arrow">{{ industriesOpen ? '▾' : '▸' }}</span>
-        {{ $t('Industries') }} ({{ availableIndustryCount }}/{{ industryCards.length }})
-      </button>
-      <template v-if="industriesOpen">
-        <label v-for="availableCard in industryCards" class="payments_cards" :key="availableCard.name">
-          <input v-if="!availableCard.isDisabled" class="hidden" type="radio" v-model="cardName" :value="availableCard.name">
-          <Card class="cardbox" :card="availableCard" />
-        </label>
-      </template>
+    <!-- Standard projects from some expansions get their own titled group below the others (Industries last). -->
+    <div v-for="group in projectGroups" :key="group.title" class="standard-project-group" :data-test="'sp-group-' + group.id">
+      <div class="standard-project-group-title">
+        {{ $t(group.title) }} <span class="standard-project-group-count">({{ group.available }}/{{ group.cards.length }})</span>
+      </div>
+      <label v-for="availableCard in group.cards" class="payments_cards" :key="availableCard.name">
+        <input v-if="!availableCard.isDisabled" class="hidden" type="radio" v-model="cardName" :value="availableCard.name">
+        <Card class="cardbox" :card="availableCard" />
+      </label>
     </div>
     <template v-if="card !== undefined && card.additionalProjectCosts">
       <div v-if="card.additionalProjectCosts.aeronGenomicsResources" class="card-warning"
@@ -66,6 +64,31 @@ import WarningsComponent from '@/client/components/WarningsComponent.vue';
 import PaymentForm from '@/client/components/PaymentForm.vue';
 import {Ledger} from '@/client/components/PaymentLedger';
 import {INDUSTRY_STANDARD_PROJECTS} from '@/common/industries/Industries';
+import {CardType} from '@/common/cards/CardType';
+import {getCard} from '@/client/cards/ClientCardManifest';
+
+type ProjectGroupId = 'venus' | 'moon' | 'industries';
+const PROJECT_GROUPS: ReadonlyArray<{id: ProjectGroupId, title: string}> = [
+  {id: 'venus', title: 'Venus'},
+  {id: 'moon', title: 'The Moon'},
+  {id: 'industries', title: 'Industries'},
+];
+
+/** Which titled group a standard project goes in, if any. Cards in hand are never grouped. */
+export function projectGroupOf(card: CardModel): ProjectGroupId | undefined {
+  if (INDUSTRY_STANDARD_PROJECTS.has(card.name)) {
+    return 'industries';
+  }
+  const clientCard = getCard(card.name);
+  if (clientCard?.type !== CardType.STANDARD_PROJECT) {
+    return undefined;
+  }
+  switch (clientCard.module) {
+  case 'moon': return 'moon';
+  case 'venusphase2': return 'venus';
+  default: return undefined;
+  }
+}
 
 export default defineComponent({
   name: 'SelectProjectCardToPlay',
@@ -128,15 +151,18 @@ export default defineComponent({
     showPaymentSection(): boolean {
       return this.card !== undefined && this.card.isDisabled !== true;
     },
-    // Industries (GIGA) are folded into a sub-menu of the standard projects.
+    // Standard projects of the Moon, Venus Phase 2 and Industries are shown in titled groups, in that order, after the
+    // others (Leo, 2026-12-16: Industries used to be folded away and players forgot them).
     regularCards(): ReadonlyArray<CardModel> {
-      return this.cards.filter((c) => !INDUSTRY_STANDARD_PROJECTS.has(c.name));
+      return this.cards.filter((c) => projectGroupOf(c) === undefined);
     },
-    industryCards(): ReadonlyArray<CardModel> {
-      return this.cards.filter((c) => INDUSTRY_STANDARD_PROJECTS.has(c.name));
-    },
-    availableIndustryCount(): number {
-      return this.industryCards.filter((c) => c.isDisabled !== true).length;
+    projectGroups(): Array<{id: string, title: string, cards: ReadonlyArray<CardModel>, available: number}> {
+      return PROJECT_GROUPS
+        .map((g) => {
+          const cards = this.cards.filter((c) => projectGroupOf(c) === g.id);
+          return {...g, cards, available: cards.filter((c) => c.isDisabled !== true).length};
+        })
+        .filter((g) => g.cards.length > 0);
     },
     canUseTitaniumRegularly(): boolean {
       return this.tags.includes(Tag.SPACE) ||
@@ -164,14 +190,13 @@ export default defineComponent({
         CardOrderStorage.getCardOrder(this.playerView.id),
         this.playerinput.cards,
       );
-      // The industries sub-menu starts closed, so don't start with one of them selected.
-      card = cards.find((c) => !INDUSTRY_STANDARD_PROJECTS.has(c.name)) ?? cards[0];
+      // Start with a regular project selected rather than one of the groups further down.
+      card = cards.find((c) => projectGroupOf(c) === undefined) ?? cards[0];
     }
     return {
       cardName: card?.name,
       card: card,
       cards: cards,
-      industriesOpen: card !== undefined && INDUSTRY_STANDARD_PROJECTS.has(card.name),
       cost: card?.calculatedCost ?? 0,
       available: Units.of({}),
     };
@@ -188,13 +213,6 @@ export default defineComponent({
     this.updateAvailableUnits();
   },
   methods: {
-    toggleIndustries() {
-      this.industriesOpen = !this.industriesOpen;
-      // Don't leave a hidden project selected.
-      if (!this.industriesOpen && this.card !== undefined && INDUSTRY_STANDARD_PROJECTS.has(this.card.name)) {
-        this.cardName = this.regularCards[0]?.name;
-      }
-    },
     getCard() {
       const card = this.cards.find((c) => c.name === this.cardName);
       if (card === undefined) {

@@ -129,33 +129,25 @@
   margin: 36px 0 0 30px;
 }
 
-// The Industries sub-menu inside the standard projects selector.
-.industries-submenu {
-  margin: 8px 0;
+// Titled groups inside the standard projects selector (Venus, The Moon, Industries), always open.
+.standard-project-group {
+  margin: 10px 0 4px;
 }
 
-.industries-submenu-toggle {
-  cursor: pointer;
-  display: block;
-  width: 100%;
+.standard-project-group-title {
   max-width: 420px;
   margin-bottom: 6px;
-  padding: 6px 12px;
-  text-align: left;
+  padding: 4px 12px;
   font-size: 18px;
   color: white;
   background: rgba(0, 0, 0, 0.5);
-  border: 1px solid #888;
+  border-left: 4px solid #e8a33d;
   border-radius: 4px;
-
-  &:hover {
-    background: rgba(60, 60, 60, 0.7);
-  }
 }
 
-.industries-submenu-arrow {
-  display: inline-block;
-  width: 1em;
+.standard-project-group-count {
+  font-size: 14px;
+  color: #ccc;
 }
 
 // The industry limit tile, right of the "show tiles" button (IndustryInfo.vue): the random industry

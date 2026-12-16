@@ -944,18 +944,14 @@ describe('SelectProjectCardToPlay industries sub-menu', () => {
     return wrapper.findAllComponents({name: 'Card'}).map((c) => c.props().card.name);
   }
 
-  it('hides the industries until the sub-menu is opened', async () => {
+  it('shows the industries under their own title after the other projects', () => {
     const wrapper = mountStandardProjects(projects);
-    expect(shownCards(wrapper)).deep.eq([CardName.AQUIFER_STANDARD_PROJECT]);
-
-    const toggle = wrapper.find('[data-test=industries-toggle]');
-    expect(toggle.text()).contains('Industries (1/2)');
-    await toggle.trigger('click');
-    expect(shownCards(wrapper)).to.have.members([
+    expect(shownCards(wrapper)).deep.eq([
       CardName.AQUIFER_STANDARD_PROJECT,
       CardName.MONEY_INDUSTRY_STANDARD_PROJECT,
       CardName.STEEL_INDUSTRY_STANDARD_PROJECT,
     ]);
+    expect(wrapper.find('[data-test=sp-group-industries]').text()).contains('Industries (1/2)');
   });
 
   it('starts with a regular standard project selected', () => {
@@ -964,20 +960,26 @@ describe('SelectProjectCardToPlay industries sub-menu', () => {
     expect(selected.element.value).eq(CardName.AQUIFER_STANDARD_PROJECT);
   });
 
-  it('selects the first regular project again when the sub-menu closes', async () => {
-    const wrapper = mountStandardProjects(projects);
-    const toggle = wrapper.find('[data-test=industries-toggle]');
-    await toggle.trigger('click');
-    await wrapper.find<HTMLInputElement>(`input[value="${CardName.MONEY_INDUSTRY_STANDARD_PROJECT}"]`).setValue();
-    expect(wrapper.vm.cardName).eq(CardName.MONEY_INDUSTRY_STANDARD_PROJECT);
-
-    await toggle.trigger('click');
-    expect(wrapper.vm.cardName).eq(CardName.AQUIFER_STANDARD_PROJECT);
+  it('groups the Moon and Venus Phase 2 projects under their titles, with Industries last', () => {
+    const wrapper = mountStandardProjects([
+      {name: CardName.MONEY_INDUSTRY_STANDARD_PROJECT, calculatedCost: 8},
+      {name: CardName.MOON_HABITAT_STANDARD_PROJECT, calculatedCost: 22},
+      {name: CardName.CLOUD_CITY_STANDARD_PROJECT, calculatedCost: 23},
+      {name: CardName.AQUIFER_STANDARD_PROJECT, calculatedCost: 18},
+    ]);
+    expect(shownCards(wrapper)).deep.eq([
+      CardName.AQUIFER_STANDARD_PROJECT,
+      CardName.CLOUD_CITY_STANDARD_PROJECT,
+      CardName.MOON_HABITAT_STANDARD_PROJECT,
+      CardName.MONEY_INDUSTRY_STANDARD_PROJECT,
+    ]);
+    expect(wrapper.find('[data-test=sp-group-venus]').exists()).is.true;
+    expect(wrapper.find('[data-test=sp-group-moon]').exists()).is.true;
   });
 
-  it('has no sub-menu when no industries are offered', () => {
+  it('has no group titles when only regular projects are offered', () => {
     const wrapper = mountStandardProjects([{name: CardName.AQUIFER_STANDARD_PROJECT, calculatedCost: 18}]);
-    expect(wrapper.find('[data-test=industries-submenu]').exists()).is.false;
+    expect(wrapper.find('.standard-project-group').exists()).is.false;
     expect(shownCards(wrapper)).deep.eq([CardName.AQUIFER_STANDARD_PROJECT]);
   });
 });

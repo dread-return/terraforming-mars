@@ -30,6 +30,8 @@ import {UndoActionOption} from '../inputs/UndoActionOption';
 import {autoPayment} from './AutoPayment';
 import {CARD_BUY_COST, CardPricer, moneyRate} from './CardPricer';
 import {PartyName} from '../../common/turmoil/PartyName';
+import {CardName} from '../../common/cards/CardName';
+import {DOUBLE_PRELUDES} from '../cards/eternity/EternityUtils';
 import {IBot} from './IBot';
 import {RandomBot} from './RandomBot';
 import * as StateValue from './StateValue';
@@ -43,6 +45,9 @@ export type ValueModel = {
 
 const PASS = 'Pass for this generation';
 
+/** Preludes a bot never gives up to a double prelude (Dome Valley and the like), and plays before one. */
+const KEEP_PRELUDES: ReadonlySet<CardName> = new Set([CardName.MERGER, CardName.DELTA_PROJECT]);
+
 /** Never spend more than this many answers on one simulated option: a loop in the engine must not hang the bot. */
 const MAX_SIMULATED_ANSWERS = 80;
 /** An option has to beat doing nothing by this much (M€) to be worth taking. */
@@ -54,6 +59,11 @@ const MIN_GAIN = 0.25;
 const MAX_TRIALS = 40;
 /** At least this many options are tried however long they take. */
 const MIN_TRIALS = 6;
+/**
+ * How much value (M€) a heat or plant conversion may lose and still be taken before passing. Leftover heat and plants
+ * at the end of a generation look wasteful to players, and the value model's doubts about them are usually small.
+ */
+const LEFTOVER_TOLERANCE = 3;
 /** How long, in ms, the bot spends trying options per decision unless told otherwise. It blocks the server while it thinks. */
 const DEFAULT_THINK_MS = Number(process.env.BOT_THINK_MS ?? 1500);
 
@@ -286,11 +296,45 @@ export class HeuristicBot implements IBot {
         this.plans.delete(player.id);
         return {type: 'or', index: firstAction, response: {type: 'option'}};
       }
+      // Before passing, turn heat into temperature and plants into greenery: resources left over at the end of a
+      // generation are a wasted turn's worth of terraforming. Taken unless it clearly costs the bot (Reds, a lead on
+      // Thermalist it would give away).
+      const conversion = this.leftoverConversion(menu, player, saved, left, baseline, menuTitles);
+      if (conversion !== undefined) {
+        this.plans.set(player.id, [...conversion.outcome.trail]);
+        return conversion.trial.response;
+      }
       this.plans.delete(player.id);
       return pass;
     }
     this.plans.set(player.id, [...best.outcome.trail]);
     return best.trial.response;
+  }
+
+  /** Whether a menu entry turns heat or plants into a global parameter (or Twilight farming's plants). */
+  public static isConversion(option: PlayerInput): boolean {
+    const title = titleOf(option);
+    return option.eligibleForDefault !== false &&
+      (/^Convert \S+ (heat|plants) into (temperature|greenery)/.test(title) || title.includes('(Twilight farming)'));
+  }
+
+  /** The best heat or plant conversion that doesn't lose more than a little value, for spending leftovers on passing. */
+  private leftoverConversion(menu: OrOptions, player: IPlayer, saved: string, left: number, baseline: number,
+    menuTitles: ReadonlyArray<string>): {trial: Trial, outcome: Outcome} | undefined {
+    let best: {trial: Trial, outcome: Outcome} | undefined;
+    menu.options.forEach((option, index) => {
+      if (!HeuristicBot.isConversion(option)) {
+        return;
+      }
+      for (const sub of this.subTrials(option, player)) {
+        const trial: Trial = {label: titleOf(option), response: {type: 'or', index, response: sub}, cost: 0};
+        const outcome = this.tryOut(saved, player, trial.response, left, menuTitles);
+        if (outcome !== undefined && (best === undefined || outcome.value > best.outcome.value)) {
+          best = {trial, outcome};
+        }
+      }
+    });
+    return best !== undefined && best.outcome.value >= baseline - LEFTOVER_TOLERANCE ? best : undefined;
   }
 
   /**
@@ -356,15 +400,44 @@ export class HeuristicBot implements IBot {
       if (option instanceof UndoActionOption) {
         return;
       }
-      // Funding an award is paid for now and scored at the end. Not worth the money until the end is near.
-      if (typeof option.title === 'string' && option.title.startsWith('Fund an award') && left > 3) {
+      // Funding an award is paid for now and scored at the end. Not worth the money until the end is near, and only for
+      // an award the bot is clearly winning: a tie or a narrow lead pays for the others' points too.
+      const fundAward = titleOf(option).startsWith('Fund an award');
+      if (fundAward && left > 3) {
         return;
       }
       for (const sub of this.subTrials(option, player)) {
+        if (fundAward && !this.clearlyLeads(option, sub, player, left)) {
+          continue;
+        }
         result.push({label: `${titleOf(option)}`, response: {type: 'or', index, response: sub}, cost: this.costOf(sub)});
       }
     });
     return result;
+  }
+
+  /**
+   * Whether the award a Fund-an-award response picks is one the bot leads clearly: strictly ahead of everyone, by at
+   * least 2 and a fifth of its own score (a bit less in the last generation, when there's no time to be caught).
+   */
+  private clearlyLeads(menu: PlayerInput, response: InputResponse, player: IPlayer, left: number): boolean {
+    if (!(menu instanceof OrOptions) || response.type !== 'or') {
+      return false;
+    }
+    const chosen = menu.options[response.index];
+    const award = player.game.awards.find((a) => chosen !== undefined && titleOf(chosen) === a.name);
+    if (award === undefined) {
+      return false;
+    }
+    return HeuristicBot.leadsAward(award, player, left);
+  }
+
+  public static leadsAward(award: {getScore(player: IPlayer): number}, player: IPlayer, left: number): boolean {
+    const mine = award.getScore(player);
+    const others = player.game.players.filter((p) => p !== player).map((p) => award.getScore(p));
+    const best = others.length > 0 ? Math.max(...others) : 0;
+    const margin = left <= 1 ? 1 : Math.max(2, Math.ceil(mine * 0.2));
+    return mine - best >= margin;
   }
 
   /** What a response spends, in M€ and resources, for ordering. Zero for anything that isn't a payment. */
@@ -446,6 +519,10 @@ export class HeuristicBot implements IBot {
         }
       });
       return responses;
+    }
+    if (option instanceof SelectSpace && option.spaces.length > 0) {
+      // A tile straight from the menu (a greenery from plants): the best space, not a random one.
+      return [{type: 'space', spaceId: this.bestSpace(option.spaces, player).id}];
     }
     try {
       return [this.random.decide(option, player, 0)];
@@ -611,6 +688,66 @@ export class HeuristicBot implements IBot {
     }
   }
 
+  /**
+   * The opening preludes. A double prelude makes its owner give up another prelude, so a pair with one in it is worth
+   * the pair less the prelude given up: the weakest of the others, never Merger or Delta Project.
+   */
+  private pickPreludes(cards: ReadonlyArray<ICard>, config: SelectCard<ICard>['config'] | undefined, player: IPlayer,
+    base: string | undefined, key: string): {cards: Array<ICard>, value: number} {
+    if (config === undefined) {
+      return {cards: [], value: 0};
+    }
+    const priced = cards.map((c) => ({c, net: this.netPrice(c, player, base, key)})).sort((a, b) => b.net - a.net);
+    const count = Math.max(config.min, Math.min(config.max, priced.length));
+    const plain = priced.slice(0, count);
+    const sum = (list: ReadonlyArray<{net: number}>) => list.reduce((total, p) => total + p.net, 0);
+    if (!plain.some((p) => DOUBLE_PRELUDES.has(p.c.name))) {
+      return {cards: plain.map((p) => p.c), value: sum(plain)};
+    }
+    const worth = (set: ReadonlyArray<{c: ICard, net: number}>) => {
+      const doubles = set.filter((p) => DOUBLE_PRELUDES.has(p.c.name));
+      if (doubles.length === 0) {
+        return sum(set);
+      }
+      const giveable = set.filter((p) => !DOUBLE_PRELUDES.has(p.c.name) && !KEEP_PRELUDES.has(p.c.name)).map((p) => p.net);
+      // With Merger also in hand, Merger is played first and the double prelude gives up the other.
+      let lost = 0;
+      if (giveable.length > 0) {
+        lost = Math.min(...giveable);
+      } else if (doubles.length > 1) {
+        lost = Math.min(...doubles.map((p) => p.net));
+      } else {
+        // Only Merger or Delta Project beside it: they're played first, so the double prelude comes last and is
+        // replaced by the top of the prelude deck.
+        lost = doubles[0].net;
+      }
+      return sum(set) - lost;
+    };
+    // Try every set of `count` among the best 8: few enough to be quick.
+    const pool = priced.slice(0, 8);
+    let best = plain;
+    let bestValue = worth(plain);
+    const choose = (start: number, chosen: Array<{c: ICard, net: number}>) => {
+      if (chosen.length === count) {
+        const value = worth(chosen);
+        if (value > bestValue) {
+          best = [...chosen];
+          bestValue = value;
+        }
+        return;
+      }
+      for (let i = start; i < pool.length; i++) {
+        chosen.push(pool[i]);
+        choose(i + 1, chosen);
+        chosen.pop();
+      }
+    };
+    if (count <= 3) {
+      choose(0, []);
+    }
+    return {cards: best.map((p) => p.c), value: bestValue};
+  }
+
   /** Cards to choose, for the kinds of choice where a rule beats a coin flip. Undefined leaves it to the random bot. */
   private chooseCards(input: SelectCard<any>, player: IPlayer): Array<string> | undefined {
     const title = titleOf(input).toLowerCase();
@@ -619,6 +756,10 @@ export class HeuristicBot implements IBot {
       return undefined;
     }
     const pricing = this.style.priceCards && this.nested === 0;
+    const preludeChoice = this.doublePreludeChoice(title, enabled, player, pricing);
+    if (preludeChoice !== undefined) {
+      return preludeChoice;
+    }
     const isDraft = input.config.min >= 1 && input.config.max >= 1 && title.includes('pass the rest');
     if (pricing) {
       if (input.config.max >= 1 && enabled.every((c) => c.type === CardType.CORPORATION) && !title.includes('discard')) {
@@ -654,6 +795,49 @@ export class HeuristicBot implements IBot {
     if (isDraft || (input.config.min === 1 && input.config.max === 1 && title.includes('pass'))) {
       // Drafting: keep the best card.
       return [ranked[0].name];
+    }
+    return undefined;
+  }
+
+  /**
+   * Double preludes (they count as two) make the player give up another prelude. The bot gives up its weakest one and
+   * never Merger or Delta Project, and plays Merger and Delta Project before a double prelude, which would otherwise
+   * take one of them (it discards the only other prelude left without asking).
+   */
+  private doublePreludeChoice(title: string, enabled: ReadonlyArray<ICard>, player: IPlayer, pricing: boolean): Array<string> | undefined {
+    const rank = (cards: ReadonlyArray<ICard>) => pricing ?
+      this.rankByPrice(cards, player) :
+      [...cards].sort((a, b) => this.cardScore(b) - this.cardScore(a));
+    if (title.includes('prelude you give up')) {
+      const giveable = enabled.filter((c) => !KEEP_PRELUDES.has(c.name));
+      const ranked = rank(giveable.length > 0 ? giveable : enabled);
+      return [ranked[ranked.length - 1].name];
+    }
+    if (title.includes('prelude card to play') && enabled.some((c) => DOUBLE_PRELUDES.has(c.name))) {
+      const keepers = enabled.filter((c) => KEEP_PRELUDES.has(c.name));
+      if (keepers.length > 0) {
+        return [rank(keepers)[0].name];
+      }
+      if (pricing) {
+        // A double prelude played now costs the weakest other prelude still in hand: play it only if it beats the
+        // best single prelude by more than that.
+        const prices = new Map(enabled.map((c) => [c, this.netPrice(c, player)]));
+        const net = (c: ICard) => prices.get(c) ?? 0;
+        let best: ICard | undefined;
+        let bestValue = -Infinity;
+        for (const card of enabled) {
+          let value = net(card);
+          if (DOUBLE_PRELUDES.has(card.name)) {
+            const others = enabled.filter((c) => c !== card).map(net);
+            value -= others.length > 0 ? Math.min(...others) : 0;
+          }
+          if (value > bestValue) {
+            best = card;
+            bestValue = value;
+          }
+        }
+        return best !== undefined ? [best.name] : undefined;
+      }
     }
     return undefined;
   }
@@ -857,7 +1041,7 @@ export class HeuristicBot implements IBot {
         const chosen = priced.slice(0, Math.max(config.min, Math.min(config.max, priced.length)));
         return {cards: chosen.map((p) => p.c), value: chosen.reduce((sum, p) => sum + p.net, 0)};
       };
-      const preludes = pick('prelude');
+      const preludes = this.pickPreludes(cardsOf('prelude'), configOf('prelude'), player, base, key);
       const ceos = pick('ceo');
       const projectConfig = configOf('project');
       const projects: Array<ICard> = [];

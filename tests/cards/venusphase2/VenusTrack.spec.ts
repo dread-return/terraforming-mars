@@ -133,8 +133,10 @@ describe('Venus Phase 2 Venus track', () => {
     game.increaseVenusScaleLevel(player, 1);
     expect(resourceBonus()).is.undefined;
 
-    expect(game.standardProjects.map((c) => c.name)).includes(CardName.AIR_SCRAPPING_STANDARD_PROJECT);
+    // No Air Scrapping at all with Venus Phase 2: Venus is raised by building on it (Leo, 2026-12-16).
+    expect(game.standardProjects.map((c) => c.name)).does.not.include(CardName.AIR_SCRAPPING_STANDARD_PROJECT);
     expect(game.standardProjects.map((c) => c.name)).does.not.include(CardName.AIR_SCRAPPING_STANDARD_PROJECT_VARIANT);
+    expect(game.standardProjects.map((c) => c.name)).includes(CardName.CLOUD_CITY_STANDARD_PROJECT);
   });
 
   function maxMars(game: IGame) {

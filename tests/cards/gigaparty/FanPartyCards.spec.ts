@@ -25,6 +25,7 @@ import {OrOptions} from '../../../src/server/inputs/OrOptions';
 import {Resource} from '../../../src/common/Resource';
 import {Board} from '../../../src/server/boards/Board';
 import {Eternity} from '../../../src/server/cards/eternity/Eternity';
+import {SponsoredMohole} from '../../../src/server/cards/turmoil/SponsoredMohole';
 import {MobileBiologicalDome} from '../../../src/server/cards/robantilles/MobileBiologicalDome';
 import {GreenhouseLights} from '../../../src/server/cards/robantilles/GreenhouseLights';
 import {CorruptedDelegate} from '../../../src/server/cards/robantilles/CorruptedDelegate';
@@ -125,6 +126,27 @@ describe('Fan-party cards: dealing', () => {
     expect(player.cardsInHand).to.include(census);
     expect(game.projectDeck.drawPile.some((c) => FanPartyCards.fanPartyOf(c) === PartyName.TRANSHUMANISTS)).is.false;
     expect(game.projectDeck.drawPile.some((c) => FanPartyCards.fanPartyOf(c) === PartyName.POPULISTS)).is.true;
+  });
+});
+
+describe('Official cards in Giga Turmoil games', () => {
+  it('cards needing an official party that was not drafted leave the deck and players\' hands too', () => {
+    const [game, player] = testGame(2, GIGA);
+    const mohole = new SponsoredMohole();
+    player.cardsInHand.push(mohole);
+    const handSize = player.cardsInHand.length;
+    const needsKelvinists = (c: {requirements: ReadonlyArray<{party?: PartyName}>}) => c.requirements.some((r) => r.party === PartyName.KELVINISTS);
+    expect(game.projectDeck.drawPile.some(needsKelvinists)).is.true;
+
+    // Kelvinists are not drafted.
+    const parties = BOARD_ORDER.filter((n) => n !== PartyName.KELVINISTS).slice(0, GIGA_PARTIES_IN_PLAY);
+    Turmoil.getTurmoil(game).startGigaGovernment(game, parties);
+
+    expect(player.cardsInHand).has.length(handSize);
+    expect(player.cardsInHand).not.to.include(mohole);
+    expect(game.projectDeck.drawPile.some(needsKelvinists)).is.false;
+    expect(game.projectDeck.discardPile.some(needsKelvinists)).is.false;
+    expect(player.cardsInHand.some((c) => FanPartyCards.isOutOfPlay(game, c))).is.false;
   });
 });
 

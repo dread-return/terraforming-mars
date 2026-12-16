@@ -42,7 +42,8 @@ const defaults: Preferences = {
   show_milestone_details: true,
   show_award_details: true,
   hide_top_bar: false,
-  small_cards: false,
+  // On by default in this fork: fan-expansion games build big tableaus.
+  small_cards: true,
   remove_background: false,
   hide_active_cards: false,
   hide_automated_cards: false,

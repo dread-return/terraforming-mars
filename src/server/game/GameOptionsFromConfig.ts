@@ -66,8 +66,9 @@ export function gameOptionsFromConfig(gameReq: NewGameConfig, boardName: BoardNa
     promoCardsOption: gameReq.expansions.promo,
     randomMA: gameReq.randomMA,
     removeNegativeGlobalEventsOption: gameReq.removeNegativeGlobalEventsOption,
-    requiresMoonTrackCompletion: gameReq.requiresMoonTrackCompletion,
-    requiresVenusTrackCompletion: gameReq.requiresVenusTrackCompletion,
+    // This fork always makes finishing Venus and The Moon part of the game end when they're in play.
+    requiresMoonTrackCompletion: gameReq.expansions.moon === true,
+    requiresVenusTrackCompletion: gameReq.expansions.venus === true,
     showOtherPlayersVP: gameReq.showOtherPlayersVP,
     showTimers: gameReq.showTimers,
     shuffleMapOption: gameReq.shuffleMapOption,

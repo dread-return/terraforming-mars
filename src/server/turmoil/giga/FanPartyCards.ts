@@ -8,7 +8,7 @@ import {IProjectCard} from '../../cards/IProjectCard';
  * Empower, Populists, Centrists or Transhumanists).
  *
  * They are only in games with Giga Turmoil (`gigaTurmoil` in their manifest entry). Once the party draft
- * has chosen the six parties in play, the cards whose party was not drafted leave the game: they are
+ * has chosen the six parties in play, every card (fan-party or official) whose party was not drafted leaves the game: they are
  * taken out of the deck, and a player holding one discards it and draws a replacement (the GIGA
  * "discard and redraw" rule, Leo's choice on 2026-11-18).
  */
@@ -25,10 +25,22 @@ export class FanPartyCards {
     return undefined;
   }
 
-  /** True when `card` needs a GIGA fan party that is not in this game. */
+  /** Every party `card` requires (official or GIGA). */
+  public static partiesOf(card: ICard): Array<PartyName> {
+    return card.requirements.map((r) => r.party).filter((p): p is PartyName => p !== undefined);
+  }
+
+  /**
+   * True when `card` needs a party that is not in this game. In a Giga Turmoil game only 6 of the 12 parties are
+   * drafted, so official cards that need an undrafted official party (Sponsored Mohole needs Kelvinists, Diaspora
+   * Movement needs Reds...) can't be played either (Leo, 2026-12-16).
+   */
   public static isOutOfPlay(game: IGame, card: ICard): boolean {
-    const party = this.fanPartyOf(card);
-    return party !== undefined && game.turmoil?.isInPlay(party) !== true;
+    const turmoil = game.turmoil;
+    if (turmoil === undefined) {
+      return false;
+    }
+    return this.partiesOf(card).some((party) => !turmoil.isInPlay(party));
   }
 
   /**
@@ -42,7 +54,7 @@ export class FanPartyCards {
     deck.drawPile = deck.drawPile.filter((card) => !outOfPlay(card));
     deck.discardPile = deck.discardPile.filter((card) => !outOfPlay(card));
     if (removed > 0) {
-      game.log('${0} cards for parties not in play were removed from the deck', (b) => b.number(removed));
+      game.log('${0} cards needing parties not in play were removed from the deck', (b) => b.number(removed));
     }
 
     for (const player of game.players) {

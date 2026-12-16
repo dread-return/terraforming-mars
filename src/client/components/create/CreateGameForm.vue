@@ -155,11 +155,6 @@
               </label>
 
               <template v-if="expansions.moon">
-                <input type="checkbox" v-model="requiresMoonTrackCompletion" id="requiresMoonTrackCompletion-checkbox">
-                <label for="requiresMoonTrackCompletion-checkbox">
-                  <span v-i18n>Mandatory Moon Terraforming</span>
-                </label>
-
                 <input type="checkbox" v-model="moonStandardProjectVariant" id="moonStandardProjectVariant2-checkbox">
                 <label for="moonStandardProjectVariant2-checkbox">
                   <span v-i18n>Standard Project Variant #2</span>&nbsp;<a :href="wikiUrls.moonStandardProjectVariant" class="tooltip" v-i18n data-tooltip="Link opens in a new tab/window" target="_blank">&#9432;</a>
@@ -546,13 +541,6 @@
                 </label>
               </div>
             </div>
-
-            <template v-if="expansions.venus">
-              <input type="checkbox" v-model="requiresVenusTrackCompletion" id="requiresVenusTrackCompletion-checkbox">
-              <label for="requiresVenusTrackCompletion-checkbox">
-                <span v-i18n>Mandatory Venus Terraforming</span> &nbsp;<a :href="wikiUrls.venusTerraforming" class="tooltip" v-i18n data-tooltip="Link opens in a new tab/window" target="_blank">&#9432;</a>
-              </label>
-            </template>
 
             <template v-if="isRandomMAEnabled">
               <input type="checkbox" v-model="includeFanMA" id="fanMA-checkbox">
@@ -1035,8 +1023,9 @@ export default defineComponent({
         randomMA: this.randomMA,
         shuffleMapOption: this.shuffleMapOption,
         randomFirstPlayer: this.randomFirstPlayer,
-        requiresVenusTrackCompletion: this.requiresVenusTrackCompletion,
-        requiresMoonTrackCompletion: this.requiresMoonTrackCompletion,
+        // Always required in this fork when the expansion is in play (the server enforces it too).
+        requiresVenusTrackCompletion: this.expansions.venus,
+        requiresMoonTrackCompletion: this.expansions.moon,
         moonStandardProjectVariant: this.moonStandardProjectVariant,
         moonStandardProjectVariant1: this.moonStandardProjectVariant1,
         coloniesTradeFleetProject: this.expansions.colonies && this.coloniesTradeFleetProject,

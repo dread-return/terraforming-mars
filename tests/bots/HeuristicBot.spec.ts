@@ -5,7 +5,7 @@ import {PLAYER_COLORS} from '../../src/common/Color';
 import {SeededRandom} from '../../src/common/utils/Random';
 import {isGameId, isPlayerId, isSpectatorId, safeCast} from '../../src/common/Types';
 import {BotDriver} from '../../src/server/bots/BotDriver';
-import {EASY_STYLE, HeuristicBot, trimDecks} from '../../src/server/bots/HeuristicBot';
+import {EASY_STYLE, HeuristicBot, MEDIUM_STYLE, trimDecks} from '../../src/server/bots/HeuristicBot';
 import * as StateValue from '../../src/server/bots/StateValue';
 import {RandomBot} from '../../src/server/bots/RandomBot';
 import {Database} from '../../src/server/database/Database';
@@ -22,6 +22,12 @@ import {baseConfig} from '../../src/tools/botGameConfig';
 import {BotDifficulty} from '../../src/common/game/NewGameConfig';
 import {testGame} from '../TestGame';
 import {RelativisticReverberation} from '../../src/server/cards/eternity/RelativisticReverberation';
+import {DomeValley} from '../../src/server/cards/eternity/DomeValley';
+import {Merger} from '../../src/server/cards/promo/Merger';
+import {Donation} from '../../src/server/cards/prelude/Donation';
+import {SelectCard} from '../../src/server/inputs/SelectCard';
+import {PreludesExpansion} from '../../src/server/preludes/PreludesExpansion';
+import {IPreludeCard} from '../../src/server/cards/prelude/IPreludeCard';
 
 function newBotGame(levels: ReadonlyArray<BotDifficulty>): IGame {
   const config = baseConfig(levels.length);
@@ -163,6 +169,93 @@ describe('HeuristicBot', () => {
     expect(answered).gt(0);
     expect(driver.rejections.size).eq(0);
   });
+});
+
+describe('bots and leftover resources', () => {
+  for (const level of ['easy', 'medium'] as const) {
+    it(`${level}: converts heat into temperature instead of passing with it`, () => {
+      const {game, player} = gameAtAMediumMenu();
+      // Nothing to do but convert heat: no money, no cards, no plants, temperature not maxed.
+      player.heat = 9;
+      player.megaCredits = 0;
+      player.plants = 0;
+      player.cardsInHand.length = 0;
+      expect(game.getTemperature()).lt(game.max.temperature);
+      player.takeAction();
+      const menu = player.getWaitingFor() as OrOptions;
+      const convert = menu.options.findIndex((o) => o.title === 'Convert 8 heat into temperature');
+      expect(convert).gte(0);
+      const bot = level === 'easy' ?
+        new HeuristicBot(new SeededRandom(0.5), 50, undefined, EASY_STYLE) :
+        new HeuristicBot(new SeededRandom(0.5), 50);
+      const response = bot.decide(menu, player, 0) as {index: number};
+      expect(response.index).eq(convert);
+    });
+  }
+});
+
+describe('bots and leftover resources, when nothing else got tried', () => {
+  it('converts heat before passing even if the conversion was never among the options it had time for', () => {
+    const {game, player} = gameAtAMediumMenu();
+    player.heat = 9;
+    player.plants = 0;
+    expect(game.getTemperature()).lt(game.max.temperature);
+    player.takeAction();
+    const menu = player.getWaitingFor() as OrOptions;
+    const convert = menu.options.findIndex((o) => o.title === 'Convert 8 heat into temperature');
+    expect(convert).gte(0);
+    // A bot that runs out of time before trying anything.
+    const bot = new HeuristicBot(new SeededRandom(0.5), 50, undefined, {...MEDIUM_STYLE, maxTrials: 0});
+    const response = bot.decide(menu, player, 0) as {index: number};
+    expect(response.index).eq(convert);
+  });
+});
+
+describe('bots and awards', () => {
+  it('only funds an award it clearly leads', () => {
+    const [/* game */, player, other] = testGame(2);
+    const scores = new Map<IPlayer, number>();
+    const award = {getScore: (p: IPlayer) => scores.get(p) ?? 0};
+    scores.set(player, 5).set(other, 5);
+    expect(HeuristicBot.leadsAward(award, player, 3), 'tied').is.false;
+    scores.set(player, 6);
+    expect(HeuristicBot.leadsAward(award, player, 3), 'ahead by 1').is.false;
+    expect(HeuristicBot.leadsAward(award, player, 1), 'ahead by 1 in the last generation').is.true;
+    scores.set(player, 8);
+    expect(HeuristicBot.leadsAward(award, player, 3), 'ahead by 3').is.true;
+    scores.set(player, 20).set(other, 18);
+    expect(HeuristicBot.leadsAward(award, player, 3), '20 vs 18 is too close').is.false;
+    scores.set(other, 16);
+    expect(HeuristicBot.leadsAward(award, player, 3), '20 vs 16').is.true;
+    scores.set(player, 3).set(other, 5);
+    expect(HeuristicBot.leadsAward(award, player, 1), 'behind').is.false;
+  });
+});
+
+describe('bots and double preludes', () => {
+  for (const level of ['easy', 'medium'] as const) {
+    const bot = () => level === 'easy' ?
+      new HeuristicBot(new SeededRandom(0.5), 50, undefined, EASY_STYLE) :
+      new HeuristicBot(new SeededRandom(0.5), 50);
+
+    it(`${level}: never gives up Merger to a double prelude`, () => {
+      const [/* game */, player] = testGame(2, {eternityExpansion: true, preludeExtension: true});
+      const merger = new Merger();
+      const donation = new Donation();
+      const input = new SelectCard('Select the prelude you give up (this card counts as 2 preludes)', 'Discard', [merger, donation]);
+      const response = bot().decide(input, player, 0) as {cards: Array<string>};
+      expect(response.cards).deep.eq([donation.name]);
+    });
+
+    it(`${level}: plays Merger before a double prelude`, () => {
+      const [/* game */, player] = testGame(2, {eternityExpansion: true, preludeExtension: true});
+      const cards: Array<IPreludeCard> = [new DomeValley(), new Merger(), new Donation()];
+      player.preludeCardsInHand.push(...cards);
+      const input = PreludesExpansion.selectPreludeToPlay(player, cards);
+      const response = bot().decide(input, player, 0) as {cards: Array<string>};
+      expect(response.cards).deep.eq([cards[1].name]);
+    });
+  }
 });
 
 describe('easy bot', () => {

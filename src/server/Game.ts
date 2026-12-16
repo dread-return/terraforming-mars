@@ -1121,6 +1121,7 @@ export class Game implements IGame, Logger {
     this.log('Generation ${0}', (b) => b.forNewGeneration().number(this.generation));
     this.setNextFirstPlayer();
     this.logTurnOrder();
+    this.turmoil?.logGovernmentRecap(this);
     Postludes.onGenerationStart(this);
     HighOrbit.onGenerationStart(this);
     Mercury.onGenerationStart(this);
@@ -2090,6 +2091,7 @@ export class Game implements IGame, Logger {
 
   private computeStandardProjects(): Array<IStandardProjectCard> {
     const gameOptions = this.gameOptions;
+    const venusPhase2 = gameOptions.venusPhase2Expansion === true && gameOptions.venusNextExtension === true;
     return new GameCards(gameOptions)
       .getStandardProjects()
       .filter((card) => {
@@ -2100,10 +2102,12 @@ export class Game implements IGame, Logger {
           // For buffer gas, show ONLY IF in solo AND 63TR mode
         case CardName.BUFFER_GAS_STANDARD_PROJECT:
           return this.isSoloMode() && gameOptions.soloTR;
+        // With Venus Phase 2 there's no Air Scrapping: players raise Venus by building on it (its own standard
+        // projects). Leo, 2026-12-16.
         case CardName.AIR_SCRAPPING_STANDARD_PROJECT:
-          return gameOptions.altVenusBoard === false || isVenusPhase2Track(gameOptions);
+          return !venusPhase2 && (gameOptions.altVenusBoard === false || isVenusPhase2Track(gameOptions));
         case CardName.AIR_SCRAPPING_STANDARD_PROJECT_VARIANT:
-          return gameOptions.altVenusBoard === true && !isVenusPhase2Track(gameOptions);
+          return !venusPhase2 && gameOptions.altVenusBoard === true && !isVenusPhase2Track(gameOptions);
         case CardName.MOON_HABITAT_STANDARD_PROJECT_VARIANT_2:
         case CardName.MOON_MINE_STANDARD_PROJECT_VARIANT_2:
         case CardName.MOON_ROAD_STANDARD_PROJECT_VARIANT_2:

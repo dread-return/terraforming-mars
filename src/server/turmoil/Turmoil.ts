@@ -197,7 +197,7 @@ export class Turmoil {
     this.setPartiesInPlay(names);
     this.partyDraft = undefined;
     game.log('Giga Turmoil parties: ${0}', (b) => b.rawString(this.parties.map((p) => p.name).join(', ')));
-    // Cards for fan parties that were not drafted leave the game.
+    // Cards that need a party that was not drafted (fan or official) leave the game.
     FanPartyCards.removeAbsentPartyCards(game);
 
     this.politicalAgendasData = PoliticalAgendas.newInstance('Random', this.parties);
@@ -619,6 +619,31 @@ export class Turmoil {
     const description = policyDescription(policy, undefined);
     game.log('The ruling policy is: ${0}', (b) => b.string(description));
     policy.onPolicyStart?.(game);
+  }
+
+  /**
+   * Repeats, at the start of a generation, what rules it: the ruling party, its bonus (already granted) and policy, and
+   * any crises in play. They are logged when the government changes at the end of the last generation, but players look
+   * for them under the new generation (Leo, 2026-12-16).
+   */
+  public logGovernmentRecap(game: IGame): void {
+    if (this.awaitingPartyDraft()) {
+      return;
+    }
+    const party = this.rulingParty;
+    const agenda = PoliticalAgendas.currentAgenda(this);
+    game.log('${0} rule this generation', (b) => b.party(party));
+    const bonus = party.bonuses.find((b) => b.id === agenda.bonusId);
+    if (bonus !== undefined) {
+      game.log('Ruling bonus (granted at the change of government): ${0}', (b) => b.string(bonus.description));
+    }
+    const policy = party.policies.find((p) => p.id === agenda.policyId);
+    if (policy !== undefined) {
+      game.log('Ruling policy this generation: ${0}', (b) => b.string(policyDescription(policy, undefined)));
+    }
+    for (const crisis of this.crises?.active ?? []) {
+      game.log('Crisis in play: ${0}: ${1}', (b) => b.string(crisis.name).rawString(Crises.describeBans(crisis.name)));
+    }
   }
 
   public getInfluence(player: IPlayer) {

@@ -8,9 +8,9 @@ import {SpaceElevator} from '../../src/server/cards/base/SpaceElevator';
 describe('MetalShare', () => {
   it('counts steel fully while there are cards to spend it on', () => {
     const [/* game */, player] = testGame(2);
-    player.steel = 12;
+    player.steel = 10;
     player.cardsInHand.push(new Capital());
-    // Capital costs 26: 13 steel's worth.
+    // Capital costs 26: 13 steel's worth, and the player can afford a couple more cards this generation.
     expect(metalShare(player, 'steel', 1)).eq(1);
     // Early on, a few steel a generation are expected to go to cards not drawn yet.
     player.cardsInHand.length = 0;
@@ -20,9 +20,21 @@ describe('MetalShare', () => {
   it('counts steel nobody can spend for little in the last generation', () => {
     const [/* game */, player] = testGame(2);
     player.steel = 20;
-    expect(metalShare(player, 'steel', 1)).eq(WEIGHTS.excessMetal);
-    // Two generations left: 3 steel of typical use, the rest is excess.
-    expect(metalShare(player, 'steel', 2)).closeTo((3 + 17 * WEIGHTS.excessMetal) / 20, 1e-9);
+    const twenty = metalShare(player, 'steel', 1);
+    expect(twenty).lessThan(0.6);
+    player.steel = 60;
+    expect(metalShare(player, 'steel', 1)).lessThan(twenty);
+    expect(metalShare(player, 'steel', 1)).greaterThan(WEIGHTS.excessMetal);
+  });
+
+  it('only counts the building cards the player can afford to play', () => {
+    const [/* game */, player] = testGame(2);
+    player.steel = 30;
+    // A dozen Capitals would take 156 steel, but there's money for about three cards before the end.
+    for (let i = 0; i < 12; i++) {
+      player.cardsInHand.push(new Capital());
+    }
+    expect(metalShare(player, 'steel', 2)).lessThan(1);
   });
 
   it('values steel production less when it piles up', () => {

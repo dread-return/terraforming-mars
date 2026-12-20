@@ -178,7 +178,8 @@ async function main() {
         };
         passes.push({
           player: p.name, gen: game.generation, mc: p.megaCredits, heat: p.heat, plants: p.plants, energy: p.energy, steel: p.steel, titanium: p.titanium,
-          hand: p.cardsInHand.length, playable: p.getPlayableCards().map((c) => c.name), options,
+          steelProduction: p.production.steel, titaniumProduction: p.production.titanium, corporation: p.pickedCorporationCard?.name,
+          hand: p.cardsInHand.length, handCards: p.cardsInHand.map((c) => c.name), playable: p.getPlayableCards().map((c) => c.name), options,
           milestones: sub('Claim a milestone'), awards: sub('Fund an award'),
         });
       }
@@ -206,6 +207,7 @@ async function main() {
       setup: setupName, game: g, finished: game.phase === Phase.END, generation: game.generation, steps, seconds: Math.round((Date.now() - started) / 1000),
       vp, tr: players.map((p) => p.terraformRating), passes, milestones, awards, trades, params,
       milestoneNames: game.milestones.map((m) => m.name), awardNames: game.awards.map((a) => a.name),
+      played: players.map((p) => p.tableau.asArray().map((c) => c.name)),
       colonies: game.colonies.map((c) => ({name: c.name, colonies: c.colonies.length})),
       final: {oxygen: game.getOxygenLevel(), temperature: game.getTemperature(), oceans: game.board.getOceanSpaces().length, venus: game.getVenusScaleLevel(),
         moon: game.moonData === undefined ? undefined : [game.moonData.habitatRate, game.moonData.miningRate, game.moonData.logisticRate]},

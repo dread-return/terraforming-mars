@@ -67,6 +67,8 @@ const MIN_TRIALS = 6;
  * at the end of a generation look wasteful to players, and the value model's doubts about them are usually small.
  */
 const LEFTOVER_TOLERANCE = 3;
+/** Generations left from which the first award may be funded (see `HeuristicBot.awardHorizon`). */
+const FIRST_AWARD_LEFT = 8;
 /** How long, in ms, the bot spends trying options per decision unless told otherwise. It blocks the server while it thinks. */
 const DEFAULT_THINK_MS = Number(process.env.BOT_THINK_MS ?? 1500);
 
@@ -403,10 +405,10 @@ export class HeuristicBot implements IBot {
       if (option instanceof UndoActionOption) {
         return;
       }
-      // Funding an award is paid for now and scored at the end. Not worth the money until the end is near, and only for
-      // an award the bot is clearly winning: a tie or a narrow lead pays for the others' points too.
+      // Funding an award is paid for now and scored at the end, and only for an award the bot is clearly winning: a tie
+      // or a narrow lead pays for the others' points too. See awardHorizon for when.
       const fundAward = titleOf(option).startsWith('Fund an award');
-      if (fundAward && left > 3) {
+      if (fundAward && left > HeuristicBot.awardHorizon(player.game)) {
         return;
       }
       for (const sub of this.subTrials(option, player)) {
@@ -420,8 +422,7 @@ export class HeuristicBot implements IBot {
   }
 
   /**
-   * Whether the award a Fund-an-award response picks is one the bot leads clearly: strictly ahead of everyone, by at
-   * least 2 and a fifth of its own score (a bit less in the last generation, when there's no time to be caught).
+   * Whether the award a Fund-an-award response picks is one the bot leads clearly (see `leadsAward`).
    */
   private clearlyLeads(menu: PlayerInput, response: InputResponse, player: IPlayer, left: number): boolean {
     if (!(menu instanceof OrOptions) || response.type !== 'or') {
@@ -435,11 +436,32 @@ export class HeuristicBot implements IBot {
     return HeuristicBot.leadsAward(award, player, left);
   }
 
+  /**
+   * Generations left from which the bot may fund an award. The first one is cheap (8 M€) and worth taking around the
+   * middle of the game, before someone else funds it or catches up; the others wait for the last generations. With
+   * all of them held to the end, bots funded their first award in generation 12 of 14.
+   */
+  public static awardHorizon(game: IGame): number {
+    return game.fundedAwards.length === 0 ? FIRST_AWARD_LEFT : 3;
+  }
+
+  /**
+   * Whether `player` leads `award` clearly: strictly ahead of everyone, by at least 2 and a fifth of their own score in
+   * the last generations (1 in the very last, when there's no time to be caught), and by 3 and nearly a third of it
+   * earlier, when the others have time to catch up.
+   */
   public static leadsAward(award: {getScore(player: IPlayer): number}, player: IPlayer, left: number): boolean {
     const mine = award.getScore(player);
     const others = player.game.players.filter((p) => p !== player).map((p) => award.getScore(p));
     const best = others.length > 0 ? Math.max(...others) : 0;
-    const margin = left <= 1 ? 1 : Math.max(2, Math.ceil(mine * 0.2));
+    let margin: number;
+    if (left <= 1) {
+      margin = 1;
+    } else if (left <= 3) {
+      margin = Math.max(2, Math.ceil(mine * 0.2));
+    } else {
+      margin = Math.max(3, Math.ceil(mine * 0.3));
+    }
     return mine - best >= margin;
   }
 

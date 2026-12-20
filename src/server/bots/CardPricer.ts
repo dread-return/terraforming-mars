@@ -94,6 +94,13 @@ export class CardPricer {
         if (card === undefined) {
           return undefined;
         }
+        // Requirements are left out on purpose (the price is for once they're met), but not what the card itself takes:
+        // Shipment to Earth played without 3 plants and 3 steel would look like 3 free TR. A few cards (Local Heat
+        // Trapping) check that in their own `canPlay`, which is the whole check when there are no requirements.
+        const takes = card.requirements.length === 0 ? card.canPlay(me, {cost: 0}) : card.canPlayPostRequirements(me, {cost: 0});
+        if (!takes) {
+          return undefined;
+        }
         me.playCard(card as IProjectCard);
       }
       copy.deferredActions.runAll(() => {});

@@ -15,6 +15,7 @@ import {Space} from '../boards/Space';
 import {MAXIMUM_HABITAT_RATE, MAXIMUM_LOGISTIC_RATE, MAXIMUM_MINING_RATE} from '../../common/constants';
 import {colonyBonusValue} from './ColonyValue';
 import {Tag} from '../../common/cards/Tag';
+import {sum} from '@/common/utils/utils';
 
 /**
  * How much a position is worth to one player, in M€. The medium bot compares the value before and after each option
@@ -51,11 +52,16 @@ export const WEIGHTS = {
   steel: 1.8,
   titanium: 2.4,
   energy: 0.7,
-  /** Steel and titanium a player typically spends per generation on cards not drawn yet (see `metalShare`). */
-  steelUsePerGeneration: 3,
-  titaniumUsePerGeneration: 1.5,
+  /** Share of the cards a player plays that take steel (building tags) or titanium (space tags), before their hand
+   *  says otherwise, and what such a card costs in that metal, on average (see `metalShare`). */
+  buildingShare: 0.4,
+  spaceShare: 0.25,
+  steelPerCard: 7,
+  titaniumPerCard: 6,
+  /** How many cards of a typical deck the shares above count for, against the player's own hand. */
+  metalPriorCards: 4,
   /** What steel or titanium beyond what the player can spend counts for, as a share of its usual value. */
-  excessMetal: 0.25,
+  excessMetal: 0.1,
   /** 1: steel and titanium count only as far as the player can spend them. 0 turns that off (the arena's
    *  `medium-metal` seat, to compare against). */
   metalUse: 1,
@@ -248,10 +254,12 @@ export function stockFactor(left: number): number {
 
 /**
  * How much of a player's steel (or titanium) they can expect to spend, as a share of what they have and will produce:
- * 1 while they have the cards to spend it on, less as it piles up. What they can spend is what the building (space)
- * cards in their hand cost, plus a typical amount per generation for cards they haven't drawn yet; beyond that it
- * counts for `excessMetal`. Without this, bots kept buying steel production with nothing to build and ended games with
- * 10 steel or more in stock two times out of three.
+ * 1 while they will play enough cards to spend it on, less as it piles up, with the excess counting for `excessMetal`.
+ *
+ * What they can spend is the cards they can still afford to play (`playableCards`), times the share of those that take
+ * the metal and what such a card costs in it: read from the hand, with a typical deck mixed in. Counting every
+ * building card in hand made a bot holding 12 cards it would never play keep its steel for them, so steel kept its full
+ * value, the bot kept buying steel production, and medium bots had 25 steel in stock from generation 10 on.
  */
 export function metalShare(player: IPlayer, metal: 'steel' | 'titanium', left: number): number {
   if (WEIGHTS.metalUse === 0 || (metal === 'titanium' && player.canUseTitaniumAsMegacredits)) {
@@ -266,16 +274,16 @@ export function metalShare(player: IPlayer, metal: 'steel' | 'titanium', left: n
   if (supply <= 0) {
     return 1;
   }
-  const tag = metal === 'steel' ? Tag.BUILDING : Tag.SPACE;
-  const worth = metal === 'steel' ? player.getSteelValue() : player.getTitaniumValue();
-  let inHand = 0;
-  for (const card of player.cardsInHand) {
-    if (card.tags.includes(tag)) {
-      inHand += (card.cost ?? 0) / Math.max(1, worth);
-    }
-  }
-  const perGeneration = metal === 'steel' ? WEIGHTS.steelUsePerGeneration : WEIGHTS.titaniumUsePerGeneration;
-  const use = inHand + perGeneration * later;
+  const steel = metal === 'steel';
+  const tag = steel ? Tag.BUILDING : Tag.SPACE;
+  const worth = Math.max(1, steel ? player.getSteelValue() : player.getTitaniumValue());
+  const tagged = player.cardsInHand.filter((card) => card.tags.includes(tag));
+  const prior = WEIGHTS.metalPriorCards;
+  const typicalShare = steel ? WEIGHTS.buildingShare : WEIGHTS.spaceShare;
+  const typicalCost = steel ? WEIGHTS.steelPerCard : WEIGHTS.titaniumPerCard;
+  const share = (tagged.length + typicalShare * prior) / (player.cardsInHand.length + prior);
+  const perCard = (sum(tagged.map((card) => (card.cost ?? 0) / worth)) + typicalCost * prior) / (tagged.length + prior);
+  const use = playableCards(player, left) * share * perCard;
   if (supply <= use) {
     return 1;
   }

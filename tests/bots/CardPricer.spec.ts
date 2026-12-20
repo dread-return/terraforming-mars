@@ -11,6 +11,8 @@ import {EarthOffice} from '../../src/server/cards/base/EarthOffice';
 import {PointLuna} from '../../src/server/cards/prelude/PointLuna';
 import {CrediCor} from '../../src/server/cards/corporation/CrediCor';
 import {setOxygenLevel} from '../TestingUtils';
+import {CardName} from '../../src/common/cards/CardName';
+import {CardPricer} from '../../src/server/bots/CardPricer';
 
 describe('CardPricer', () => {
   it('a good production card early is worth more than it costs', () => {
@@ -36,6 +38,21 @@ describe('CardPricer', () => {
     expect(wait).gt(0);
     expect(wait).lt(generationsLeft(game));
   });
+
+  for (const run of [
+    {cardName: CardName.SHIPMENT_TO_EARTH, give: {plants: 3, steel: 3}},
+    {cardName: CardName.LOCAL_HEAT_TRAPPING, give: {heat: 5, megacredits: 1}},
+  ] as const) {
+    it('has no effect without what the card spends ' + JSON.stringify(run), () => {
+      const [game, player] = testGame(2);
+      const pricer = new HeuristicBot().pricer;
+      const left = generationsLeft(game);
+      expect(pricer.effect(CardPricer.base(game), game, player, run.cardName, left)).is.undefined;
+      player.stock.override(run.give);
+      // A new cache key, since the first answer is cached.
+      expect(pricer.effect(CardPricer.base(game), game, player, run.cardName, left, 'stocked')).is.not.undefined;
+    });
+  }
 
   it('a terraforming event is worth about its TR less its cost', () => {
     const [game, player] = testGame(2);

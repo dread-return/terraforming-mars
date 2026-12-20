@@ -231,6 +231,25 @@ describe('bots and awards', () => {
     scores.set(player, 3).set(other, 5);
     expect(HeuristicBot.leadsAward(award, player, 1), 'behind').is.false;
   });
+
+  it('wants a wider lead before the last generations', () => {
+    const [/* game */, player, other] = testGame(2);
+    const scores = new Map<IPlayer, number>();
+    const award = {getScore: (p: IPlayer) => scores.get(p) ?? 0};
+    scores.set(player, 8).set(other, 6);
+    expect(HeuristicBot.leadsAward(award, player, 3), 'ahead by 2 late').is.true;
+    expect(HeuristicBot.leadsAward(award, player, 6), 'ahead by 2 early').is.false;
+    scores.set(other, 5);
+    expect(HeuristicBot.leadsAward(award, player, 6), 'ahead by 3 early').is.true;
+  });
+
+  it('may fund the first award mid-game, the others near the end', () => {
+    const [game, player] = testGame(2);
+    const first = HeuristicBot.awardHorizon(game);
+    expect(first).gt(3);
+    game.fundAward(player, game.awards[0]);
+    expect(HeuristicBot.awardHorizon(game)).eq(3);
+  });
 });
 
 describe('bots and double preludes', () => {

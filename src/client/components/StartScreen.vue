@@ -7,7 +7,7 @@
       </div>
       <a class="start-screen-link start-screen-link--new-game" href="new-game" v-i18n>New game</a>
       <a v-if="myGamesEnabled" class="start-screen-link start-screen-link--my-games" href="my-games" v-i18n>My games</a>
-      <a class="start-screen-link start-screen-link--how-to-play" href="https://github.com/terraforming-mars/terraforming-mars/wiki/Rulebooks" target="_blank" v-i18n>How to Play</a>
+      <a v-else class="start-screen-link start-screen-link--how-to-play" href="https://github.com/terraforming-mars/terraforming-mars/wiki/Rulebooks" target="_blank" v-i18n>How to Play</a>
       <a class="start-screen-link start-screen-link--cards-list" href="cards" target="_blank" v-i18n>Cards list</a>
       <a class="start-screen-link start-screen-link--board-game" href="https://boardgamegeek.com/boardgame/167791/terraforming-mars" target="_blank" v-i18n>Board game</a>
       <a class="start-screen-link start-screen-link--about" href="https://github.com/terraforming-mars/terraforming-mars#README" target="_blank" v-i18n>About us</a>
@@ -47,7 +47,7 @@ import { paths } from '@/common/app/paths';
 const previousViewport = ref('');
 const myGamesEnabled = ref(false);
 
-// The link only shows on servers with turn notifications switched on.
+// With turn notifications switched on, My games takes the place of How to Play, so the planets still line up.
 onMounted(async () => {
   try {
     const response = await fetch(paths.API_MY_GAMES);

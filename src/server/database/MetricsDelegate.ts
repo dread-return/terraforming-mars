@@ -1,5 +1,5 @@
 import prometheus from '@prometheus-io/client';
-import {IDatabase, GameIdLedger} from './IDatabase';
+import {IDatabase, GameIdLedger, PushRecord} from './IDatabase';
 import {IGame, Score} from '../IGame';
 import {GameOptions} from '../game/GameOptions';
 import {GameId, ParticipantId} from '../../common/Types';
@@ -158,5 +158,17 @@ export class MetricsDelegate implements IDatabase {
 
   deleteExpiredSessions(): Promise<number> {
     return withDatabaseMetrics('deleteExpiredSessions', () => this.delegate.deleteExpiredSessions());
+  }
+
+  savePushRecord(id: string, data: string): Promise<void> {
+    return withDatabaseMetrics('savePushRecord', () => this.delegate.savePushRecord(id, data));
+  }
+
+  deletePushRecord(id: string): Promise<void> {
+    return withDatabaseMetrics('deletePushRecord', () => this.delegate.deletePushRecord(id));
+  }
+
+  getPushRecords(): Promise<Array<PushRecord>> {
+    return withDatabaseMetrics('getPushRecords', () => this.delegate.getPushRecords());
   }
 }

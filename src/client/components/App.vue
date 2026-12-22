@@ -11,6 +11,7 @@
         </form>
       </dialog>
     </section>
+    <a v-if="showMyGamesLink" class="my-games-back" href="my-games" v-i18n>‹ My games</a>
     <div class="main-container">
       <StartScreen v-if="screen === 'start-screen'" />
       <CreateGameForm
@@ -36,6 +37,7 @@
       <GamesOverview
         v-else-if="screen === 'games-overview'"
       />
+      <MyGames v-else-if="screen === 'my-games'" />
       <CardList v-else-if="screen === 'cards'" />
       <AdminHome v-else-if="screen === 'admin'" />
       <LoginHome v-else-if="screen === 'login-home'" />
@@ -61,6 +63,7 @@ const GameHome = defineAsyncComponent(() => import('@/client/components/GameHome
 const GamesOverview = defineAsyncComponent(() => import('@/client/components/GamesOverview.vue'));
 const Help = defineAsyncComponent(() => import('@/client/components/help/Help.vue'));
 const RulesPage = defineAsyncComponent(() => import('@/client/components/rules/RulesPage.vue'));
+const MyGames = defineAsyncComponent(() => import('@/client/components/mygames/MyGames.vue'));
 const LoginHome = defineAsyncComponent(() => import('@/client/components/auth/LoginHome.vue'));
 const LoadGameForm = defineAsyncComponent(() => import('@/client/components/LoadGameForm.vue'));
 const PlayerHome = defineAsyncComponent(() => import('@/client/components/PlayerHome.vue'));
@@ -72,6 +75,7 @@ import {PlayerViewModel, ViewModel} from '@/common/models/PlayerModel';
 import {SimpleGameModel} from '@/common/models/SimpleGameModel';
 import {SpectatorModel} from '@/common/models/SpectatorModel';
 import {isPlayerId, isSpectatorId} from '@/common/Types';
+import {isStandalone} from '@/client/utils/standalone';
 import {hasShowModal, showModal, windowHasHTMLDialogElement} from './HTMLDialogElementCompatibility';
 
 import dialogPolyfill from 'dialog-polyfill';
@@ -88,6 +92,7 @@ type Screen = 'admin' |
             'help' |
             'load' |
             'login-home' |
+            'my-games' |
             'player-home' |
             'rules' |
             'spectator-home' |
@@ -152,12 +157,17 @@ export default defineComponent({
     Help,
     AdminHome,
     LoginHome,
+    MyGames,
     RulesPage,
     QuickReference,
   },
   computed: {
     participant(): ViewModel | undefined {
       return this.playerView ?? this.spectator;
+    },
+    /** True when a game was opened from the Home Screen icon, which has no back button. */
+    showMyGamesLink(): boolean {
+      return isStandalone() && (this.screen === 'player-home' || this.screen === 'the-end');
     },
     /** The game's options on the game pages, for the quick reference. */
     gameOptions(): GameOptionsModel | undefined {
@@ -205,7 +215,7 @@ export default defineComponent({
       const currentPathname = getLastPathSegment();
       const app = this as unknown as MainAppData;
 
-      const url = 'api/' + path + window.location.search.replace('&noredirect', '');
+      const url = 'api/' + path + window.location.search.replace('&noredirect', '') + (document.hidden ? '&hidden=true' : '');
 
       return fetch(url)
         .then((resp) => {
@@ -305,6 +315,8 @@ export default defineComponent({
         });
     } else if (currentPathname === paths.GAMES_OVERVIEW) {
       app.screen = 'games-overview';
+    } else if (currentPathname === paths.MY_GAMES) {
+      app.screen = 'my-games';
     } else if (currentPathname === paths.NEW_GAME) {
       app.screen = 'create-game-form';
     } else if (currentPathname === paths.LOAD) {
@@ -335,3 +347,20 @@ export default defineComponent({
   },
 });
 </script>
+
+<style lang="less">
+.my-games-back {
+  display: inline-block;
+  /* Clears the sidebar, which is 120px wide on phones. */
+  margin-left: 125px;
+  padding: calc(12px + env(safe-area-inset-top)) 20px 12px;
+  color: #fff;
+  font-size: 34px;
+  text-decoration: none;
+}
+
+.topmost-my-games .main-container {
+  margin-left: 0;
+  padding-left: 0;
+}
+</style>

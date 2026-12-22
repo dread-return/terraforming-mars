@@ -23,6 +23,7 @@ import {processRequest} from '@/server/server/requestProcessor';
 import {timeAsync} from '@/server/utils/timer';
 import {GameLoader} from '@/server/database/GameLoader';
 import {globalInitialize} from '@/server/globalInitialize';
+import {TurnNotifier} from '@/server/notifications/TurnNotifier';
 import {SessionManager} from '@/server/server/auth/SessionManager';
 
 process.on('uncaughtException', (err: unknown) => {
@@ -153,6 +154,7 @@ async function start() {
     console.log(`Administrative routes can be found at admin?serverId=${serverId}`);
   }
   console.log('Server is ready.');
+  TurnNotifier.maybeStart();
 }
 
 try {

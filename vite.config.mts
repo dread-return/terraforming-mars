@@ -1,20 +1,22 @@
+import fs from 'node:fs';
 import path from 'node:path';
 import {defineConfig, type Plugin} from 'vite';
 import vue from '@vitejs/plugin-vue';
 import checker from 'vite-plugin-checker';
 
-// The service worker is empty, but must exist at /sw.js for the notification fallback
-// (WaitingFor.vue uses navigator.serviceWorker.ready). Emit it in builds and serve it in dev.
+// The service worker shows turn notifications, and must be at /sw.js to cover the whole site.
+// Emit it as is in builds and serve it in dev.
 function serviceWorker(): Plugin {
+  const file = path.resolve(import.meta.dirname, 'src/client/sw.js');
   return {
     name: 'terraforming-mars-service-worker',
     generateBundle() {
-      this.emitFile({type: 'asset', fileName: 'sw.js', source: ''});
+      this.emitFile({type: 'asset', fileName: 'sw.js', source: fs.readFileSync(file, 'utf8')});
     },
     configureServer(server) {
       server.middlewares.use('/sw.js', (_req, res) => {
         res.setHeader('Content-Type', 'text/javascript');
-        res.end('');
+        res.end(fs.readFileSync(file, 'utf8'));
       });
     },
   };

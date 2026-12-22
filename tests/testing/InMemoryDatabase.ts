@@ -1,7 +1,7 @@
 import {IGame, Score} from '../../src/server/IGame';
 import {GameOptions} from '../../src/server/game/GameOptions';
 import {SerializedGame} from '../../src/server/SerializedGame';
-import {GameIdLedger, IDatabase} from '../../src/server/database/IDatabase';
+import {GameIdLedger, IDatabase, PushRecord} from '../../src/server/database/IDatabase';
 import {GameId, ParticipantId} from '../../src/common/Types';
 import {Session, SessionId} from '../../src/server/auth/Session';
 import {Clock} from '../../src/common/Timer';
@@ -10,6 +10,7 @@ export class InMemoryDatabase implements IDatabase {
   public games: Map<GameId, Array<SerializedGame | undefined>> = new Map();
   protected completedGames: Map<GameId, Date> = new Map();
   protected sessions: Map<SessionId, Session> = new Map();
+  protected pushRecords: Map<string, string> = new Map();
   private clock: Clock;
 
   constructor(clock: Clock = new Clock()) {
@@ -138,6 +139,17 @@ export class InMemoryDatabase implements IDatabase {
   getSessions(): Promise<Array<Session>> {
     const now = this.clock.now();
     return Promise.resolve(Array.from(this.sessions.values()).filter((e) => e.expirationTimeMillis > now));
+  }
+  savePushRecord(id: string, data: string): Promise<void> {
+    this.pushRecords.set(id, data);
+    return Promise.resolve();
+  }
+  deletePushRecord(id: string): Promise<void> {
+    this.pushRecords.delete(id);
+    return Promise.resolve();
+  }
+  getPushRecords(): Promise<Array<PushRecord>> {
+    return Promise.resolve(Array.from(this.pushRecords, ([id, data]) => ({id, data})));
   }
   deleteExpiredSessions(): Promise<number> {
     const now = this.clock.now();

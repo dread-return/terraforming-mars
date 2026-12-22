@@ -34,6 +34,7 @@ import {PlayerInputModel} from '@/common/models/PlayerInputModel';
 import {playerColorClass} from '@/common/utils/utils';
 import {PlayerViewModel, ViewModel} from '@/common/models/PlayerModel';
 import {getPreferences} from '@/client/utils/PreferencesManager';
+import {isStandalone} from '@/client/utils/standalone';
 import {SoundManager} from '@/client/utils/SoundManager';
 import {WaitingForModel} from '@/common/models/WaitingForModel';
 import {Phase} from '@/common/Phase';
@@ -279,7 +280,7 @@ export default defineComponent({
       // Schedule the next poll only after this one finishes, so responses can't arrive out of order.
       const timer = window.setTimeout(async () => {
         try {
-          const response = await fetch(paths.API_PLAYER + window.location.search);
+          const response = await fetch(paths.API_PLAYER + window.location.search + (document.hidden ? '&hidden=true' : ''));
           if (response.ok) {
             const latest: PlayerViewModel = await response.json();
             playerView.players = latest.players;
@@ -303,6 +304,11 @@ export default defineComponent({
     notify() {
       if (getPreferences().enable_sounds) {
         SoundManager.playActivePlayerSound();
+      }
+
+      // iPhones only have notifications in the Home Screen app, where the server sends them.
+      if (!('Notification' in window) || isStandalone()) {
+        return;
       }
 
       if (Notification.permission !== 'granted') {

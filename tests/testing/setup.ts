@@ -27,6 +27,9 @@ const FAKE_DATABASE: IDatabase = {
   deleteSession: () => Promise.resolve(),
   getSessions: () => Promise.resolve([]),
   deleteExpiredSessions: () => Promise.resolve(0),
+  savePushRecord: () => Promise.resolve(),
+  deletePushRecord: () => Promise.resolve(),
+  getPushRecords: () => Promise.resolve([]),
 };
 
 let databaseUnderTest: IDatabase = FAKE_DATABASE;

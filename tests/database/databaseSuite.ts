@@ -457,6 +457,17 @@ export function describeDatabaseSuite<T extends ITestDatabase>(dtor: DatabaseTes
       });
     }
 
+    it('push records', async () => {
+      await db.savePushRecord('one', 'a');
+      await db.savePushRecord('two', 'b');
+      await db.savePushRecord('one', 'c');
+      expect(await db.getPushRecords()).to.have.deep.members([{id: 'one', data: 'c'}, {id: 'two', data: 'b'}]);
+
+      await db.deletePushRecord('one');
+      await db.deletePushRecord('missing');
+      expect(await db.getPushRecords()).deep.eq([{id: 'two', data: 'b'}]);
+    });
+
     it('stats', async () => {
       const result = await db.stats();
       expect(result).deep.eq(dtor.stats);

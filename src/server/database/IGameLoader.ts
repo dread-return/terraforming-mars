@@ -21,6 +21,10 @@ export interface IGameLoader {
    */
   getGame(id: GameId | PlayerId | SpectatorId, forceLoad?: boolean): Promise<IGame | undefined>;
   /**
+   * Fetches a player's game only if it is already in memory, without counting as a use of it.
+   */
+  getCachedGame(id: PlayerId): Promise<IGame | undefined>;
+  /**
    * Reload a game at a specific version, deleting all versions ahead of it.
    *
    * @param {GameId} gameId the id of the game to retrieve

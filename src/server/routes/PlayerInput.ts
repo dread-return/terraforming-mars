@@ -17,6 +17,7 @@ import {RouteError} from './RouteError';
 import {readBody} from './readBody';
 import {stringToNumber} from '../database/utils';
 import {playBots} from '../bots/BotScheduler';
+import {TurnNotifier} from '@/server/notifications/TurnNotifier';
 
 export const playerInputMetrics = {
   responseInterval: new prometheus.Histogram({
@@ -108,6 +109,7 @@ export class PlayerInput extends Handler {
         player.process(entity);
         responses.writeJson(res, ctx, Server.getPlayerModel(player));
         playBots(player.game);
+        TurnNotifier.getInstance()?.playerSaw(player);
       }
     } catch (e) {
       if (!(e instanceof AppError || e instanceof InputError)) {

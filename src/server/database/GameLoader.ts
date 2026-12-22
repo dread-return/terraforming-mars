@@ -177,6 +177,12 @@ export class GameLoader implements IGameLoader {
     return d.games.get(gameId) !== undefined;
   }
 
+  public async getCachedGame(id: PlayerId): Promise<IGame | undefined> {
+    const d = await this.cache.getGames();
+    const gameId = d.participantIds.get(id);
+    return gameId === undefined ? undefined : d.games.get(gameId);
+  }
+
   public async getGame(id: GameId | PlayerId | SpectatorId, forceLoad: boolean = false): Promise<IGame | undefined> {
     const d = await this.cache.getGames();
     const gameId = isGameId(id) ? id : d.participantIds.get(id);

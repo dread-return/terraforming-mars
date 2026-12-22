@@ -6,6 +6,7 @@
         <div class="start-screen-title-bottom">MARS</div>
       </div>
       <a class="start-screen-link start-screen-link--new-game" href="new-game" v-i18n>New game</a>
+      <a v-if="myGamesEnabled" class="start-screen-link start-screen-link--my-games" href="my-games" v-i18n>My games</a>
       <a class="start-screen-link start-screen-link--how-to-play" href="https://github.com/terraforming-mars/terraforming-mars/wiki/Rulebooks" target="_blank" v-i18n>How to Play</a>
       <a class="start-screen-link start-screen-link--cards-list" href="cards" target="_blank" v-i18n>Cards list</a>
       <a class="start-screen-link start-screen-link--board-game" href="https://boardgamegeek.com/boardgame/167791/terraforming-mars" target="_blank" v-i18n>Board game</a>
@@ -41,8 +42,20 @@ import PreferencesIcon from '@/client/components/PreferencesIcon.vue';
 
 import raw_settings from '@/genfiles/settings.json';
 import * as constants from '@/common/constants';
+import { paths } from '@/common/app/paths';
 
 const previousViewport = ref('');
+const myGamesEnabled = ref(false);
+
+// The link only shows on servers with turn notifications switched on.
+onMounted(async () => {
+  try {
+    const response = await fetch(paths.API_MY_GAMES);
+    myGamesEnabled.value = response.ok && (await response.json()).enabled === true;
+  } catch (err) {
+    console.warn('Unable to check for turn notifications', err);
+  }
+});
 
 // Set the viewport width to width=device-width on the start screen so mobile browsers use their actual CSS viewport width.
 // The current global viewport is width=1260, which prevents the home page from using the device width on phones.

@@ -6,6 +6,7 @@ import {Request} from '../Request';
 import {Response} from '../Response';
 import {RouteError} from './RouteError';
 import {playBots} from '../bots/BotScheduler';
+import {TurnNotifier} from '@/server/notifications/TurnNotifier';
 
 export class ApiPlayer extends Handler {
   public static readonly INSTANCE = new ApiPlayer();
@@ -30,6 +31,10 @@ export class ApiPlayer extends Handler {
       responses.writeJson(res, ctx, Server.getPlayerModel(player));
       // A game loaded after a restart may have a bot waiting. Cheap when there is none.
       playBots(game);
+      // A page in a background tab refreshes itself, but nobody is looking at it.
+      if (ctx.urlParams.stringOrUndefined('hidden') === undefined) {
+        TurnNotifier.getInstance()?.playerSaw(player);
+      }
     } catch (err) {
       console.warn(`unable to find player ${playerId}`, err);
       throw RouteError.notFound();

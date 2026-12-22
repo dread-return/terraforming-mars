@@ -6,7 +6,7 @@ import {GameOptions} from '../game/GameOptions';
 import {GameId, ParticipantId, isGameId, safeCast} from '../../common/Types';
 import {SerializedGame} from '../SerializedGame';
 import {daysAgoToSeconds, postgresUrl, stringToBoolean, stringToNumber} from './utils';
-import {GameIdLedger} from './IDatabase';
+import {GameIdLedger, PushRecord} from './IDatabase';
 import {Session, SessionId} from '../auth/Session';
 import {toID} from '../../common/utils/utils';
 import {databaseMetrics, withDatabaseMetrics} from './MetricsDelegate';
@@ -20,7 +20,7 @@ import {tx} from '@/server/database/tx';
 
 type StoredSerializedGame = Omit<SerializedGame, 'gameOptions' | 'gameLog'> & {logLength: number};
 
-export const POSTGRESQL_TABLES = ['game', 'games', 'game_results', 'participants', 'completed_game', 'session'] as const;
+export const POSTGRESQL_TABLES = ['game', 'games', 'game_results', 'participants', 'completed_game', 'session', 'push_record'] as const;
 
 const POSTGRES_TRIM_COUNT = stringToNumber(process.env.POSTGRES_TRIM_COUNT, 10);
 const DB_COMPRESS_ON_WRITE = stringToBoolean(process.env.DB_COMPRESS_ON_WRITE, false);
@@ -147,6 +147,12 @@ export class PostgreSQL implements IDatabase {
       data varchar not null,
       expiration_time timestamp not null,
       PRIMARY KEY (session_id));
+
+    /* Devices signed up for turn notifications, and the server's own keys for sending them. */
+    CREATE TABLE IF NOT EXISTS push_record(
+      id varchar not null,
+      data text not null,
+      PRIMARY KEY (id));
 
     CREATE INDEX IF NOT EXISTS games_i1 on games(save_id);
     CREATE INDEX IF NOT EXISTS games_i2 on games(created_time);
@@ -550,6 +556,19 @@ export class PostgreSQL implements IDatabase {
   public async deleteExpiredSessions(): Promise<number> {
     const res = await this.pool.query('DELETE FROM session WHERE expiration_time <= $1', [new Date()]);
     return res.rowCount ?? 0;
+  }
+
+  public async savePushRecord(id: string, data: string): Promise<void> {
+    await this.pool.query('INSERT INTO push_record (id, data) VALUES($1, $2) ON CONFLICT (id) DO UPDATE SET data = $2', [id, data]);
+  }
+
+  public async deletePushRecord(id: string): Promise<void> {
+    await this.pool.query('DELETE FROM push_record WHERE id = $1', [id]);
+  }
+
+  public async getPushRecords(): Promise<Array<PushRecord>> {
+    const res = await this.pool.query('SELECT id, data FROM push_record');
+    return res.rows.map((row) => ({id: row.id, data: row.data}));
   }
 
   async getSessions(): Promise<Array<Session>> {

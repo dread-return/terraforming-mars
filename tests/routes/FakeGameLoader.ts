@@ -29,6 +29,9 @@ export class FakeGameLoader implements IGameLoader {
     }
     return Promise.resolve(undefined);
   }
+  public getCachedGame(id: PlayerId): Promise<IGame | undefined> {
+    return this.getGame(id);
+  }
   restoreGameAt(_gameId: string, _saveId: number): Promise<Game> {
     throw new Error('Method not implemented.');
   }

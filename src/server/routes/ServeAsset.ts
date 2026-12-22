@@ -151,9 +151,7 @@ export class ServeAsset extends Handler {
       return {file: fixedFile};
     }
     switch (urlPath) {
-    // sw.js is empty. Although not confirmed, it seems sw.js is necessary
-    // for mobile notifications. If confirmed that it is not necessary, this
-    // can be removed.
+    // The service worker, which shows turn notifications.
     case 'sw.js':
     case '/sw.js':
       return {file: 'build/sw.js'};

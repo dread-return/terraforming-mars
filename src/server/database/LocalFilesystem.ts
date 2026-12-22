@@ -1,4 +1,4 @@
-import {GameIdLedger, IDatabase} from './IDatabase';
+import {GameIdLedger, IDatabase, PushRecord} from './IDatabase';
 import {IGame, Score} from '../IGame';
 import {GameOptions} from '../game/GameOptions';
 import {GameId, isGameId, ParticipantId} from '../../common/Types';
@@ -15,6 +15,7 @@ export class LocalFilesystem implements IDatabase {
   private readonly historyFolder: string;
   private readonly completedFolder: string;
   private readonly sessionsFolder: string;
+  private readonly pushFolder: string;
   public static quiet: boolean = false;
 
   constructor(dbFolder: string = defaultDbFolder) {
@@ -22,11 +23,12 @@ export class LocalFilesystem implements IDatabase {
     this.historyFolder = path.resolve(dbFolder, 'history');
     this.completedFolder = path.resolve(dbFolder, 'completed');
     this.sessionsFolder = path.resolve(dbFolder, 'sessions');
+    this.pushFolder = path.resolve(dbFolder, 'push');
   }
 
   public initialize(): Promise<void> {
     console.log(`Starting local database at ${this.dbFolder}`);
-    const dirs = [this.dbFolder, this.historyFolder, this.completedFolder, this.sessionsFolder];
+    const dirs = [this.dbFolder, this.historyFolder, this.completedFolder, this.sessionsFolder, this.pushFolder];
     for (const folder of dirs) {
       if (!existsSync(folder)) {
         mkdirSync(folder);
@@ -273,6 +275,27 @@ export class LocalFilesystem implements IDatabase {
       }
     }
     return Promise.resolve(sessions);
+  }
+
+  savePushRecord(id: string, data: string): Promise<void> {
+    writeFileSync(path.resolve(this.pushFolder, `${id}.json`), data);
+    return Promise.resolve();
+  }
+
+  deletePushRecord(id: string): Promise<void> {
+    const filename = path.resolve(this.pushFolder, `${id}.json`);
+    if (existsSync(filename)) {
+      unlinkSync(filename);
+    }
+    return Promise.resolve();
+  }
+
+  getPushRecords(): Promise<Array<PushRecord>> {
+    const files = readdirSync(this.pushFolder).filter((name) => name.endsWith('.json'));
+    return Promise.resolve(files.map((name) => ({
+      id: path.basename(name, '.json'),
+      data: readFileSync(path.resolve(this.pushFolder, name)).toString(),
+    })));
   }
 
   private deleteVersion(gameId: GameId, version: number) {

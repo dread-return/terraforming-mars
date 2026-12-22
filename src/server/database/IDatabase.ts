@@ -4,6 +4,9 @@ import {GameId, ParticipantId} from '../../common/Types';
 import {SerializedGame} from '../SerializedGame';
 import {Session, SessionId} from '../auth/Session';
 
+/** Something the turn notifications remember, stored as JSON text. */
+export type PushRecord = {id: string, data: string};
+
 export type GameIdLedger = {gameId: GameId, participantIds: Array<ParticipantId>}
 
 /**
@@ -140,4 +143,9 @@ export interface IDatabase {
      * Remove every expired session, returning how many were removed.
      */
     deleteExpiredSessions(): Promise<number>;
+
+    /** Stores a turn notification record, replacing the one with the same id. */
+    savePushRecord(id: string, data: string): Promise<void>;
+    deletePushRecord(id: string): Promise<void>;
+    getPushRecords(): Promise<Array<PushRecord>>;
 }

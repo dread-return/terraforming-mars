@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import BetterSqlite3 = require('better-sqlite3');
 
-import {GameIdLedger, IDatabase} from './IDatabase';
+import {GameIdLedger, IDatabase, PushRecord} from './IDatabase';
 import {IGame, Score} from '../IGame';
 import {GameOptions} from '../game/GameOptions';
 import {GameId, ParticipantId} from '../../common/Types';
@@ -57,6 +57,7 @@ export class SQLite implements IDatabase {
         expiration_time timestamp not null,
         PRIMARY KEY (session_id)
       )`);
+    await this.asyncRun('CREATE TABLE IF NOT EXISTS push_record(id varchar not null, data text not null, PRIMARY KEY (id))');
   }
 
   public async getPlayerCount(gameId: GameId): Promise<number> {
@@ -273,6 +274,18 @@ export class SQLite implements IDatabase {
     const expired = await this.asyncAll<{session_id: SessionId}>('SELECT session_id FROM session where expiration_time <= ?', [Date.now() / 1000]);
     await this.asyncRun('DELETE FROM session where expiration_time <= ?', [Date.now() / 1000]);
     return expired.length;
+  }
+
+  public async savePushRecord(id: string, data: string): Promise<void> {
+    await this.asyncRun('INSERT INTO push_record (id, data) VALUES(?, ?) ON CONFLICT (id) DO UPDATE SET data = excluded.data', [id, data]);
+  }
+
+  public async deletePushRecord(id: string): Promise<void> {
+    await this.asyncRun('DELETE FROM push_record WHERE id = ?', [id]);
+  }
+
+  public getPushRecords(): Promise<Array<PushRecord>> {
+    return this.asyncAll<PushRecord>('SELECT id, data FROM push_record');
   }
 
   async getSessions(): Promise<Array<Session>> {

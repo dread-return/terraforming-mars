@@ -31,6 +31,7 @@ import {Resource} from '../common/Resource';
 import {CardResource} from '../common/CardResource';
 import {SelectCard} from './inputs/SelectCard';
 import {SellPatentsStandardProject} from './cards/base/standardProjects/SellPatentsStandardProject';
+import {SellPostludesStandardProject} from './cards/postludes/SellPostludesStandardProject';
 import {SimpleDeferredAction} from './deferredActions/DeferredAction';
 import {Priority} from './deferredActions/Priority';
 import {SelectPaymentDeferred} from './deferredActions/SelectPaymentDeferred';
@@ -2179,6 +2180,12 @@ export class Player implements IPlayer {
     const sellPatents = new SellPatentsStandardProject();
     if (sellPatents.canAct(this)) {
       action.options.push(sellPatents.action(this));
+    }
+
+    // Sell postludes
+    const sellPostludes = new SellPostludesStandardProject();
+    if (sellPostludes.canAct(this)) {
+      action.options.push(sellPostludes.action(this));
     }
 
     // Propose undo action only if you have done one action this turn

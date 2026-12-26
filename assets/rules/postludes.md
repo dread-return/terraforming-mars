@@ -11,7 +11,7 @@ Postludes are upgrades for your tiles. During the game you earn postlude cards a
 - 42 postlude cards in their own deck: 18 city, 9 greenery and 15 ocean postludes
 - Postlude tiles on the board, each with its own art
 - 2 new card resources: food and probiotics
-- A **Sell Postludes** standard project
+- A **Sell postludes** action
 
 ## Setting up
 
@@ -52,7 +52,7 @@ Each tile can only hold one postlude. The tile underneath keeps counting as what
 
 Postludes score the VP printed on them. Ocean postludes also give a bonus, printed on the card, to whoever places a tile next to them.
 
-**Selling postludes.** Postludes don't count for Sell Patents. Instead, the **Sell Postludes** standard project lets you discard any number of postludes from your hand for 3 M€ each.
+**Selling postludes.** Postludes don't count for Sell Patents. Instead, **Sell postludes** is its own option in the action menu, just below Sell patents: discard any number of postludes from your hand for 3 M€ each.
 
 ## The cards
 

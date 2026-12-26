@@ -11,6 +11,7 @@ import {POSTLUDE_CARD_NAMES, HELD_OUT_POSTLUDES, HIGH_ORBIT_POSTLUDES, isPostlud
 import {CardName} from '../../src/common/cards/CardName';
 import {SellPostludesStandardProject} from '../../src/server/cards/postludes/SellPostludesStandardProject';
 import {SellPatentsStandardProject} from '../../src/server/cards/base/standardProjects/SellPatentsStandardProject';
+import {Algae} from '@/server/cards/base/Algae';
 import {MiningDepot} from '../../src/server/cards/postludes/MiningDepot';
 import {Scientist} from '../../src/server/awards/Scientist';
 import {Phase} from '../../src/common/Phase';
@@ -149,6 +150,22 @@ describe('Postludes', () => {
       expect(player.megaCredits).eq(2 * POSTLUDE_SELL_VALUE);
       expect(player.cardsInHand).is.empty;
       expect(game.postludes!.deck.discardPile).to.include.members([a, b]);
+    });
+
+    it('Sell Postludes is its own action, not one of the standard projects', () => {
+      const [a, b] = game.postludes!.deck.drawN(game, 2);
+      const patent = new Algae();
+      player.cardsInHand = [a, patent, b];
+      player.megaCredits = 0;
+      expect(player.getStandardProjectOption().cards.map((c) => c.name)).does.not.include(CardName.SELL_POSTLUDES_STANDARD_PROJECT);
+
+      const option = player.getActions().options.find((o) => o.title === 'Sell postludes');
+      const selectCard = cast(option, SelectCard);
+      expect(selectCard.cards).deep.eq([a, b]);
+      selectCard.process({type: 'card', cards: [b.name]});
+
+      expect(player.megaCredits).eq(POSTLUDE_SELL_VALUE);
+      expect(player.cardsInHand).deep.eq([a, patent]);
     });
 
     it('Sell Postludes needs a postlude', () => {

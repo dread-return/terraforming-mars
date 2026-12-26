@@ -2104,8 +2104,9 @@ export class Game implements IGame, Logger {
       .getStandardProjects()
       .filter((card) => {
         switch (card.name) {
-        // sell patents is not displayed as a card
+        // Selling patents and postludes aren't displayed as cards. They are their own options in the action menu.
         case CardName.SELL_PATENTS_STANDARD_PROJECT:
+        case CardName.SELL_POSTLUDES_STANDARD_PROJECT:
           return false;
           // For buffer gas, show ONLY IF in solo AND 63TR mode
         case CardName.BUFFER_GAS_STANDARD_PROJECT:

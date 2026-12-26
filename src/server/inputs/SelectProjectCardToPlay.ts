@@ -1,11 +1,11 @@
 import {CardModel} from '../../common/models/CardModel';
 import {Payment} from '../../common/inputs/Payment';
 import {IProjectCard} from '../cards/IProjectCard';
-import {Units} from '../../common/Units';
 import {MoonExpansion} from '../moon/MoonExpansion';
 import {IPlayer} from '../IPlayer';
 import {Config, SelectCardToPlay} from './SelectCardToPlay';
 import {Tag} from '../../common/cards/Tag';
+import {ResourcesAsMoney} from '@/server/cards/epic/ResourcesAsMoney';
 
 /** Steel/titanium rules for this card that its tags alone don't show (sent to the client's payment widget). */
 function paymentOverrides(player: IPlayer, card: IProjectCard): NonNullable<CardModel['paymentOverrides']> | undefined {
@@ -53,9 +53,7 @@ export class SelectProjectCardToPlay extends SelectCardToPlay<IProjectCard> {
         return [
           card.name,
           {
-            reserveUnits: card.reserveUnits ?
-              MoonExpansion.adjustedReserveCosts(player, card) :
-              Units.EMPTY,
+            reserveUnits: ResourcesAsMoney.reserveUnitsFor(player, card.name, MoonExpansion.adjustedReserveCosts(player, card)),
             paymentOverrides: paymentOverrides(player, card),
           },
         ];

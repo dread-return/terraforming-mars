@@ -1,4 +1,5 @@
 import {EpicHooks} from '../cards/epic/EpicHooks';
+import {ResourcesAsMoney} from '../cards/epic/ResourcesAsMoney';
 import {BasePlayerInput} from '../PlayerInput';
 import {isPayment, Payment} from '../../common/inputs/Payment';
 import {IProjectCard} from '../cards/IProjectCard';
@@ -77,6 +78,7 @@ export abstract class SelectCardToPlay<T extends IProjectCard | IStandardProject
       shipyardOre: player.getSpendable('shipyardOre'),
       epicResources: player.getSpendable('epicResources'),
       epicResourceType: EpicHooks.epicPaymentResource(player),
+      moneyResources: ResourcesAsMoney.of(player),
       auroraiData: player.getSpendable('auroraiData'),
       spireScience: player.getSpendable('spireScience'),
     };
@@ -108,7 +110,7 @@ export abstract class SelectCardToPlay<T extends IProjectCard | IStandardProject
       throw new InputError(`${reserveUnits.titanium} units of titanium must be reserved for ${input.card}`);
     }
     if (reserveUnits.plants + input.payment.plants > this.player.plants) {
-      throw new InputError(`${reserveUnits.titanium} units of plants must be reserved for ${input.card}`);
+      throw new InputError(`${reserveUnits.plants} units of plants must be reserved for ${input.card}`);
     }
     const card = this.cards[cardIndex];
 

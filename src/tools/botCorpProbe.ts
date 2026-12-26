@@ -24,9 +24,11 @@ const PAYING_CORPS: ReadonlyArray<CardName> = [
   CardName.SPIRE, CardName.SOYLENT_SEEDLING_SYSTEMS, CardName.AURORAI, CardName.CARBON_NANOSYSTEMS,
   CardName.KUIPER_COOPERATIVE, CardName.PEGASUS_GROUP, CardName.STELLAR_ROBOTICS, CardName.TECHNONAUTS, CardName.XANTHUM,
   CardName.OCEANUS, CardName.SAGA_BIOENGINEERING, CardName.OMNIDRONE_LABS, CardName.MICROFAC,
+  CardName.LE_MARTIAN, CardName.ARBORALISTS, CardName.ARC, CardName.ELM, CardName.TRON, CardName.COLD_FUSION,
 ];
 const EPIC = new Set<CardName>([CardName.PEGASUS_GROUP, CardName.STELLAR_ROBOTICS, CardName.TECHNONAUTS, CardName.XANTHUM,
-  CardName.OCEANUS, CardName.SAGA_BIOENGINEERING, CardName.OMNIDRONE_LABS, CardName.MICROFAC]);
+  CardName.OCEANUS, CardName.SAGA_BIOENGINEERING, CardName.OMNIDRONE_LABS, CardName.MICROFAC,
+  CardName.LE_MARTIAN, CardName.ARBORALISTS, CardName.ARC, CardName.ELM, CardName.TRON, CardName.COLD_FUSION]);
 
 function arg(name: string, fallback: string): string {
   const i = process.argv.indexOf(`--${name}`);

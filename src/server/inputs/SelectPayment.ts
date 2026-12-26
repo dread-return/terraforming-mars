@@ -1,4 +1,5 @@
 import {EpicHooks} from '../cards/epic/EpicHooks';
+import {ResourcesAsMoney} from '../cards/epic/ResourcesAsMoney';
 import {Message} from '../../common/logs/Message';
 import {BasePlayerInput} from '../PlayerInput';
 import {isPayment, Payment, PaymentOptions} from '../../common/inputs/Payment';
@@ -41,6 +42,7 @@ export class SelectPayment extends BasePlayerInput<Payment> {
       epicResources: this.paymentOptions.epicResources === true ? player.getSpendable('epicResources') : 0,
       epicResourceType: EpicHooks.epicPaymentResource(player),
       epicValue: this.epicValue,
+      moneyResources: ResourcesAsMoney.of(player),
 
       floaters: 0,
       microbes: 0,

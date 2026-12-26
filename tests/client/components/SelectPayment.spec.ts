@@ -48,6 +48,20 @@ describe('SelectPayment', () => {
     tester.expectPayment({energy: 5, megacredits: 5});
   });
 
+  it('Uses resources that count as M€ (Epic: Arboralists, ELM)', async () => {
+    const wrapper = setupBill(
+      10,
+      {plants: 5, megacredits: 9},
+      {paymentOptions: {}, moneyResources: {plants: {count: 5, value: 1}, elmInfluence: {count: 2, value: 2}}});
+
+    const tester = new PaymentTester(wrapper);
+    await tester.nextTick();
+    tester.expectPayment({megacredits: 8, plants: 0, elmInfluence: 1});
+
+    await tester.clickMax('elmInfluence');
+    tester.expectPayment({megacredits: 6, plants: 0, elmInfluence: 2});
+  });
+
   it('Uses steel', async () => {
     const wrapper = setupBill(
       10,

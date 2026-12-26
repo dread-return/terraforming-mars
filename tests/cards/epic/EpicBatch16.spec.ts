@@ -23,7 +23,6 @@ import {Tron} from '../../../src/server/cards/epic/Tron';
 import {MarsUniversity} from '../../../src/server/cards/base/MarsUniversity';
 import {Tardigrades} from '../../../src/server/cards/base/Tardigrades';
 import {Algae} from '../../../src/server/cards/base/Algae';
-import {Payment} from '../../../src/common/inputs/Payment';
 
 function withCorp(corp: ICorporationCard, options = {}): [IGame, TestPlayer, TestPlayer] {
   const [game, player, other] = testGame(2, options);
@@ -131,7 +130,7 @@ describe('Epic Corporations batch 16', () => {
     expect(corp.resourceCount).eq(6);
   });
 
-  it('TRON: after it passes, other players add administration or pay 1 M€; administration pays 2 M€', () => {
+  it('TRON: after it passes, other players add administration or pay 1 M€', () => {
     const corp = new Tron();
     const [game, player, other] = withCorp(corp);
     expect(player.cardsInHand).has.length(3);
@@ -150,12 +149,6 @@ describe('Epic Corporations batch 16', () => {
     cast(other.popWaitingFor(), OrOptions).options[1].cb();
     expect(other.megaCredits).eq(4);
     expect(corp.resourceCount).eq(1);
-
-    // Administration pays 2 M€ for cards.
-    corp.resourceCount = 3;
-    expect(EpicHooks.epicPayment(player, new Algae())?.value).eq(2);
-    expect(player.canAfford({cost: 10, epicResources: true} as never)).is.not.undefined;
-    void Payment;
   });
 
   it('TRON: administration fills in missing plants for a greenery', () => {

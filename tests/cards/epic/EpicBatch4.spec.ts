@@ -86,15 +86,11 @@ describe('Epic Corporations batch 4', () => {
     expect(player.megaCredits).eq(0);
   });
 
-  it('ELM: Earth tags add influence, spendable for 2 M€ each', () => {
+  it('ELM: Earth tags add influence', () => {
     const elm = new ELM();
-    const [, player, other] = withCorp(elm);
+    const [, , other] = withCorp(elm);
     other.playCard(fakeCard({name: 'e' as CardName, tags: [Tag.EARTH]}));
     expect(elm.resourceCount).eq(2);
-    const mc = player.megaCredits;
-    const option = cast(EpicHooks.freeActionOption(player), OrOptions).options[0];
-    option.cb()!.cb(2);
-    expect(player.megaCredits).eq(mc + 4);
   });
 
   it('First Wave: the first 4 setup cards are free', () => {

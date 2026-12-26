@@ -102,6 +102,7 @@ import {Mercury} from './mercury/Mercury';
 import {mercuryCanUseSteel} from './mercury/MercuryCards';
 import {IActCard, isActCard} from './mercury/ActCard';
 import {EpicHooks} from './cards/epic/EpicHooks';
+import {ResourcesAsMoney} from './cards/epic/ResourcesAsMoney';
 import {FrenchOpen} from './cards/frenchopen/FrenchOpen';
 import {BotDifficulty} from '../common/game/NewGameConfig';
 import {Crises} from './turmoil/crises/Crises';
@@ -796,9 +797,9 @@ export class Player implements IPlayer {
    * ../..return {number} the number of available megacredits. Which is just a shorthand for megacredits,
    * plus any units of heat available thanks to Helion (and Stormcraft, by proxy).
    */
-  /** Eternity: Powered Steel lets its owner use energy as M€. */
+  /** Eternity's Powered Steel and Epic's Cold Fusion let their owner use energy as M€. */
   public get canUseEnergyAsMegaCredits(): boolean {
-    return this.tableau.has(CardName.POWERED_STEEL) || GigaHooks.energyValue(this) !== undefined;
+    return this.tableau.has(CardName.POWERED_STEEL) || this.tableau.has(CardName.COLD_FUSION) || GigaHooks.energyValue(this) !== undefined;
   }
 
   /** How many M€ one energy is worth when paying. */
@@ -861,6 +862,7 @@ export class Player implements IPlayer {
     if (this.canUseTitaniumAsMegacredits) {
       total += this.titanium * (this.titaniumValue - 1);
     }
+    total += ResourcesAsMoney.total(this);
     return total;
   }
 
@@ -987,7 +989,10 @@ export class Player implements IPlayer {
     const steelValue = EpicHooks.steelValueForCard(this, card);
     // Epic Corporations (Martian Lumber): plants pay as if they were steel.
     const lumberPlants = steel && this.tableau.has(CardName.MARTIAN_LUMBER) ? steelValue ?? this.getSteelValue() : undefined;
-    const plantValues = [martianLumber ? DEFAULT_PAYMENT_VALUES.plants : undefined, omniDronePlants, lumberPlants].filter((v) => v !== undefined);
+    // Epic Corporations (Le Martian, Arboralists): plants pay for anything.
+    const money = ResourcesAsMoney.of(this);
+    const moneyPlants = money.plants?.value;
+    const plantValues = [martianLumber ? DEFAULT_PAYMENT_VALUES.plants : undefined, omniDronePlants, lumberPlants, moneyPlants].filter((v) => v !== undefined);
     return {
       heat: this.canUseHeatAsMegaCredits,
       energy: this.canUseEnergyAsMegaCredits || milkyEnergy !== undefined,
@@ -1011,9 +1016,13 @@ export class Player implements IPlayer {
       grapheneValue: EpicHooks.grapheneValue(this),
       // The best of the plant values that apply. Epic plant payments always send theirs, so the client shows plants
       // for cards without a building tag too.
-      plantsValue: omniDronePlants !== undefined || lumberPlants !== undefined ? Math.max(...plantValues) : undefined,
+      plantsValue: omniDronePlants !== undefined || lumberPlants !== undefined || moneyPlants !== undefined ? Math.max(...plantValues) : undefined,
       energyValue: milkyEnergy,
       epicResources: epic !== undefined,
+      leMartianAnimals: money.leMartianAnimals !== undefined,
+      arcAnimals: money.arcAnimals !== undefined,
+      elmInfluence: money.elmInfluence !== undefined,
+      tronAdministration: money.tronAdministration !== undefined,
       epicValue: epic?.value,
     };
   }
@@ -1021,7 +1030,7 @@ export class Player implements IPlayer {
   public checkPaymentAndPlayCard(selectedCard: IProjectCard, payment: Payment, cardAction: CardAction = 'add') {
     const cardCost = this.getCardCost(selectedCard);
 
-    const reserved = MoonExpansion.adjustedReserveCosts(this, selectedCard);
+    const reserved = ResourcesAsMoney.reserveUnitsFor(this, selectedCard.name, MoonExpansion.adjustedReserveCosts(this, selectedCard));
 
     if (!this.canSpend(payment, reserved)) {
       throw new Error('You do not have that many resources to spend');
@@ -1043,6 +1052,12 @@ export class Player implements IPlayer {
           throw new Error('Cannot spend all microbes to play Soil Enrichment');
         }
       }
+    }
+
+    // Animals on Aeron Genomics that this card uses up can't also pay for it (Le Martian).
+    const animalsUsed = selectedCard.additionalProjectCosts?.aeronGenomicsResources ?? 0;
+    if (payment.leMartianAnimals > 0 && payment.leMartianAnimals + animalsUsed > this.getSpendable('leMartianAnimals')) {
+      throw new Error('Cannot spend that many animals: this card needs some of them');
     }
 
     const totalToPay = this.payingAmount(payment, this.paymentOptionsForCard(selectedCard));
@@ -1081,6 +1096,9 @@ export class Player implements IPlayer {
     if (SpendableResource === 'epicResources') {
       return EpicHooks.epicPaymentSource(this)?.resourceCount ?? 0;
     }
+    if (SpendableResource === 'leMartianAnimals' || SpendableResource === 'arcAnimals' || SpendableResource === 'elmInfluence' || SpendableResource === 'tronAdministration') {
+      return ResourcesAsMoney.of(this)[SpendableResource]?.count ?? 0;
+    }
     // Epic Corporations: graphene on Carbon Nanosystems (Epic) can pay too.
     if (SpendableResource === 'graphene') {
       return this.resourcesOnCard(CARD_FOR_SPENDABLE_RESOURCE.graphene) + this.resourcesOnCard(CardName.CARBON_NANOSYSTEMS_EPIC);
@@ -1114,6 +1132,10 @@ export class Player implements IPlayer {
       }
       if (resource === 'shipyardOre') {
         HighOrbit.spendShipyardOre(this, count);
+        continue;
+      }
+      if (resource === 'leMartianAnimals') {
+        ResourcesAsMoney.spendLeMartianAnimals(this, count);
         continue;
       }
       if (resource === 'epicResources') {
@@ -1611,7 +1633,7 @@ export class Player implements IPlayer {
     return {
       cost,
       ...paymentOptionsForCard,
-      reserveUnits: MoonExpansion.adjustedReserveCosts(this, card),
+      reserveUnits: ResourcesAsMoney.reserveUnitsFor(this, card.name, MoonExpansion.adjustedReserveCosts(this, card)),
       tr: trSource,
     };
   }
@@ -1692,7 +1714,7 @@ export class Player implements IPlayer {
       energy: options?.energyValue ?? this.energyValue,
       plants: options?.plantsValue ?? DEFAULT_PAYMENT_VALUES.plants,
       epicResources: options?.epicValue ?? DEFAULT_PAYMENT_VALUES.epicResources,
-    };
+    } satisfies Record<SpendableResource, number>;
 
     const usable: {[key in SpendableResource]: boolean} = {
       megacredits: true,
@@ -1713,7 +1735,17 @@ export class Player implements IPlayer {
       shipyardOre: options?.shipyardOre ?? false,
       hephaestusAsteroids: options?.hephaestusAsteroids ?? false,
       epicResources: options?.epicResources ?? false,
+      leMartianAnimals: false,
+      arcAnimals: false,
+      elmInfluence: false,
+      tronAdministration: false,
     };
+
+    // Epic Corporations: resources used as M€ for anything (Le Martian, Arboralists, ARC, ELM, TRON).
+    for (const [unit, {value}] of Object.entries(ResourcesAsMoney.of(this)) as Array<[SpendableResource, {value: number}]>) {
+      multiplier[unit] = usable[unit] ? Math.max(multiplier[unit], value) : value;
+      usable[unit] = true;
+    }
 
     // HOOK: Luna Trade Federation
     if (usable.titanium === false && payment.titanium > 0 && this.canUseTitaniumAsMegacredits) {

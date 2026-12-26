@@ -123,6 +123,8 @@ export default defineComponent({
         'titanium',
         'heat',
         'energy',
+        'tronAdministration',
+        'elmInfluence',
         'plants',
         'microbes',
         'floaters',
@@ -136,6 +138,8 @@ export default defineComponent({
         'epicResources',
         'auroraiData',
         'spireScience',
+        'arcAnimals',
+        'leMartianAnimals',
         'megacredits',
       ] as const).filter(this.canUse);
     },
@@ -242,6 +246,10 @@ export default defineComponent({
       if (this.card === undefined) {
         return false;
       }
+      // Epic Corporations: resources that pay for anything (Le Martian, Arboralists, ARC, ELM, TRON).
+      if (this.isMoney(unit)) {
+        return true;
+      }
       const canPayWith = this.card.standardProjectCanPayWith;
       if (canPayWith !== undefined) {
         // Standard project: use explicit payment rules from the server
@@ -282,6 +290,10 @@ export default defineComponent({
         case 'graphene':
         case 'propellantOre':
         case 'hephaestusAsteroids':
+        case 'leMartianAnimals':
+        case 'arcAnimals':
+        case 'elmInfluence':
+        case 'tronAdministration':
           return false;
         default: throw new Error('Unknown unit ' + unit);
         }
@@ -329,6 +341,10 @@ export default defineComponent({
         case 'kuiperAsteroids':
         case 'auroraiData':
         case 'spireScience':
+        case 'leMartianAnimals':
+        case 'arcAnimals':
+        case 'elmInfluence':
+        case 'tronAdministration':
           return false;
         default:
           throw new Error('Unknown unit ' + unit);

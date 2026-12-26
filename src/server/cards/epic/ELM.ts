@@ -45,5 +45,5 @@ export class ELM extends CorporationCard implements ICorporationCard {
       thisCardOwner.addResourceTo(this, {qty: earth, log: true});
     }
   }
-  // Spending is a free conversion in EpicHooks.freeActionOption.
+  // Influence pays like M€: see ResourcesAsMoney.
 }

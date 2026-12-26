@@ -8,11 +8,12 @@ import {SelectCard} from '../../inputs/SelectCard';
 import {SelectPaymentDeferred} from '../../deferredActions/SelectPaymentDeferred';
 import {CardRenderer} from '../render/CardRenderer';
 import {Size} from '../../../common/cards/render/Size';
-import {MoonExpansion} from '../../moon/MoonExpansion';
 import {all, uppercase} from '../Options';
 import {SpecialDesignProxy} from './SpecialDesignProxy';
 import {ICorporationCard} from '../corporation/ICorporationCard';
 import {IHasCheckLoops} from '../ICard';
+import {MoonExpansion} from '../../moon/MoonExpansion';
+import {ResourcesAsMoney} from '@/server/cards/epic/ResourcesAsMoney';
 
 export class Playwrights extends CorporationCard implements ICorporationCard, IHasCheckLoops {
   constructor() {
@@ -122,7 +123,7 @@ export class Playwrights extends CorporationCard implements ICorporationCard, IH
 
           const canAffordOptions = {
             cost: player.getCardCost(card),
-            reserveUnits: MoonExpansion.adjustedReserveCosts(player, card),
+            reserveUnits: ResourcesAsMoney.reserveUnitsFor(player, card.name, MoonExpansion.adjustedReserveCosts(player, card)),
           };
           // Can player.canPlay(card) replace this?
           if (player.canAfford(canAffordOptions) && card.canPlay(player, canAffordOptions)) {

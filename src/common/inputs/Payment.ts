@@ -47,6 +47,11 @@ export const DEFAULT_PAYMENT_VALUES = {
   shipyardOre: 3,
   // The real value depends on the card (see EpicHooks.epicPayment).
   epicResources: 3,
+  leMartianAnimals: 3,
+  // The real value depends on the board (see ResourcesAsMoney).
+  arcAnimals: 1,
+  elmInfluence: 2,
+  tronAdministration: 2,
 } satisfies Record<SpendableResource, number>;
 
 const EMPTY: Readonly<Payment> = {
@@ -68,6 +73,10 @@ const EMPTY: Readonly<Payment> = {
   propellantOre: 0,
   shipyardOre: 0,
   epicResources: 0,
+  leMartianAnimals: 0,
+  arcAnimals: 0,
+  elmInfluence: 0,
+  tronAdministration: 0,
 } as const;
 
 function of(payment: Partial<Payment>) : Payment {
@@ -89,6 +98,10 @@ function of(payment: Partial<Payment>) : Payment {
     propellantOre: payment.propellantOre ?? 0,
     shipyardOre: payment.shipyardOre ?? 0,
     epicResources: payment.epicResources ?? 0,
+    leMartianAnimals: payment.leMartianAnimals ?? 0,
+    arcAnimals: payment.arcAnimals ?? 0,
+    elmInfluence: payment.elmInfluence ?? 0,
+    tronAdministration: payment.tronAdministration ?? 0,
     plants: payment.plants ?? 0,
   };
 }
@@ -112,6 +125,10 @@ const ICONS = {
   propellantOre: ':cr:ore:',
   shipyardOre: ':cr:ore:',
   epicResources: ' corporation resources',
+  leMartianAnimals: ':cr:animal:',
+  arcAnimals: ':cr:animal:',
+  elmInfluence: ':cr:influence:',
+  tronAdministration: ':cr:administration:',
 } satisfies Record<SpendableResource, string>;
 
 const SORTED_FOR_LOG = SPENDABLE_RESOURCES.toSorted(reversed(comparing((key) => DEFAULT_PAYMENT_VALUES[key])));

@@ -40,15 +40,11 @@ function landSpace(game: IGame) {
 }
 
 describe('Epic Corporations batch 10 (conversions)', () => {
-  it('Arboralists: plants as M€; tiles give plants (and 1 M€ for your own)', () => {
+  it('Arboralists: tiles give plants (and 1 M€ for your own)', () => {
     const corp = new Arboralists();
     const [game, player, other] = withCorp(corp);
     expect(player.production.plants).eq(2);
-    player.plants = 3;
-    const mc = player.megaCredits;
-    convert(player, 'plants as M€', 2);
-    expect(player.plants).eq(1);
-    expect(player.megaCredits).eq(mc + 2);
+    player.plants = 1;
 
     game.addTile(other, landSpace(game), {tileType: TileType.GREENERY});
     expect(player.plants).eq(2);

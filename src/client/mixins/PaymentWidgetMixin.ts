@@ -75,7 +75,16 @@ export const PaymentWidgetMixin = defineComponent({
       return ledger;
     },
 
+    /** True when `unit` pays for anything, like M€ (Epic Corporations: Le Martian, Arboralists, ARC, ELM, TRON). */
+    isMoney(unit: SpendableResource): boolean {
+      return this.playerinput.moneyResources?.[unit] !== undefined;
+    },
+
     isGreedy(unit: SpendableResource, rate: number): boolean {
+      // Nothing is gained by using these before M€, unless they are worth more than usual here.
+      if (rate <= (this.playerinput.moneyResources?.[unit]?.value ?? 0)) {
+        return false;
+      }
       if (unit === 'heat' || unit === 'energy') {
         return false;
       }
@@ -113,7 +122,8 @@ export const PaymentWidgetMixin = defineComponent({
           this.playerView.thisPlayer.energyValue ?? DEFAULT_PAYMENT_VALUES[unit];
       case 'plants':
         // Epic Corporations (OmniDrone Labs): plants are worth 2 M€ for science cards.
-        return this.paymentCard()?.paymentOverrides?.plantsValue ?? DEFAULT_PAYMENT_VALUES[unit];
+        // Le Martian and Arboralists: plants pay for anything.
+        return this.paymentCard()?.paymentOverrides?.plantsValue ?? this.playerinput.moneyResources?.plants?.value ?? DEFAULT_PAYMENT_VALUES[unit];
       case 'epicResources':
         // Epic Corporations: each corporation resource's value depends on the card.
         return this.paymentCard()?.paymentOverrides?.epicValue ??
@@ -131,7 +141,7 @@ export const PaymentWidgetMixin = defineComponent({
         // Venus Phase 2: floaters paying for Venus standard projects (Negative Mass Fluids makes them worth more).
         return (this.playerinput.type === 'projectCard' ? this.playerinput.floaterValue : undefined) ?? DEFAULT_PAYMENT_VALUES[unit];
       default:
-        return DEFAULT_PAYMENT_VALUES[unit];
+        return this.playerinput.moneyResources?.[unit]?.value ?? DEFAULT_PAYMENT_VALUES[unit];
       }
     },
     getTitaniumResourceRate(): number {
@@ -145,6 +155,7 @@ export const PaymentWidgetMixin = defineComponent({
     },
     getAvailableUnits(): Record<SpendableResource, number> {
       const thisPlayer = this.playerView.thisPlayer;
+      const money = this.playerinput.moneyResources;
       const units: Record<SpendableResource, number> = {
         megacredits: thisPlayer.megacredits,
         heat: this.available ? this.available.heat : this.availableHeat(),
@@ -164,6 +175,11 @@ export const PaymentWidgetMixin = defineComponent({
         propellantOre: this.playerinput.propellantOre,
         shipyardOre: this.playerinput.shipyardOre,
         epicResources: this.playerinput.epicResources ?? 0,
+        // Animals on Aeron Genomics that the card uses up can't also pay for it.
+        leMartianAnimals: Math.max(0, (money?.leMartianAnimals?.count ?? 0) - (this.card?.additionalProjectCosts?.aeronGenomicsResources ?? 0)),
+        arcAnimals: money?.arcAnimals?.count ?? 0,
+        elmInfluence: money?.elmInfluence?.count ?? 0,
+        tronAdministration: money?.tronAdministration?.count ?? 0,
       };
 
       // Stratospheric Birds requires discarding one floater from any card.

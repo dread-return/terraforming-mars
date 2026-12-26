@@ -57,11 +57,16 @@ export default defineComponent({
         'titanium',
         'heat',
         'energy',
+        'tronAdministration',
+        'elmInfluence',
+        'plants',
         'seeds',
         'auroraiData',
         'kuiperAsteroids',
         'spireScience',
         'epicResources',
+        'arcAnimals',
+        'leMartianAnimals',
         'megacredits',
       ] as const).filter(this.canUse);
     },
@@ -83,7 +88,7 @@ export default defineComponent({
       if (unit === 'titanium') {
         return this.playerinput.paymentOptions.titanium === true || this.playerinput.paymentOptions.lunaTradeFederationTitanium === true;
       }
-      return this.playerinput.paymentOptions[unit] === true;
+      return this.playerinput.paymentOptions[unit] === true || this.isMoney(unit);
     },
     saveData() {
       const paymentForm = this.$refs.paymentForm as {handleSave: () => void} | undefined;

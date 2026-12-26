@@ -48,6 +48,11 @@ export const SPENDABLE_CARD_RESOURCES = [
   // Robotics and Technonauts robots, Xanthum alloy, Oceanus floaters, Saga and OmniDrone animals, Microfac microbes).
   // Which card, what it pays for and how much each is worth come from EpicHooks.epicPayment.
   'epicResources',
+  // Epic Corporations: used as M€ for any payment (see ResourcesAsMoney). Le Martian takes animals from any card.
+  'leMartianAnimals',
+  'arcAnimals',
+  'elmInfluence',
+  'tronAdministration',
 ] as const;
 
 export const SPENDABLE_RESOURCES = [...SPENDABLE_STANDARD_RESOURCES, ...SPENDABLE_CARD_RESOURCES] as const;
@@ -58,6 +63,9 @@ export type SpendableCardResource = typeof SPENDABLE_CARD_RESOURCES[number];
 
 /** Types of resources spent to pay for things. */
 export type SpendableResource = SpendableStandardResource | SpendableCardResource;
+
+/** Resources a player may use as M€ for any payment: how many they have, and what each is worth. */
+export type MoneyResources = Partial<Record<SpendableResource, {count: number, value: number}>>;
 
 export const CARD_FOR_SPENDABLE_RESOURCE = {
   microbes: CardName.PSYCHROPHILES,
@@ -73,4 +81,9 @@ export const CARD_FOR_SPENDABLE_RESOURCE = {
   shipyardOre: CardName.ORBITAL_SHIPYARD,
   // Not used: the card depends on the player's corporation (see Player.getSpendable).
   epicResources: CardName.PEGASUS_GROUP,
+  // The corporation that allows it: the animals come from any card (see ResourcesAsMoney).
+  leMartianAnimals: CardName.LE_MARTIAN,
+  arcAnimals: CardName.ARC,
+  elmInfluence: CardName.ELM,
+  tronAdministration: CardName.TRON,
 } satisfies Record<SpendableCardResource, CardName>;

@@ -12,14 +12,12 @@ import {Phase} from '../../../src/common/Phase';
 import {Payment} from '../../../src/common/inputs/Payment';
 import {TileType} from '../../../src/common/TileType';
 import {ICorporationCard} from '../../../src/server/cards/corporation/ICorporationCard';
-import {OrOptions} from '../../../src/server/inputs/OrOptions';
 import {SelectAmount} from '../../../src/server/inputs/SelectAmount';
 import {SelectPayment} from '../../../src/server/inputs/SelectPayment';
 import {SelectProjectCardToPlay} from '../../../src/server/inputs/SelectProjectCardToPlay';
 import {SelectStandardProjectToPlay} from '../../../src/server/inputs/SelectStandardProjectToPlay';
 import {SelectPaymentDeferred} from '../../../src/server/deferredActions/SelectPaymentDeferred';
 import {EpicHooks} from '../../../src/server/cards/epic/EpicHooks';
-import {LeMartian} from '../../../src/server/cards/epic/LeMartian';
 import {OmniDroneLabs} from '../../../src/server/cards/epic/OmniDroneLabs';
 import {PegasusGroup} from '../../../src/server/cards/epic/PegasusGroup';
 import {StellarRobotics} from '../../../src/server/cards/epic/StellarRobotics';
@@ -191,16 +189,5 @@ describe('Epic Corporations batch 7 (new ways to pay)', () => {
     const far = spaces.find((s) => !game.board.getAdjacentSpaces(first).includes(s) && !game.board.getAdjacentSpaces(next).includes(s) && s !== first && s !== next)!;
     game.simpleAddTile(player, far, {tileType: TileType.CITY});
     expect(corp.getVictoryPoints(player)).eq(2);
-  });
-
-  it('Le Martian: plants convert to 2 M€ and animals to 3 M€ for free', () => {
-    const [, player] = withCorp(new LeMartian());
-    expect(player.plants).eq(2);
-    const options = cast(EpicHooks.freeActionOption(player), OrOptions);
-    const amount = cast(options.options[0].cb(undefined), SelectAmount);
-    const before = player.megaCredits;
-    amount.cb(2);
-    expect(player.plants).eq(0);
-    expect(player.megaCredits).eq(before + 4);
   });
 });

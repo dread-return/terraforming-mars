@@ -1,4 +1,5 @@
 import {EpicHooks} from '../cards/epic/EpicHooks';
+import {ResourcesAsMoney} from '../cards/epic/ResourcesAsMoney';
 import {IPlayer} from '../IPlayer';
 import {SelectPayment} from '../inputs/SelectPayment';
 import {Payment} from '../../common/inputs/Payment';
@@ -35,6 +36,9 @@ export class SelectPaymentDeferred extends DeferredAction<Payment> {
       return false;
     }
     if (this.player.canUseEnergyAsMegaCredits && this.player.energy > 0) {
+      return false;
+    }
+    if (ResourcesAsMoney.total(this.player) > 0) {
       return false;
     }
     if (this.options.canUseSteel && this.player.steel > 0) {

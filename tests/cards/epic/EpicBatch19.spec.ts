@@ -13,10 +13,7 @@ import {ICorporationCard} from '../../../src/server/cards/corporation/ICorporati
 import {OrOptions} from '../../../src/server/inputs/OrOptions';
 import {SelectCard} from '../../../src/server/inputs/SelectCard';
 import {SelectSpace} from '../../../src/server/inputs/SelectSpace';
-import {SelectOption} from '../../../src/server/inputs/SelectOption';
-import {SelectAmount} from '../../../src/server/inputs/SelectAmount';
 import {Space} from '../../../src/server/boards/Space';
-import {EpicHooks} from '../../../src/server/cards/epic/EpicHooks';
 import {Arc} from '../../../src/server/cards/epic/Arc';
 import {NeithEnterprise} from '../../../src/server/cards/epic/NeithEnterprise';
 import {SovietMars} from '../../../src/server/cards/epic/SovietMars';
@@ -43,13 +40,8 @@ function openSpace(game: IGame, exclude: Array<Space> = []): Space {
     board.getAdjacentSpaces(space).every((s) => s.spaceType === SpaceType.LAND && s.tile === undefined && s.player === undefined && !exclude.includes(s)))!;
 }
 
-function freeOption(player: TestPlayer, prefix: string): SelectOption | undefined {
-  const free = EpicHooks.freeActionOption(player);
-  return free === undefined ? undefined : cast(free, OrOptions).options.find((o) => String(o.title).startsWith(prefix)) as SelectOption | undefined;
-}
-
 describe('Epic Corporations batch 19', () => {
-  it('ARC: moves animals onto greeneries and spends animals for 1 M€ per populated greenery', () => {
+  it('ARC: moves animals onto greeneries, which then count as populated', () => {
     const corp = new Arc();
     const [game, player] = withCorp(corp);
     expect(corp.resourceCount).eq(2);
@@ -69,14 +61,6 @@ describe('Epic Corporations batch 19', () => {
     expect(corp.data.tiles).deep.eq([g1.id, g2.id]);
     expect(corp.resourceCount).eq(1);
     expect(corp.populated(player)).deep.eq({greeneries: 2, oceans: 0});
-
-    const mc = player.megaCredits;
-    const spend = freeOption(player, 'ARC: spend animals for 2 M€')!.cb(undefined);
-    if (spend instanceof SelectAmount) {
-      spend.cb(1);
-    }
-    expect(player.megaCredits).eq(mc + 2);
-    expect(corp.resourceCount).eq(0);
   });
 
   it('Neith Enterprise: city on Neith HQ; off-Mars cities raise its M€ production; action looks at X cards', () => {

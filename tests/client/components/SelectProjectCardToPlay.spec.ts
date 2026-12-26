@@ -554,6 +554,36 @@ describe('SelectProjectCardToPlay', () => {
     expect(wrapper.find('[data-test="energy"]').exists()).is.true;
   });
 
+  it('Epic Corporations: Le Martian pays with plants and animals only when M€ run short', async () => {
+    const wrapper = setupCardForPurchase(
+      CardName.BIRDS, 10,
+      {megacredits: 5, plants: 2},
+      {moneyResources: {plants: {count: 2, value: 2}, leMartianAnimals: {count: 4, value: 3}}},
+      {paymentOverrides: {plants: true, plantsValue: 2}});
+
+    const tester = new PaymentTester(wrapper);
+    await tester.nextTick();
+    tester.expectPayment({megacredits: 3, plants: 2, leMartianAnimals: 1});
+    expect(wrapper.find('.resource-icon--epic-animal').exists()).is.true;
+
+    await tester.clickMax('leMartianAnimals');
+    tester.expectPayment({megacredits: 0, plants: 2, leMartianAnimals: 3});
+  });
+
+  it('Epic Corporations: Le Martian plants and animals pay for standard projects', async () => {
+    const wrapper = setupCardForPurchase(
+      CardName.POWER_PLANT_STANDARD_PROJECT, 11,
+      {megacredits: 11, plants: 3},
+      {moneyResources: {plants: {count: 3, value: 2}, leMartianAnimals: {count: 2, value: 3}}},
+      {canPayWith: {}});
+
+    const tester = new PaymentTester(wrapper);
+    await tester.nextTick();
+    tester.expectPayment({megacredits: 11, plants: 0, leMartianAnimals: 0});
+    await tester.clickPlus('plants');
+    tester.expectPayment({megacredits: 9, plants: 1, leMartianAnimals: 0});
+  });
+
   it('High Orbit: Orbital Shipyard ore pays 3 M€ each for Build Colony', async () => {
     // Build Colony costs 17. 5 M€ and 4 ore (12 M€) cover it.
     const wrapper = setupCardForPurchase(

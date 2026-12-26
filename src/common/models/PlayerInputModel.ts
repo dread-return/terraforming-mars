@@ -1,3 +1,4 @@
+import {MoneyResources} from '@/common/inputs/Spendable';
 import {CardResource} from '../CardResource';
 import {InfrastructureSectorModel} from '../highOrbit/HighOrbit';
 import {CardModel} from './CardModel';
@@ -66,6 +67,8 @@ export type SelectProjectCardToPlayModel = BaseInputModel & {
   epicResources?: number;
   /** The kind of those resources, for the payment icon. */
   epicResourceType?: CardResource;
+  /** Epic Corporations: resources that pay for anything, like M€ (Le Martian, Arboralists, ARC, ELM, TRON). */
+  moneyResources?: MoneyResources;
   auroraiData: number;
   spireScience: number;
 }
@@ -98,6 +101,8 @@ export type SelectPaymentModel = BaseInputModel & {
   /** Epic Corporations (Technonauts): corporation resources that can pay, their kind and value. */
   epicResources?: number;
   epicResourceType?: CardResource;
+  /** Epic Corporations: resources that pay for anything, like M€ (Le Martian, Arboralists, ARC, ELM, TRON). */
+  moneyResources?: MoneyResources;
   epicValue?: number;
 
   floaters: 0,

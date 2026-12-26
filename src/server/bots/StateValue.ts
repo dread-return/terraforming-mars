@@ -16,6 +16,7 @@ import {MAXIMUM_HABITAT_RATE, MAXIMUM_LOGISTIC_RATE, MAXIMUM_MINING_RATE} from '
 import {colonyBonusValue} from './ColonyValue';
 import {Tag} from '../../common/cards/Tag';
 import {sum} from '@/common/utils/utils';
+import {ResourcesAsMoney} from '@/server/cards/epic/ResourcesAsMoney';
 
 /**
  * How much a position is worth to one player, in M€. The medium bot compares the value before and after each option
@@ -348,7 +349,7 @@ export function playerValue(game: IGame, player: IPlayer, left: number = generat
   value += player.titanium * WEIGHTS.titanium * stock * titaniumShare;
   value += player.energy * WEIGHTS.energy;
   value += player.heat * heat;
-  value += player.plants * plant;
+  value += player.plants * Math.max(plant, ResourcesAsMoney.plantValue(player) * stock);
 
   value += handValue(game, player, left);
 

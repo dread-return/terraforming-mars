@@ -22,6 +22,7 @@ import {message} from '../../logs/MessageBuilder';
 import {Resource} from '../../../common/Resource';
 import {Message} from '../../../common/logs/Message';
 import {InputError} from '../../inputs/InputError';
+import {ResourcesAsMoney} from '@/server/cards/epic/ResourcesAsMoney';
 
 /** A crisis in play. Each entry of `playerCubes` is one player cube. */
 export type ActiveCrisis = {
@@ -422,6 +423,13 @@ export class Crises {
       }
       if (player.canUseEnergyAsMegaCredits) {
         spendable -= givenUp(Resource.ENERGY) * player.energyValue;
+      }
+      // So do resources that Epic corporations use as M€ (Le Martian, Arboralists, ARC, ELM, TRON).
+      spendable -= givenUp(Resource.PLANTS) * ResourcesAsMoney.plantValue(player);
+      for (const t of chosen) {
+        if (t.card !== undefined) {
+          spendable -= t.amount * ResourcesAsMoney.cardResourceValue(player, t.card);
+        }
       }
       if (remaining > spendable) {
         throw new InputError(`That raises ${credit} M€; the cube costs ${cost} M€ and you can't pay the remaining ${remaining} M€`);

@@ -59,6 +59,10 @@ export default defineComponent({
       case 'spireScience': return 'resource-icon--science';
       case 'auroraiData': return 'resource-icon--auroraidata';
       case 'seeds': return 'resource-icon--seed';
+      case 'leMartianAnimals': return 'resource-icon--epic-animal';
+      case 'arcAnimals': return 'resource-icon--epic-animal';
+      case 'elmInfluence': return 'resource-icon--epic-influence';
+      case 'tronAdministration': return 'resource-icon--epic-administration';
       default: return 'resource-icon--' + this.unit;
       }
     },

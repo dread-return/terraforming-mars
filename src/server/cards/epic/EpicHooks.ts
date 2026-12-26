@@ -81,7 +81,7 @@ function permutations<T>(items: ReadonlyArray<T>): Array<Array<T>> {
 /** Epic corporations whose own resources can pay for some cards (see EpicHooks.epicPayment). */
 export const EPIC_PAYMENT_CORPS: ReadonlyArray<CardName> = [
   CardName.PEGASUS_GROUP, CardName.OMNIDRONE_LABS, CardName.STELLAR_ROBOTICS, CardName.TECHNONAUTS,
-  CardName.XANTHUM, CardName.OCEANUS, CardName.SAGA_BIOENGINEERING, CardName.MICROFAC, CardName.TRON,
+  CardName.XANTHUM, CardName.OCEANUS, CardName.SAGA_BIOENGINEERING, CardName.MICROFAC,
   CardName.UN_VENUS_INITIATIVE,
 ];
 
@@ -876,7 +876,7 @@ export class EpicHooks {
    * holding them and what each is worth for `card`, or undefined when none can pay for it.
    */
   public static epicPayment(player: IPlayer, card: ICard): {source: ICard, value: number} | undefined {
-    for (const name of EPIC_PAYMENT_CORPS) {
+    for (const name of EpicHooks.epicPaymentCorps(player)) {
       const source = player.tableau.get(name);
       if (source === undefined || source.resourceCount === 0) {
         continue;
@@ -889,9 +889,16 @@ export class EpicHooks {
     return undefined;
   }
 
+  /** With Le Martian, animals on OmniDrone Labs and Saga already pay at least as much for everything. */
+  private static epicPaymentCorps(player: IPlayer): ReadonlyArray<CardName> {
+    return player.tableau.has(CardName.LE_MARTIAN) ?
+      EPIC_PAYMENT_CORPS.filter((name) => name !== CardName.OMNIDRONE_LABS && name !== CardName.SAGA_BIOENGINEERING) :
+      EPIC_PAYMENT_CORPS;
+  }
+
   /** The corporation whose resources the `epicResources` payment unit spends. */
   public static epicPaymentSource(player: IPlayer): ICard | undefined {
-    for (const name of EPIC_PAYMENT_CORPS) {
+    for (const name of EpicHooks.epicPaymentCorps(player)) {
       const source = player.tableau.get(name);
       if (source !== undefined && source.resourceCount > 0) {
         return source;
@@ -902,7 +909,7 @@ export class EpicHooks {
 
   /** The kind of resource the player's paying corporation holds (for the payment icon). */
   public static epicPaymentResource(player: IPlayer): CardResource | undefined {
-    for (const name of EPIC_PAYMENT_CORPS) {
+    for (const name of EpicHooks.epicPaymentCorps(player)) {
       const source = player.tableau.get(name);
       if (source !== undefined) {
         return source.resourceType;
@@ -931,8 +938,6 @@ export class EpicHooks {
       return has(Tag.ANIMAL) ? 3 : undefined;
     case CardName.MICROFAC:
       return card.type === CardType.STANDARD_PROJECT ? 3 : undefined;
-    case CardName.TRON:
-      return 2;
     case CardName.UN_VENUS_INITIATIVE:
       return EpicHooks.raisesVenus(card) ? 1 : undefined;
     default:
@@ -1077,7 +1082,11 @@ export class EpicHooks {
     return parameter === GlobalParameter.TEMPERATURE && player.tableau.has(CardName.CRYO);
   }
 
-  /** Free conversions that don't use an action (Nitrogen'r'us, Prefab-U-Haus). */
+  /**
+   * Free conversions that don't use an action (Nitrogen'r'us, Prefab-U-Haus).
+   *
+   * Resources that are simply used as M€ (Le Martian, ELM...) aren't here: they pay directly, see ResourcesAsMoney.
+   */
   public static freeActionOption(player: IPlayer): PlayerInput | undefined {
     const options: Array<SelectOption> = [];
     if (player.tableau.has(CardName.NITROGEN_R_US) && player.titanium >= 3 && player.canAfford({cost: 0, tr: {tr: 1}})) {
@@ -1099,16 +1108,6 @@ export class EpicHooks {
         return undefined;
       }));
     }
-    const elm = player.tableau.get(CardName.ELM);
-    if (elm !== undefined && elm.resourceCount > 0) {
-      options.push(new SelectOption('ELM: spend influence for 2 M€ each', 'Spend').andThen(() =>
-        new SelectAmount('How much influence?', 'Spend', 1, elm.resourceCount, true).andThen((x) => {
-          player.freeActionTaken = true;
-          player.removeResourceFrom(elm, x, {log: true});
-          player.stock.add(Resource.MEGACREDITS, 2 * x, {log: true});
-          return undefined;
-        })));
-    }
     // General Alliance: look at the preludes waiting on the card.
     const alliance = player.tableau.get(CardName.GENERAL_ALLIANCE);
     if (alliance !== undefined && dataOf<{preludes?: Array<CardName>}>(alliance).preludes?.length) {
@@ -1128,13 +1127,6 @@ export class EpicHooks {
           player.freeActionTaken = true;
           return undefined;
         })));
-    }
-    // Arboralists: plants as M€ (not the other way round).
-    if (player.tableau.has(CardName.ARBORALISTS) && player.plants > 0) {
-      options.push(EpicHooks.conversion(player, 'Arboralists: use plants as M€', player.plants, (x) => {
-        player.stock.deduct(Resource.PLANTS, x, {log: true});
-        player.stock.add(Resource.MEGACREDITS, x, {log: true});
-      }));
     }
     // Evergreen Energy: plants as energy (not the other way round).
     if (player.tableau.has(CardName.EVERGREEN_ENERGY) && player.plants > 0) {
@@ -1202,16 +1194,10 @@ export class EpicHooks {
         }));
       }
     }
-    // ARC: spend animals here as 1 M€ per populated greenery, or 1 plant per 2 populated oceans.
+    // ARC: spend animals here as 1 plant per 2 populated oceans. As M€, they pay directly (see ResourcesAsMoney).
     const arc = player.tableau.get(CardName.ARC);
     if (arc !== undefined && arc.resourceCount > 0) {
-      const {greeneries, oceans} = (arc as unknown as {populated(p: IPlayer): {greeneries: number, oceans: number}}).populated(player);
-      if (greeneries > 0) {
-        options.push(EpicHooks.conversion(player, `ARC: spend animals for ${greeneries} M€ each`, arc.resourceCount, (x) => {
-          player.removeResourceFrom(arc, x, {log: true});
-          player.stock.add(Resource.MEGACREDITS, x * greeneries, {log: true});
-        }));
-      }
+      const {oceans} = (arc as unknown as {populated(p: IPlayer): {oceans: number}}).populated(player);
       if (oceans >= 2) {
         const plants = Math.floor(oceans / 2);
         options.push(EpicHooks.conversion(player, `ARC: spend animals for ${plants} plant(s) each`, arc.resourceCount, (x) => {
@@ -1220,35 +1206,12 @@ export class EpicHooks {
         }));
       }
     }
-    // Cold Fusion: sell energy for 1 M€ each.
+    // Cold Fusion: sell energy for 1 M€ each. Energy also pays directly; selling keeps the M€ for later generations.
     if (player.tableau.has(CardName.COLD_FUSION) && player.energy > 0) {
       options.push(EpicHooks.conversion(player, 'Cold Fusion: sell energy for 1 M€ each', player.energy, (x) => {
         player.stock.deduct(Resource.ENERGY, x, {log: true});
         player.stock.add(Resource.MEGACREDITS, x, {log: true});
       }));
-    }
-    // Le Martian: plants as 2 M€ and animals from your cards as 3 M€.
-    if (player.tableau.has(CardName.LE_MARTIAN)) {
-      if (player.plants > 0) {
-        options.push(new SelectOption('Le Martian: use plants as 2 M€ each', 'Convert').andThen(() =>
-          new SelectAmount('How many plants?', 'Convert', 1, player.plants, true).andThen((x) => {
-            player.freeActionTaken = true;
-            player.stock.deduct(Resource.PLANTS, x, {log: true});
-            player.stock.add(Resource.MEGACREDITS, 2 * x, {log: true});
-            return undefined;
-          })));
-      }
-      const animalCards = player.getCardsWithResources(CardResource.ANIMAL);
-      if (animalCards.length > 0) {
-        options.push(new SelectOption('Le Martian: use animals from your cards as 3 M€ each', 'Convert').andThen(() =>
-          new SelectCard('Take animals from', 'Select', animalCards).andThen(([card]) =>
-            new SelectAmount('How many animals?', 'Convert', 1, card.resourceCount, true).andThen((x) => {
-              player.freeActionTaken = true;
-              player.removeResourceFrom(card, x, {log: true});
-              player.stock.add(Resource.MEGACREDITS, 3 * x, {log: true});
-              return undefined;
-            }))));
-      }
     }
     const microbes = player.getResourceCount(CardResource.MICROBE);
     if (player.tableau.has(CardName.HEINDL_AQUATIC) && microbes > 0) {

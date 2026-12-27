@@ -678,6 +678,7 @@ export class Player implements IPlayer {
     }
 
     if (count > 0) {
+      Eternity.onResourceGained(this);
       for (const playedCard of this.tableau) {
         for (let i = 0; i < FrenchOpen.effectMultiplier(this, playedCard); i++) {
           playedCard.onResourceAdded?.(this, card, count);

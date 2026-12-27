@@ -8,6 +8,7 @@ import {Board} from '../../boards/Board';
 import {BoardType} from '../../boards/BoardType';
 import {SelectResource} from '../../inputs/SelectResource';
 import {Size} from '../../../common/cards/render/Size';
+import {Eternity} from '@/server/cards/eternity/Eternity';
 
 export class EbonyProject extends PreludeCard {
   constructor() {
@@ -36,6 +37,7 @@ export class EbonyProject extends PreludeCard {
     if (cardOwner !== activePlayer || boardType !== BoardType.MARS || !Board.isGreenerySpace(space)) {
       return;
     }
+    Eternity.onResourceGained(cardOwner);
     cardOwner.defer(new SelectResource('Ebony Project: gain 1 standard resource').andThen((unit) => {
       cardOwner.stock.add(unit, 1, {log: true, from: {card: this}});
       return undefined;

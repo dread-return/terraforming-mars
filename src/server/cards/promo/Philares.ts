@@ -11,6 +11,7 @@ import {all} from '../Options';
 import {SelectResources} from '../../inputs/SelectResources';
 import {message} from '../../logs/MessageBuilder';
 import {ICorporationCard} from '../corporation/ICorporationCard';
+import {Eternity} from '@/server/cards/eternity/Eternity';
 
 const HELP_TEXT = `
 Philares's effect does not trigger when tiles are placed on The Moon. This is an intentional decision to prevent it from being overpowered.
@@ -63,6 +64,7 @@ export class Philares extends CorporationCard implements ICorporationCard {
 
     const count = eligibleTiles.length;
     if (count > 0) {
+      Eternity.onResourceGained(cardOwner);
       cardOwner.defer(() => {
         cardOwner.game.log('${0} must select ${1} bonus resource(s) from ${2}\' ability', (b) => b.player(cardOwner).number(count).card(this));
         return new SelectResources(message('Gain ${0} standard resources', (b) => b.number(count)), count)

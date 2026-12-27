@@ -21,6 +21,8 @@ import {SpaceType} from '../../common/boards/SpaceType';
 import {TileUpgrade} from '../../common/domesWilderness/DomesWilderness';
 import {sum} from '../../common/utils/utils';
 import {canStackOn} from '../boards/stacking';
+import {Eternity} from '@/server/cards/eternity/Eternity';
+import {Tile} from '@/server/Tile';
 
 /**
  * Rules for Domes and Wilderness (Epic): a dome upgrades one of a player's cities on Mars, a wilderness
@@ -160,12 +162,16 @@ export class DomesWilderness {
    * effect, and it collects the area's bonuses, ocean adjacency and adjacency bonuses like any new tile.
    */
   public static upgrade(player: IPlayer, space: Space, upgrade: TileUpgrade): void {
-    const game = player.game;
     const tile = space.tile;
     if (tile === undefined || !this.upgradeableSpaces(player, upgrade).includes(space)) {
       throw new Error(`Cannot place a ${upgrade} on space ${space.id}`);
     }
 
+    Eternity.whilePlacing(player, space, () => this.placeUpgrade(player, space, tile, upgrade));
+  }
+
+  private static placeUpgrade(player: IPlayer, space: Space, tile: Tile, upgrade: TileUpgrade): void {
+    const game = player.game;
     tile.upgrade = upgrade;
     LogHelper.logBoardTileAction(player, space, upgrade);
 

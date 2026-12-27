@@ -28,6 +28,7 @@ import {Resource} from '../../src/common/Resource';
 import {Space} from '../../src/server/boards/Space';
 import {PowerPlantStandardProject} from '../../src/server/cards/base/standardProjects/PowerPlantStandardProject';
 import {Tardigrades} from '../../src/server/cards/base/Tardigrades';
+import {MiningConversionTechnology} from '@/server/cards/eternity/MiningConversionTechnology';
 import {CardName} from '../../src/common/cards/CardName';
 import {partiesPerPlayer, startPartyDraft} from '../../src/server/turmoil/giga/PartyDraft';
 import {SelectInitialCards} from '../../src/server/inputs/SelectInitialCards';
@@ -631,6 +632,15 @@ describe('Giga Turmoil', () => {
       standard.phase = Phase.ACTION;
       expect(GigaHooks.activePolicy(p)).is.undefined;
     });
+
+    it('Mars First 1: the steel counts for Mining Conversion Technology', () => tilePolicyTest(PartyName.MARS, 'Mp01', (game, player) => {
+      const technology = new MiningConversionTechnology();
+      player.playedCards.push(technology);
+      const space = game.board.getAvailableSpacesOnLand(player)[0];
+      space.bonus = [];
+      game.addCity(player, space);
+      expect(technology.resourceCount).eq(1);
+    }));
 
     it('Mars First 1: 1 steel for a tile on Mars', () => tilePolicyTest(PartyName.MARS, 'Mp01', (game, player) => {
       game.addTile(player, plainSpace(game, player), {tileType: TileType.CITY});

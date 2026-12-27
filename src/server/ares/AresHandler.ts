@@ -23,6 +23,7 @@ import {Units} from '../../common/Units';
 import {PRODUCTION_MINIMUMS} from '../../common/constants';
 import {DomesWilderness} from '../domesWilderness/DomesWilderness';
 import {AdjacencyBonus} from '@/server/ares/AdjacencyBonus';
+import {Eternity} from '@/server/cards/eternity/Eternity';
 
 export class AresHandler {
   private constructor() {}
@@ -134,6 +135,11 @@ export class AresHandler {
           break;
         }
       }
+    }
+
+    // Some of these don't go through the player's stock, or ask which card to add to.
+    if (Eternity.givesResources(player, Array.from(bonuses.multiplicities()).map(([bonus]) => bonus))) {
+      Eternity.onResourceGained(player);
     }
 
     const bonusText = Array.from(bonuses.multiplicities())

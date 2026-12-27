@@ -21,6 +21,7 @@ import {InputError} from '../../inputs/InputError';
 import {message} from '../../logs/MessageBuilder';
 import {IGame} from '../../IGame';
 import {TileType} from '../../../common/TileType';
+import {Space} from '../../boards/Space';
 import {SpaceBonus} from '../../../common/boards/SpaceBonus';
 
 /** Space bonuses that give the player resources. The others give cards, production, tiles and so on. */
@@ -44,6 +45,13 @@ const CARD_RESOURCE_BONUSES: ReadonlyMap<SpaceBonus, CardResource> = new Map([
   [SpaceBonus.ASTEROID, CardResource.ASTEROID],
 ]);
 
+/** A tile being placed, and whether Mining Conversion Technology has already reacted to it. */
+type Placement = {
+  player: IPlayer,
+  space: Space,
+  credited: boolean,
+};
+
 /**
  * Engine hooks for the Eternity fan expansion. Every hook is a no-op unless an Eternity card is in play,
  * so these are safe to call from core code.
@@ -51,6 +59,8 @@ const CARD_RESOURCE_BONUSES: ReadonlyMap<SpaceBonus, CardResource> = new Map([
 export class Eternity {
   /** Tharsis Prototype City: the next tile placed does not collect its space's placement bonus. */
   public static skipNextSpaceBonus = false;
+
+  private static placement: Placement | undefined = undefined;
 
   private static anyoneHas(player: IPlayer, name: CardName): Array<IPlayer> {
     return player.game.players.filter((p) => p.tableau.has(name));
@@ -227,21 +237,75 @@ export class Eternity {
   }
 
   /**
+   * Runs `place`, which puts a tile on `space` for `player` and resolves what the tile triggers.
+   *
+   * Mining Conversion Technology adds 1 science, once, if `player` gains any resource meanwhile. That covers card
+   * effects, party policies and adjacency bonuses as well as the area's own bonus. World Government tiles don't count.
+   */
+  public static whilePlacing(player: IPlayer, space: Space, place: () => void): void {
+    const outer = Eternity.placement;
+    if (outer?.player === player && outer.space === space) {
+      place();
+      return;
+    }
+    Eternity.placement = player.game.phase === Phase.SOLAR ? undefined : {player, space, credited: false};
+    try {
+      place();
+    } finally {
+      Eternity.placement = outer;
+    }
+  }
+
+  /** Runs when `player` gains a standard resource or a resource on a card, or is certain to once a queued step runs. */
+  public static onResourceGained(player: IPlayer): void {
+    Eternity.placementCredit(player)?.();
+  }
+
+  /**
+   * Returns a function that counts a resource gained later towards the tile `player` is placing now.
+   *
+   * It is for effects that ask a question first, where the player may turn the resource down. Undefined when `player`
+   * isn't placing a tile.
+   */
+  public static placementCredit(player: IPlayer): (() => void) | undefined {
+    const placement = Eternity.placement;
+    if (placement === undefined || placement.player !== player) {
+      return undefined;
+    }
+    return () => {
+      if (!placement.credited) {
+        placement.credited = true;
+        Eternity.addMiningConversionScience(player);
+      }
+    };
+  }
+
+  private static addMiningConversionScience(player: IPlayer): void {
+    const technology = player.tableau.get(CardName.MINING_CONVERSION_TECHNOLOGY);
+    if (technology !== undefined) {
+      player.addResourceTo(technology, {qty: 1, log: true});
+    }
+  }
+
+  /** Returns true when any of `bonuses` gives `player` a resource, standard or on a card. */
+  public static givesResources(player: IPlayer, bonuses: ReadonlyArray<SpaceBonus>): boolean {
+    return bonuses.some((bonus) => {
+      const cardResource = CARD_RESOURCE_BONUSES.get(bonus);
+      return RESOURCE_BONUSES.has(bonus) || (cardResource !== undefined && player.getResourceCards(cardResource).length > 0);
+    });
+  }
+
+  /**
    * Runs the effects of gaining placement bonuses, once per placement however much it gave.
    *
    * Mining Conversion Technology adds 1 science for any resources. Martian Plant Fertilizer adds 1 plant for plants.
    * `oceanBonus` is the M€ gained for oceans next to the tile, which is a placement bonus too.
    */
   public static onPlacementBonus(player: IPlayer, bonuses: ReadonlyArray<SpaceBonus>, oceanBonus: number = 0): void {
-    const technology = player.tableau.get(CardName.MINING_CONVERSION_TECHNOLOGY);
-    if (technology !== undefined) {
-      const gainsResources = oceanBonus > 0 || bonuses.some((bonus) => {
-        const cardResource = CARD_RESOURCE_BONUSES.get(bonus);
-        return RESOURCE_BONUSES.has(bonus) || (cardResource !== undefined && player.getResourceCards(cardResource).length > 0);
-      });
-      if (gainsResources) {
-        player.addResourceTo(technology, {qty: 1, log: true});
-      }
+    if (oceanBonus > 0 || Eternity.givesResources(player, bonuses)) {
+      // Outside a tile placement of their own: moving Mars Nomads, or Archi-Tech taking another player's bonus.
+      const credit = Eternity.placementCredit(player) ?? (() => Eternity.addMiningConversionScience(player));
+      credit();
     }
     if (bonuses.includes(SpaceBonus.PLANT)) {
       Eternity.onPlantsGained(player, 'placement');

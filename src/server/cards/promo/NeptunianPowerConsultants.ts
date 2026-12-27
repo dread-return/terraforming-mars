@@ -15,6 +15,7 @@ import {SelectOption} from '../../inputs/SelectOption';
 import {SelectPayment} from '../../inputs/SelectPayment';
 import {Size} from '../../../common/cards/render/Size';
 import {Priority} from '../../deferredActions/Priority';
+import {Eternity} from '@/server/cards/eternity/Eternity';
 
 export class NeptunianPowerConsultants extends Card implements IProjectCard {
   constructor() {
@@ -46,6 +47,7 @@ export class NeptunianPowerConsultants extends Card implements IProjectCard {
   public onTilePlaced(cardOwner: IPlayer, activePlayer: IPlayer, space: Space) {
     const game = cardOwner.game;
     if (Board.isUncoveredOceanSpace(space)) {
+      const credit = Eternity.placementCredit(cardOwner);
       cardOwner.defer(() => {
         if (!cardOwner.canAfford({cost: 5, steel: true})) {
           game.log('${0} cannot afford to use the ${1} effect', (b) => b.player(cardOwner).card(this));
@@ -59,6 +61,7 @@ export class NeptunianPowerConsultants extends Card implements IProjectCard {
             cardOwner.pay(payment);
             cardOwner.production.add(Resource.ENERGY, 1, {log: true});
             cardOwner.addResourceTo(this, {qty: 1, log: true});
+            credit?.();
             return undefined;
           }));
         orOptions.options.push(new SelectOption('Do not use card effect').andThen(() => {

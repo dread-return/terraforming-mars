@@ -89,15 +89,17 @@ export class VenusPhase2Expansion {
       throw new Error('This space is claimed by ' + space.player.name);
     }
 
-    space.tile = tile;
-    if (game.phase !== Phase.SOLAR) {
-      space.player = player;
-      game.grantSpaceBonusesAsPlacement(player, space);
-      Eternity.onPlacementBonus(player, space.bonus);
-    }
-    LogHelper.logTilePlacement(player, space, tile.tileType);
+    Eternity.whilePlacing(player, space, () => {
+      space.tile = tile;
+      if (game.phase !== Phase.SOLAR) {
+        space.player = player;
+        game.grantSpaceBonusesAsPlacement(player, space);
+        Eternity.onPlacementBonus(player, space.bonus);
+      }
+      LogHelper.logTilePlacement(player, space, tile.tileType);
 
-    game.triggerForAllCards((p, c) => c.onTilePlaced?.(p, player, space, BoardType.VENUS));
+      game.triggerForAllCards((p, c) => c.onTilePlaced?.(p, player, space, BoardType.VENUS));
+    });
 
     if (VENUS_TILES.has(tile.tileType)) {
       game.increaseVenusScaleLevel(player, 1);

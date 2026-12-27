@@ -12,6 +12,7 @@ import {SelectOption} from '../../inputs/SelectOption';
 import {Board} from '../../boards/Board';
 import {Space} from '../../boards/Space';
 import {BoardType} from '../../boards/BoardType';
+import {Eternity} from '@/server/cards/eternity/Eternity';
 
 export class TerraformingExperience extends Card implements IProjectCard {
   constructor() {
@@ -49,14 +50,17 @@ export class TerraformingExperience extends Card implements IProjectCard {
     if (!Board.isOceanSpace(space) && !Board.isGreenerySpace(space)) {
       return;
     }
+    const credit = Eternity.placementCredit(cardOwner);
     cardOwner.defer(() => {
       if (this.resourceCount === 0) {
         cardOwner.addResourceTo(this, {qty: 1, log: true});
+        credit?.();
         return undefined;
       }
       return new OrOptions(
         new SelectOption('Add 1 data to Terraforming Experience').andThen(() => {
           cardOwner.addResourceTo(this, {qty: 1, log: true});
+          credit?.();
           return undefined;
         }),
         new SelectOption('Remove 1 data from Terraforming Experience to add 1 asset to an Act').andThen(() => {

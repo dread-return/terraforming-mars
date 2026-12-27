@@ -34,6 +34,7 @@ import {StandardProjectCanPayWith} from '../../common/cards/Types';
 import {Payment} from '../../common/inputs/Payment';
 import {POSTLUDE_ADJACENCY} from '../../common/postludes/PostludeAdjacency';
 import {canStackOn} from '../boards/stacking';
+import {Eternity} from '@/server/cards/eternity/Eternity';
 
 /** Postludes: the postlude deck, and the silver cubes left on each of the seven spaces where one can be gained. */
 export type PostludesState = {
@@ -322,6 +323,7 @@ export class Postludes {
     } else if ('cards' in bonus) {
       player.drawCard(bonus.cards);
     } else {
+      Eternity.onResourceGained(player);
       game.defer(new SimpleDeferredAction(player, () => new SelectResource(message('Gain ${0} standard resource from ${1}', (b) => b.number(bonus.standardResource).cardName(name)))
         .andThen((resource) => {
           player.stock.add(resource, bonus.standardResource, {log: true});

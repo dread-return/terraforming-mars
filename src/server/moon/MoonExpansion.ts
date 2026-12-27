@@ -109,17 +109,19 @@ export class MoonExpansion {
       space.player = player;
     }
 
-    if (game.phase !== Phase.SOLAR) {
-      space.bonus.forEach((spaceBonus) => {
-        game.grantSpaceBonus(player, spaceBonus);
-      });
-      Eternity.onPlacementBonus(player, space.bonus);
-    }
+    Eternity.whilePlacing(player, space, () => {
+      if (game.phase !== Phase.SOLAR) {
+        space.bonus.forEach((spaceBonus) => {
+          game.grantSpaceBonus(player, spaceBonus);
+        });
+        Eternity.onPlacementBonus(player, space.bonus);
+      }
 
-    MoonExpansion.logTilePlacement(player, space, tile.tileType);
+      MoonExpansion.logTilePlacement(player, space, tile.tileType);
 
-    game.triggerForAllCards((p, c) => c.onTilePlaced?.(p, player, space, BoardType.MOON));
-    GigaHooks.onTilePlaced(player, space);
+      game.triggerForAllCards((p, c) => c.onTilePlaced?.(p, player, space, BoardType.MOON));
+      GigaHooks.onTilePlaced(player, space);
+    });
   }
 
   private static logTilePlacement(player: IPlayer, space: Space, tileType: TileType) {

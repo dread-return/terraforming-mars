@@ -120,6 +120,8 @@ import {ExtendedGlobalParameters, migrateExtendedGlobalParameters} from './varia
 import {EpicHooks} from './cards/epic/EpicHooks';
 import {FrenchOpen} from './cards/frenchopen/FrenchOpen';
 import {Crises} from './turmoil/crises/Crises';
+import {GainStock} from '@/server/deferredActions/GainStock';
+import {Units} from '@/common/Units';
 
 // Can be overridden by tests
 let createGameLog: () => Array<LogMessage> = () => [];
@@ -698,7 +700,24 @@ export class Game implements IGame, Logger {
       action.priority = priority;
     }
     this.deferredActions.push(action);
+    if (Game.willGiveResources(action)) {
+      Eternity.onResourceGained(action.player);
+    }
     return action;
+  }
+
+  /** Returns true when `action` is certain to give its player a resource, without asking them first. */
+  private static willGiveResources(action: IDeferredAction<unknown>): boolean {
+    if (action instanceof GainResourcesDeferred) {
+      return action.options.count !== 0;
+    }
+    if (action instanceof GainStock) {
+      return Units.values(action.units).some((value) => value > 0);
+    }
+    if (action instanceof AddResourcesToCard) {
+      return action.options.count !== 0 && action.getCards().length > 0;
+    }
+    return false;
   }
 
   /**
@@ -1663,6 +1682,10 @@ export class Game implements IGame, Logger {
   // addTile applies to the Mars board, but not the Moon board, see MoonExpansion.addTile for placing
   // a tile on The Moon.
   public addTile(player: IPlayer, space: Space, tile: Tile): void {
+    Eternity.whilePlacing(player, space, () => this.addTileInner(player, space, tile));
+  }
+
+  private addTileInner(player: IPlayer, space: Space, tile: Tile): void {
     // Epic Corporations: a city or greenery on an ocean tile (Atlantis, Bolson Construction, Babylonia).
     tile = EpicHooks.convertTile(player, space, tile);
 
@@ -2005,11 +2028,13 @@ export class Game implements IGame, Logger {
     if (Crises.skipTile(player, ['greenery'])) {
       return undefined;
     }
-    this.addTile(player, space, {
-      tileType: TileType.GREENERY,
+    Eternity.whilePlacing(player, space, () => {
+      this.addTile(player, space, {
+        tileType: TileType.GREENERY,
+      });
+      // Turmoil Greens ruling policy
+      PartyHooks.applyGreensRulingPolicy(player, space);
     });
-    // Turmoil Greens ruling policy
-    PartyHooks.applyGreensRulingPolicy(player, space);
 
     if (shouldRaiseOxygen) {
       this.increaseOxygenLevel(player, 1);

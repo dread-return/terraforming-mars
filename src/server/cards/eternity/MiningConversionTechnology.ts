@@ -25,7 +25,7 @@ export class MiningConversionTechnology extends Card implements IProjectCard {
           b.action(undefined, (eb) => eb.resource(CardResource.SCIENCE).startAction.wild(1)).br;
           b.or().br;
           b.action('Spend 1 (or 2) science here for 1 (or 2) of a standard resource.', (eb) => eb.resource(CardResource.SCIENCE, 2).startAction.wild(2)).br;
-          b.effect('When a placement bonus gives you resources: 1 science here.', (eb) => eb.emptyTile().asterix().startEffect.resource(CardResource.SCIENCE));
+          b.effect('When placing a tile gives you resources: 1 science here.', (eb) => eb.emptyTile().asterix().startEffect.resource(CardResource.SCIENCE));
         }),
       },
     });
@@ -45,5 +45,5 @@ export class MiningConversionTechnology extends Card implements IProjectCard {
     }
     return new OrOptions(new SelectOption('Remove 1 science resource').andThen(() => pick(1)), new SelectOption('Remove 2 science resources').andThen(() => pick(2)));
   }
-  // Science is added in Eternity.onPlacementBonus.
+  // Science is added in Eternity.whilePlacing.
 }

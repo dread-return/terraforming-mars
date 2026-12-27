@@ -6,6 +6,7 @@ import {CrashSiteCleanup} from '../cards/promo/CrashSiteCleanup';
 import {From, isFromPlayer} from '../logs/From';
 import {BaseStock} from './StockBase';
 import {EpicHooks} from '../cards/epic/EpicHooks';
+import {Eternity} from '@/server/cards/eternity/Eternity';
 
 export class Stock extends BaseStock {
   public add(
@@ -63,6 +64,9 @@ export class Stock extends BaseStock {
       this.player.resolveInsurance();
     }
     EpicHooks.onStockChange(this.player, resource, delta, options?.from);
+    if (delta > 0) {
+      Eternity.onResourceGained(this.player);
+    }
   }
 
   /**

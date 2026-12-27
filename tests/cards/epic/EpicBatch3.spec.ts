@@ -259,13 +259,17 @@ describe('Epic Corporations batch 3', () => {
     expect(player.megaCredits).eq(mc + 1 + 2);
   });
 
-  it('Talos Foundation: discard 4 cards for production', () => {
+  it('Talos Foundation: choose a production, then discard 4 cards for it', () => {
     const talos = new TalosFoundation();
     const [game, player] = withCorp(talos);
     player.cardsInHand.push(...game.projectDeck.drawN(game, 4));
-    const choice = cast(cast(talos.action(player), SelectCard).cb(player.cardsInHand.slice()), OrOptions);
-    choice.options[0].cb();
-    expect(player.production.heat).eq(2);
+    const choice = cast(talos.action(player), OrOptions);
+    const plants = choice.options.find((o) => o.title === '+1 M€ and +1 plant production');
+    const discard = cast(plants?.cb(), SelectCard);
+    expect(player.cardsInHand).has.length(4);
+    expect(player.production.plants).eq(0);
+    discard.cb(player.cardsInHand.slice());
+    expect(player.production.asUnits()).deep.include({megacredits: 1, plants: 1, heat: 0});
     expect(player.cardsInHand).is.empty;
   });
 

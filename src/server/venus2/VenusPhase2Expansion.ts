@@ -19,6 +19,7 @@ import {sum} from '../../common/utils/utils';
 import {GameOptions} from '../game/GameOptions';
 import {Random} from '../../common/utils/Random';
 import {Crises} from '../turmoil/crises/Crises';
+import {Eternity} from '@/server/cards/eternity/Eternity';
 
 /** Tile types that can be placed on the Venus map, plus cities placed there by cards. */
 export type VenusTileType = TileType.VENUS_FLOATING_ARRAY | TileType.VENUS_GAS_MINE | TileType.VENUS_HABITAT;
@@ -92,6 +93,7 @@ export class VenusPhase2Expansion {
     if (game.phase !== Phase.SOLAR) {
       space.player = player;
       game.grantSpaceBonusesAsPlacement(player, space);
+      Eternity.onPlacementBonus(player, space.bonus);
     }
     LogHelper.logTilePlacement(player, space, tile.tileType);
 

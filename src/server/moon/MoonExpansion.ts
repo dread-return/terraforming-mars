@@ -23,6 +23,7 @@ import {GameOptions} from '../game/GameOptions';
 import {Board} from '../boards/Board';
 import {GlobalParameter} from '../../common/GlobalParameter';
 import {Crises} from '../turmoil/crises/Crises';
+import {Eternity} from '@/server/cards/eternity/Eternity';
 
 export class MoonExpansion {
   public static readonly MOON_TILES: Set<TileType> = new Set([
@@ -112,6 +113,7 @@ export class MoonExpansion {
       space.bonus.forEach((spaceBonus) => {
         game.grantSpaceBonus(player, spaceBonus);
       });
+      Eternity.onPlacementBonus(player, space.bonus);
     }
 
     MoonExpansion.logTilePlacement(player, space, tile.tileType);

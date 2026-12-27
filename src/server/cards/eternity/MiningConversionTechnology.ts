@@ -8,7 +8,6 @@ import {IProjectCard} from '../IProjectCard';
 import {OrOptions} from '../../inputs/OrOptions';
 import {Resource} from '../../../common/Resource';
 import {SelectOption} from '../../inputs/SelectOption';
-import {Space} from '../../boards/Space';
 import {Tag} from '../../../common/cards/Tag';
 
 export class MiningConversionTechnology extends Card implements IProjectCard {
@@ -26,7 +25,7 @@ export class MiningConversionTechnology extends Card implements IProjectCard {
           b.action(undefined, (eb) => eb.resource(CardResource.SCIENCE).startAction.wild(1)).br;
           b.or().br;
           b.action('Spend 1 (or 2) science here for 1 (or 2) of a standard resource.', (eb) => eb.resource(CardResource.SCIENCE, 2).startAction.wild(2)).br;
-          b.effect('Placement bonus: 1 science here.', (eb) => eb.emptyTile().asterix().startEffect.resource(CardResource.SCIENCE));
+          b.effect('When you gain resources from a placement bonus, add 1 science here.', (eb) => eb.emptyTile().asterix().startEffect.resource(CardResource.SCIENCE));
         }),
       },
     });
@@ -46,9 +45,5 @@ export class MiningConversionTechnology extends Card implements IProjectCard {
     }
     return new OrOptions(new SelectOption('Remove 1 science resource').andThen(() => pick(1)), new SelectOption('Remove 2 science resources').andThen(() => pick(2)));
   }
-  public onStandardResourcePlacementBonus(cardOwner: IPlayer, activePlayer: IPlayer, _space: Space, _resource: Resource) {
-    if (cardOwner === activePlayer) {
-      cardOwner.addResourceTo(this, {qty: 1, log: true});
-    }
-  }
+  // Science is added in Eternity.onPlacementBonus.
 }

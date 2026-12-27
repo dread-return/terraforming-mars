@@ -6,6 +6,7 @@ import {Eternity} from './Eternity';
 import {IPlayer} from '../../IPlayer';
 import {IProjectCard} from '../IProjectCard';
 import {Resource} from '../../../common/Resource';
+import {SpaceBonus} from '../../../common/boards/SpaceBonus';
 import {Space} from '../../boards/Space';
 import {Tag} from '../../../common/cards/Tag';
 
@@ -30,8 +31,9 @@ export class MartianPlantFertilizer extends Card implements IProjectCard {
   public override bespokeCanPlay(player: IPlayer) {
     return player.production.plants >= 1;
   }
-  public onStandardResourcePlacementBonus(cardOwner: IPlayer, activePlayer: IPlayer, _space: Space, resource: Resource) {
-    if (cardOwner === activePlayer && resource === Resource.PLANTS) {
+  // Plants printed on the space are handled in Eternity.onPlacementBonus. This is for plants chosen from a wild bonus.
+  public onStandardResourcePlacementBonus(cardOwner: IPlayer, activePlayer: IPlayer, space: Space, resource: Resource) {
+    if (cardOwner === activePlayer && resource === Resource.PLANTS && !space.bonus.includes(SpaceBonus.PLANT)) {
       Eternity.onPlantsGained(cardOwner, 'placement');
     }
   }

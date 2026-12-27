@@ -21,6 +21,28 @@ import {InputError} from '../../inputs/InputError';
 import {message} from '../../logs/MessageBuilder';
 import {IGame} from '../../IGame';
 import {TileType} from '../../../common/TileType';
+import {SpaceBonus} from '../../../common/boards/SpaceBonus';
+
+/** Space bonuses that give the player resources. The others give cards, production, tiles and so on. */
+const RESOURCE_BONUSES: ReadonlySet<SpaceBonus> = new Set([
+  SpaceBonus.TITANIUM,
+  SpaceBonus.STEEL,
+  SpaceBonus.PLANT,
+  SpaceBonus.HEAT,
+  SpaceBonus.ENERGY,
+  SpaceBonus.MEGACREDITS,
+  SpaceBonus.INCENTIVE_5MC,
+  SpaceBonus.STANDARD_RESOURCE,
+]);
+
+/** Space bonuses that only give something to a player with a card to hold the resource. */
+const CARD_RESOURCE_BONUSES: ReadonlyMap<SpaceBonus, CardResource> = new Map([
+  [SpaceBonus.ANIMAL, CardResource.ANIMAL],
+  [SpaceBonus.MICROBE, CardResource.MICROBE],
+  [SpaceBonus.DATA, CardResource.DATA],
+  [SpaceBonus.SCIENCE, CardResource.SCIENCE],
+  [SpaceBonus.ASTEROID, CardResource.ASTEROID],
+]);
 
 /**
  * Engine hooks for the Eternity fan expansion. Every hook is a no-op unless an Eternity card is in play,
@@ -201,6 +223,28 @@ export class Eternity {
           player.stock.add(Resource.STEEL, n, {log: true});
         }
       }
+    }
+  }
+
+  /**
+   * Runs the effects of gaining placement bonuses, once per placement however much it gave.
+   *
+   * Mining Conversion Technology adds 1 science for any resources. Martian Plant Fertilizer adds 1 plant for plants.
+   * `oceanBonus` is the M€ gained for oceans next to the tile, which is a placement bonus too.
+   */
+  public static onPlacementBonus(player: IPlayer, bonuses: ReadonlyArray<SpaceBonus>, oceanBonus: number = 0): void {
+    const technology = player.tableau.get(CardName.MINING_CONVERSION_TECHNOLOGY);
+    if (technology !== undefined) {
+      const gainsResources = oceanBonus > 0 || bonuses.some((bonus) => {
+        const cardResource = CARD_RESOURCE_BONUSES.get(bonus);
+        return RESOURCE_BONUSES.has(bonus) || (cardResource !== undefined && player.getResourceCards(cardResource).length > 0);
+      });
+      if (gainsResources) {
+        player.addResourceTo(technology, {qty: 1, log: true});
+      }
+    }
+    if (bonuses.includes(SpaceBonus.PLANT)) {
+      Eternity.onPlantsGained(player, 'placement');
     }
   }
 

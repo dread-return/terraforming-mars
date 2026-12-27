@@ -1792,9 +1792,10 @@ export class Game implements IGame, Logger {
   }
 
   private grantPlacementBonusesInner(player: IPlayer, space: Space, coveringExistingTile: boolean) {
+    // Epic Corporations: Archi-Tech takes the bonus of areas next to its marked areas.
+    const recipient = coveringExistingTile || space.spaceType === SpaceType.COLONY ? player : EpicHooks.placementBonusRecipient(player, space);
+    const spaceBonuses = coveringExistingTile ? [] : space.bonus;
     if (!coveringExistingTile) {
-      // Epic Corporations: Archi-Tech takes the bonus of areas next to its marked areas.
-      const recipient = space.spaceType === SpaceType.COLONY ? player : EpicHooks.placementBonusRecipient(player, space);
       this.grantSpaceBonusesAsPlacement(recipient, space);
       // Postludes: Amusement Park doubles the bonus of the spaces around it.
       if (Postludes.doublesPlacementBonus(player, space)) {
@@ -1808,6 +1809,13 @@ export class Game implements IGame, Logger {
     if (oceanAdjacencyBonus > 0) {
       player.stock.add(Resource.MEGACREDITS, oceanAdjacencyBonus);
       this.log('${0} gained ${1}:r:mc: from ${2} ocean(s)', (b) => b.player(player).number(oceanAdjacencyBonus).number(adjacentOceanCount));
+    }
+
+    if (recipient === player) {
+      Eternity.onPlacementBonus(player, spaceBonuses, oceanAdjacencyBonus);
+    } else {
+      Eternity.onPlacementBonus(recipient, spaceBonuses);
+      Eternity.onPlacementBonus(player, [], oceanAdjacencyBonus);
     }
   }
 

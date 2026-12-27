@@ -15,6 +15,7 @@ import {TileType} from '../../../common/TileType';
 import {SpaceId} from '../../../common/Types';
 import {SelectPaymentDeferred} from '../../deferredActions/SelectPaymentDeferred';
 import {SelectSpace} from '../../inputs/SelectSpace';
+import {Eternity} from '@/server/cards/eternity/Eternity';
 
 /** Ids for observatory cities: off-board spaces added during the game. */
 const OBSERVATORY_IDS: ReadonlyArray<SpaceId> = ['c90', 'c91', 'c92', 'c93', 'c94', 'c95', 'c96', 'c97', 'c98', 'c99'];
@@ -79,6 +80,7 @@ export class OrwellObservatories extends ActiveCorporationCard {
       this.data.anchors[id] = anchor.id;
       game.addTile(player, space, {tileType: TileType.OBSERVATORY_CITY, card: this.name});
       game.grantSpaceBonusesAsPlacement(player, anchor);
+      Eternity.onPlacementBonus(player, anchor.bonus);
       return undefined;
     });
   }

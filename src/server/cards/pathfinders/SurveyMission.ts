@@ -10,6 +10,7 @@ import {SelectSpace} from '../../inputs/SelectSpace';
 import {LogHelper} from '../../LogHelper';
 import {digit} from '../Options';
 import {comparing, reversed} from '../../../common/utils/Ordering';
+import {Eternity} from '@/server/cards/eternity/Eternity';
 
 type Triplet = [Space, Space, Space];
 export class SurveyMission extends PreludeCard {
@@ -103,6 +104,7 @@ export class SurveyMission extends PreludeCard {
         LogHelper.logBoardTileAction(player, space, 'claimed');
         if (space.tile === undefined) {
           player.game.grantSpaceBonusesAsPlacement(player, space);
+          Eternity.onPlacementBonus(player, space.bonus);
         }
         player.tableau.get(CardName.MINING_GUILD)?.onTilePlaced?.(player, player, space, BoardType.MARS);
 

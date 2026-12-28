@@ -1363,6 +1363,22 @@
     padding: calc(var(--card-fit-pad) / var(--card-fit)) calc(10px / var(--card-fit)) 0;
   }
 
+  // iPhone and iPad only (the one place that supports -webkit-touch-callout). Safari there may leave text at full size
+  // under `zoom` while shrinking its line height, so lines overlap (WebKit bugs 272351 and 293617).
+  @supports (-webkit-touch-callout: none) {
+    // Enough for every `zoom` on a card since the fix for 293617.
+    -webkit-text-size-adjust: none;
+
+    // Works on every version. The margins take back the room that a transform leaves in the layout.
+    .card-content.card-content--fit {
+      zoom: 1;
+      transform: scale(var(--card-fit));
+      transform-origin: top left;
+      margin-right: calc((var(--card-fit-w) + 20px) * (1 - 1 / var(--card-fit)));
+      margin-bottom: calc((var(--card-fit-h) + var(--card-fit-pad)) * (1 - 1 / var(--card-fit)));
+    }
+  }
+
   &.card-hover-tall:hover .card-content:not(.global-event-card-content),
   &.card-auto-tall .card-content:not(.global-event-card-content) {
     height: auto;

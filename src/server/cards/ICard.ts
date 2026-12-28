@@ -214,6 +214,8 @@ export interface ICard {
   resourceCount: number;
   resourceType?: CardResource;
   protectedResources?: boolean;
+  /** What the card's action does, when it is declared as data. */
+  actionBehavior?: Behavior;
   /** Indicates the tile built, which can be used in a variety of useful ways. */
   tilesBuilt: ReadonlyArray<TileType>;
   /** For Pharmacy Union, the card is effectively out of the game.. CEO uses it to ensure it can't be retriggered.  */

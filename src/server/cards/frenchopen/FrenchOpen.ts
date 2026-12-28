@@ -2,10 +2,10 @@ import {CardName} from '../../../common/cards/CardName';
 import {CardType} from '../../../common/cards/CardType';
 import {Tag} from '../../../common/cards/Tag';
 import {HEAT_FOR_TEMPERATURE} from '../../../common/constants';
-import {TileType} from '../../../common/TileType';
 import {IPlayer} from '../../IPlayer';
 import {ICard} from '../ICard';
 import {IProjectCard} from '../IProjectCard';
+import {TilePlacement} from '@/server/cards/TilePlacement';
 
 /**
  * French Open (fan set): the engine hooks its cards need. Everything here does nothing unless one of
@@ -59,18 +59,9 @@ export class FrenchOpen {
     }
   }
 
-  /** Desertron: true when playing `card` places a tile on Mars other than an ocean. */
+  /** Desertron: true when `card` places a tile on Mars other than an ocean. */
   public static placesNonOceanTile(card: IProjectCard): boolean {
-    const behavior = card.behavior;
-    if (behavior?.city !== undefined || behavior?.greenery !== undefined) {
-      return true;
-    }
-    const tiles: Array<TileType> = [...card.tilesBuilt];
-    if (behavior?.tile !== undefined) {
-      tiles.push(behavior.tile.type);
-    }
-    const moonTiles = new Set<TileType>([TileType.MOON_HABITAT, TileType.MOON_MINE, TileType.MOON_ROAD]);
-    if (tiles.some((t) => t !== TileType.OCEAN && !moonTiles.has(t))) {
+    if ((['greenery', 'city', 'special'] as const).some((kind) => TilePlacement.places(card, kind))) {
       return true;
     }
     // Cards that place a city in their own code still carry a city tag.

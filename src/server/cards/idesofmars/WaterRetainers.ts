@@ -1,3 +1,4 @@
+import {ICard} from '../ICard';
 import {IProjectCard} from '../IProjectCard';
 import {Card} from '../Card';
 import {CardType} from '../../../common/cards/CardType';
@@ -6,7 +7,7 @@ import {Tag} from '../../../common/cards/Tag';
 import {CardRenderer} from '../render/CardRenderer';
 import {IPlayer} from '../../IPlayer';
 import {IStandardProjectCard} from '../IStandardProjectCard';
-import {TileType} from '../../../common/TileType';
+import {TilePlacement} from '@/server/cards/TilePlacement';
 
 export class WaterRetainers extends Card implements IProjectCard {
   constructor() {
@@ -33,24 +34,15 @@ export class WaterRetainers extends Card implements IProjectCard {
     });
   }
 
+  private static discountFor(card: ICard): number {
+    return (TilePlacement.places(card, 'greenery') ? 2 : 0) + (TilePlacement.places(card, 'ocean') ? 3 : 0);
+  }
+
   public override getCardDiscount(_player: IPlayer, card: IProjectCard) {
-    let discount = 0;
-    if (card.behavior?.greenery !== undefined || card.tilesBuilt.includes(TileType.GREENERY)) {
-      discount += 2;
-    }
-    if (card.behavior?.ocean !== undefined || card.tilesBuilt.includes(TileType.OCEAN)) {
-      discount += 3;
-    }
-    return discount;
+    return WaterRetainers.discountFor(card);
   }
 
   public getStandardProjectDiscount(_player: IPlayer, card: IStandardProjectCard): number {
-    if (card.name === CardName.GREENERY_STANDARD_PROJECT) {
-      return 2;
-    }
-    if (card.name === CardName.AQUIFER_STANDARD_PROJECT) {
-      return 3;
-    }
-    return 0;
+    return WaterRetainers.discountFor(card);
   }
 }

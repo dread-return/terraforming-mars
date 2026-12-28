@@ -31,6 +31,7 @@ import {Copyleft} from '../../../src/server/cards/idesofmars/Copyleft';
 import {CollaborationCrossCompanies} from '../../../src/server/cards/idesofmars/CollaborationCrossCompanies';
 import {SelectPlayer} from '../../../src/server/inputs/SelectPlayer';
 import {Payment} from '../../../src/common/inputs/Payment';
+import {WildernessStandardProject} from '../../../src/server/cards/domeswilderness/WildernessStandardProject';
 import {AquiferPumping} from '../../../src/server/cards/base/AquiferPumping';
 import {DeepFoundations} from '../../../src/server/cards/underworld/DeepFoundations';
 import {IdesOfMars} from '../../../src/server/cards/idesofmars/IdesOfMars';
@@ -135,9 +136,12 @@ describe('Ides of Mars cards with engine hooks', () => {
     expect(infra.getStandardProjectDiscount(player, new PowerPlantStandardProject())).eq(0);
     expect(retainers.getStandardProjectDiscount(player, new AquiferStandardProject())).eq(3);
     expect(retainers.getStandardProjectDiscount(player, new GreeneryStandardProject())).eq(2);
+    expect(retainers.getStandardProjectDiscount(player, new WildernessStandardProject())).eq(2);
+    expect(retainers.getStandardProjectDiscount(player, new CityStandardProject())).eq(0);
     expect(retainers.getCardDiscount(player, fakeCard({behavior: {ocean: {}}}))).eq(3);
     expect(retainers.getCardDiscount(player, fakeCard({behavior: {greenery: {}}}))).eq(2);
     expect(retainers.getCardDiscount(player, fakeCard({}))).eq(0);
+    expect(retainers.getCardDiscount(player, new AquiferPumping())).eq(3);
   });
 
   it('Martian Infrastructures: card actions that place a tile on Mars cost 2 M€ less', () => {

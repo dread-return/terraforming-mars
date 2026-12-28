@@ -14,8 +14,7 @@ import {BoardType} from '../../boards/BoardType';
 import {SpaceType} from '../../../common/boards/SpaceType';
 import {isIProjectCard} from '../IProjectCard';
 import {isSpecialTile} from '../../boards/Board';
-
-const TILE_PROJECTS = [CardName.CITY_STANDARD_PROJECT, CardName.GREENERY_STANDARD_PROJECT, CardName.AQUIFER_STANDARD_PROJECT];
+import {TilePlacement} from '@/server/cards/TilePlacement';
 
 export class HardHatConstruction extends CorporationCard implements ICorporationCard {
   constructor() {
@@ -47,25 +46,20 @@ export class HardHatConstruction extends CorporationCard implements ICorporation
     });
   }
 
-  private static placesTiles(card: IProjectCard): boolean {
-    const b = card.behavior;
-    return card.tilesBuilt.length > 0 || b?.city !== undefined || b?.greenery !== undefined || b?.ocean !== undefined;
-  }
-
   private workersFor(cost: number): number {
     return Math.min(this.resourceCount, Math.ceil(cost / 10));
   }
 
   public override getCardDiscount(_player: IPlayer, card: IProjectCard) {
-    return HardHatConstruction.placesTiles(card) ? 10 * this.workersFor(card.cost) : 0;
+    return TilePlacement.placesTile(card) ? 10 * this.workersFor(card.cost) : 0;
   }
 
   public getStandardProjectDiscount(_player: IPlayer, project: IStandardProjectCard) {
-    return TILE_PROJECTS.includes(project.name) ? 10 * this.workersFor(project.cost) : 0;
+    return TilePlacement.placesTile(project) ? 10 * this.workersFor(project.cost) : 0;
   }
 
   public onCardPlayed(player: IPlayer, card: ICard) {
-    if (card !== this && isIProjectCard(card) && HardHatConstruction.placesTiles(card)) {
+    if (card !== this && isIProjectCard(card) && TilePlacement.placesTile(card)) {
       const used = this.workersFor(card.cost);
       if (used > 0) {
         player.removeResourceFrom(this, used, {log: true});
@@ -74,7 +68,7 @@ export class HardHatConstruction extends CorporationCard implements ICorporation
   }
 
   public onStandardProject(player: IPlayer, project: IStandardProjectCard) {
-    if (TILE_PROJECTS.includes(project.name)) {
+    if (TilePlacement.placesTile(project)) {
       const used = this.workersFor(project.cost);
       if (used > 0) {
         player.removeResourceFrom(this, used, {log: true});

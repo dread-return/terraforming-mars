@@ -23,6 +23,7 @@ import {ChanceSynergetics} from '../../../src/server/cards/epic/ChanceSynergetic
 import {MiMix} from '../../../src/server/cards/epic/MiMix';
 import {Tardigrades} from '../../../src/server/cards/base/Tardigrades';
 import {Ants} from '../../../src/server/cards/base/Ants';
+import {newCard} from '../../../src/server/createCard';
 import {InterstellarColonyShip} from '../../../src/server/cards/base/InterstellarColonyShip';
 
 function withCorp(corp: ICorporationCard, options = {}): [IGame, TestPlayer, TestPlayer] {
@@ -60,6 +61,19 @@ describe('Epic corporations: coverage gaps', () => {
       runAllActions(game);
       expect(hardHat.resourceCount).eq(1);
     });
+
+    for (const run of [
+      {cardName: CardName.AQUIFER_PUMPING, expected: 10}, // Action places an ocean
+      {cardName: CardName.EXTRAPLANETARY_URBANIZATOR, expected: 10}, // Action places a city
+      {cardName: CardName.NOCTIS_CITY, expected: 10}, // Custom code
+      {cardName: CardName.PIONEER_SETTLEMENT, expected: 0}, // A colony isn't a tile
+      {cardName: CardName.ANTS, expected: 0},
+    ] as const) {
+      it('workers pay for cards that place tiles ' + JSON.stringify(run), () => {
+        hardHat.resourceCount = 1;
+        expect(hardHat.getCardDiscount(player, newCard(run.cardName) as IProjectCard)).eq(run.expected);
+      });
+    }
 
     it('a special tile earns a worker even on a bonus space', () => {
       const bonus = game.board.getAvailableSpacesOnLand(player).find((s) => s.bonus.length > 0)!;

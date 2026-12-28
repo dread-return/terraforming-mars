@@ -6,7 +6,7 @@ import {Tag} from '../../../common/cards/Tag';
 import {CardRenderer} from '../render/CardRenderer';
 import {IPlayer} from '../../IPlayer';
 import {IStandardProjectCard} from '../IStandardProjectCard';
-import {TileType} from '../../../common/TileType';
+import {TilePlacement} from '@/server/cards/TilePlacement';
 
 export class Ecoplants extends Card implements IProjectCard {
   constructor() {
@@ -43,13 +43,10 @@ export class Ecoplants extends Card implements IProjectCard {
   }
 
   public override getCardDiscount(_player: IPlayer, card: IProjectCard) {
-    if (card.behavior?.greenery !== undefined || card.tilesBuilt.includes(TileType.GREENERY)) {
-      return 2;
-    }
-    return 0;
+    return TilePlacement.places(card, 'greenery') ? 2 : 0;
   }
 
   public getStandardProjectDiscount(_player: IPlayer, card: IStandardProjectCard): number {
-    return card.name === CardName.GREENERY_STANDARD_PROJECT ? 2 : 0;
+    return TilePlacement.places(card, 'greenery') ? 2 : 0;
   }
 }

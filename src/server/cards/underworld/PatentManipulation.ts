@@ -5,7 +5,7 @@ import {IPlayer} from '../../IPlayer';
 import {CardName} from '../../../common/cards/CardName';
 import {CardRenderer} from '../render/CardRenderer';
 import {SelectCard} from '../../inputs/SelectCard';
-import {isSpecialTile} from '../../boards/Board';
+import {TilePlacement} from '@/server/cards/TilePlacement';
 import {Tag} from '../../../common/cards/Tag';
 
 export class PatentManipulation extends Card implements IProjectCard {
@@ -41,7 +41,7 @@ export class PatentManipulation extends Card implements IProjectCard {
       if (card.name === CardName.ASTRA_MECHANICA) {
         return false;
       }
-      if (card.tilesBuilt.some(isSpecialTile)) {
+      if (TilePlacement.places(card, 'special')) {
         return false;
       }
       return true;

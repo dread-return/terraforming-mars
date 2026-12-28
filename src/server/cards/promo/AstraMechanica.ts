@@ -6,7 +6,7 @@ import {IPlayer} from '../../IPlayer';
 import {CardName} from '../../../common/cards/CardName';
 import {CardRenderer} from '../render/CardRenderer';
 import {SelectCard} from '../../inputs/SelectCard';
-import {isSpecialTile} from '../../boards/Board';
+import {TilePlacement} from '@/server/cards/TilePlacement';
 
 const HELP_TEXT = `
 Fan expansion note: You may not choose cards that return cards to your hand. This would create a situation where cards could be endlessly retrieved.
@@ -45,7 +45,7 @@ export class AstraMechanica extends Card implements IProjectCard {
       if (AstraMechanica.UNUSABLE_CARDS.includes(card.name)) {
         return false;
       }
-      if (card.tilesBuilt.some(isSpecialTile)) {
+      if (TilePlacement.places(card, 'special')) {
         return false;
       }
       return true;

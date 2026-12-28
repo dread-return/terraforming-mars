@@ -26,7 +26,7 @@ export class Habitat14 extends Card {
           b.production((pb) => {
             pb.energy(-1).minus().megacredits(1);
           }).br;
-          b.titanium(-1).nbsp.moonHabitat();
+          b.titanium(-1).nbsp.plus().moonHabitat();
         }),
       },
     });

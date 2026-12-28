@@ -16,7 +16,7 @@ export class Compromise extends PreludeCard {
       metadata: {
         cardNumber: 'FOP1',
         renderData: CardRenderer.builder((b) => {
-          b.minus().tr(2).nbsp.production((pb) => pb.megacredits(8));
+          b.minus().tr(2).nbsp.plus().production((pb) => pb.megacredits(8));
         }),
         description: 'Lose 2 TR. Increase your M€ production 8 steps.',
       },

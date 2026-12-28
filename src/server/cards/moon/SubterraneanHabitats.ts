@@ -26,7 +26,7 @@ export class SubterraneanHabitats extends Card implements IProjectCard {
             eb.startEffect.moonHabitat().colon().titanium(-1);
           });
           b.br;
-          b.steel(-2).moonHabitatRate();
+          b.steel(-2).plus().moonHabitatRate();
         }),
       },
     });

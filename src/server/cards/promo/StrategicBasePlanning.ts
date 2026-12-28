@@ -21,7 +21,7 @@ export class StrategicBasePlanning extends PreludeCard {
       metadata: {
         cardNumber: 'X65',
         renderData: CardRenderer.builder((b) => {
-          b.minus().megacredits(3).city().colonies();
+          b.minus().megacredits(3).plus().city().colonies();
         }),
         description: 'Pay 3 M€. Place a city tile. Place a colony.',
       },

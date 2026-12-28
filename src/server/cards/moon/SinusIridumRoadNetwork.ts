@@ -28,7 +28,7 @@ export class SinusIridumRoadNetwork extends Card {
           b.production((pb) => {
             pb.energy(-1).nbsp.plus().megacredits(3);
           }).br;
-          b.steel(-1).moonRoad({secondaryTag: AltSecondaryTag.MOON_LOGISTIC_RATE});
+          b.steel(-1).plus().moonRoad({secondaryTag: AltSecondaryTag.MOON_LOGISTIC_RATE});
         }),
       },
     });

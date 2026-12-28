@@ -26,7 +26,7 @@ export class StellarNova extends Card implements IProjectCard {
       metadata: {
         cardNumber: 'N68',
         renderData: CardRenderer.builder((b) => {
-          b.minus().oceans(1).nbsp.temperature(1).br;
+          b.minus().oceans(1).nbsp.plus().temperature(1).br;
           b.steel(1).titanium(2).br;
           b.energy(1).heat(2).nbsp.resource(CardResource.RADIATION).asterix();
         }),

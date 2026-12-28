@@ -26,7 +26,7 @@ export class AtomicTest extends Card implements IProjectCard {
         cardNumber: 'N02',
         renderData: CardRenderer.builder((b) => {
           b.heat(1).slash().temperature(1).br;
-          b.minus().plants(3, {all}).nbsp.resource(CardResource.RADIATION, {amount: 4, digit}).asterix();
+          b.minus().plants(3, {all}).nbsp.plus().resource(CardResource.RADIATION, {amount: 4, digit}).asterix();
         }),
         description: 'Gain 1 heat for every temperature step reached. Remove 3 plants from a player. Add 4 radiation to ANY card.',
       },

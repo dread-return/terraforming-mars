@@ -24,7 +24,7 @@ export class ResearchProfiteering extends Card implements IProjectCard {
       metadata: {
         cardNumber: 'E110',
         renderData: CardRenderer.builder((b) => {
-          b.minus().resource(CardResource.ANIMAL, {all}).cards(1, {secondaryTag: Tag.ANIMAL}).br.megacredits(2).slash().tag(Tag.MICROBE);
+          b.minus().resource(CardResource.ANIMAL, {all}).plus().cards(1, {secondaryTag: Tag.ANIMAL}).br.megacredits(2).slash().tag(Tag.MICROBE);
         }),
         description: 'Requires 1 animal tag. Reveal cards until you reveal an animal card; take it and discard the rest. Gain 2 M€ for every microbe tag you have. Remove 1 animal from anywhere.',
       },

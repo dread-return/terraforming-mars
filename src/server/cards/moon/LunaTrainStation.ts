@@ -32,7 +32,7 @@ export class LunaTrainStation extends Card {
         cardNumber: 'M15',
         renderData: CardRenderer.builder((b) => {
           b.steel(-2, {digit});
-          b.production((pb) => pb.megacredits(4));
+          b.plus().production((pb) => pb.megacredits(4));
           b.tile(TileType.LUNA_TRAIN_STATION, true).moonLogisticRate();
         }),
         victoryPoints: moonRoadTile(2, true),

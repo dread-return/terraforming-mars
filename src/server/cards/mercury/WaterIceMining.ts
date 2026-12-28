@@ -16,7 +16,7 @@ export class WaterIceMining extends ActCard {
       metadata: {
         cardNumber: 'ACT14',
         renderData: CardRenderer.builder((b) => {
-          b.minus().megacredits(4).oceans(1);
+          b.minus().megacredits(4).plus().oceans(1);
         }),
         description: 'Resolve (both): pay 4 M€ and place an ocean tile on Mars.',
       },

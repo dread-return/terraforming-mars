@@ -26,7 +26,7 @@ export class MareNubiumMine extends Card {
         description: 'Spend 1 titanium. Place a mine ON THE RESERVED AREA and raise the mining rate 1 step. Increase your titanium production 1 step.',
         cardNumber: 'M02',
         renderData: CardRenderer.builder((b) => {
-          b.titanium(-1);
+          b.titanium(-1).plus();
           b.production((pb) => pb.titanium(1)).moonMine({secondaryTag: AltSecondaryTag.MOON_MINING_RATE}).asterix();
         }),
       },

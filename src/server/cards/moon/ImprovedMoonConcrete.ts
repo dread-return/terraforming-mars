@@ -25,7 +25,7 @@ export class ImprovedMoonConcrete extends Card implements IProjectCard {
           b.effect('When you build a mine on The Moon, you spend 1 titanium less.', (eb) => {
             eb.moonMine().startEffect.titanium(-1);
           }).br;
-          b.steel(-2).moonMiningRate();
+          b.steel(-2).plus().moonMiningRate();
         }),
       },
     });

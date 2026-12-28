@@ -24,7 +24,7 @@ export class WasteDisposalTax extends Card implements IProjectCard {
       metadata: {
         cardNumber: 'N65',
         renderData: CardRenderer.builder((b) => {
-          b.minus().megacredits(1, {all}).asterix().nbsp.resource(CardResource.RADIATION).asterix().nbsp.cards(1);
+          b.minus().megacredits(1, {all}).asterix().nbsp.plus().resource(CardResource.RADIATION).asterix().nbsp.cards(1);
         }),
         description: 'Pay 1 M€ to every opponent. Add a radiation to ANY card. Draw a card.',
       },

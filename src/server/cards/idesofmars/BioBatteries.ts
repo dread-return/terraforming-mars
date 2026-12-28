@@ -22,7 +22,7 @@ export class BioBatteries extends Card implements IProjectCard {
       metadata: {
         cardNumber: 'I35',
         renderData: CardRenderer.builder((b) => {
-          b.minus().plants(4, {digit}).nbsp.production((pb) => pb.energy(2));
+          b.minus().plants(4, {digit}).nbsp.plus().production((pb) => pb.energy(2));
         }),
         description: 'Spend 4 plants and increase your energy production 2 steps.',
       },

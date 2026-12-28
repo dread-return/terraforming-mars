@@ -15,7 +15,7 @@ export class AtmosphericMonopoly extends ActCard {
       metadata: {
         cardNumber: 'ACT22',
         renderData: CardRenderer.builder((b) => {
-          b.minus().heat(1, {all}).asterix().heat(8, {digit});
+          b.minus().heat(1, {all}).asterix().plus().heat(8, {digit});
         }),
         description: 'Resolve: steal all heat from the other players. Both of you gain 8 heat.',
       },

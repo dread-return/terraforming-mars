@@ -23,7 +23,7 @@ export class AerialLenses extends Card implements IProjectCard {
       metadata: {
         description: 'Requires that Kelvinists are ruling or that you have 2 delegates there. Increase your heat production 2 steps. Remove up to 2 plants from any player.',
         cardNumber: 'T01',
-        renderData: CardRenderer.builder((b) => b.plants(-2, {all}).production((pb) => pb.heat(2))),
+        renderData: CardRenderer.builder((b) => b.plants(-2, {all}).plus().production((pb) => pb.heat(2))),
       },
     });
   }

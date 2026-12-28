@@ -20,7 +20,7 @@ export class PowerSiphon extends Card implements IProjectCard {
       metadata: {
         cardNumber: 'E103',
         renderData: CardRenderer.builder((b) => {
-          b.minus().tr(1).production((pb) => pb.energy(1)).cards(2);
+          b.minus().tr(1).plus().production((pb) => pb.energy(1)).cards(2);
         }),
         description: 'Lower your TR 1 step. Increase your energy production 1 step. Draw 2 cards.',
       },

@@ -24,7 +24,7 @@ export class ColonistShuttles extends Card {
         description: 'Spend 1 titanium. Raise the habitat rate 1 step. Gain 2 M€ for each habitat tile on The Moon.',
         cardNumber: 'M16',
         renderData: CardRenderer.builder((b) => {
-          b.titanium(-1).moonHabitatRate().br;
+          b.titanium(-1).plus().moonHabitatRate().br;
           b.megacredits(2).slash().moonHabitat({size: Size.SMALL, all});
         }),
       },

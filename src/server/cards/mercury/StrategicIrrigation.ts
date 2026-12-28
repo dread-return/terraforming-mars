@@ -18,7 +18,7 @@ export class StrategicIrrigation extends ActCard {
       metadata: {
         cardNumber: 'ACT42',
         renderData: CardRenderer.builder((b) => {
-          b.text('victory:', {size: Size.SMALL}).minus().oceans(1).oceans(1).asterix().br.text('defeat:', {size: Size.SMALL}).minus().megacredits(2).slash().greenery().asterix();
+          b.text('victory:', {size: Size.SMALL}).minus().oceans(1).plus().oceans(1).asterix().br.text('defeat:', {size: Size.SMALL}).minus().megacredits(2).slash().greenery().asterix();
         }),
         description: 'Requires an ocean tile on Mars. Victory: remove any ocean tile from Mars and place an ocean tile on Mars. Defeat: pay 2 M€ for every greenery tile you have next to an ocean tile.',
       },

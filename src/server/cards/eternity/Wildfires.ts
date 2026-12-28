@@ -21,7 +21,7 @@ export class Wildfires extends Card implements IProjectCard {
       metadata: {
         cardNumber: 'E140',
         renderData: CardRenderer.builder((b) => {
-          b.production((pb) => pb.minus().plants(1, {all})).minus().oxygen(1).temperature(1);
+          b.production((pb) => pb.minus().plants(1, {all})).minus().oxygen(1).plus().temperature(1);
         }),
         description: 'Requires 2 greeneries in play. ALL players decrease their plant production 1 step. Lower oxygen 1 step. Raise temperature 1 step.',
       },

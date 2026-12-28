@@ -23,7 +23,7 @@ export class MiningExpedition extends Card implements IProjectCard {
         renderData: CardRenderer.builder((b) => {
           b.oxygen(1).br;
           b.plants(-2, {all});
-          b.steel(2);
+          b.plus().steel(2);
         }),
         description: 'Raise oxygen 1 step. Gain 2 steel. Remove 2 plants from any player.',
       },

@@ -28,7 +28,7 @@ export class MartianRepository extends Card implements IProjectCard {
           b.effect('For every science or Mars tag you play (including these) add 1 data to this card.', (eb) => {
             eb.tag(Tag.SCIENCE).tag(Tag.MARS).startEffect.resource(CardResource.DATA);
           }).br;
-          b.minus().production((pb) => pb.energy(1));
+          b.production((pb) => pb.energy(-1));
         }),
         description: 'Decrease your energy production 1 step. 1 VP per 3 data here.',
       },

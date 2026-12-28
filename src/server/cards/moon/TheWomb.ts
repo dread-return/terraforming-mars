@@ -28,7 +28,7 @@ export class TheWomb extends Card {
           b.production((pb) => {
             pb.energy(-2).nbsp.plus().megacredits(4);
           }).br;
-          b.titanium(-2).moonHabitat({secondaryTag: AltSecondaryTag.MOON_HABITAT_RATE});
+          b.titanium(-2).plus().moonHabitat({secondaryTag: AltSecondaryTag.MOON_HABITAT_RATE});
         }),
       },
     });

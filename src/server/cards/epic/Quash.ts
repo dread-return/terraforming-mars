@@ -34,7 +34,7 @@ export class Quash extends CorporationCard implements ICorporationCard {
             });
             ce.vSpace(Size.SMALL);
             ce.effect('Any microbe tag (incl. these): +1 disease here. Your science tag: may pay 5 M€ to remove 1 disease and raise TR 1 step.', (eb) => {
-              eb.tag(Tag.SCIENCE).megacredits(5).startEffect.minus().resource(CardResource.DISEASE).tr(1);
+              eb.tag(Tag.SCIENCE).megacredits(5).startEffect.minus().resource(CardResource.DISEASE).plus().tr(1);
             });
           });
         }),

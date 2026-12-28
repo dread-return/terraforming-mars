@@ -38,8 +38,8 @@ export class PharmacyUnion extends CorporationCard implements ICorporationCard {
             });
             ce.vSpace();
             ce.effect('When ANY microbe tag is played, add a disease here and lose 4 M€ or as much as possible. When you play a science tag, remove a disease here and gain 1 TR OR if there are no diseases here, you MAY put this card face down in your EVENTS PILE to gain 3 TR.', (eb) => {
-              eb.tag(Tag.SCIENCE).startEffect.minus().resource(CardResource.DISEASE);
-              eb.tr(1, {size: Size.SMALL}).slash().tr(3, {size: Size.SMALL, digit});
+              eb.tag(Tag.SCIENCE).startEffect.minus().resource(CardResource.DISEASE, {size: Size.SMALL});
+              eb.plus().tr(1, {size: Size.SMALL}).slash().tr(3, {size: Size.SMALL, digit});
             });
           });
         }),

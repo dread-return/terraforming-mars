@@ -17,6 +17,9 @@ import {Scientist} from '../../src/server/awards/Scientist';
 import {Phase} from '../../src/common/Phase';
 import {Resource} from '../../src/common/Resource';
 import {InsuranceHQ} from '../../src/server/cards/postludes/InsuranceHQ';
+import {CITY_TILES, TileType} from '@/common/TileType';
+import {SpaceName} from '@/common/boards/SpaceName';
+import {VenusPhase2Expansion} from '@/server/venus2/VenusPhase2Expansion';
 import {DeepSeaMiningRig as MiningRig} from '../../src/server/cards/postludes/DeepSeaMiningRig';
 
 describe('Postludes', () => {
@@ -204,6 +207,39 @@ describe('Postludes', () => {
       const space = addCity(player);
       Postludes.place(player, new MiningDepot(), space);
       expect(Postludes.spacesFor(player, 'city')).does.not.include(space);
+    });
+
+    for (const tileType of CITY_TILES) {
+      it('city postludes go on every kind of city: ' + TileType[tileType], () => {
+        const space = addCity(player);
+        space.tile = {tileType};
+        expect(Postludes.spacesFor(player, 'city')).deep.eq([space]);
+        expect(Postludes.spacesFor(player2, 'city')).is.empty;
+        space.tile.upgrade = 'dome';
+        expect(Postludes.spacesFor(player, 'city')).is.empty;
+        space.tile = {tileType, postlude: CardName.MINING_DEPOT};
+        expect(Postludes.spacesFor(player, 'city')).is.empty;
+      });
+    }
+
+    it('city postludes go on off-world cities', () => {
+      const space = addCity(player, SpaceName.GANYMEDE_COLONY);
+      expect(Postludes.spacesFor(player, 'city')).deep.eq([space]);
+    });
+
+    it('city postludes go on cities and habitats on Venus, and see their neighbors there', () => {
+      const [game, player] = testGame(2, {expansions: {postludes: true, venus: true, venusphase2: true}});
+      const spaces = VenusPhase2Expansion.availableSpaces(player, TileType.CITY);
+      const city = spaces[0];
+      VenusPhase2Expansion.addCity(player, city.id);
+      const habitat = VenusPhase2Expansion.board(game).getAdjacentSpaces(city).find((s) => spaces.includes(s))!;
+      VenusPhase2Expansion.addTile(player, habitat.id, {tileType: TileType.VENUS_HABITAT});
+      expect(Postludes.spacesFor(player, 'city')).to.have.members([city, habitat]);
+
+      Postludes.place(player, new MiningDepot(), city);
+      expect(Postludes.spaceOf(game, CardName.MINING_DEPOT)).eq(city);
+      expect(Postludes.adjacentTiles(game, CardName.MINING_DEPOT)).deep.eq([habitat]);
+      expect(Postludes.spacesFor(player, 'city')).deep.eq([habitat]);
     });
 
     it('greenery postludes need an own greenery', () => {

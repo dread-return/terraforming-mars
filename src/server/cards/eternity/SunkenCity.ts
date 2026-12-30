@@ -17,7 +17,7 @@ export class SunkenCity extends PreludeCard {
       metadata: {
         cardNumber: 'EP57',
         renderData: CardRenderer.builder((b) => {
-          b.minus().cards(1).br.oceans(1).oceans(1).city().asterix();
+          b.minus().cards(1).br.oceans(1).oceans(1).tile(TileType.OCEAN_CITY, false, false).asterix();
         }),
         description: 'Discard a card. Place 2 connected ocean tiles. Then place a city tile on top of one of those oceans; it counts as an ocean and a city.',
       },

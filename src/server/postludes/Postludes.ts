@@ -35,6 +35,7 @@ import {Payment} from '../../common/inputs/Payment';
 import {POSTLUDE_ADJACENCY} from '../../common/postludes/PostludeAdjacency';
 import {canStackOn} from '../boards/stacking';
 import {Eternity} from '@/server/cards/eternity/Eternity';
+import {VenusPhase2Expansion} from '@/server/venus2/VenusPhase2Expansion';
 
 /** Postludes: the postlude deck, and the silver cubes left on each of the seven spaces where one can be gained. */
 export type PostludesState = {
@@ -182,13 +183,19 @@ export class Postludes {
     return position > this.played(player).filter((card) => card.postludeKind === 'ocean').length;
   }
 
-  /** Cities and Lunar Habitats (a postlude only goes on a plain one: see spacesFor). */
+  /**
+   * Every city `player` owns, on or off Mars, and their Lunar and Venus Habitats, without a dome or a postlude.
+   *
+   * Cities on oceans, Capital and other special cities count too (Leo, 2026-12-30).
+   */
   private static citySpaces(player: IPlayer): Array<Space> {
     const game = player.game;
     return [
       ...game.board.spaces.filter((space) => Board.isCitySpace(space) && Board.spaceOwnedBy(space, player)),
       ...MoonExpansion.spaces(game, TileType.MOON_HABITAT, {ownedBy: player}),
-    ];
+      ...VenusPhase2Expansion.spaces(game, TileType.CITY, player),
+      ...VenusPhase2Expansion.spaces(game, TileType.VENUS_HABITAT, player),
+    ].filter((space) => space.tile?.upgrade === undefined && space.tile?.postlude === undefined);
   }
 
   /** The spaces where a postlude of `kind` could go for `player`, not counting the card's own conditions. */
@@ -197,8 +204,7 @@ export class Postludes {
     let spaces: Array<Space>;
     switch (kind) {
     case 'city':
-      spaces = this.citySpaces(player);
-      break;
+      return this.citySpaces(player);
     case 'greenery':
       // Wilderness are excluded.
       spaces = game.board.spaces.filter((space) =>
@@ -208,7 +214,7 @@ export class Postludes {
       spaces = this.canPlaceOcean(player) ? game.board.spaces.filter((space) => space.tile?.tileType === TileType.OCEAN) : [];
       break;
     }
-    // A postlude goes on a plain city, greenery or ocean only, never on a special tile or one already built on.
+    // These go on a plain greenery or ocean only, never on a special tile or one already built on.
     return spaces.filter((space) => canStackOn(space));
   }
 
@@ -229,12 +235,16 @@ export class Postludes {
     if (onMars !== undefined) {
       return onMars;
     }
-    return game.moonData?.moon.spaces.find((space) => space.tile?.postlude === name);
+    return game.moonData?.moon.spaces.find((space) => space.tile?.postlude === name) ??
+      VenusPhase2Expansion.spaces(game).find((space) => space.tile?.postlude === name);
   }
 
   public static neighbors(game: IGame, space: Space): ReadonlyArray<Space> {
     if (game.moonData !== undefined && game.moonData.moon.spaces.includes(space)) {
       return game.moonData.moon.getAdjacentSpaces(space);
+    }
+    if (game.venusMapData !== undefined && game.venusMapData.board.spaces.includes(space)) {
+      return game.venusMapData.board.getAdjacentSpaces(space);
     }
     return game.board.getAdjacentSpaces(space);
   }

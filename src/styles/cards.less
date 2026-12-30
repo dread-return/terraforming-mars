@@ -738,6 +738,22 @@ input[type="radio"]:checked+.filter-div::after {
   filter: brightness(0.8) drop-shadow(0px 1px 1px rgba(0, 0, 0, 0.5));
 }
 
+// A city on an area reserved for oceans: a city tile inside the blue area drawn on the board.
+.city-on-ocean-area-tile {
+  position: relative;
+  background-image: url(./assets/hex_blue.png);
+  background-color: #0af4;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 14%;
+    background: url(./assets/tiles/city.png) center / 100% 100% no-repeat;
+    filter: brightness(0.8);
+  }
+}
+
 // A city in space or on Venus, the same tile as on the board.
 .off-world-city-tile {
   background-image: url(./assets/giga/space_city.png);

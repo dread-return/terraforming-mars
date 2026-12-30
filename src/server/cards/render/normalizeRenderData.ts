@@ -41,6 +41,7 @@ export const RESOURCE_ORDER: ReadonlyArray<CardRenderItemType> = [
 const TILE_ITEMS: ReadonlyArray<CardRenderItemType> = [
   CardRenderItemType.CITY,
   CardRenderItemType.OFF_WORLD_CITY,
+  CardRenderItemType.CITY_ON_OCEAN_AREA,
   CardRenderItemType.GREENERY,
   CardRenderItemType.OCEANS,
   CardRenderItemType.EMPTY_TILE,

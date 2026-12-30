@@ -115,9 +115,13 @@ export class MarsNomadsEpic extends ActiveCorporationCard {
     if (from === undefined) {
       return;
     }
+    const postlude = from.tile?.postlude;
     from.tile = undefined;
     from.player = undefined;
     to.tile = {tileType: TileType.NOMAD_CITY, card: this.name};
+    if (postlude !== undefined) {
+      to.tile.postlude = postlude;
+    }
     to.player = player;
     this.data.nomad = to.id;
     game.log('${0} moved the Nomad city', (b) => b.player(player));

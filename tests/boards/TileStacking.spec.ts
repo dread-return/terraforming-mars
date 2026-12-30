@@ -40,15 +40,13 @@ describe('Tile stacking', () => {
     expect(Board.canStackOn(greenery)).is.false;
   });
 
-  it('a postlude never goes on an ocean city', () => {
+  it('a city postlude also goes on an ocean city', () => {
     const [game, player] = testGame(2, {expansions: {postludes: true}});
     const plain = addCity(player);
     const ocean = addOcean(player);
     game.addTile(player, ocean, {tileType: TileType.OCEAN_CITY, covers: ocean.tile});
     ocean.player = player;
-    const cities = Postludes.spacesFor(player, 'city');
-    expect(cities).includes(plain);
-    expect(cities).does.not.include(ocean);
+    expect(Postludes.spacesFor(player, 'city')).to.have.members([plain, ocean]);
   });
 
   it('ocean cities and the like only go on plain oceans', () => {

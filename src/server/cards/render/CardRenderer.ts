@@ -280,6 +280,13 @@ abstract class Builder<T> {
     return this._appendToRow(item);
   }
 
+  /** Adds a city that goes on an area reserved for oceans. For one on top of an ocean tile, use `tile(OCEAN_CITY)`. */
+  public cityOnOceanArea(options?: ItemOptions) {
+    const item = new CardRenderItem(CardRenderItemType.CITY_ON_OCEAN_AREA, undefined, options);
+    item.size = options?.size ?? Size.MEDIUM;
+    return this._appendToRow(item);
+  }
+
   /**
    * Add a greenery.
    *

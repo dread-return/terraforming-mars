@@ -92,6 +92,11 @@ describe('Epic Corporations batch 8 (custom tiles)', () => {
     expect(start.player).is.undefined;
     expect(to.tile?.tileType).eq(TileType.NOMAD_CITY);
     expect(game.board.getCities(player)).deep.eq([to]);
+
+    // A postlude moves along with the city.
+    to.tile!.postlude = CardName.MINING_DEPOT;
+    corp.move(player, start);
+    expect(start.tile?.postlude).eq(CardName.MINING_DEPOT);
   });
 
   it('Mars Nomads (Epic): 3 M€ per ocean next to the new space; choose how to pay', () => {

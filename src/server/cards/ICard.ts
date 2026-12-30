@@ -214,6 +214,8 @@ export interface ICard {
   resourceCount: number;
   resourceType?: CardResource;
   protectedResources?: boolean;
+  /** True when the card's tags are chosen while it is played. The card then calls `player.onCardPlayed` itself. */
+  readonly choosesTags?: boolean;
   /** What the card's action does, when it is declared as data. */
   actionBehavior?: Behavior;
   /** Indicates the tile built, which can be used in a variety of useful ways. */

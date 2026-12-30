@@ -27,6 +27,8 @@ import {ThawingGlacier} from '../../../src/server/cards/eternity/ThawingGlacier'
 import {BigCheats} from '../../../src/server/cards/eternity/BigCheats';
 import {CallTheFixer} from '../../../src/server/cards/eternity/CallTheFixer';
 import {ClonedWorkforce} from '../../../src/server/cards/eternity/ClonedWorkforce';
+import {IoMiningIndustries} from '../../../src/server/cards/base/IoMiningIndustries';
+import {SaturnSystems} from '../../../src/server/cards/corporation/SaturnSystems';
 import {CloudSpaceMirrors} from '../../../src/server/cards/eternity/CloudSpaceMirrors';
 import {ColonyCluster} from '../../../src/server/cards/eternity/ColonyCluster';
 import {FragmentedMeteorStrike} from '../../../src/server/cards/eternity/FragmentedMeteorStrike';
@@ -251,6 +253,35 @@ describe('Eternity held project cards', () => {
     expect(mirrors.tags).to.have.members([Tag.POWER, Tag.BUILDING]);
     expect(player.tags.count(Tag.POWER, 'raw')).eq(1);
   });
+
+  for (const run of [
+    {title: 'your own card', own: true, expected: {tags: 3, vp: 3}},
+    {title: 'an opponent\'s card', own: false, expected: {tags: 2, vp: 2}},
+  ] as const) {
+    it('Cloud Space Mirrors: copies tags and points, and moves the planetary track: ' + run.title, () => {
+      const [game, player, other] = testGame(2, {expansions: {eternity: true, pathfinders: true}});
+      const io = new IoMiningIndustries();
+      (run.own ? player : other).playedCards.push(io);
+      player.playedCards.push(fakeCard({tags: [Tag.JOVIAN]}));
+      const saturnSystems = new SaturnSystems();
+      other.playedCards.push(saturnSystems);
+      const mirrors = new CloudSpaceMirrors();
+      player.megaCredits = 41;
+      const track = game.pathfindersData!.jovian;
+
+      player.playCard(mirrors);
+      runAllActions(game);
+      expect(game.pathfindersData!.jovian).eq(track);
+      cast(player.popWaitingFor(), SelectCard<IProjectCard>).cb([io]);
+      runAllActions(game);
+
+      expect(player.megaCredits).eq(0);
+      expect(player.tags.count(Tag.JOVIAN, 'raw')).eq(run.expected.tags);
+      expect(mirrors.getVictoryPoints(player)).eq(run.expected.vp);
+      expect(game.pathfindersData!.jovian).eq(track + 1);
+      expect(other.production.megacredits).eq(1); // Saturn Systems reacts to the copied Jovian tag
+    });
+  }
 
   it('Colony Cluster: a colony and a neutral colony, both bonuses to you', () => {
     const [g, p] = testGame(2, {expansions: {eternity: true, colonies: true}});

@@ -16,7 +16,7 @@
     </div>
     <CardExpansion :expansion="cardExpansion" :isCorporation="isCorporationCard" :isResourceCard="isResourceCard" :compatibility="cardCompatibility" />
     <CardResourceCounter v-if="hasResourceType" :amount="resourceAmount" :type="resourceType" />
-    <CardVictoryPoints v-if="cardMetadata.victoryPoints" :victoryPoints="cardMetadata.victoryPoints" />
+    <CardVictoryPoints v-if="victoryPoints" :victoryPoints="victoryPoints" />
     <CardExtraContent :card="card" />
     <ActTrack v-if="cardInstance.act !== undefined" :kind="cardInstance.act.kind" :steps="cardInstance.act.steps" :development="actDevelopment" />
     <slot></slot>
@@ -123,6 +123,13 @@ export default defineComponent({
     cardInstance(): ClientCard {
       return getCardOrThrow(this.card.name);
     },
+    // Cloud Space Mirrors has the tags and points of the card it copied.
+    copiedInstance(): ClientCard {
+      return this.card.copyOf !== undefined ? getCardOrThrow(this.card.copyOf) : this.cardInstance;
+    },
+    victoryPoints(): CardMetadata['victoryPoints'] {
+      return this.copiedInstance.metadata.victoryPoints;
+    },
     cardExpansion(): GameModule {
       return this.cardInstance.module;
     },
@@ -138,7 +145,7 @@ export default defineComponent({
     },
     tags(): Array<Tag> {
       const type = this.cardType;
-      const tags = [...this.cardInstance.tags || []];
+      const tags = [...this.copiedInstance.tags || []];
       tags.forEach((tag, idx) => {
         // Clone are changed on card implementations but that's not passed down directly through the
         // model, however, it sends down the `cloneTag` field. So this function does the substitution.

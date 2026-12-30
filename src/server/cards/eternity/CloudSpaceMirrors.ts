@@ -14,6 +14,7 @@ import {SelectPaymentDeferred} from '../../deferredActions/SelectPaymentDeferred
 import {Size} from '../../../common/cards/render/Size';
 import {Tag} from '../../../common/cards/Tag';
 import {getBehaviorExecutor} from '../../behavior/BehaviorExecutor';
+import {Counter} from '../../behavior/Counter';
 import {newProjectCard} from '../../createCard';
 import {questionmark} from '../render/DynamicVictoryPoints';
 
@@ -37,6 +38,7 @@ export class CloudSpaceMirrors extends Card implements IProjectCard {
     });
   }
 
+  public readonly choosesTags = true;
   /** The copied card and its tags (this card has none of its own). */
   public data: {copy?: string, tags?: Array<Tag>} = {};
   public override get tags(): Array<Tag> {
@@ -112,6 +114,8 @@ export class CloudSpaceMirrors extends Card implements IProjectCard {
         player.game.defer(new SelectPaymentDeferred(player, CloudSpaceMirrors.cost(player, copy) + extra, {canUseSteel: options.steel, canUseTitanium: options.titanium, title: 'Pay for the copied card'}).andThen(() => {
           player.game.log('${0} copied ${1}', (b) => b.player(player).card(copy));
           getBehaviorExecutor().execute({...behavior, production}, player, this);
+          // Only now, so that planetary tracks and tag effects see the copied tags.
+          player.onCardPlayed(this);
         }));
       };
       const ask = (i: number): PlayerInput | undefined => {
@@ -137,9 +141,14 @@ export class CloudSpaceMirrors extends Card implements IProjectCard {
     });
   }
   public override getVictoryPoints(player: IPlayer): number {
-    if (this.data.copy === undefined) {
+    if (this.data?.copy === undefined) {
       return 0;
     }
-    return newProjectCard(this.data.copy as CardName)?.getVictoryPoints(player) ?? 0;
+    const copy = newProjectCard(this.data.copy as CardName);
+    if (typeof copy?.victoryPoints === 'object') {
+      // Counts for this card, which is in play. The copied card may not be, and would add its own tags again.
+      return new Counter(player, this).count(copy.victoryPoints, 'vps');
+    }
+    return copy?.getVictoryPoints(player) ?? 0;
   }
 }

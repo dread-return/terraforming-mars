@@ -3,6 +3,7 @@ import {expect} from 'chai';
 import {globalConfig} from '../getLocalVue';
 import Card from '@/client/components/card/Card.vue';
 import {CardName} from '@/common/cards/CardName';
+import {Tag} from '@/common/cards/Tag';
 import {useFakeLocalStorage} from '../FakeLocalStorage';
 
 describe('Card', () => {
@@ -27,5 +28,18 @@ describe('Card', () => {
     });
     await wrapper.setProps({card: {name: CardName.ANTS}});
     expect(wrapper.vm.cardInstance.name).to.eq(CardName.ANTS);
+  });
+
+  it('shows the tags and points of the card it copied', async () => {
+    const wrapper = shallowMount(Card, {
+      ...globalConfig,
+      props: {
+        card: {name: CardName.CLOUD_SPACE_MIRRORS},
+      },
+    });
+    expect(wrapper.vm.tags).is.empty;
+    await wrapper.setProps({card: {name: CardName.CLOUD_SPACE_MIRRORS, copyOf: CardName.IO_MINING_INDUSTRIES}});
+    expect(wrapper.vm.tags).deep.eq([Tag.JOVIAN, Tag.SPACE]);
+    expect(wrapper.vm.victoryPoints).to.have.nested.property('item.tag', Tag.JOVIAN);
   });
 });

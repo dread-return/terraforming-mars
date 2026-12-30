@@ -1266,7 +1266,7 @@ export class Player implements IPlayer {
     // See comment above regarding
 
     // See DeclareCloneTag for why this skips cards with clone tags.
-    if (!selectedCard.tags.includes(Tag.CLONE) && cardAction !== 'double-down') {
+    if (!selectedCard.tags.includes(Tag.CLONE) && selectedCard.choosesTags !== true && cardAction !== 'double-down') {
       this.onCardPlayed(selectedCard);
     }
 

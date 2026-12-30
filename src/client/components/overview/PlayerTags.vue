@@ -208,7 +208,7 @@ export default defineComponent({
         if (card.name === CardName.CULTIVATION_OF_VENUS || card.name === CardName.VENERA_BASE) {
           details[Tag.VENUS].halfPoints++;
         } else {
-          const vps = getCard(card.name)?.victoryPoints;
+          const vps = getCard(card.copyOf ?? card.name)?.victoryPoints;
           if (vps !== undefined && typeof(vps) !== 'number' && vps !== 'special') {
             // Special case Commercial District etc.
             const asterisk = vps.nextToThis !== undefined;

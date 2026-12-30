@@ -50,6 +50,9 @@ export function cardsToModel(
       discount = player.game.turmoil?.chairman === player ? [{amount: 1}] : undefined;
     }
 
+    // Eternity: Cloud Space Mirrors shows the tags and points of the card it copied.
+    const copyOf = card.name === CardName.CLOUD_SPACE_MIRRORS ? (card.data as {copy?: CardName} | undefined)?.copy : undefined;
+
     // Epic Corporations: Panacea Biologics' diseases are shown on the infected player's (first) corporation.
     let diseases: number | undefined;
     if (card === player.playedCards.corporations()[0]) {
@@ -72,6 +75,7 @@ export function cardsToModel(
       calculatedCost,
       bonusResource: isIProjectCard(card) ? card.bonusResource : undefined,
       discount: discount,
+      ...(copyOf !== undefined ? {copyOf} : {}),
       ...(gulag !== undefined ? {gulag} : {}),
       ...(diseases !== undefined ? {diseases} : {}),
       cloneTag: isICloneTagCard(card) ? card.cloneTag : undefined,

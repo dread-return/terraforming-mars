@@ -177,4 +177,17 @@ describe('PlayerTags', () => {
     });
     expect(amount(elem(Tag.MICROBE))).to.eq('8');
   });
+
+  it('counts the points per tag of a copied card', async () => {
+    const jovian = () => wrapper.vm.tagsInOrder.find((t) => t.name === Tag.JOVIAN)!.points;
+    expect(jovian()).eq(0);
+    const player: PublicPlayerModel = wrapper.props('player');
+    await wrapper.setProps({
+      player: {
+        ...player,
+        tableau: [...player.tableau, {name: CardName.IO_MINING_INDUSTRIES}, {name: CardName.CLOUD_SPACE_MIRRORS, copyOf: CardName.IO_MINING_INDUSTRIES}],
+      },
+    });
+    expect(jovian()).eq(2);
+  });
 });

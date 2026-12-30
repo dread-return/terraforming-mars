@@ -5,6 +5,7 @@ import {Card} from '../Card';
 import {IPlayer} from '../../IPlayer';
 import {IProjectCard} from '../IProjectCard';
 import {Tag} from '../../../common/cards/Tag';
+import {CardDiscount} from '@/common/cards/Types';
 
 export class CryptoPonziScheme extends Card implements IProjectCard {
   constructor() {
@@ -30,6 +31,10 @@ export class CryptoPonziScheme extends Card implements IProjectCard {
   public generationUsed?: number;
   public override getCardDiscount(player: IPlayer, card: IProjectCard): number {
     return (player.game.generation === this.generationUsed && card !== this) ? 3 : 0;
+  }
+
+  public override discountsInEffect(player: IPlayer): ReadonlyArray<CardDiscount> {
+    return this.generationUsed === player.game.generation ? [{amount: 3}] : [];
   }
   public override bespokePlay(player: IPlayer) {
     this.generationUsed = player.game.generation;

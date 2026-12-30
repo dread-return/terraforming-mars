@@ -4,6 +4,7 @@ import {PlayerInput} from '../../PlayerInput';
 import {CardRenderer} from '../render/CardRenderer';
 import {CeoCard} from './CeoCard';
 import {PlayProjectCard} from '../../deferredActions/PlayProjectCard';
+import {CardDiscount} from '@/common/cards/Types';
 
 export class Floyd extends CeoCard {
   constructor() {
@@ -37,10 +38,7 @@ export class Floyd extends CeoCard {
     return undefined;
   }
 
-  public override getCardDiscount(player: IPlayer) {
-    if (this.opgActionIsActive === true) {
-      return 13 + (2 * player.game.generation);
-    }
-    return 0;
+  public override discountsInEffect(player: IPlayer): ReadonlyArray<CardDiscount> {
+    return this.opgActionIsActive === true ? [{amount: 13 + (2 * player.game.generation)}] : [];
   }
 }

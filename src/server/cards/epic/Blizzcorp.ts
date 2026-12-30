@@ -11,6 +11,7 @@ import {Space} from '../../boards/Space';
 import {Board} from '../../boards/Board';
 import {BoardType} from '../../boards/BoardType';
 import {SpaceType} from '../../../common/boards/SpaceType';
+import {CardDiscount} from '@/common/cards/Types';
 
 export class Blizzcorp extends CorporationCard implements ICorporationCard {
   constructor() {
@@ -42,8 +43,8 @@ export class Blizzcorp extends CorporationCard implements ICorporationCard {
 
   public data: {pending?: boolean} = {};
 
-  public override getCardDiscount(player: IPlayer) {
-    return player.game.getTemperature() < 0 ? 1 : -2;
+  public override discountsInEffect(player: IPlayer): ReadonlyArray<CardDiscount> {
+    return [{amount: player.game.getTemperature() < 0 ? 1 : -2}];
   }
 
   public onStandardProject(_player: IPlayer, project: IStandardProjectCard) {

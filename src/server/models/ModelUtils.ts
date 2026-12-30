@@ -12,11 +12,10 @@ import {IPlayer} from '../IPlayer';
 import {PlayCardMetadata} from '../inputs/SelectCardToPlay';
 import {IColony} from '../colonies/IColony';
 import {CardName} from '../../common/cards/CardName';
-import {Tag} from '../../common/cards/Tag';
-import {asArray} from '../../common/utils/utils';
 import {isIStandardProjectCard} from '../cards/IStandardProjectCard';
 import {Eternity} from '../cards/eternity/Eternity';
 import {EpicHooks} from '../cards/epic/EpicHooks';
+import {FrenchOpen} from '@/server/cards/frenchopen/FrenchOpen';
 
 export function cardsToModel(
   player: IPlayer,
@@ -29,26 +28,13 @@ export function cardsToModel(
   } = {},
 ): ReadonlyArray<CardModel> {
   return cards.map((card, index) => {
-    let discount = card.cardDiscount === undefined ? undefined : asArray(card.cardDiscount);
+    // French Open: Thieves' Guild doubles the discount of the card it holds.
+    const multiplier = FrenchOpen.effectMultiplier(player, card);
+    const discount = (card.discountsInEffect?.(player) ?? [])
+      .filter((d) => d.amount !== 0)
+      .map((d) => multiplier === 1 ? d : {...d, amount: d.amount * multiplier});
 
-    // Too bad this is hard-coded
-    if (card.name === CardName.CRESCENT_RESEARCH_ASSOCIATION) {
-      discount = [{tag: Tag.MOON, amount: player.tags.count(Tag.MOON)}];
-    }
-    if (card.name === CardName.MARS_DIRECT) {
-      discount = [{tag: Tag.MARS, amount: player.tags.count(Tag.MARS)}];
-    }
-    // Epic Corporations: Soviet Mars's lasting discount on every card (1 per commune, 4 per commune in the gulag).
-    let gulag: number | undefined;
-    if (card.name === CardName.SOVIET_MARS) {
-      gulag = (card.data as {gulag?: number} | undefined)?.gulag ?? 0;
-      discount = [{amount: card.resourceCount + 4 * gulag}];
-    }
-
-    // Epic Corporations: PolitiCorp's 1 M€ off every card while its owner is chairman.
-    if (card.name === CardName.POLITICORP) {
-      discount = player.game.turmoil?.chairman === player ? [{amount: 1}] : undefined;
-    }
+    const gulag = card.name === CardName.SOVIET_MARS ? (card.data as {gulag?: number} | undefined)?.gulag ?? 0 : undefined;
 
     // Eternity: Cloud Space Mirrors shows the tags and points of the card it copied.
     const copyOf = card.name === CardName.CLOUD_SPACE_MIRRORS ? (card.data as {copy?: CardName} | undefined)?.copy : undefined;
@@ -74,7 +60,7 @@ export function cardsToModel(
       name: card.name,
       calculatedCost,
       bonusResource: isIProjectCard(card) ? card.bonusResource : undefined,
-      discount: discount,
+      discount: discount.length > 0 ? discount : undefined,
       ...(copyOf !== undefined ? {copyOf} : {}),
       ...(gulag !== undefined ? {gulag} : {}),
       ...(diseases !== undefined ? {diseases} : {}),

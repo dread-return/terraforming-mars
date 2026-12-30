@@ -13,6 +13,7 @@ import {StealResources} from '../../deferredActions/StealResources';
 import {RemoveResourcesFromCard} from '../../deferredActions/RemoveResourcesFromCard';
 import {AddResourcesToCard} from '../../deferredActions/AddResourcesToCard';
 import {all} from '../Options';
+import {CardDiscount} from '@/common/cards/Types';
 
 export class CEOHeartAttack extends Card implements IProjectCard {
   constructor() {
@@ -49,8 +50,8 @@ export class CEOHeartAttack extends Card implements IProjectCard {
     return undefined;
   }
 
-  public override getCardDiscount() {
-    return this.data?.pending ? 6 : 0;
+  public override discountsInEffect(_player: IPlayer): ReadonlyArray<CardDiscount> {
+    return this.data?.pending ? [{amount: 6}] : [];
   }
 
   public getStandardProjectDiscount(_player: IPlayer, _card: IStandardProjectCard): number {

@@ -6,6 +6,7 @@ import {Tag} from '../../../common/cards/Tag';
 import {PreludeCard} from '../prelude/PreludeCard';
 import {CardRenderer} from '../render/CardRenderer';
 import {NuclearPreludes} from './NuclearPreludes';
+import {CardDiscount} from '@/common/cards/Types';
 
 export class CallistoFieldArrays extends PreludeCard {
   constructor() {
@@ -30,8 +31,8 @@ export class CallistoFieldArrays extends PreludeCard {
     return card.tags.includes(Tag.JOVIAN);
   }
 
-  public override getCardDiscount(player: IPlayer, card: IProjectCard) {
-    return player.lastCardPlayed === this.name && CallistoFieldArrays.isJovian(card) ? 7 : 0;
+  public override discountsInEffect(player: IPlayer): ReadonlyArray<CardDiscount> {
+    return player.lastCardPlayed === this.name ? [{tag: Tag.JOVIAN, amount: 7, per: 'card'}] : [];
   }
 
   public override bespokePlay(player: IPlayer) {

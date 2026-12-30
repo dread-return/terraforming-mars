@@ -6,6 +6,7 @@ import {CardRenderer} from '../render/CardRenderer';
 import {Size} from '../../../common/cards/render/Size';
 import {PreludesExpansion} from '../../preludes/PreludesExpansion';
 import {uppercase} from '../Options';
+import {CardDiscount} from '@/common/cards/Types';
 
 export class EccentricSponsor extends PreludeCard {
   constructor() {
@@ -24,11 +25,8 @@ export class EccentricSponsor extends PreludeCard {
   // TODO(kberg): Make it possible to identify that the prelude will fizzle during canPlay, which
   // will present a warning to the player.
 
-  public override getCardDiscount(player: IPlayer) {
-    if (player.lastCardPlayed === this.name) {
-      return 25;
-    }
-    return 0;
+  public override discountsInEffect(player: IPlayer): ReadonlyArray<CardDiscount> {
+    return player.lastCardPlayed === this.name ? [{amount: 25}] : [];
   }
 
   public override bespokePlay(player: IPlayer) {

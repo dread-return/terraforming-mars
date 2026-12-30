@@ -6,6 +6,7 @@ import {CardName} from '../../../common/cards/CardName';
 import {Tag} from '../../../common/cards/Tag';
 import {CardRenderer} from '../render/CardRenderer';
 import {IPlayer} from '../../IPlayer';
+import {CardDiscount} from '@/common/cards/Types';
 
 export class InvestmentInResearch extends Card implements IProjectCard {
   constructor() {
@@ -33,7 +34,7 @@ export class InvestmentInResearch extends Card implements IProjectCard {
     return undefined;
   }
 
-  public override getCardDiscount(player: IPlayer, _card: IProjectCard) {
-    return this.generationUsed === player.game.generation ? 2 : 0;
+  public override discountsInEffect(player: IPlayer): ReadonlyArray<CardDiscount> {
+    return this.generationUsed === player.game.generation ? [{amount: 2}] : [];
   }
 }

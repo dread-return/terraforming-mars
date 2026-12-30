@@ -11,27 +11,20 @@ const DISPLAYED: ReadonlyArray<CardName> = [
   CardName.CUTTING_EDGE_TECHNOLOGY,
   CardName.XAVIER,
   CardName.ADHAI_HIGH_ORBIT_CONSTRUCTIONS,
-  // Shown on their tags. See src/server/models/ModelUtils.ts
+  // Shown on their tags or as an all-cards discount. See `discountsInEffect` on each card.
   CardName.MARS_DIRECT,
   CardName.CRESCENT_RESEARCH_ASSOCIATION,
-  // Epic Corporations: shown as an all-cards discount. See src/server/models/ModelUtils.ts
   CardName.SOVIET_MARS,
-  // Epic Corporations: shown as an all-cards discount while its owner is chairman. See src/server/models/ModelUtils.ts
-  CardName.POLITICORP,
+  CardName.NUCLEAR_MARTIAN_SUMMIT,
+  CardName.EMF_CONNECTION,
+  CardName.CRYPTO_PONZI_SCHEME,
+  CardName.GANYMEDIAN_ALLIANCE,
 ];
 
 // Cards with a custom getCardDiscount that the player overview intentionally does not show.
 const NOT_DISPLAYED: ReadonlyArray<CardName> = [
-  // French Open: one discount for science or plant cards (not per tag), or only this generation.
+  // French Open: one discount for science or plant cards (not per tag).
   CardName.GREENPOWER,
-  CardName.INVESTMENT_IN_RESEARCH,
-  // Only discounts the card played right after it.
-  CardName.INDENTURED_WORKERS,
-  CardName.CONSCRIPTION,
-  CardName.ECCENTRIC_SPONSOR,
-  // Only applies the generation its action is used.
-  CardName.FLOYD,
-  CardName.ROGERS,
   // The discount belongs to the cards it holds.
   CardName.SELF_REPLICATING_ROBOTS,
   CardName.ORGANIC_WASTE_RECYCLING,
@@ -39,38 +32,21 @@ const NOT_DISPLAYED: ReadonlyArray<CardName> = [
   CardName.ECOPLANTS,
   // Only applies to cards that place a greenery or an ocean tile.
   CardName.WATER_RETAINERS,
-  // Nuclear: depends on the temperature, or on the card's tags (and adds a penalty).
-  CardName.OCEANIC_ATOMIC_TESTS,
-  CardName.ENERGY_BUDGET_CUTOFFS,
-  // Nuclear: only the next card, only this generation, or only the card played right after it.
-  CardName.CEO_HEART_ATTACK,
-  CardName.NUCLEAR_MARTIAN_SUMMIT,
-  CardName.EMF_CONNECTION,
-  CardName.CALLISTO_FIELD_ARRAYS,
-  // Eternity: only this generation, only right after the prelude, or depends on the card played.
-  CardName.CRYPTO_PONZI_SCHEME,
-  CardName.MARS_ROVER_EXPLORING_MISSION,
   // Retired (kept so saved games load): C.A.S.H. Co.
   CardName.CASH_CO,
   // Eternity: Greeting Card's discount only applies to the card it revealed, this generation.
   CardName.GREETING_CARD,
-  // Mercury vs Mars: one discount for several tags (or for placing a colony), not per tag.
+  // Mercury vs Mars: one discount for several tags, not per tag.
   CardName.BIOCOMPUTERS,
-  CardName.GANYMEDIAN_ALLIANCE,
-  // Epic Corporations: depends on the temperature, the card's tags or VP, or only this generation / the next card.
-  CardName.BLIZZCORP,
-  CardName.EARTH_FIRST,
+  // Epic Corporations: depends on the card's tags or VP.
   CardName.IMPERIO_SOLAR_MARCIANO,
   CardName.MARABOUT_SHIRITORI,
-  CardName.OUROBOROS,
-  CardName.TEO,
   CardName.TRUE_MARS_FOUNDATION,
   CardName.TWIN_CITIES_OF_HELIUM,
   CardName.CHANCE_SYNERGETICS,
   CardName.MEDIUM_GROUNDS,
   CardName.AETHER_VIAL,
   CardName.HARD_HAT_CONSTRUCTION,
-  CardName.DISCOUNT_CONGLOMERATE,
   // Only space events, which a tag discount can't express.
   CardName.PALLAS,
   // Only cards that lower energy production.

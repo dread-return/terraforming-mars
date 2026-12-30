@@ -3,9 +3,9 @@ import {CardRenderer} from '../render/CardRenderer';
 import {CardResource} from '../../../common/CardResource';
 import {EternityUtils} from './EternityUtils';
 import {IPlayer} from '../../IPlayer';
-import {IProjectCard} from '../IProjectCard';
 import {PreludeCard} from '../prelude/PreludeCard';
 import {Tag} from '../../../common/cards/Tag';
+import {CardDiscount} from '@/common/cards/Types';
 
 export class MarsRoverExploringMission extends PreludeCard {
   constructor() {
@@ -25,8 +25,8 @@ export class MarsRoverExploringMission extends PreludeCard {
     });
   }
 
-  public override getCardDiscount(player: IPlayer, card: IProjectCard): number {
-    return (player.lastCardPlayed === this.name && card.tags.includes(Tag.MARS)) ? 10 : 0;
+  public override discountsInEffect(player: IPlayer): ReadonlyArray<CardDiscount> {
+    return player.lastCardPlayed === this.name ? [{tag: Tag.MARS, amount: 10, per: 'card'}] : [];
   }
   public override bespokePlay(player: IPlayer) {
     player.drawCard(1, {tag: Tag.MARS});

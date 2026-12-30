@@ -12,6 +12,7 @@ import {Board} from '../../boards/Board';
 import {AddResourcesToCard} from '../../deferredActions/AddResourcesToCard';
 import {AddResourcesToCards} from '../../deferredActions/AddResourcesToCards';
 import {all, digit} from '../Options';
+import {CardDiscount} from '@/common/cards/Types';
 
 export class OceanicAtomicTests extends Card implements IProjectCard {
   constructor() {
@@ -38,12 +39,8 @@ export class OceanicAtomicTests extends Card implements IProjectCard {
     });
   }
 
-  public override getCardDiscount(player: IPlayer) {
-    const temperature = player.game.getTemperature();
-    if (temperature <= -4) {
-      return 1;
-    }
-    return -1;
+  public override discountsInEffect(player: IPlayer): ReadonlyArray<CardDiscount> {
+    return [{amount: player.game.getTemperature() <= -4 ? 1 : -1}];
   }
 
   public override bespokePlay(player: IPlayer) {

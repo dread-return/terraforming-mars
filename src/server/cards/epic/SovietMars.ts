@@ -16,6 +16,7 @@ import {CardRenderItem} from '../render/CardRenderItem';
 import {CardRenderItemType} from '../../../common/cards/render/CardRenderItemType';
 import {BoardType} from '../../boards/BoardType';
 import {SpaceType} from '../../../common/boards/SpaceType';
+import {CardDiscount} from '@/common/cards/Types';
 export class SovietMars extends ActiveCorporationCard {
   constructor() {
     super({
@@ -84,6 +85,10 @@ export class SovietMars extends ActiveCorporationCard {
     const discount = this.resourceCount + 4 * gulag;
     // With anyone in the gulag, cards never cost less than 3 M€.
     return gulag > 0 ? Math.max(0, Math.min(discount, card.cost - 3)) : discount;
+  }
+
+  public override discountsInEffect(_player: IPlayer): ReadonlyArray<CardDiscount> {
+    return [{amount: this.resourceCount + 4 * (this.data.gulag ?? 0)}];
   }
 
   public override bespokeCanAct(player: IPlayer) {

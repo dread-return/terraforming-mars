@@ -7,6 +7,7 @@ import {CardRenderer} from '../render/CardRenderer';
 import {IPlayer} from '../../IPlayer';
 import {ICard} from '../ICard';
 import {Resource} from '../../../common/Resource';
+import {CardDiscount} from '@/common/cards/Types';
 
 export class EnergyBudgetCutoffs extends Card implements IProjectCard {
   constructor() {
@@ -33,15 +34,8 @@ export class EnergyBudgetCutoffs extends Card implements IProjectCard {
     });
   }
 
-  public override getCardDiscount(_player: IPlayer, card: IProjectCard) {
-    let discount = 0;
-    if (card.tags.includes(Tag.RADIOACTIVE)) {
-      discount += 1;
-    }
-    if (card.tags.includes(Tag.POWER)) {
-      discount -= 1;
-    }
-    return discount;
+  public override discountsInEffect(_player: IPlayer): ReadonlyArray<CardDiscount> {
+    return [{tag: Tag.RADIOACTIVE, amount: 1, per: 'card'}, {tag: Tag.POWER, amount: -1, per: 'card'}];
   }
 
   public onCardPlayed(player: IPlayer, card: ICard) {

@@ -7,6 +7,7 @@ import {IProjectCard} from '../IProjectCard';
 import {IPlayer} from '../../IPlayer';
 import {IStandardProjectCard} from '../IStandardProjectCard';
 import {placesColony} from '../../mercury/MercuryCards';
+import {CardDiscount} from '@/common/cards/Types';
 
 export class GanymedianAlliance extends Card implements IProjectCard {
   constructor() {
@@ -30,6 +31,10 @@ export class GanymedianAlliance extends Card implements IProjectCard {
 
   public override getCardDiscount(_player: IPlayer, card: IProjectCard) {
     return card.tags.includes(Tag.JOVIAN) || placesColony(card) ? 3 : 0;
+  }
+
+  public override discountsInEffect(_player: IPlayer): ReadonlyArray<CardDiscount> {
+    return [{tag: Tag.JOVIAN, amount: 3, per: 'card'}];
   }
 
   public getStandardProjectDiscount(_player: IPlayer, card: IStandardProjectCard) {

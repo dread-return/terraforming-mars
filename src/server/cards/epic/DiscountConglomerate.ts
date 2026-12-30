@@ -10,6 +10,7 @@ import {CardResource} from '../../../common/CardResource';
 import {SelectAmount} from '../../inputs/SelectAmount';
 import {SelectProjectCardToPlay} from '../../inputs/SelectProjectCardToPlay';
 import {WildResourceCorporation} from './WildResourceCorporation';
+import {CardDiscount} from '@/common/cards/Types';
 
 export class DiscountConglomerate extends WildResourceCorporation {
   constructor() {
@@ -50,8 +51,8 @@ export class DiscountConglomerate extends WildResourceCorporation {
     return 3;
   }
 
-  public override getCardDiscount(_player: IPlayer, _card: IProjectCard) {
-    return this.data.discount ?? 0;
+  public override discountsInEffect(_player: IPlayer): ReadonlyArray<CardDiscount> {
+    return [{amount: this.data.discount ?? 0}];
   }
 
   private playableWith(player: IPlayer, wild: number): Array<IProjectCard> {

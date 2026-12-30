@@ -24,7 +24,11 @@ const props = defineProps<{
 
 const label = computed(() => {
   const asterisk = props.conditional.length > 0 ? '*' : '';
-  return props.amount > 0 ? `-${props.amount}${asterisk}` : asterisk;
+  if (props.amount === 0) {
+    return asterisk;
+  }
+  // A negative discount means cards cost more.
+  return (props.amount > 0 ? `-${props.amount}` : `+${-props.amount}`) + asterisk;
 });
 </script>
 

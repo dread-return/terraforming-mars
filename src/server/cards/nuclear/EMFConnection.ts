@@ -6,6 +6,7 @@ import {Tag} from '../../../common/cards/Tag';
 import {PreludeCard} from '../prelude/PreludeCard';
 import {CardRenderer} from '../render/CardRenderer';
 import {NuclearPreludes} from './NuclearPreludes';
+import {CardDiscount} from '@/common/cards/Types';
 
 export class EMFConnection extends PreludeCard {
   constructor() {
@@ -34,6 +35,10 @@ export class EMFConnection extends PreludeCard {
 
   public override getCardDiscount(player: IPlayer, card: IProjectCard) {
     return player.lastCardPlayed === this.name && EMFConnection.isEvent(card) ? 11 : 0;
+  }
+
+  public override discountsInEffect(player: IPlayer): ReadonlyArray<CardDiscount> {
+    return player.lastCardPlayed === this.name ? [{tag: Tag.EVENT, amount: 11}] : [];
   }
 
   public override bespokePlay(player: IPlayer) {

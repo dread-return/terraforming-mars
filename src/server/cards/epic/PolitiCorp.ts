@@ -5,7 +5,7 @@ import {Tag} from '../../../common/cards/Tag';
 import {CardRenderer} from '../render/CardRenderer';
 import {Size} from '../../../common/cards/render/Size';
 import {IPlayer} from '../../IPlayer';
-import {IProjectCard} from '../IProjectCard';
+import {CardDiscount} from '@/common/cards/Types';
 
 export class PolitiCorp extends ActiveCorporationCard implements ICorporationCard {
   constructor() {
@@ -43,7 +43,7 @@ export class PolitiCorp extends ActiveCorporationCard implements ICorporationCar
     });
   }
 
-  public override getCardDiscount(player: IPlayer, _card: IProjectCard) {
-    return player.game.turmoil?.chairman === player ? 1 : 0;
+  public override discountsInEffect(player: IPlayer): ReadonlyArray<CardDiscount> {
+    return player.game.turmoil?.chairman === player ? [{amount: 1}] : [];
   }
 }

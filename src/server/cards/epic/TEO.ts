@@ -10,6 +10,7 @@ import {ICard} from '../ICard';
 import {IProjectCard} from '../IProjectCard';
 import {SelectProjectCardToPlay} from '../../inputs/SelectProjectCardToPlay';
 import {isIProjectCard} from '../IProjectCard';
+import {CardDiscount} from '@/common/cards/Types';
 
 export class TEO extends ActiveCorporationCard implements ICorporationCard {
   constructor() {
@@ -41,8 +42,8 @@ export class TEO extends ActiveCorporationCard implements ICorporationCard {
 
   // The extra research card is in Draft.ts (EpicHooks.extraResearchCards), like Luna Project Office.
 
-  public override getCardDiscount(player: IPlayer, card: IProjectCard) {
-    return super.getCardDiscount(player, card) + (this.data.pending === true ? 5 : 0);
+  public override discountsInEffect(_player: IPlayer): ReadonlyArray<CardDiscount> {
+    return this.data.pending === true ? [{amount: 5}] : [];
   }
 
   private playable(player: IPlayer): Array<IProjectCard> {

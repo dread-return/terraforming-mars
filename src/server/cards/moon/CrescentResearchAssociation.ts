@@ -5,6 +5,7 @@ import {IProjectCard} from '../IProjectCard';
 import {CardRenderer} from '../render/CardRenderer';
 import {Tag} from '../../../common/cards/Tag';
 import {ICorporationCard} from '../corporation/ICorporationCard';
+import {CardDiscount} from '@/common/cards/Types';
 
 export class CrescentResearchAssociation extends CorporationCard implements ICorporationCard {
   constructor() {
@@ -38,5 +39,9 @@ export class CrescentResearchAssociation extends CorporationCard implements ICor
       return 0;
     }
     return player.tags.count(Tag.MOON) * tags;
+  }
+
+  public override discountsInEffect(player: IPlayer): ReadonlyArray<CardDiscount> {
+    return [{tag: Tag.MOON, amount: player.tags.count(Tag.MOON)}];
   }
 }

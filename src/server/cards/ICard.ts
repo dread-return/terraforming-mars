@@ -64,6 +64,12 @@ export interface ICard {
    */
   cardDiscount?: OneOrArray<CardDiscount>;
   /**
+   * The discounts this card gives `player` right now, shown beside their tags.
+   *
+   * Defaults to `cardDiscount`. Override this when the discount changes during the game, e.g. when it lasts for a generation.
+   */
+  discountsInEffect?(player: IPlayer): ReadonlyArray<CardDiscount>;
+  /**
    * Describes the M€ discount `player` could apply to playing `card`.
    */
   getStandardProjectDiscount?(player: IPlayer, card: IStandardProjectCard): number;

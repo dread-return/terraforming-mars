@@ -7,6 +7,7 @@ import {Size} from '../../../common/cards/render/Size';
 import {IPlayer} from '../../IPlayer';
 import {ICard} from '../ICard';
 import {isIProjectCard} from '../IProjectCard';
+import {CardDiscount} from '@/common/cards/Types';
 
 export class EarthFirst extends CorporationCard implements ICorporationCard {
   constructor() {
@@ -39,11 +40,8 @@ export class EarthFirst extends CorporationCard implements ICorporationCard {
 
   public data: {generation?: number} = {};
 
-  public override getCardDiscount(player: IPlayer) {
-    if (this.data.generation === player.game.generation) {
-      return 0;
-    }
-    return player.tags.count(Tag.EARTH);
+  public override discountsInEffect(player: IPlayer): ReadonlyArray<CardDiscount> {
+    return this.data.generation === player.game.generation ? [] : [{amount: player.tags.count(Tag.EARTH)}];
   }
 
   public onCardPlayed(player: IPlayer, card: ICard) {

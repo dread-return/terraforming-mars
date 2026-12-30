@@ -2,7 +2,7 @@ import {SelectProjectCardToPlay} from '../../../src/server/inputs/SelectProjectC
 import {expect} from 'chai';
 import {EccentricSponsor} from '../../../src/server/cards/prelude/EccentricSponsor';
 import {TestPlayer} from '../../TestPlayer';
-import {runAllActions} from '../../TestingUtils';
+import {runAllActions, fakeCard} from '../../TestingUtils';
 import {NitrogenRichAsteroid} from '../../../src/server/cards/base/NitrogenRichAsteroid';
 import {testGame} from '../../TestGame';
 import {cast} from '../../../src/common/utils/utils';
@@ -17,9 +17,9 @@ describe('EccentricSponsor', () => {
   });
 
   it('Gets card discount', () => {
-    expect(eccentricSponsor.getCardDiscount(player)).to.eq(0);
+    expect(eccentricSponsor.getCardDiscount(player, fakeCard())).to.eq(0);
     player.lastCardPlayed = eccentricSponsor.name;
-    expect(eccentricSponsor.getCardDiscount(player)).to.eq(25);
+    expect(eccentricSponsor.getCardDiscount(player, fakeCard())).to.eq(25);
   });
 
   it('Should play', () => {

@@ -6,6 +6,7 @@ import {CardName} from '../../../common/cards/CardName';
 import {CardRenderer} from '../render/CardRenderer';
 import {Size} from '../../../common/cards/render/Size';
 import {uppercase} from '../Options';
+import {CardDiscount} from '@/common/cards/Types';
 
 export class IndenturedWorkers extends Card implements IProjectCard {
   constructor() {
@@ -25,10 +26,7 @@ export class IndenturedWorkers extends Card implements IProjectCard {
     });
   }
 
-  public override getCardDiscount(player: IPlayer) {
-    if (player.lastCardPlayed === this.name) {
-      return 8;
-    }
-    return 0;
+  public override discountsInEffect(player: IPlayer): ReadonlyArray<CardDiscount> {
+    return player.lastCardPlayed === this.name ? [{amount: 8}] : [];
   }
 }

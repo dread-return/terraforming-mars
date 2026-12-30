@@ -9,6 +9,7 @@ import {ICard} from '../ICard';
 import {Resource} from '../../../common/Resource';
 import {all} from '../Options';
 import {isIProjectCard} from '../IProjectCard';
+import {CardDiscount} from '@/common/cards/Types';
 
 export class Ouroboros extends CorporationCard implements ICorporationCard {
   constructor() {
@@ -44,8 +45,8 @@ export class Ouroboros extends CorporationCard implements ICorporationCard {
     return this.data.generation === player.game.generation ? 3 * (this.data.pending ?? 0) : 0;
   }
 
-  public override getCardDiscount(player: IPlayer) {
-    return this.pendingDiscount(player);
+  public override discountsInEffect(player: IPlayer): ReadonlyArray<CardDiscount> {
+    return [{amount: this.pendingDiscount(player)}];
   }
 
   public getStandardProjectDiscount(player: IPlayer) {

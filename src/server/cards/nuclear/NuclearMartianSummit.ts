@@ -6,6 +6,7 @@ import {CardName} from '../../../common/cards/CardName';
 import {Tag} from '../../../common/cards/Tag';
 import {CardRenderer} from '../render/CardRenderer';
 import {IPlayer} from '../../IPlayer';
+import {CardDiscount} from '@/common/cards/Types';
 
 export class NuclearMartianSummit extends Card implements IProjectCard {
   constructor() {
@@ -39,5 +40,9 @@ export class NuclearMartianSummit extends Card implements IProjectCard {
     }
     // Additive: 1 M€ off every card, plus 2 M€ more off events (3 M€ in all).
     return card.type === CardType.EVENT ? 3 : 1;
+  }
+
+  public override discountsInEffect(player: IPlayer): ReadonlyArray<CardDiscount> {
+    return this.generationUsed === player.game.generation ? [{amount: 1}, {tag: Tag.EVENT, amount: 2}] : [];
   }
 }

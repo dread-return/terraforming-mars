@@ -26,7 +26,7 @@ import {CardName} from '../../common/cards/CardName';
 import {AwardScorer} from '../awards/AwardScorer';
 import {SpaceId} from '../../common/Types';
 import {cardsToModel, coloniesToModel} from './ModelUtils';
-import {toName} from '../../common/utils/utils';
+import {sum, toName} from '../../common/utils/utils';
 import {getMilestoneAwardLimits} from '../../common/ma/MilestoneAwardLimits';
 import {DomesWilderness} from '../domesWilderness/DomesWilderness';
 import {IndividualTracks} from '../individualTracks/IndividualTracks';
@@ -237,6 +237,14 @@ export class Server {
     // showReset: player.game.inputsThisRound > 0 && player.game.resettable === true && player.game.phase === Phase.ACTION,
   }
 
+  /** The M€ off every card from replayed events, which aren't in the tableau, e.g. Playwrights. */
+  private static replayedEventDiscount(player: IPlayer): number {
+    return sum(player.removedFromPlayCards
+      .flatMap((card) => card.discountsInEffect?.(player) ?? [])
+      .filter((discount) => discount.tag === undefined)
+      .map((discount) => discount.amount));
+  }
+
   /** When the model is for this player, show the VP. Players like seeing their own VP even if the feature is off. */
   public static getPlayer(player: IPlayer, modelIsForThisPlayer: boolean): PublicPlayerModel {
     const game = player.game;
@@ -248,7 +256,7 @@ export class Server {
       alliedParty: player.alliedParty,
       availableBlueCardActionCount: player.getPlayableActionCards().length,
       cardCost: player.cardCost,
-      cardDiscount: player.colonies.cardDiscount,
+      cardDiscount: player.colonies.cardDiscount + this.replayedEventDiscount(player),
       cardsInHandNbr: player.cardsInHand.length,
       citiesCount: DomesWilderness.countCities(game.board.getCities(player)),
       coloniesCount: player.getColoniesCount(),

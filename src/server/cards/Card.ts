@@ -430,13 +430,13 @@ export abstract class Card implements ICard {
     }
   }
 
+  public discountsInEffect(_player: IPlayer): ReadonlyArray<CardDiscount> {
+    return this.cardDiscount === undefined ? [] : asArray(this.cardDiscount);
+  }
+
   public getCardDiscount(player: IPlayer, card: IProjectCard): number {
-    if (this.cardDiscount === undefined) {
-      return 0;
-    }
     let sum = 0;
-    const discounts = asArray(this.cardDiscount);
-    for (const discount of discounts) {
+    for (const discount of this.discountsInEffect(player)) {
       if (discount.tag === undefined) {
         sum += discount.amount;
       } else {

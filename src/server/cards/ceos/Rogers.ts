@@ -4,9 +4,9 @@ import {PlayerInput} from '../../PlayerInput';
 import {CardRenderer} from '../render/CardRenderer';
 import {CeoCard} from './CeoCard';
 
-import {IProjectCard} from '../IProjectCard';
 import {Tag} from '../../../common/cards/Tag';
 import {GlobalParameter} from '../../../common/GlobalParameter';
+import {CardDiscount} from '@/common/cards/Types';
 
 export class Rogers extends CeoCard {
   constructor() {
@@ -40,10 +40,7 @@ export class Rogers extends CeoCard {
     return 50;
   }
 
-  public override getCardDiscount(_player: IPlayer, card: IProjectCard) {
-    if (this.opgActionIsActive === false) {
-      return 0;
-    }
-    return card.tags.filter((tag) => tag === Tag.VENUS).length * 3;
+  public override discountsInEffect(_player: IPlayer): ReadonlyArray<CardDiscount> {
+    return this.opgActionIsActive === true ? [{tag: Tag.VENUS, amount: 3}] : [];
   }
 }

@@ -5,6 +5,7 @@ import {IProjectCard} from '../IProjectCard';
 import {CardRenderer} from '../render/CardRenderer';
 import {Tag} from '../../../common/cards/Tag';
 import {ICorporationCard} from '../corporation/ICorporationCard';
+import {CardDiscount} from '@/common/cards/Types';
 
 // TODO(kberg): This card is actually different: it uses resources to track on this card, which
 // means this result can be changed by cards like CEO's Favorite Project.
@@ -36,5 +37,9 @@ export class MarsDirect extends CorporationCard implements ICorporationCard {
       return 0;
     }
     return player.tags.count(Tag.MARS);
+  }
+
+  public override discountsInEffect(player: IPlayer): ReadonlyArray<CardDiscount> {
+    return [{tag: Tag.MARS, amount: player.tags.count(Tag.MARS), per: 'card'}];
   }
 }

@@ -102,6 +102,36 @@ describe('CreateGameForm', () => {
     expect(wrapper.vm.solarPhaseOption).eq(true);
   });
 
+  for (const run of [
+    {
+      title: 'Merger+2P, which is saved with Merger on',
+      saved: {twoCorpsVariant: true, mergerPlus2P: true},
+      expected: {twoCorpsVariant: false, mergerPlus2P: true},
+    },
+    {
+      title: 'Merger',
+      saved: {twoCorpsVariant: true, mergerPlus2P: false},
+      expected: {twoCorpsVariant: true, mergerPlus2P: false},
+    },
+    {
+      title: 'Postludes without individual tracks',
+      saved: {expansions: {...DEFAULT_EXPANSIONS, postludes: true}, individualTracks: false},
+      expected: {individualTracks: false},
+    },
+  ]) {
+    it('restores linked options as saved: ' + run.title, async () => {
+      PreferencesManager.INSTANCE.set('remember_create_game_settings', true);
+      createGameSettingsStorage.save(createNewGameConfig(run.saved));
+
+      const wrapper = shallowMount(CreateGameForm, {
+        ...globalConfig,
+      });
+      await wrapper.vm.$nextTick();
+
+      expect(wrapper.vm).to.include(run.expected);
+    });
+  }
+
   it('ticks a recommended setup in one click, and highlights it', async () => {
     const wrapper = mount(CreateGameForm, {...globalConfig});
     await wrapper.find('[data-test=setup-politics]').trigger('click');

@@ -162,6 +162,11 @@ export class JSONProcessor {
     // it via the watch mechanism.
     this.solarPhaseOption = safeBoolean(json.solarPhaseOption);
 
+    // Merger+2P is saved with Merger on as well, but the form only allows one of them.
+    if (json.mergerPlus2P === true) {
+      json.twoCorpsVariant = false;
+    }
+
     // Older settings have a single `board`, which may be a random option.
     if (json.board !== undefined && json.boards === undefined) {
       const board = json.board as BoardName | RandomBoardOption;

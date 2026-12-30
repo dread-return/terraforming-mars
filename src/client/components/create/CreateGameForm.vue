@@ -903,7 +903,7 @@ export default defineComponent({
     },
     'expansions.postludes': function(value: boolean) {
       // Postludes are gained from the individual tracks, so the tracks come with them.
-      if (value === true) {
+      if (value === true && this.uploading === false) {
         this.individualTracks = true;
       }
     },

@@ -16,7 +16,7 @@ These changes don't have a page of their own.
 
 ### Tiles
 
-- **A tile is only built on once.** Ocean cities, domes, wildernesses, postludes and the card packs' special tiles only go on a plain ocean (a glacier counts), city or greenery, never on top of a special tile or one that already has something on it.
+- **A tile is only built on once.** Ocean cities, domes, wildernesses, postludes and the card packs' special tiles only go on a plain ocean (a glacier counts), city or greenery, never on top of a special tile or one that already has something on it. City postludes are the exception: they go on any of your cities, special ones included, unless it has a dome or another postlude.
 
 ### Setting up a game
 

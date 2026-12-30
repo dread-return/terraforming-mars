@@ -36,7 +36,7 @@ Whenever you gain a postlude, draw 4 from the postlude deck, keep 1 in your hand
 
 Postludes sit in your hand with your project cards. You play one like a project card, paying its cost, and place its tile on top of one of these:
 
-- **City postludes:** one of your cities (domes, off-world cities, cities on the Venus map and Lunar habitats count).
+- **City postludes:** any of your cities without a dome. Special cities (Capital, Ocean City, Suburbs…), off-world cities, cities on the Venus map, Lunar habitats and Venus Habitats count.
 - **Greenery postludes:** one of your greeneries (not a wilderness).
 - **Ocean postludes:** any ocean, whoever placed it, as long as your oceans marker is further along than the number of ocean postludes you already have. For example, with your marker on step 2 you can have at most 2 ocean postludes.
 
@@ -89,7 +89,7 @@ All of them are on the [card list](/cards).
 - **Individual Tracks** are needed (ticked automatically).
 - **The Moon:** Lunar habitats take city postludes.
 - **Venus Phase 2:** cities on the Venus map take city postludes.
-- **Domes and Wilderness:** domes take city postludes; wildernesses can't take greenery postludes.
+- **Domes and Wilderness:** domes can't take city postludes, and wildernesses can't take greenery postludes.
 - **Industries:** Machinery Factory and Metallurgy Workshop can pay for industry tiles.
 - **High Orbit:** adds Ore Refinery.
 - **The GIGA board** prints the postlude spots, so picking it ticks Postludes (you can untick it).

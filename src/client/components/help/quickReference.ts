@@ -142,7 +142,7 @@ export const QUICK_REFERENCE: ReadonlyArray<QuickReferenceEntry> = [
   },
   expansion('postludes', 'Postludes', [
     'Earned from the individual tracks, 25 and 35 TR, generation 7 and funding awards: keep 1 of 4.',
-    'Play one on top of your own plain city, greenery or ocean to upgrade it.',
+    'Play one on top of a tile to upgrade it: any city of yours without a dome, your own plain greenery, or a plain ocean.',
   ], rulesUrl('postludes')),
   expansion('highorbit', 'High Orbit', [
     'The Infrastructures action buys silver cards with titanium only. You need more space tags than infrastructure tags.',

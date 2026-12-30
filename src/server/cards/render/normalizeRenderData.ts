@@ -13,6 +13,8 @@
  *  4. Rows of simple icons read in the same order as the card text: tiles and global
  *     parameters first, then production, then resources and cards (resources again in
  *     player-board order). A corporation's starting M€ stays first.
+ *  5. A row right below a line of words stays there, as drawn: "Opponents may not remove your" is about the icons
+ *     under it (Lunar Security Stations).
  *
  * Anything this can't safely read (production boxes with OR, text, arrows; rows with symbols
  * other than spacing) is left exactly as the card file drew it.
@@ -376,6 +378,12 @@ export function orderRow(row: Array<ItemType>, pinFirst: boolean): Array<ItemTyp
   return writeUnits(row, read.slots, read.units, sorted);
 }
 
+/** True when the row above `rows[r]` is only words, which are about the icons in `rows[r]`. */
+function isBelowWords(rows: Array<Array<ItemType>>, r: number): boolean {
+  const above = rows[r - 1]?.filter((x) => !isSymbol(x, CardRenderSymbolType.NBSP)) ?? [];
+  return above.length > 0 && above.every((x) => isICardRenderItem(x) && x.type === CardRenderItemType.TEXT);
+}
+
 /**
  * Puts neighbouring rows of simple icons in text order too (a production row above a city row becomes
  * city row, then production row). Only rows that orderRow can read take part; any other row stays put
@@ -400,7 +408,7 @@ export function orderRows(rows: Array<Array<ItemType>>, pinRow: number): Array<A
     let end = start;
     const runs: Array<{row: Array<ItemType>, min: number, max: number, groups: Array<number>, i: number}> = [];
     while (end < out.length) {
-      const read = out[end].length > 0 ? readUnits(out[end], end === pinRow) : undefined;
+      const read = out[end].length > 0 && !isBelowWords(out, end) ? readUnits(out[end], end === pinRow) : undefined;
       if (read === undefined || read.units.length === 0) {
         break;
       }
@@ -494,6 +502,6 @@ export function normalizeRenderData(root: ICardRenderRoot, options: {isCorporati
   const rows = visit(root.rows, options.production);
   const firstRow = rows.findIndex((row) => row.length > 0);
   const pinRow = options.isCorporation === true ? firstRow : -1;
-  root.rows = orderRows(rows.map((row, r) => orderRow(row, r === pinRow)), pinRow);
+  root.rows = orderRows(rows.map((row, r) => isBelowWords(rows, r) ? row : orderRow(row, r === pinRow)), pinRow);
   return root;
 }

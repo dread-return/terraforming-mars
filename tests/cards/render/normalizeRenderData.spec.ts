@@ -80,4 +80,13 @@ describe('normalizeRenderData', () => {
     const root = CardRenderer.builder((b) => b.plants(3).or().city());
     expect(normalize(root)).deep.eq(['plants3 OR city']);
   });
+
+  it('keeps the icons below a line of words with the words (Lunar Security Stations)', () => {
+    const root = CardRenderer.builder((b) => {
+      b.text('Opponents may not remove your').br;
+      b.steel(1).titanium(1).production((pb) => pb.steel(1).titanium(1)).br;
+      b.moonLogisticRate();
+    });
+    expect(normalize(root)).deep.eq(['text', 'steel titanium [steel titanium]', 'moon-logistic-rate']);
+  });
 });

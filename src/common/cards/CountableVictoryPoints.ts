@@ -5,7 +5,7 @@ import {Tag} from './Tag';
 export type CountableVictoryPoints = {
   tag?: Tag,
   resourcesHere?: {},
-  cities?: {},
+  cities?: {where?: 'onmars' | 'offmars' | 'everywhere'},
   oceans?: {},
   moon?: {
     mine?: {},

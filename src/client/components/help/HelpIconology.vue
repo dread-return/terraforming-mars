@@ -195,6 +195,7 @@ const CARD_RESOURCES: ReadonlyArray<IconEntry> = [
 const TILES: ReadonlyArray<IconEntry> = [
   {iconClass: 'greenery-no-O2-tile', label: 'Greenery', official: true},
   {iconClass: 'city-tile', label: 'City', official: true},
+  {iconClass: 'off-world-city-tile', label: 'Off-world city', official: true},
   {iconClass: 'ocean-tile', label: 'Ocean', official: true},
   {iconClass: 'special-tile', label: 'Special', official: true},
 ];

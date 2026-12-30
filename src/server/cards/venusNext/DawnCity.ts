@@ -28,7 +28,7 @@ export class DawnCity extends Card implements IProjectCard {
           b.production((pb) => {
             pb.energy(-1).br;
             pb.plus().titanium(1);
-          }).nbsp.city().asterix();
+          }).nbsp.offWorldCity().asterix();
         }),
       },
     });

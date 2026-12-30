@@ -21,7 +21,7 @@ export class MainDockingStation extends Card implements IProjectCard {
       metadata: {
         cardNumber: 'N50',
         renderData: CardRenderer.builder((b) => {
-          b.production((pb) => pb.megacredits(1).slash().city().asterix()).nbsp.city().asterix();
+          b.production((pb) => pb.megacredits(1).slash().city().asterix()).nbsp.offWorldCity().asterix();
         }),
         description: 'Place a city tile ON THE RESERVED AREA outside Mars. Increase your M€ production 1 step for every city you own on Mars, plus 1 for this one.',
       },

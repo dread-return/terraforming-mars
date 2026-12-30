@@ -32,7 +32,7 @@ export class VeneraBase extends ActionCard {
         renderData: CardRenderer.builder((b) => {
           b.action('Add 1 floater to ANY Venus card', (ab) => ab.empty().startAction.resource(CardResource.FLOATER, {secondaryTag: Tag.VENUS}).asterix());
           b.br;
-          b.production((pb) => pb.megacredits(3)).nbsp.city({secondaryTag: Tag.SPACE}).asterix();
+          b.production((pb) => pb.megacredits(3)).nbsp.offWorldCity().asterix();
           b.br;
           b.vpText('1 VP per 2 Venus tags you have.');
         }),

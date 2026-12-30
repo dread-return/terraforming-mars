@@ -273,6 +273,13 @@ abstract class Builder<T> {
     return this._appendToRow(item);
   }
 
+  /** Adds a city in space or on Venus, drawn like it is on the board. */
+  public offWorldCity(options?: ItemOptions) {
+    const item = new CardRenderItem(CardRenderItemType.OFF_WORLD_CITY, undefined, options);
+    item.size = options?.size ?? Size.MEDIUM;
+    return this._appendToRow(item);
+  }
+
   /**
    * Add a greenery.
    *

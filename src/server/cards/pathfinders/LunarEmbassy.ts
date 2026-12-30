@@ -27,7 +27,7 @@ export class LunarEmbassy extends Card implements IProjectCard {
           b.production((pb) => pb.megacredits(3))
             .production((pb) => pb.plants(1).slash().tag(Tag.EARTH, 2))
             .br
-            .cards(1).city().asterix().br;
+            .cards(1).offWorldCity().asterix().br;
         }),
         description: 'Place a city tile ON THE RESERVED AREA. Increase your M€ production 3 steps, and plant production 1 step for every 2 Earth tags (including this.) Draw a card.',
       },

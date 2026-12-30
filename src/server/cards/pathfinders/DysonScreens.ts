@@ -34,7 +34,7 @@ export class DysonScreens extends ActionCard {
           b.action(
             'Pay 2 titanium to increase your energy and heat production 1 step each.',
             (ab) => ab.titanium(2, {digit}).startAction.production((pb) => pb.heat(1).energy(1))).br;
-          b.temperature(1).cards(1, {size: Size.SMALL}).city({size: Size.SMALL}).asterix();
+          b.temperature(1).cards(1, {size: Size.SMALL}).offWorldCity({size: Size.SMALL}).asterix();
           b.production((pb) => pb.heat(2, {digit}).energy(2, {digit}));
         }),
         description: 'Place a city tile ON THE RESERVED AREA. Raise temperature 1 step. Increase your energy and heat production 2 steps. Draw a card.',

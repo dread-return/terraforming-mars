@@ -21,8 +21,7 @@
       <CardParty v-else-if="type === RequirementType.PARTY" :party="party" size="req" />
       <template v-else-if="type === RequirementType.DISPLAY">
         <template v-if="requirement.display === 'offWorldCity'">
-          <div class="card-resource-tag--S tag-space"></div>
-          <div class="card-tile city-tile tile-size--req"></div>
+          <div class="card-tile off-world-city-tile tile-size--req"></div>
         </template>
         <template v-else-if="requirement.display === 'allOceans'">
           all&nbsp;<div class="card-global-requirement card-ocean--req"></div>

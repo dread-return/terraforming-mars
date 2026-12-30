@@ -24,7 +24,7 @@ export class LunaMetropolis extends Card implements IProjectCard {
         cardNumber: '236',
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => pb.megacredits(1).slash().tag(Tag.EARTH)).br;
-          b.city().asterix();
+          b.offWorldCity().asterix();
         }),
         description: 'Place a city tile on the RESERVED AREA. Increase your M€ production 1 step for each Earth tag you have, including this.',
       },

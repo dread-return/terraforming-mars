@@ -24,7 +24,7 @@ export class TwinPlanetCommerceNetwork extends Card implements IProjectCard {
       metadata: {
         cardNumber: 'B44',
         renderData: CardRenderer.builder((b) => {
-          b.tr(1).slash().city({all}).asterix().br;
+          b.tr(1).slash().offWorldCity({all}).br;
           b.resource(CardResource.FLOATER, 3).asterix();
         }),
         description: 'Requires that you have a floater. Raise your TR 1 step for each city in play that is not on Mars. Add 3 floaters to ANY card.',

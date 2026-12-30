@@ -393,7 +393,9 @@ export abstract class Card implements ICard {
     } else if (vps.tag !== undefined) {
       properties.metadata.victoryPoints = DynamicVictoryPoints.tag(vps.tag, each, per);
     } else if (vps.cities !== undefined) {
-      properties.metadata.victoryPoints = DynamicVictoryPoints.cities(each, per, vps.all);
+      properties.metadata.victoryPoints = vps.cities.where === 'offmars' ?
+        DynamicVictoryPoints.offWorldCities(each, per, vps.all) :
+        DynamicVictoryPoints.cities(each, per, vps.all);
     } else if (vps.colonies !== undefined) {
       properties.metadata.victoryPoints = DynamicVictoryPoints.colonies(each, per, vps.all);
     } else if (vps.moon !== undefined) {

@@ -36,7 +36,7 @@ export class MaxwellBase extends ActionCard implements IActionCard {
           b.action('Add 1 resource to ANOTHER VENUS CARD.', (eb) => {
             eb.empty().startAction.wild(1, {secondaryTag: Tag.VENUS});
           }).br;
-          b.production((pb) => pb.energy(-1)).nbsp.city().asterix();
+          b.production((pb) => pb.energy(-1)).nbsp.offWorldCity().asterix();
         }),
         description: {
           text: 'Requires Venus 12%. Place a city tile ON THE RESERVED AREA. Decrease your energy production 1 step.',

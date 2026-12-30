@@ -28,6 +28,7 @@ export const CardRenderItemType = {
   WILD: 'wild',
   DIVERSE_TAG: 'diverse_tag',
   CITY: 'city',
+  OFF_WORLD_CITY: 'off-world-city',
   GREENERY: 'greenery',
   PLATE: 'plate',
   TEXT: 'text',

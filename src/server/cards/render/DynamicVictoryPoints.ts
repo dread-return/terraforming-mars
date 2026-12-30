@@ -38,6 +38,16 @@ export function cities(points: number, target: number, any: boolean = false, ast
     asterisk: asterisk,
   };
 }
+export function offWorldCities(points: number, target: number, any: boolean = false): CardRenderDynamicVictoryPoints {
+  const item = new CardRenderItem(CardRenderItemType.OFF_WORLD_CITY);
+  item.size = Size.SMALL;
+  item.anyPlayer = any;
+  return {
+    item,
+    points: points,
+    target: target,
+  };
+}
 export function searchForLife(): CardRenderDynamicVictoryPoints {
   return {
     item: new CardRenderItem(CardRenderItemType.RESOURCE, 1, {resource: CardResource.SCIENCE}),

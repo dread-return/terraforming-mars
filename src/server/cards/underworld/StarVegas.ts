@@ -61,7 +61,7 @@ export class StarVegas extends Card {
       metadata: {
         cardNumber: 'U053',
         renderData: CardRenderer.builder((b) => {
-          b.city().asterix().corruption(2).br;
+          b.offWorldCity().asterix().corruption(2).br;
           b.production((pb) => pb.megacredits(1).slash().city({size: Size.SMALL, all}));
         }),
         description: 'Requires any 3 cities in play. Place a city tile on a space reserved for a different space city. Increase your M€ production 1 step for each city in play. Gain 2 corruption.',

@@ -25,7 +25,7 @@ export class OffWorldCityLiving extends Card implements IProjectCard {
         description: 'Raise the habitat rate 1 step. Increase your M€ production 1 step per city tile NOT ON MARS.',
         cardNumber: 'M53',
         renderData: CardRenderer.builder((b) => {
-          b.production((pb) => pb.megacredits(1)).slash().city({all, secondaryTag: Tag.SPACE}).br;
+          b.production((pb) => pb.megacredits(1)).slash().offWorldCity({all}).br;
           b.moonHabitatRate().br;
           b.vpText('1 VP for every 3rd city in play.');
         }),

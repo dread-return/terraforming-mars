@@ -28,6 +28,7 @@ const CANCEL_OVERLAY_TYPES: ReadonlyArray<CardRenderItemType> = [
   CardRenderItemType.CARDS,
   CardRenderItemType.GREENERY,
   CardRenderItemType.CITY,
+  CardRenderItemType.OFF_WORLD_CITY,
 ];
 
 export default defineComponent({
@@ -210,6 +211,8 @@ export default defineComponent({
         return ['card-resource-tag', 'tag-empty'];
       case CardRenderItemType.CITY:
         return ['card-tile', 'city-tile', this.tileSizeClass];
+      case CardRenderItemType.OFF_WORLD_CITY:
+        return ['card-tile', 'off-world-city-tile', this.tileSizeClass];
       case CardRenderItemType.GREENERY:
         return [
           'card-tile',

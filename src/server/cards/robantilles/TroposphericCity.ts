@@ -22,7 +22,7 @@ export class TroposphericCity extends Card implements IProjectCard {
       metadata: {
         cardNumber: 'H24',
         renderData: CardRenderer.builder((b) => {
-          b.city().asterix();
+          b.offWorldCity().asterix();
           b.vpText('1 VP for every 2 Venus tags you have.');
         }),
         description: 'Place this city on Venus.',

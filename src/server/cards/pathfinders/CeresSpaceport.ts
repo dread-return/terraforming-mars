@@ -28,7 +28,7 @@ export class CeresSpaceport extends Card implements IProjectCard {
           b.production((pb) => pb.megacredits(2))
             .production((pb) => pb.titanium(1).slash().tag(Tag.JOVIAN, 2))
             .br
-            .cards(1).oceans(1).city().asterix().br;
+            .cards(1).oceans(1).offWorldCity().asterix().br;
         }),
         description: 'Place an ocean tile. Place a city tile ON THE RESERVED AREA. Increase your M€ production 2 steps, and titanium production 1 step for every 2 Jovian tags (including these.) Draw a card.',
       },

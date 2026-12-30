@@ -2,6 +2,7 @@ import {expect} from 'chai';
 import {ALL_MODULE_MANIFESTS} from '@/server/cards/AllManifests';
 import {CardManifest} from '@/server/cards/ModuleManifest';
 import {ProxyCard} from '@/server/cards/ProxyCard';
+import {Sideralis} from '@/server/cards/solaris/Sideralis';
 import {ICard} from '@/server/cards/ICard';
 import {CardName} from '@/common/cards/CardName';
 import {CardRenderItemType} from '@/common/cards/render/CardRenderItemType';
@@ -108,5 +109,25 @@ describe('CardIcons', () => {
       }
     }
     expect(wrong).deep.eq({});
+  });
+
+  it('draw cities in space and on Venus with the off-world tile', () => {
+    const wrong: Array<CardName> = [];
+    for (const manifest of ALL_MODULE_MANIFESTS) {
+      for (const factory of CardManifest.values(manifest.projectCards)) {
+        const card = new factory.Factory();
+        const {city, venusMap} = card.behavior ?? {};
+        // Areas that aren't on Mars have ids that start with a c.
+        const offWorld = city?.space?.startsWith('c') || venusMap?.city !== undefined;
+        if (offWorld && !JSON.stringify(card.metadata.renderData).includes(`"${CardRenderItemType.OFF_WORLD_CITY}"`)) {
+          wrong.push(card.name);
+        }
+      }
+    }
+    expect(wrong).deep.eq([]);
+  });
+
+  it('draws the points of Sideralis with the off-world tile', () => {
+    expect(new Sideralis().metadata.victoryPoints).to.have.nested.property('item.type', CardRenderItemType.OFF_WORLD_CITY);
   });
 });

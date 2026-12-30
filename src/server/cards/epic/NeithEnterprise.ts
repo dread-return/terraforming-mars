@@ -27,11 +27,11 @@ export class NeithEnterprise extends ActiveCorporationCard {
         cardNumber: 'EP-NTH',
         description: 'You start with 43 M€. As your first action, place a city tile on the off-Mars area reserved for Neith HQ.',
         renderData: CardRenderer.builder((b) => {
-          b.megacredits(43).city().asterix();
+          b.megacredits(43).offWorldCity().asterix();
           b.corpBox('effect-action', (ce) => {
             ce.vSpace(Size.LARGE);
             ce.effect('Any city placed off Mars: +1 M€ production.', (eb) => {
-              eb.city({size: Size.SMALL, all}).asterix().startEffect.production((pb) => pb.megacredits(1));
+              eb.offWorldCity({size: Size.SMALL, all}).startEffect.production((pb) => pb.megacredits(1));
             });
             ce.action('Pay 5 M€: look at X cards, keep 1. X = empty named city areas off Mars.', (eb) => {
               eb.megacredits(5).startAction.text('X').cards(1).asterix();

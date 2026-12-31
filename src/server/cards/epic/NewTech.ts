@@ -40,14 +40,10 @@ export class NewTech extends ActiveCorporationCard implements ICorporationCard {
     });
   }
 
-  public data: {actionsAtStart?: number} = {};
-
-  public override play(player: IPlayer) {
-    this.data.actionsAtStart = player.actionsTakenThisGame;
-    return super.play(player);
-  }
+  /** `lastActed` is the last generation its owner took an action in, set in `EpicHooks.afterAction`. */
+  public data: {lastActed?: number} = {};
 
   public override bespokeCanAct(player: IPlayer) {
-    return this.data.actionsAtStart === player.actionsTakenThisGame;
+    return this.data.lastActed !== player.game.generation;
   }
 }

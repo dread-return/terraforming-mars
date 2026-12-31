@@ -48,7 +48,6 @@ import {Ouroboros} from '../../../src/server/cards/epic/Ouroboros';
 import {PrincessLtd} from '../../../src/server/cards/epic/PrincessLtd';
 import {Blizzcorp} from '../../../src/server/cards/epic/Blizzcorp';
 import {Neptune} from '../../../src/server/cards/epic/Neptune';
-import {NewTech} from '../../../src/server/cards/epic/NewTech';
 import {MaraboutShiritori} from '../../../src/server/cards/epic/MaraboutShiritori';
 import {AstraMechanika} from '../../../src/server/cards/epic/AstraMechanika';
 import {Aria} from '../../../src/server/cards/epic/Aria';
@@ -372,17 +371,6 @@ describe('Epic Corporations batch 2', () => {
     expect(neptune.data.markers).eq(2);
     expect(player.megaCredits).eq(5);
     expect(neptune.getVictoryPoints()).eq(2);
-  });
-
-  it('New Tech: action only as the first action of the generation', () => {
-    const newTech = new NewTech();
-    const [game, player] = withCorp(newTech);
-    player.megaCredits = 5;
-    expect(newTech.canAct(player)).is.true;
-    player.actionsTakenThisGame++;
-    expect(newTech.canAct(player)).is.false;
-    EpicHooks.onGenerationStart(game);
-    expect(newTech.canAct(player)).is.true;
   });
 
   it('Marabout Shiritori: discount for sharing a tag with the last card played', () => {

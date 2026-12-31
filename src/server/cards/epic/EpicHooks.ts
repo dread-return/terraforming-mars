@@ -149,10 +149,6 @@ export class EpicHooks {
    */
   private static tronAfterAction(player: IPlayer): void {
     const game = player.game;
-    // Free actions, passing and ending the turn aren't actions.
-    if (player.freeActionTaken || game.hasPassedThisActionPhase(player) || player.actionsTakenThisRound >= player.availableActionsThisRound) {
-      return;
-    }
     for (const owner of player.opponents) {
       const tron = owner.tableau.get(CardName.TRON);
       if (tron === undefined || !game.hasPassedThisActionPhase(owner)) {
@@ -182,9 +178,34 @@ export class EpicHooks {
     return player.tableau.has(CardName.KONG_INC) ? 1 : 0;
   }
 
+  /** True when what the player just chose from the action menu was an action: not a free action, passing or ending the turn. */
+  private static tookAction(player: IPlayer): boolean {
+    const game = player.game;
+    if (player.freeActionTaken || game.hasPassedThisActionPhase(player)) {
+      return false;
+    }
+    // Ending the turn uses up the turn's actions. The last player still in the generation has no such limit.
+    const lastPlayer = player.opponents.every((p) => game.hasPassedThisActionPhase(p));
+    return lastPlayer || player.actionsTakenThisRound < player.availableActionsThisRound;
+  }
+
   /** Called when an action from the action menu has finished, before it's counted. */
   public static afterAction(player: IPlayer): void {
-    EpicHooks.tronAfterAction(player);
+    const tookAction = EpicHooks.tookAction(player);
+    if (tookAction) {
+      EpicHooks.tronAfterAction(player);
+      // New Tech: its action is only available as the first action of a generation.
+      const newTech = player.tableau.get(CardName.NEW_TECH);
+      if (newTech !== undefined) {
+        dataOf<{lastActed?: number}>(newTech).lastActed = player.game.generation;
+      }
+      // Wingspears Corp (Eternity): its effect only lasts for the action after the greenery.
+      const wingspears = player.tableau.get(CardName.WINGSPEARS_CORP);
+      if (wingspears !== undefined) {
+        const data = dataOf<{actionsLeft?: number}>(wingspears);
+        data.actionsLeft = Math.max(0, (data.actionsLeft ?? 0) - 1);
+      }
+    }
     const kong = player.tableau.get(CardName.KONG_INC);
     if (kong === undefined) {
       return;
@@ -192,8 +213,7 @@ export class EpicHooks {
     const data = dataOf<{blueAction?: boolean}>(kong);
     const blue = data.blueAction === true;
     data.blueAction = false;
-    // Free actions, passing and ending the turn aren't actions.
-    if (blue || player.freeActionTaken || player.game.hasPassedThisActionPhase(player) || player.actionsTakenThisRound >= player.availableActionsThisRound) {
+    if (blue || !tookAction) {
       return;
     }
     if (player.plants > 0) {
@@ -1624,11 +1644,6 @@ export class EpicHooks {
         if (options.length > 0) {
           p.defer(new OrOptions(...options, new SelectOption(`Aether Vial: leave it at ${stored} M€`, 'Keep').andThen(() => undefined)));
         }
-      }
-      // New Tech: its action is only available as the first action of a generation.
-      const newTech = p.tableau.get(CardName.NEW_TECH);
-      if (newTech !== undefined) {
-        dataOf<{actionsAtStart?: number}>(newTech).actionsAtStart = p.actionsTakenThisGame;
       }
     }
   }

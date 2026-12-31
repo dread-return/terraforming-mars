@@ -7,6 +7,7 @@ import {ICard} from '../ICard';
 import {ICorporationCard} from '../corporation/ICorporationCard';
 import {IPlayer} from '../../IPlayer';
 import {IProjectCard} from '../IProjectCard';
+import {Phase} from '@/common/Phase';
 import {Resource} from '../../../common/Resource';
 import {SelectCard} from '../../inputs/SelectCard';
 import {Space} from '../../boards/Space';
@@ -35,15 +36,17 @@ export class WingspearsCorp extends CorporationCard implements ICorporationCard 
     });
   }
 
-  public data: {armedAt: number} = {armedAt: -1};
+  /** `actionsLeft` is how many more actions finish before the effect ends. It applies while the last one is under way. */
+  public data: {actionsLeft?: number} = {};
   public onTilePlaced(cardOwner: IPlayer, activePlayer: IPlayer, space: Space, boardType: BoardType) {
     if (boardType === BoardType.MARS && cardOwner === activePlayer && Board.isGreenerySpace(space)) {
-      this.data = {armedAt: cardOwner.actionsTakenThisGame + 1};
+      // During an action, that action finishes first. Actions are counted in `EpicHooks.afterAction`.
+      this.data.actionsLeft = cardOwner.game.phase === Phase.ACTION ? 2 : 1;
     }
   }
   /** True while the owner's next action (after placing a greenery) is under way. */
-  public ignoresGlobalRequirementsFor(player: IPlayer, card: ICard): boolean {
-    return this.data.armedAt === player.actionsTakenThisGame && card.tags.includes(Tag.ANIMAL);
+  public ignoresGlobalRequirementsFor(_player: IPlayer, card: ICard): boolean {
+    return this.data.actionsLeft === 1 && card.tags.includes(Tag.ANIMAL);
   }
   private plantCards(player: IPlayer) {
     return player.playedCards.asArray().filter((c) => c.tags.includes(Tag.PLANT));

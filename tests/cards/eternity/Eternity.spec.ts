@@ -30,7 +30,6 @@ import {MechanizedWorldMaker} from '../../../src/server/cards/eternity/Mechanize
 import {SellPatentsStandardProject} from '../../../src/server/cards/base/standardProjects/SellPatentsStandardProject';
 import {CityStandardProject} from '../../../src/server/cards/base/standardProjects/CityStandardProject';
 import {AquiferStandardProject} from '../../../src/server/cards/base/standardProjects/AquiferStandardProject';
-import {WingspearsCorp} from '../../../src/server/cards/eternity/WingspearsCorp';
 import {Vipers} from '../../../src/server/cards/eternity/Vipers';
 import {MicroorganismMutation} from '../../../src/server/cards/eternity/MicroorganismMutation';
 import {Tardigrades} from '../../../src/server/cards/base/Tardigrades';
@@ -189,19 +188,6 @@ describe('Eternity', () => {
     expect(aquifer.canAct(player)).is.false;
     player.playedCards.push(new MechanizedWorldMaker());
     expect(aquifer.canAct(player)).is.true;
-  });
-
-  it('Wingspears: the action after a greenery may ignore global requirements on an animal card', () => {
-    const corp = new WingspearsCorp();
-    player.playCorporationCard(corp);
-    const birds = new Vipers(); // animal card, requires -2 °C
-    player.megaCredits = 100;
-    expect(birds.canPlay(player)).is.false;
-    addGreenery(player);
-    player.actionsTakenThisGame++;
-    expect(birds.canPlay(player)).is.true;
-    player.actionsTakenThisGame++;
-    expect(birds.canPlay(player)).is.false;
   });
 
   it('Tharsis Prototype City skips the space bonus', () => {

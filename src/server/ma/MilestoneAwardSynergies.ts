@@ -1597,6 +1597,34 @@ const modularSynergiesData: Array<[MilestoneName | AwardName, MilestoneName | Aw
   ['Politician', 'Lobbyist', 7],
 
   ['Suburbian', 'Landshaper', 4],
+
+  // Fan milestones and awards. 9 means both count the same thing, so they are never drawn together.
+  ['Opportunist', 'Tycoonist', 9],
+  ['Pioneer', 'Colonist', 9],
+  ['Constructor', 'Colonist', 7],
+  ['Starman', 'Colonist', 6],
+  ['Starman', 'Pioneer', 6],
+  ['Starman', 'Constructor', 4],
+  ['Solarist', 'Planetologist', 7],
+  ['Solarist', 'Diversifier', 5],
+  ['Solarist', 'Daedalus', 3],
+  ['G. Collector', 'Collector', 9],
+  ['G. Collector', 'Tradesman', 6],
+  ['G. Collector', 'Merchant3', 7],
+  ['Martian', 'G. Martian', 9],
+  ['Businessman', 'Terran', 7],
+  ['Businessman', 'Martian', 7],
+  ['Businessman', 'G. Martian', 7],
+  ['Businessman', 'Investor', 7],
+  ['Businessman', 'Traveller', 5],
+  ['Oxygenator', 'Gardener', 7],
+  ['Oxygenator', 'Cultivator', 6],
+  ['Oxygenator', 'C. Forester', 4],
+  ['Oxygenator', 'Botanist', 4],
+  ['Inflater', 'Venuphile', 5],
+  ['Inflater', 'Hoverlord', 4],
+  ['Microbiologist', 'Biologist', 7],
+  ['Microbiologist', 'Ecologist', 6],
 ];
 
 // This map uses keys of the format "X|Y" where X and Y are MA names. Entries are stored as "X|Y"

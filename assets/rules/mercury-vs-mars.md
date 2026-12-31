@@ -108,7 +108,7 @@ Shadow Colonies and The Asteroid Belt join the normal random colony draw. Market
 | Milestone | Requirement | Award | Most… |
 |---|---|---|---|
 | Opportunist | 3 resolved Act cards | Tycoonist | resolved Act cards |
-| Starman | 3 colonies | Colonist | colonies |
+| Starman | 2 colonies and 2 trade fleets (you start with 1 fleet) | Colonist | colonies |
 | Solarist (with Pathfinders) | 1 Mercury, Venus, Earth, Mars and Jovian tag | Daedalus | Mercury tags |
 
 ## How this differs from the printed rules

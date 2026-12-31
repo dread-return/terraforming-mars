@@ -115,7 +115,8 @@ export function chooseMilestonesAndAwards(gameOptions: GameOptions): DrawnMilest
       // Mercury vs Mars: one of its milestones and one of its awards, at random. Solarist needs Pathfinders.
       const milestones: Array<MilestoneName> = gameOptions.expansions.pathfinders ? ['Solarist', 'Opportunist', 'Starman'] : ['Opportunist', 'Starman'];
       const awards: Array<AwardName> = ['Tycoonist', 'Daedalus', 'Colonist'];
-      push([milestones[Math.floor(Math.random() * milestones.length)]], [awards[Math.floor(Math.random() * awards.length)]]);
+      const milestone = pickDifferent(milestones, [...board.milestones, ...board.awards]);
+      push([milestone], [pickDifferent(awards, [...board.milestones, ...board.awards, milestone])]);
     }
     if (gameOptions.expansions.moon) {
       // One MA will reward moon tags, the other will reward moon tiles.
@@ -166,6 +167,13 @@ export function chooseMilestonesAndAwards(gameOptions: GameOptions): DrawnMilest
 /** How many milestones, and how many awards, the official game shows: 5, or 6 with Venus Next. */
 export function officialCount(gameOptions: Pick<GameOptions, 'expansions'>): number {
   return gameOptions.expansions.venus ? 6 : 5;
+}
+
+/** An entry of `list` at random that isn't nearly the same as any of `others`, if there is one. */
+function pickDifferent<T extends MilestoneName | AwardName>(list: ReadonlyArray<T>, others: ReadonlyArray<MilestoneName | AwardName>): T {
+  const different = list.filter((name) => others.every((other) => synergies.get(name, other) <= LIMITED_SYNERGY.maxSynergyAllowed));
+  const candidates = different.length > 0 ? different : list;
+  return candidates[Math.floor(Math.random() * candidates.length)];
 }
 
 /** `count` entries of `list` at random, in their original order. */

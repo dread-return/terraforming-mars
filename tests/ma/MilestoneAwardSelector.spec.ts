@@ -314,6 +314,19 @@ describe('MilestoneAwardSelector, the official count', () => {
     }
   });
 
+  it('Mercury vs Mars: its milestone and award differ from each other and from the board set', () => {
+    const mercury = {...DEFAULT_GAME_OPTIONS.expansions, colonies: true, turmoil: true, mercury: true};
+    for (let i = 0; i < 50; i++) {
+      const tharsis = chooseMilestonesAndAwards({...DEFAULT_GAME_OPTIONS, expansions: mercury});
+      expect(tharsis.milestones.includes('Opportunist') && tharsis.awards.includes('Tycoonist')).is.false;
+
+      // Utopia Planitia has Pioneer, which counts colonies like Colonist.
+      const utopia = chooseMilestonesAndAwards({...DEFAULT_GAME_OPTIONS, boardName: BoardName.UTOPIA_PLANITIA, expansions: mercury});
+      expect(utopia.milestones).includes('Pioneer');
+      expect(utopia.awards).does.not.include('Colonist');
+    }
+  });
+
   it('draws 5 or 6 of each when randomized', () => {
     for (const randomMA of [RandomMAOptionType.LIMITED, RandomMAOptionType.UNLIMITED]) {
       expect(chooseMilestonesAndAwards({...official, randomMA}).milestones).has.length(5);

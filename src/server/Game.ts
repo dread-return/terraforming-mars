@@ -1904,7 +1904,7 @@ export class Game implements IGame, Logger {
   }
 
   /** Gives `player` the adjacency bonuses of the tiles around `space`. */
-  private grantNeighborBonuses(player: IPlayer, space: Space) {
+  public grantNeighborBonuses(player: IPlayer, space: Space): void {
     if (this.gameOptions.expansions.ares) {
       AresHandler.earnAdjacencyBonuses(player, space);
     } else {

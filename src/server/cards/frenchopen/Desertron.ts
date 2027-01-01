@@ -100,6 +100,7 @@ export class Desertron extends ActiveCorporationCard implements ICorporationCard
         game.simpleAddTile(player, to, tile);
         game.log('${0} moved a tile from ${1} to ${2}', (b) => b.player(player).string(from.id).string(to.id));
         game.grantPlacementBonuses(player, to);
+        game.grantNeighborBonuses(player, to);
         return undefined;
       });
     });

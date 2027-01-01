@@ -271,6 +271,8 @@ export interface IGame extends Logger {
    * adjacency, adjacency bonuses, Turmoil, etc.) for an upgrade of the tile already there.
    */
   grantUpgradeBonuses(player: IPlayer, space: Space): void
+  /** Grants the adjacency bonuses of the tiles around `space`, apart from the M€ for oceans. */
+  grantNeighborBonuses(player: IPlayer, space: Space): void;
   /** Grants the bonuses of placing a postlude on the tile on `space`. */
   grantPostludeBonuses(player: IPlayer, space: Space): void;
   /**

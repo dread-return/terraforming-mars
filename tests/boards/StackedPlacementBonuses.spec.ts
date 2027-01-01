@@ -8,8 +8,10 @@ import {Space} from '@/server/boards/Space';
 import {layBonus} from '@/server/boards/stacking';
 import {LeveeBreach} from '@/server/cards/eternity/LeveeBreach';
 import {DeepSeaMiningRig} from '@/server/cards/postludes/DeepSeaMiningRig';
+import {Desertron} from '@/server/cards/frenchopen/Desertron';
 import {MiningDepot} from '@/server/cards/postludes/MiningDepot';
 import {PostludeCard} from '@/server/cards/postludes/PostludeCard';
+import {Tile} from '@/server/Tile';
 import {ImmigrantCity} from '@/server/cards/base/ImmigrantCity';
 import {SelectSpace} from '@/server/inputs/SelectSpace';
 import {VenusPhase2Expansion} from '@/server/venus2/VenusPhase2Expansion';
@@ -46,6 +48,56 @@ describe('StackedPlacementBonuses', () => {
     return game.board.getAvailableSpacesOnLand(player).find((s) => game.board.getAdjacentSpaces(s).every((a) => a.tile === undefined))!;
   }
 
+  /** Puts an ocean and a special tile next to `space`, not on `except`. */
+  function surround(space: Space, except?: Space) {
+    const [ocean, special] = game.board.getAdjacentSpaces(space).filter((s) => s !== except && s.tile === undefined);
+    game.simpleAddTile(other, ocean, {tileType: TileType.OCEAN});
+    game.simpleAddTile(other, special, {tileType: TileType.DEIMOS_DOWN});
+    special.adjacency = {bonus: [SpaceBonus.STEEL]};
+  }
+  /** What `surround` gives whoever places a tile on the space. */
+  const SURROUNDED = Units.of({megacredits: 2, steel: 1});
+
+  for (const run of [
+    {title: 'city on an ocean', under: TileType.OCEAN, tile: {tileType: TileType.OCEAN_CITY}},
+    {title: 'special tile on a greenery', under: TileType.GREENERY, tile: {tileType: TileType.SUBURBS}},
+    {title: 'special tile on a city', under: TileType.CITY, tile: {tileType: TileType.METROPOLIS}},
+  ] as ReadonlyArray<{title: string, under: TileType, tile: Tile}>) {
+    it('a tile on top gains the adjacency bonuses of oceans and special tiles: ' + run.title, () => {
+      const space = isolatedLand();
+      space.bonus = [];
+      game.simpleAddTile(player, space, {tileType: run.under});
+      surround(space);
+      clearStock();
+      game.addTile(player, space, {...run.tile, covers: space.tile});
+      runAllActions(game);
+      expect(player.stock.asUnits()).deep.eq(SURROUNDED);
+    });
+  }
+
+  it('a postlude gains the adjacency bonuses of oceans and special tiles', () => {
+    const space = isolatedLand();
+    space.bonus = [];
+    addCity(player, space.id);
+    surround(space);
+    clearStock();
+    playPostlude(new MiningDepot(), space);
+    expect(player.stock.asUnits()).deep.eq(SURROUNDED);
+  });
+
+  it('a tile moved by Desertron gains the adjacency bonuses of oceans and special tiles', () => {
+    const from = isolatedLand();
+    game.simpleAddTile(player, from, {tileType: TileType.MOHOLE_AREA});
+    const desertron = new Desertron();
+    const to = Desertron.targets(player, from)[0];
+    to.bonus = [];
+    surround(to, from);
+    clearStock();
+    cast(cast(desertron.action(player), SelectSpace).cb(from), SelectSpace).cb(to);
+    runAllActions(game);
+    expect(player.stock.asUnits()).deep.eq(SURROUNDED);
+  });
+
   describe('Levee Breach', () => {
     function breach(bonus: Array<SpaceBonus>): {from: Space, to: Space} {
       const from = addOcean(other);
@@ -65,6 +117,17 @@ describe('StackedPlacementBonuses', () => {
       expect(to.tile?.tileType).eq(TileType.OCEAN);
       expect(player.stock.asUnits()).deep.eq(Units.of({steel: 1, plants: 1}));
       expect(player.terraformRating).eq(rating);
+    });
+
+    it('gains the adjacency bonuses of oceans and special tiles', () => {
+      const from = addOcean(other);
+      const to = game.board.getAdjacentSpaces(from).find((s) => s.spaceType === SpaceType.LAND && s.tile === undefined)!;
+      to.bonus = [];
+      surround(to, from);
+      clearStock();
+      cast(cast(new LeveeBreach().play(player), SelectSpace).cb(from), SelectSpace).cb(to);
+      runAllActions(game);
+      expect(player.stock.asUnits()).deep.eq(SURROUNDED);
     });
 
     it('goes without a bonus it can\'t pay for', () => {

@@ -46,6 +46,7 @@ export class LeveeBreach extends Card implements IProjectCard {
         to.tile = tile;
         // A bonus that costs M€ is skipped if the player can't pay.
         player.game.grantPlacementBonuses(player, to, {skipUnaffordable: true});
+        player.game.grantNeighborBonuses(player, to);
         player.game.log('${0} moved an ocean', (b) => b.player(player));
         return undefined;
       });

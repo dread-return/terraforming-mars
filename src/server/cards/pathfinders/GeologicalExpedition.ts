@@ -14,6 +14,7 @@ import {SelectOption} from '../../inputs/SelectOption';
 import {Priority} from '../../deferredActions/Priority';
 import {SpaceType} from '../../../common/boards/SpaceType';
 import {Phase} from '../../../common/Phase';
+import {coversHazard} from '@/server/boards/stacking';
 
 const VALID_BONUSES: Array<SpaceBonus> = [
   SpaceBonus.TITANIUM,
@@ -59,8 +60,8 @@ export class GeologicalExpedition extends Card implements IProjectCard {
     if (cardOwner.game.phase === Phase.SOLAR) {
       return;
     }
-    // Don't grant bonuses when overplacing.
-    if (space.tile?.covers !== undefined) {
+    // A tile on a hazard doesn't get the area's bonus.
+    if (coversHazard(space)) {
       return;
     }
 

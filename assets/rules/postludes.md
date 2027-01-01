@@ -50,6 +50,8 @@ Postludes sit in your hand with your project cards. You play one like a project 
 
 Each tile can only hold one postlude. The tile underneath keeps counting as what it was: a city with a postlude is still a city for scoring, adjacency, milestones and awards.
 
+**Placement bonuses.** A postlude is a new tile on top of the old one, so you collect the area's printed bonus again (steel, plants, cards…), the ocean bonus (2 M€ per ocean next to it) and bonuses from neighbouring tiles. It isn't a new city, greenery or ocean, so cards and party policies that react to placing one do nothing.
+
 Postludes score the VP printed on them. Ocean postludes also give a bonus, printed on the card, to whoever places a tile next to them.
 
 **Selling postludes.** Postludes don't count for Sell Patents. Instead, **Sell postludes** is its own option in the action menu, just below Sell patents: discard any number of postludes from your hand for 3 M€ each.

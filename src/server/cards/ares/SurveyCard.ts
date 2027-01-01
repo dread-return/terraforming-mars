@@ -13,6 +13,7 @@ import {PartyHooks} from '../../turmoil/parties/PartyHooks';
 import {PartyName} from '../../../common/turmoil/PartyName';
 import {Board} from '../../boards/Board';
 import {AresHandler} from '../../ares/AresHandler';
+import {coversHazard} from '@/server/boards/stacking';
 
 /**
  * Abstraction for cards that give rewards based on tile placement.  (e.g. Ecological Survey, Geological Survey.)
@@ -136,6 +137,6 @@ export abstract class SurveyCard extends Card implements IProjectCard {
    * Returns true if the tile just placed gives a bonus of a given type.
    */
   private placedTileGivesBonus(space: Space, bonus: SpaceBonus): boolean {
-    return space.tile?.covers === undefined && space.bonus.includes(bonus);
+    return !coversHazard(space) && space.bonus.includes(bonus);
   }
 }

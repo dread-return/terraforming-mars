@@ -10,6 +10,7 @@ import {SpaceBonus} from '../../../common/boards/SpaceBonus';
 import {LogHelper} from '../../LogHelper';
 import {IdesOfMars} from './IdesOfMars';
 import {all, digit} from '../Options';
+import {layBonus} from '@/server/boards/stacking';
 
 export class PreciousMetalAsteroid extends Card implements IProjectCard {
   constructor() {
@@ -46,7 +47,7 @@ export class PreciousMetalAsteroid extends Card implements IProjectCard {
         }
         return new SelectSpace('Select an area to mark with a 5 M€ silver cube', spaces)
           .andThen((space) => {
-            space.bonus.push(SpaceBonus.INCENTIVE_5MC);
+            layBonus(space, SpaceBonus.INCENTIVE_5MC);
             LogHelper.logBoardTileAction(player, space, 'Precious Metal Asteroid marker');
             return undefined;
           });

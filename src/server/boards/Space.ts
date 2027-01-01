@@ -29,6 +29,8 @@ export type Space = {
   player?: IPlayer;
   /** The bonuses granted to a player for placing a tile on this space. */
   bonus: Array<SpaceBonus>;
+  /** The part of `bonus` that cards or industries laid here. Only the first tile on this space collects it. */
+  laidBonus?: Array<SpaceBonus>;
   /** The bonuses granted to players when placing tiles NEXT TO this space. */
   adjacency?: AdjacencyBonus,
 

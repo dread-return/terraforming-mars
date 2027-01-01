@@ -8,6 +8,7 @@ import {IPlayer} from '../../IPlayer';
 import {SpaceBonus} from '../../../common/boards/SpaceBonus';
 import {SelectSpace} from '../../inputs/SelectSpace';
 import {LogHelper} from '../../LogHelper';
+import {layBonus} from '@/server/boards/stacking';
 
 export class MartianSamples extends Card implements IProjectCard {
   constructor() {
@@ -44,7 +45,7 @@ export class MartianSamples extends Card implements IProjectCard {
           .andThen((space) => {
             space.player = player;
             if (!space.bonus.includes(SpaceBonus.STANDARD_RESOURCE)) {
-              space.bonus.push(SpaceBonus.STANDARD_RESOURCE);
+              layBonus(space, SpaceBonus.STANDARD_RESOURCE);
             }
             LogHelper.logBoardTileAction(player, space, 'Martian Samples claim');
             return undefined;

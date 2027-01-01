@@ -170,7 +170,7 @@ describe('OceanCity', () => {
     expect(player.getVictoryPoints().victoryPoints).to.eq(1);
   });
 
-  it('Placing Ocean City does not grant underlying space bonus', () => {
+  it('Placing Ocean City grants the underlying space bonus again', () => {
     const oceanSpace = game.board.spaces.filter((space) => {
       return space.bonus.length === 1 && space.bonus[0] === SpaceBonus.PLANT && space.spaceType === SpaceType.OCEAN;
     })[0];
@@ -189,7 +189,7 @@ describe('OceanCity', () => {
 
     expect(oceanSpace.player).to.eq(player);
     expect(oceanSpace.tile!.tileType).to.eq(TileType.OCEAN_CITY);
-    expect(player.plants).eq(1);
+    expect(player.plants).eq(2);
   });
 
   it('Ocean next to Nuclear Zone is only available when affordable', () => {

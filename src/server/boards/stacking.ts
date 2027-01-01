@@ -1,4 +1,6 @@
-import {TileType} from '../../common/TileType';
+import {HAZARD_TILES, TileType} from '../../common/TileType';
+import {SpaceBonus} from '@/common/boards/SpaceBonus';
+import {inplaceRemove} from '@/common/utils/utils';
 import {Space} from './Space';
 
 /** Tiles another tile may be placed on top of (see canStackOn). */
@@ -16,4 +18,23 @@ export function canStackOn(space: Space): boolean {
   const tile = space.tile;
   return tile !== undefined && STACKABLE_TILES.has(tile.tileType) &&
     tile.covers === undefined && tile.upgrade === undefined && tile.postlude === undefined;
+}
+
+/** Whether the tile on `space` covers a hazard. Then it gave no area bonus, unlike a tile on top of any other tile. */
+export function coversHazard(space: Space): boolean {
+  return space.tile?.covers !== undefined && HAZARD_TILES.has(space.tile.covers.tileType);
+}
+
+/** Adds a bonus to the empty area `space` for whoever places the first tile there, unlike its printed bonuses. */
+export function layBonus(space: Space, bonus: SpaceBonus): void {
+  space.bonus.push(bonus);
+  space.laidBonus = [...(space.laidBonus ?? []), bonus];
+}
+
+/** Takes away the bonuses laid on `space`, which the tile already there collected. */
+export function removeLaidBonuses(space: Space): void {
+  for (const bonus of space.laidBonus ?? []) {
+    inplaceRemove(space.bonus, bonus);
+  }
+  space.laidBonus = undefined;
 }

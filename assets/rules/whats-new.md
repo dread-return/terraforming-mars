@@ -17,6 +17,7 @@ These changes don't have a page of their own.
 ### Tiles
 
 - **A tile is only built on once.** Ocean cities, domes, wildernesses, postludes and the card packs' special tiles only go on a plain ocean (a glacier counts), city or greenery, never on top of a special tile or one that already has something on it. City postludes are the exception: they go on any of your cities, special ones included, unless it has a dome or another postlude.
+- **A tile on top of another tile collects the area's placement bonus again.** This goes for ocean cities, domes, wildernesses, postludes and the card packs' special tiles. If the bonus costs M€ and you can't pay, you go without it. Resources and markers laid on an area (by Industries, Company Incentives and so on) only go to the first tile.
 
 ### Setting up a game
 

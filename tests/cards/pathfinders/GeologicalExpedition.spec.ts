@@ -105,7 +105,7 @@ describe('GeologicalExpedition', () => {
     expect(scienceCard.resourceCount).eq(2);
   });
 
-  it('does not grant covered ocean bonuses', () => {
+  it('grants covered ocean bonuses', () => {
     const oceanSpace = game.board.getAvailableSpacesOnLand(player)[0];
     oceanSpace.spaceType = SpaceType.OCEAN;
     oceanSpace.bonus = [SpaceBonus.PLANT];
@@ -117,8 +117,8 @@ describe('GeologicalExpedition', () => {
     expect(oceanSpace.tile?.tileType).eq(TileType.OCEAN_FARM);
     expect(oceanSpace.tile?.covers?.tileType).eq(TileType.OCEAN);
 
-    // Covering an existing tile doesn't grant the space bonus, nor does it give the consolation steel.
-    expect(player.plants).eq(0);
+    // The space bonus, and 1 more from this card.
+    expect(player.plants).eq(2);
     expect(player.steel).eq(0);
   });
 

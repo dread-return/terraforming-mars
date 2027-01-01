@@ -78,7 +78,7 @@ import {CorporationDeck, PreludeDeck, ProjectDeck, CeoDeck} from '@/server/cards
 import {Logger} from './logs/Logger';
 import {addDays, stringToNumber} from './database/utils';
 import {Tag} from '../common/cards/Tag';
-import {IGame, Score} from './IGame';
+import {IGame, Score, PlacementBonusOptions} from './IGame';
 import {awardFundingCost, getMilestoneAwardLimits} from '../common/ma/MilestoneAwardLimits';
 import {GlobalParameterMaximums, withVenusPhase2Track} from '../common/boards/GlobalParameterMaximums';
 import {MarsBoard} from './boards/MarsBoard';
@@ -122,6 +122,7 @@ import {FrenchOpen} from './cards/frenchopen/FrenchOpen';
 import {Crises} from './turmoil/crises/Crises';
 import {GainStock} from '@/server/deferredActions/GainStock';
 import {Units} from '@/common/Units';
+import {removeLaidBonuses} from '@/server/boards/stacking';
 
 // Can be overridden by tests
 let createGameLog: () => Array<LogMessage> = () => [];
@@ -1732,8 +1733,13 @@ export class Game implements IGame, Logger {
 
     // Part 3. Setup for bonuses
     const initialTileType = space.tile?.tileType;
-    const coveringExistingTile = space.tile !== undefined;
+    const coveringHazard = AresHandler.hasHazardTile(space);
+    const onTopOfTile = space.tile !== undefined && !coveringHazard;
     const arcadianCommunityBonus = space.player === player && player.tableau.has(CardName.ARCADIAN_COMMUNITIES);
+
+    if (onTopOfTile) {
+      removeLaidBonuses(space);
+    }
 
     // Part 4. Place the tile
     this.simpleAddTile(player, space, tile);
@@ -1743,7 +1749,7 @@ export class Game implements IGame, Logger {
       if (Eternity.skipNextSpaceBonus) {
         Eternity.skipNextSpaceBonus = false;
       } else {
-        this.grantPlacementBonuses(player, space, coveringExistingTile);
+        this.grantPlacementBonuses(player, space, {coveringHazard, skipUnaffordable: onTopOfTile});
       }
       this.grantTilePlacementBonuses(player, space, arcadianCommunityBonus);
 
@@ -1807,18 +1813,23 @@ export class Game implements IGame, Logger {
     }
   }
 
-  public grantPlacementBonuses(player: IPlayer, space: Space, coveringExistingTile: boolean = false) {
+  public grantPlacementBonuses(player: IPlayer, space: Space, options?: PlacementBonusOptions) {
     // Epic Corporations: Moar gains 1 more of the resources a tile on Mars gives it.
     const moar = space.spaceType === SpaceType.COLONY ? undefined : EpicHooks.moarBefore(player);
-    this.grantPlacementBonusesInner(player, space, coveringExistingTile);
+    this.grantPlacementBonusesInner(player, space, options);
     EpicHooks.moarAfter(player, moar);
   }
 
-  private grantPlacementBonusesInner(player: IPlayer, space: Space, coveringExistingTile: boolean) {
+  private grantPlacementBonusesInner(player: IPlayer, space: Space, options?: PlacementBonusOptions) {
+    const coveringHazard = options?.coveringHazard === true;
     // Epic Corporations: Archi-Tech takes the bonus of areas next to its marked areas.
-    const recipient = coveringExistingTile || space.spaceType === SpaceType.COLONY ? player : EpicHooks.placementBonusRecipient(player, space);
-    const spaceBonuses = coveringExistingTile ? [] : space.bonus;
-    if (!coveringExistingTile) {
+    const recipient = coveringHazard || space.spaceType === SpaceType.COLONY ? player : EpicHooks.placementBonusRecipient(player, space);
+    // Some bonuses cost M€ (e.g. the ocean on Hellas). On top of a tile, a player who can't pay goes without.
+    const unaffordable = options?.skipUnaffordable === true && !MarsBoard.canAffordPlacementBonuses(recipient, space);
+    const spaceBonuses = coveringHazard || unaffordable ? [] : space.bonus;
+    if (unaffordable) {
+      this.log('${0} could not pay for the placement bonus', (b) => b.player(recipient));
+    } else if (!coveringHazard) {
       this.grantSpaceBonusesAsPlacement(recipient, space);
       // Postludes: Amusement Park doubles the bonus of the spaces around it.
       if (Postludes.doublesPlacementBonus(player, space)) {
@@ -1848,12 +1859,25 @@ export class Game implements IGame, Logger {
    * the adjacency bonuses of neighboring tiles. (It pays no adjacency or hazard costs.)
    */
   public grantUpgradeBonuses(player: IPlayer, space: Space): void {
+    removeLaidBonuses(space);
     if (Eternity.skipNextSpaceBonus) {
       Eternity.skipNextSpaceBonus = false;
     } else {
-      this.grantPlacementBonuses(player, space);
+      this.grantPlacementBonuses(player, space, {skipUnaffordable: true});
     }
     this.grantTilePlacementBonuses(player, space, space.player === player && player.tableau.has(CardName.ARCADIAN_COMMUNITIES));
+  }
+
+  /**
+   * Postludes: a postlude is a new tile on top of a city, greenery or ocean, so it collects the area's bonus,
+   * the ocean adjacency bonus and the adjacency bonuses of neighboring tiles.
+   *
+   * It isn't a city, greenery or ocean being placed, so party policies and cards that react to those do nothing.
+   */
+  public grantPostludeBonuses(player: IPlayer, space: Space): void {
+    removeLaidBonuses(space);
+    this.grantPlacementBonuses(player, space, {skipUnaffordable: true});
+    this.grantNeighborBonuses(player, space);
   }
 
   /**
@@ -1865,17 +1889,10 @@ export class Game implements IGame, Logger {
   private grantTilePlacementBonuses(player: IPlayer, space: Space, arcadianCommunityBonus: boolean) {
     // TODO(kberg): these might not apply for some bonuses, e.g. Frontier Town.
     // https://boardgamegeek.com/thread/3344366/article/44658730#44658730
-    if (this.gameOptions.expansions.ares) {
-      AresHandler.earnAdjacencyBonuses(player, space);
-    } else {
-      // Rob Antilles special tiles and Deimos Down carry adjacency bonuses even without Ares.
-      AresHandler.earnAdjacencyBonuses(player, space, {onlyTiles: ADJACENCY_TILES_WITHOUT_ARES});
-    }
+    this.grantNeighborBonuses(player, space);
 
     TurmoilHandler.resolveTilePlacementBonuses(player, space.spaceType);
     GigaHooks.onTilePlaced(player, space);
-    Postludes.onTilePlaced(player, space);
-    Mercury.onTilePlaced(player, space);
 
     if (arcadianCommunityBonus) {
       this.defer(new GainResourcesDeferred(player, Resource.MEGACREDITS, {count: 3}));
@@ -1884,6 +1901,18 @@ export class Game implements IGame, Logger {
     if (space.undergroundResources === 'place6mc') {
       this.defer(new GainResourcesDeferred(player, Resource.MEGACREDITS, {count: 6}));
     }
+  }
+
+  /** Gives `player` the adjacency bonuses of the tiles around `space`. */
+  private grantNeighborBonuses(player: IPlayer, space: Space) {
+    if (this.gameOptions.expansions.ares) {
+      AresHandler.earnAdjacencyBonuses(player, space);
+    } else {
+      // Rob Antilles special tiles and Deimos Down carry adjacency bonuses even without Ares.
+      AresHandler.earnAdjacencyBonuses(player, space, {onlyTiles: ADJACENCY_TILES_WITHOUT_ARES});
+    }
+    Postludes.onTilePlaced(player, space);
+    Mercury.onTilePlaced(player, space);
   }
 
   public simpleAddTile(player: IPlayer, space: Space, tile: Tile) {

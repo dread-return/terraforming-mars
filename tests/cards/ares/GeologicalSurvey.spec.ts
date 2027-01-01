@@ -150,7 +150,7 @@ describe('GeologicalSurvey', () => {
     expect(player.steel).eq(2);
   });
 
-  it('Bonus not granted when overplacing', () => {
+  it('Bonus granted when overplacing', () => {
     player.playedCards.push(card);
     const space = game.board.spaces[5];
 
@@ -166,7 +166,7 @@ describe('GeologicalSurvey', () => {
 
     selectSpace.cb(space);
     runAllActions(game);
-    expect(player.heat).eq(0);
+    expect(player.heat).eq(2);
   });
 
   it('Compatible with GreatAquifer', () => {

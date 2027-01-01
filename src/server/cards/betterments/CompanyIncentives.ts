@@ -9,6 +9,7 @@ import {SpaceType} from '../../../common/boards/SpaceType';
 import {SpaceBonus} from '../../../common/boards/SpaceBonus';
 import {SelectSpace} from '../../inputs/SelectSpace';
 import {LogHelper} from '../../LogHelper';
+import {layBonus} from '@/server/boards/stacking';
 
 export class CompanyIncentives extends Card implements IProjectCard {
   constructor() {
@@ -48,7 +49,7 @@ export class CompanyIncentives extends Card implements IProjectCard {
         }
         return new SelectSpace('Select an area to mark with Company Incentives', spaces)
           .andThen((space) => {
-            space.bonus.push(SpaceBonus.INCENTIVE_5MC);
+            layBonus(space, SpaceBonus.INCENTIVE_5MC);
             LogHelper.logBoardTileAction(player, space, 'Company Incentives marker');
             return undefined;
           });

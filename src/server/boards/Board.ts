@@ -402,6 +402,9 @@ export abstract class Board {
         if (space.cube !== undefined) {
           serialized.cube = space.cube;
         }
+        if (space.laidBonus !== undefined) {
+          serialized.laidBonus = space.laidBonus;
+        }
         if (space.undergroundResources !== undefined) {
           serialized.undergroundResources = space.undergroundResources;
         }
@@ -455,6 +458,9 @@ export abstract class Board {
     }
     if (serialized.adjacency !== undefined) {
       space.adjacency = serialized.adjacency;
+    }
+    if (serialized.laidBonus !== undefined) {
+      space.laidBonus = serialized.laidBonus;
     }
     if (serialized.undergroundResources !== undefined) {
       space.undergroundResources = serialized.undergroundResources;

@@ -12,6 +12,7 @@ import {BoardType} from '../../boards/BoardType';
 import {digit} from '../Options';
 import {AresHandler} from '../../ares/AresHandler';
 import {ICorporationCard} from './ICorporationCard';
+import {coversHazard} from '@/server/boards/stacking';
 
 const HELP_TEXT = `
 Mining Guild's effect does not trigger when tiles are placed on The Moon. This is an intentional decision to prevent it from being overpowered.
@@ -65,8 +66,8 @@ export class MiningGuild extends CorporationCard implements ICorporationCard {
     if (cardOwner.game.nomadSpace === space.id && space.tile === undefined) {
       return false;
     }
-    // Don't grant a bonus if the card is overplaced (like Ares Ocean City)
-    if (space.tile?.covers !== undefined) {
+    // A tile on a hazard doesn't get the area's bonus.
+    if (coversHazard(space)) {
       return false;
     }
     return true;

@@ -227,6 +227,19 @@ export class Postludes {
     player.game.log('${0} placed ${1} on space ${2}', (b) => b.player(player).card(card).string(space.id));
   }
 
+  /** Gives `player` the placement bonuses of `space`, on Mars, the Moon or Venus, for the postlude just placed there. */
+  public static grantPlacementBonuses(player: IPlayer, space: Space): void {
+    const game = player.game;
+    Eternity.whilePlacing(player, space, () => {
+      if (game.board.spaces.includes(space)) {
+        game.grantPostludeBonuses(player, space);
+      } else {
+        game.grantSpaceBonuses(player, space);
+        Eternity.onPlacementBonus(player, space.bonus);
+      }
+    });
+  }
+
   // ---- Looking around a postlude -----------------------------------------------------------------------------
 
   /** The space where the postlude `name` was placed. */

@@ -579,6 +579,7 @@ describe('Postlude cards', () => {
       player.individualTracksData!.positions.oceans = 1;
       player.megaCredits = 100;
       const space = addOcean(player2);
+      space.bonus = [];
       expect(card.canPlay(player)).is.true;
       const select = cast(card.play(player), SelectSpace);
       select.cb(space);

@@ -167,7 +167,7 @@ describe('NewVenice', () => {
     expect(player.getVictoryPoints().victoryPoints).to.eq(1);
   });
 
-  it('Placing New Venice does not grant underlying space bonus', () => {
+  it('Placing New Venice grants the underlying space bonus again', () => {
     const oceanSpace = game.board.spaces.filter((space) => {
       return space.bonus.length === 1 && space.bonus[0] === SpaceBonus.PLANT && space.spaceType === SpaceType.OCEAN;
     })[0];
@@ -183,8 +183,8 @@ describe('NewVenice', () => {
 
     expect(oceanSpace.player).to.eq(player);
     expect(oceanSpace.tile!.tileType).to.eq(TileType.OCEAN_CITY);
-    // Losing two plants as the rules of the card dictate, not gaining any.
-    expect(player.plants).eq(2);
+    // Losing two plants as the rules of the card dictate, and gaining one.
+    expect(player.plants).eq(3);
   });
 
   it('New Venice is compatible with Martian Lumber Corp', () => {

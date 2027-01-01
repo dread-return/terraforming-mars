@@ -48,6 +48,13 @@ export interface Score {
   playerScore: number;
 }
 
+export type PlacementBonusOptions = {
+  /** True when the tile covers a hazard, which hides the area's bonus. */
+  coveringHazard?: boolean,
+  /** True to go without a bonus that costs M€ when the player can't pay for it, e.g. on top of another tile. */
+  skipUnaffordable?: boolean,
+};
+
 export interface IGame extends Logger {
   readonly id: GameId;
   readonly name: string;
@@ -256,15 +263,16 @@ export interface IGame extends Logger {
    *
    * This includes bonuses on the map, from oceans, Ares tiles, Turmoil, Colonies, etc.
    *
-   * @param coveringExistingTile when true, don't grant placement bonuses like when covering
-   * a hazard tile, or overplacing one tile on top of another.
+   * A tile on top of another tile gains the area's bonus again. One that covers a hazard doesn't gain it.
    */
-  grantPlacementBonuses(player: IPlayer, space: Space, coveringExistingTile?: boolean): void
+  grantPlacementBonuses(player: IPlayer, space: Space, options?: PlacementBonusOptions): void
   /**
    * Domes and Wilderness: grants everything a tile placed on `space` would collect (space bonus, ocean
    * adjacency, adjacency bonuses, Turmoil, etc.) for an upgrade of the tile already there.
    */
   grantUpgradeBonuses(player: IPlayer, space: Space): void
+  /** Grants the bonuses of placing a postlude on the tile on `space`. */
+  grantPostludeBonuses(player: IPlayer, space: Space): void;
   /**
    * Calls f(cardOwner, card) for every card in every player's tableau,
    * in generation order.

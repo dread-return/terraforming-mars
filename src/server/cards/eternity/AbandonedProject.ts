@@ -9,6 +9,7 @@ import {SelectSpace} from '../../inputs/SelectSpace';
 import {Tag} from '../../../common/cards/Tag';
 import {TileType} from '../../../common/TileType';
 import {isSpecialTileSpace} from '../../boards/Board';
+import {removeLaidBonuses} from '@/server/boards/stacking';
 
 export class AbandonedProject extends Card implements IProjectCard {
   constructor() {
@@ -38,6 +39,7 @@ export class AbandonedProject extends Card implements IProjectCard {
       return undefined;
     }
     return new SelectSpace('Select one of your special tiles to replace with a greenery', this.spaces(player)).andThen((space) => {
+      removeLaidBonuses(space);
       space.tile = {tileType: TileType.GREENERY};
       player.game.grantPlacementBonuses(player, space);
       player.game.increaseOxygenLevel(player, 1);

@@ -69,7 +69,7 @@ describe('OceanFarm', () => {
     expect(otherPlayer.megaCredits).eq(2);
   });
 
-  it('Placing Ocean Farm does not grant underlying space bonus', () => {
+  it('Placing Ocean Farm grants the underlying space bonus again', () => {
     const oceanSpace = game.board.spaces.filter((space) => {
       return space.bonus.length === 1 && space.bonus[0] === SpaceBonus.PLANT && space.spaceType === SpaceType.OCEAN;
     })[0];
@@ -88,6 +88,6 @@ describe('OceanFarm', () => {
 
     expect(oceanSpace.player).to.eq(player);
     expect(oceanSpace.tile!.tileType).to.eq(TileType.OCEAN_FARM);
-    expect(player.plants).eq(1);
+    expect(player.plants).eq(2);
   });
 });

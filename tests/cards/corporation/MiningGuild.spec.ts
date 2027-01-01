@@ -85,7 +85,7 @@ describe('MiningGuild', () => {
     expect(player.production.steel).to.eq(0);
   });
 
-  it('Does not give bonus when overplacing', () => {
+  it('Gives bonus when overplacing', () => {
     const space = game.board.getSpaces(SpaceType.OCEAN).find((space) => space.bonus.includes(SpaceBonus.STEEL))!;
     game.addOcean(player, space);
     runAllActions(game);
@@ -99,7 +99,7 @@ describe('MiningGuild', () => {
 
     expect(space.tile?.tileType).equal(TileType.OCEAN_CITY);
     runAllActions(game);
-    expect(player.production.steel).to.eq(1);
+    expect(player.production.steel).to.eq(2);
   });
 
   it('Gains bonus from adjacency', () => {

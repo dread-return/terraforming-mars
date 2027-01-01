@@ -127,7 +127,7 @@ describe('EcologicalSurvey', () => {
     expect(player.cardsInHand).is.length(1);
   });
 
-  it('Bonus not granted when overplacing', () => {
+  it('Bonus granted when overplacing', () => {
     player.playedCards.push(card);
     const space = game.board.spaces[5];
 
@@ -142,7 +142,7 @@ describe('EcologicalSurvey', () => {
     const selectSpace = cast(player.popWaitingFor(), SelectSpace);
 
     selectSpace.cb(space);
-    expect(player.plants).eq(0);
+    expect(player.plants).eq(2);
   });
 
   it('Bonus granted with Arctic Algae', () => {

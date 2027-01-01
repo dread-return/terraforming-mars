@@ -17,6 +17,7 @@ import {SelectSpace} from '../inputs/SelectSpace';
 import {SelectAmount} from '../inputs/SelectAmount';
 import {SelectResource} from '../inputs/SelectResource';
 import {PreludesExpansion} from '../preludes/PreludesExpansion';
+import {layBonus} from '@/server/boards/stacking';
 
 const PRODUCTION: Record<Exclude<IndustryKind, 'random'>, Resource> = {
   money: Resource.MEGACREDITS,
@@ -137,7 +138,7 @@ export class Industries {
       return;
     }
     for (let i = 0; i < count; i++) {
-      space.bonus.push(bonus);
+      layBonus(space, bonus);
     }
     game.log('${0} placed ${1} ${2} on space ${3}', (b) => b.player(player).number(count).spaceBonus(bonus).space(space));
   }

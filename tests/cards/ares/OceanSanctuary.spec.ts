@@ -72,7 +72,7 @@ describe('OceanSanctuary', () => {
     expect(card.getVictoryPoints(player)).eq(7);
   });
 
-  it('Placing Ocean Sanctuary does not grant underlying space bonus', () => {
+  it('Placing Ocean Sanctuary grants the underlying space bonus again', () => {
     const oceanSpace = game.board.spaces.filter((space) => {
       return space.bonus.length === 1 && space.bonus[0] === SpaceBonus.PLANT && space.spaceType === SpaceType.OCEAN;
     })[0];
@@ -91,6 +91,6 @@ describe('OceanSanctuary', () => {
 
     expect(oceanSpace.player).to.eq(player);
     expect(oceanSpace.tile!.tileType).to.eq(TileType.OCEAN_SANCTUARY);
-    expect(player.plants).eq(1);
+    expect(player.plants).eq(2);
   });
 });

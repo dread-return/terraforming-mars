@@ -94,6 +94,7 @@ export abstract class PostludeCard extends Card implements IPostludeCard {
       .andThen((space) => {
         Postludes.place(player, this, space);
         this.onPlaced(player, space);
+        Postludes.grantPlacementBonuses(player, space);
         return undefined;
       });
   }

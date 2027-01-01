@@ -330,7 +330,7 @@ describe('AresHandler', () => {
     expect(game.board.getAvailableSpacesOnLand(player)).to.include(space);
   });
 
-  it('Placing on top of an ocean does not regrant bonuses', () => {
+  it('Placing on top of an ocean grants its bonuses again', () => {
     game.board = TharsisBoard.newInstance(DEFAULT_GAME_OPTIONS, new SeededRandom(0));
     const space = game.board.getSpaces(SpaceType.OCEAN).find((space) => {
       return space.bonus.length > 0 && space.bonus[0] === SpaceBonus.PLANT;
@@ -339,11 +339,10 @@ describe('AresHandler', () => {
     expect(player.plants).eq(0);
 
     game.addOcean(otherPlayer, space);
-    // Placing an Ocean City on top of the ocean will not grant player plants.
     game.addTile(player, space, {tileType: TileType.OCEAN_CITY});
 
     expect(otherPlayer.plants).greaterThan(0);
-    expect(player.plants).eq(0);
+    expect(player.plants).eq(otherPlayer.plants);
   });
 
   it('Only the tile owner gets an adjacency bonus during WGT', () => {

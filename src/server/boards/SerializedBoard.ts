@@ -19,6 +19,7 @@ export interface SerializedSpace {
   cube?: SpaceCube;
   player?: PlayerId;
   bonus: Array<SpaceBonus>;
+  laidBonus?: Array<SpaceBonus>;
   adjacency?: AdjacencyBonus,
   x: number;
   y: number;

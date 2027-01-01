@@ -27,10 +27,10 @@ export class GrowBit extends ActiveCorporationCard implements ICorporationCard {
         cardNumber: 'EP-GRB',
         description: 'You start with 41 M€. First action: reveal cards until a data card, and take it. 1 VP per 3 data here.',
         renderData: CardRenderer.builder((b) => {
-          b.br.br;
-          b.megacredits(41).cards(1).asterix();
+          b.br;
+          b.megacredits(41).cards(1, {resource: CardResource.DATA});
           b.corpBox('action', (ce) => {
-            ce.vSpace(Size.MEDIUM);
+            ce.vSpace(Size.SMALL);
             ce.action('Add 1 data to ANY card (2 data from 7 greeneries in play).', (eb) => {
               eb.empty().startAction.resource(CardResource.DATA).asterix().slash().resource(CardResource.DATA, 2).asterix();
             });

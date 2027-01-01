@@ -20,7 +20,7 @@ export class AnimalsFromHome extends PreludeCard {
       metadata: {
         cardNumber: 'EP06',
         renderData: CardRenderer.builder((b) => {
-          b.cards(1, {secondaryTag: Tag.ANIMAL}).resource(CardResource.ANIMAL, 4).asterix().oxygen(1);
+          b.cards(1, {resource: CardResource.ANIMAL}).resource(CardResource.ANIMAL, 4).asterix().oxygen(1);
         }),
         description: 'Raise oxygen 1 step. Add 4 animals here. Reveal cards until you reveal an animal card that holds animals; take it (shuffle the rest back). When you play it, move all animals from here onto it.',
       },

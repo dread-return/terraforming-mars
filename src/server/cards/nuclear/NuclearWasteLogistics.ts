@@ -27,7 +27,7 @@ export class NuclearWasteLogistics extends Card implements IProjectCard {
         cardNumber: 'N49',
         renderData: CardRenderer.builder((b) => {
           b.production((pb) => pb.minus().megacredits(1, {all}).br.plus().energy(1).heat(2)).br;
-          b.resource(CardResource.RADIATION).asterix().slash().text('card with radiation');
+          b.resource(CardResource.RADIATION).asterix().slash().cards(1, {resource: CardResource.RADIATION});
         }),
         description: 'Requires 2 power tags. Decrease any M€ production 1 step and increase your energy production 1 step and your heat production 2 steps. ' +
           'Add a radiation to ANY card for every card you own with at least 1 radiation.',

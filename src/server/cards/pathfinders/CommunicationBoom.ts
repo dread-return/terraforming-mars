@@ -18,7 +18,7 @@ export class CommunicationBoom extends GlobalEvent implements IGlobalEvent {
       revealedDelegate: PartyName.UNITY,
       currentDelegate: PartyName.SCIENTISTS,
       renderData: CardRenderer.builder((b) => {
-        b.megacredits(-10).nbsp.resource(CardResource.DATA, 2).asterix().nbsp;
+        b.megacredits(-10).nbsp.cards(1, {resource: CardResource.DATA}).colon().resource(CardResource.DATA, 2).nbsp;
         b.resource(CardResource.DATA).slash().influence();
       }),
     });

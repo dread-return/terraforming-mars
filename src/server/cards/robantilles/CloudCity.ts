@@ -6,7 +6,7 @@ import {Tag} from '../../../common/cards/Tag';
 import {CardResource} from '../../../common/CardResource';
 import {CardRenderer} from '../render/CardRenderer';
 import {IPlayer} from '../../IPlayer';
-import {resource} from '../render/DynamicVictoryPoints';
+import {cardsWithResource} from '../render/DynamicVictoryPoints';
 
 /** Rob Antilles H19. Needs the Venus map (Venus Phase 2) for its city. */
 export class CloudCity extends ActionCard implements IProjectCard {
@@ -40,7 +40,7 @@ export class CloudCity extends ActionCard implements IProjectCard {
           b.vpText('1 VP for each card you have with at least 1 floater.');
         }),
         description: 'Requires Venus 12%. Place a city tile on Venus.',
-        victoryPoints: resource(CardResource.FLOATER, 1, 1),
+        victoryPoints: cardsWithResource(CardResource.FLOATER, 1, 1),
       },
     });
   }

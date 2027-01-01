@@ -18,7 +18,7 @@ export class MarsRoverExploringMission extends PreludeCard {
       metadata: {
         cardNumber: 'EP33',
         renderData: CardRenderer.builder((b) => {
-          b.cards(1, {secondaryTag: Tag.MARS}).cards(1).asterix().br.text('play:').megacredits(-10).asterix().steel(2);
+          b.cards(1, {secondaryTag: Tag.MARS}).cards(1, {resource: CardResource.DATA}).br.text('play:').megacredits(-10).asterix().steel(2);
         }),
         description: 'Reveal cards until you reveal a Mars card and a card that holds data; take them and shuffle the rest back. Play a Mars card, reducing its cost by 10 M\u20ac. Gain 2 steel.',
       },

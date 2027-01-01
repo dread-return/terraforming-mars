@@ -23,7 +23,7 @@ export class VenusianMicrofauna extends PreludeCard {
       metadata: {
         cardNumber: 'EP65',
         renderData: CardRenderer.builder((b) => {
-          b.venus(1).cards(2, {secondaryTag: Tag.MICROBE}).resource(CardResource.MICROBE, {amount: 3, digit});
+          b.venus(1).cards(2, {resource: CardResource.MICROBE}).resource(CardResource.MICROBE, {amount: 3, digit});
         }),
         description: 'Raise Venus 1 step. Reveal cards until you reveal 2 microbe cards that hold microbes; take them. Place 3 microbes here (no other microbes can be added here). When you play a microbe card, you may move 1 microbe from here onto it.',
       },

@@ -17,7 +17,7 @@ export class InventrixHackerGroup extends PreludeCard {
       metadata: {
         cardNumber: 'EP27',
         renderData: CardRenderer.builder((b) => {
-          b.cards(3).asterix().production((pb) => pb.energy(1)).megacredits(1);
+          b.cards(3, {resource: CardResource.DATA}).production((pb) => pb.energy(1)).megacredits(1);
         }),
         description: 'Increase your energy production 1 step. Reveal cards until you reveal 3 cards that hold data; take them and shuffle the rest back. Gain 1 M€.',
       },

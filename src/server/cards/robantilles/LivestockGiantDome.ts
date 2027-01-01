@@ -27,7 +27,7 @@ export class LivestockGiantDome extends Card implements IProjectCard {
         cardNumber: 'H33',
         renderData: CardRenderer.builder((b) => {
           b.tile(TileType.ANIMAL_DOME, false).asterix().nbsp;
-          b.cards(1, {secondaryTag: Tag.ANIMAL}).text('free').asterix();
+          b.cards(1, {resource: CardResource.ANIMAL}).text('free').asterix();
         }),
         description: 'Oxygen must be 7% or less. Place the Animal Dome tile on an area not next to any tile. ' +
           'Then you may play an active card that collects animals from your hand without paying its cost, ignoring its requirements. ' +

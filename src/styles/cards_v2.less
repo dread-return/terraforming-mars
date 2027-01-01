@@ -1985,6 +1985,31 @@
     background-image: url("./assets/resources/wild.png");
     border-radius: 0px;
   }
+  // The resource on a card icon, e.g. "each card with an animal". See `cards()` in CardRenderer.
+  .card-icon.card-icon-resource {
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 15px;
+    background-size: 20px 20px;
+    background-position: center;
+    border-radius: 0;
+  }
+  .card-resource--has-secondary-tag:has(> .card-icon-resource) {
+    margin-top: 14px;
+  }
+  // On the points badge it has to fit inside the badge.
+  .card-points .card-card:has(> .card-icon-resource) {
+    width: 24px;
+    height: 32px;
+    background-size: 24px 32px;
+    margin: 4px 6px 0 2px;
+    .card-icon-resource {
+      width: 16px;
+      height: 16px;
+      margin: -4px 0 0 13px;
+      background-size: 16px 16px;
+    }
+  }
   .tag-diverse {
     background: linear-gradient(to bottom right, green, yellow, red);
   }

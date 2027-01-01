@@ -12,6 +12,14 @@ export function resource(resource: CardResource, points: number, target: number)
     target: target,
   };
 }
+/** Points per card that has the resource on it, however many it has. */
+export function cardsWithResource(resource: CardResource, points: number, target: number): CardRenderDynamicVictoryPoints {
+  return {
+    item: new CardRenderItem(CardRenderItemType.CARDS, 1, {resource: resource}),
+    points: points,
+    target: target,
+  };
+}
 export function tag(tag: Tag, points: number, target: number): CardRenderDynamicVictoryPoints {
   return {
     item: new CardRenderItem(CardRenderItemType.TAG, 1, {tag: tag}),

@@ -17,7 +17,7 @@ export class AtmosphericPorts extends GlobalEvent implements IGlobalEvent {
       revealedDelegate: PartyName.SPOME,
       currentDelegate: PartyName.BUREAUCRATS,
       renderData: CardRenderer.builder((b) => {
-        b.megacredits(2).slash().resource(CardResource.FLOATER).influence({size: Size.SMALL});
+        b.megacredits(2).slash().cards(1, {resource: CardResource.FLOATER}).influence({size: Size.SMALL});
       }),
     });
   }

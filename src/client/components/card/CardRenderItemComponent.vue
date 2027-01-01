@@ -44,6 +44,10 @@ export default defineComponent({
     resourceClass(): string {
       return (this.item.resource === undefined) ? '' : cardResourceCSS[this.item.resource];
     },
+    /** True when this is a card that holds a resource, drawn in its top right corner. */
+    heldResource(): boolean {
+      return this.item.type === CardRenderItemType.CARDS && this.item.resource !== undefined;
+    },
     resourceSizeClass(): string {
       if (this.item.size !== undefined) {
         return 'card-resource-size--' + this.item.size;
@@ -120,7 +124,7 @@ export default defineComponent({
     },
     componentClassArray(): Array<string> {
       let cardResource = 'card-resource';
-      if (this.item.secondaryTag) {
+      if (this.item.secondaryTag || this.heldResource) {
         cardResource = 'card-resource--has-secondary-tag';
       } else if (this.item.isSuperscript) {
         cardResource = 'card-resource--superscript';
@@ -337,6 +341,9 @@ export default defineComponent({
       if (secondaryTag !== undefined && !previouslyRendered.includes(secondaryTag)) {
         const secondaryClass = secondaryResourceClasses[secondaryTag] ?? 'tag-' + secondaryTag;
         result += '<div class="card-icon ' + secondaryClass + '"></div>';
+      }
+      if (this.heldResource) {
+        result += '<div class="card-icon card-icon-resource ' + this.resourceClass + '"></div>';
       }
       if (this.item.isPlate || this.item.text !== undefined) {
         if (this.item.inParens) {

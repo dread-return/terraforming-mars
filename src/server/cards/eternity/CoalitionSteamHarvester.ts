@@ -24,7 +24,7 @@ export class CoalitionSteamHarvester extends Card implements IProjectCard {
         cardNumber: 'E07',
         renderData: CardRenderer.builder((b) => {
           b.action('Pay 6 M€ and remove 1 floater here to add 1 floater to each of your OTHER floater cards and raise Venus 1 step.', (eb) => {
-            eb.megacredits(6).resource(CardResource.FLOATER).startAction.resource(CardResource.FLOATER).asterix().venus(1);
+            eb.megacredits(6).resource(CardResource.FLOATER).startAction.cards(1, {resource: CardResource.FLOATER}).asterix().colon().resource(CardResource.FLOATER).venus(1);
           }).br;
           b.resource(CardResource.FLOATER);
         }),

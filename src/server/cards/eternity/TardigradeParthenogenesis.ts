@@ -23,7 +23,7 @@ export class TardigradeParthenogenesis extends Card implements IProjectCard {
       metadata: {
         cardNumber: 'E33',
         renderData: CardRenderer.builder((b) => {
-          b.cards(1).asterix().br;
+          b.cards(1, {resource: CardResource.ANIMAL}).asterix().br;
           b.resource(CardResource.ANIMAL).asterix().resource(CardResource.MICROBE, 2).asterix();
         }),
         description: 'Requires 2 microbe tags. Reveal cards until you reveal one that holds animals; take it and discard the rest. You may play it this generation ignoring global requirements. Add 1 animal to a card and 2 microbes to a card.',

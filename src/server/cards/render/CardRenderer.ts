@@ -236,6 +236,7 @@ abstract class Builder<T> {
     return this._appendToRow(item);
   }
 
+  /** Cards. With a `resource` option, cards that hold that resource, drawn with it in the top right corner. */
   public cards(amount: number, options?: ItemOptions): this {
     return this._appendToRow(new CardRenderItem(CardRenderItemType.CARDS, amount, options));
   }

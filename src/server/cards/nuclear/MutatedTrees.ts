@@ -22,7 +22,7 @@ export class MutatedTrees extends Card implements IProjectCard {
         cardNumber: 'N04',
         renderData: CardRenderer.builder((b) => {
           b.oxygen(1).br;
-          b.production((pb) => pb.plants(1)).slash().cards(1, {secondaryTag: Tag.MICROBE}).slash().cards(1, {secondaryTag: Tag.ANIMAL}).asterix();
+          b.production((pb) => pb.plants(1)).slash().cards(1, {resource: CardResource.MICROBE}).slash().cards(1, {resource: CardResource.ANIMAL}).asterix();
         }),
         description: 'Requires 6% oxygen. Raise oxygen 1 step. Increase your plant production 1 step for every card you own holding at least 1 microbe or 1 animal.',
       },

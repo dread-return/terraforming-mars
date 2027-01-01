@@ -15,7 +15,7 @@ export class JoinedDatabases extends ActCard {
       metadata: {
         cardNumber: 'ACT07',
         renderData: CardRenderer.builder((b) => {
-          b.cards(1).asterix().resource(CardResource.DATA, 4).asterix();
+          b.cards(1, {resource: CardResource.DATA}).resource(CardResource.DATA, 4).asterix();
         }),
         description: 'Resolve (both): draw a card that uses or stores data. Add 4 data to ANY card.',
       },

@@ -20,7 +20,7 @@ export class Clonation extends Card implements IProjectCard {
       metadata: {
         cardNumber: 'H40',
         renderData: CardRenderer.builder((b) => {
-          b.resource(CardResource.ANIMAL).colon().text('each card with an animal');
+          b.cards(1, {resource: CardResource.ANIMAL}).colon().resource(CardResource.ANIMAL);
         }),
         description: 'Requires that Scientists are ruling or that you have 2 delegates there. ' +
           'Add an animal to every card of yours that has at least one animal.',

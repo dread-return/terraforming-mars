@@ -126,7 +126,7 @@ export interface ICardRenderItem extends CardComponent {
   questionMark?: boolean;
   /** When true show the item in superscript */
   isSuperscript?: true;
-  /** Has a value when type is CardRenderItemType.RESOURCE. Renders a card resource */
+  /** The card resource to render when type is CardRenderItemType.RESOURCE, or the one the cards hold when it is CARDS. */
   resource?: CardResource;
   /** Has a value when type is CardRenderItemType.TAG. Renders a tag */
   tag?: Tag;

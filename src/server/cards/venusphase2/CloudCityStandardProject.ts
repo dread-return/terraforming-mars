@@ -14,7 +14,7 @@ export class CloudCityStandardProject extends VenusStandardProject {
         cardNumber: 'SP',
         renderData: CardRenderer.builder((b) =>
           b.standardProject('Spend 25 M€ to place a Venus Habitat, raise Venus 1 step and your M€ production 1 step. Floaters from your cards pay 3 M€ each.', (eb) => {
-            eb.megacredits(25).asterix().startAction.tile(TileType.VENUS_HABITAT).production((pb) => pb.megacredits(1));
+            eb.megacredits(25).asterix().startAction.tile(TileType.VENUS_HABITAT).venus(1).production((pb) => pb.megacredits(1));
           }),
         ),
       },

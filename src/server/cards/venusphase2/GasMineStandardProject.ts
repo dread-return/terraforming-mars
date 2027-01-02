@@ -14,7 +14,7 @@ export class GasMineStandardProject extends VenusStandardProject {
         cardNumber: 'SP',
         renderData: CardRenderer.builder((b) =>
           b.standardProject('Spend 21 M€ to place a Gas Mine on a yellow area, raise Venus 1 step and your heat production 1 step. Floaters from your cards pay 3 M€ each.', (eb) => {
-            eb.megacredits(21).asterix().startAction.tile(TileType.VENUS_GAS_MINE).production((pb) => pb.heat(1));
+            eb.megacredits(21).asterix().startAction.tile(TileType.VENUS_GAS_MINE).venus(1).production((pb) => pb.heat(1));
           }),
         ),
       },

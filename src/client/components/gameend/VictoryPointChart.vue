@@ -108,21 +108,13 @@ export default defineComponent({
               y: {
                 title: {text: translateText(this.yAxisLabel), display: true},
                 grid: {
-                  color: (ctx) => {
-                    return ctx.tick.value % 10 === 0 ? 'lightgray' : 'rgb(90, 90, 90)';
-                  },
+                  color: 'rgb(90, 90, 90)',
                 },
                 beginAtZero: true,
                 ticks: {
-                  autoSkip: false,
-                  stepSize: 5,
-                  callback: (value: string | number) => {
-                    // I don't know what to do when it's of string type yet, so this just ensures it's displayed.
-                    if (typeof(value) === 'string') {
-                      return value;
-                    }
-                    return value % 10 === 0 ? value : '';
-                  },
+                  // The step follows the scores, so the labels don't overlap when they run into the hundreds.
+                  maxTicksLimit: 11,
+                  precision: 0,
                 },
               },
               x: {

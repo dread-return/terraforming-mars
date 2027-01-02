@@ -24,7 +24,7 @@ export class ProjectIncubator extends Card implements IProjectCard, IActionCard 
       metadata: {
         cardNumber: 'FO02',
         renderData: CardRenderer.builder((b) => {
-          b.action('Reveal and discard a card from your hand, then draw a card that shares a tag with it.', (eb) => {
+          b.action('Reveal and discard a card from your hand, then draw a card that shares a tag (not galactic) with it.', (eb) => {
             eb.minus().cards(1).asterix().startAction.cards(1).asterix();
           }).br;
           b.tr(1);
@@ -34,9 +34,9 @@ export class ProjectIncubator extends Card implements IProjectCard, IActionCard 
     });
   }
 
-  /** The tags a drawn card may share with `card`. Wild tags don't match anything. */
+  /** The tags a drawn card may share with `card`. Wild and galactic tags don't match anything. */
   private static tagsOf(card: IProjectCard): Array<Tag> {
-    return card.tags.filter((tag) => tag !== Tag.WILD);
+    return card.tags.filter((tag) => tag !== Tag.WILD && tag !== Tag.GALACTIC);
   }
 
   public canAct(player: IPlayer): boolean {

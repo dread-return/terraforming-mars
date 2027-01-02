@@ -33,6 +33,8 @@ The Galactic tag is a tag like any other: it counts for requirements, effects an
 - **Forerunner**, a GIGA award for the most Galactic tags (only offered with Solaris).
 - **Galacticer**, an Epic corporation that profits whenever anyone plays a Galactic tag (only dealt with Solaris).
 
+**Only Galacticer can search for a Galactic tag.** Cards and policies that let you name a tag, or find a card by its tags, leave it out.
+
 **Wild tags don't count towards the 3 VP per Galactic tag**, like other tag-based VP. They do count for requirements.
 
 ## Galactic action cards

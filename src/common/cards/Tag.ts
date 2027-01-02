@@ -47,3 +47,10 @@ export const ALL_TAGS = [
   Tag.EVENT,
   Tag.CLONE,
 ] as const;
+
+/**
+ * Tags a player can name to find cards with that tag.
+ *
+ * Galactic cards are too strong to search for. Only Galacticer does.
+ */
+export const SEARCHABLE_TAGS: ReadonlyArray<Tag> = ALL_TAGS.filter((tag) => tag !== Tag.WILD && tag !== Tag.CLONE && tag !== Tag.GALACTIC);

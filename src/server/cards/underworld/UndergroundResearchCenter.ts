@@ -3,9 +3,8 @@ import {IProjectCard} from '../IProjectCard';
 import {CardName} from '../../../common/cards/CardName';
 import {CardRenderer} from '../render/CardRenderer';
 import {Card} from '../Card';
-import {ALL_TAGS, Tag} from '../../../common/cards/Tag';
+import {Tag, SEARCHABLE_TAGS} from '../../../common/cards/Tag';
 import {IPlayer} from '../../IPlayer';
-import {inplaceRemove} from '../../../common/utils/utils';
 import {OrOptions} from '../../inputs/OrOptions';
 import {SelectOption} from '../../inputs/SelectOption';
 import {Priority} from '../../deferredActions/Priority';
@@ -38,11 +37,7 @@ export class UndergroundResearchCenter extends Card implements IProjectCard {
   }
 
   private chooseTagsAndDraw(player: IPlayer) {
-    const tags = [...ALL_TAGS];
-    inplaceRemove(tags, Tag.WILD);
-    inplaceRemove(tags, Tag.CLONE);
-
-    const options = tags.map((tag) => {
+    const options = SEARCHABLE_TAGS.map((tag) => {
       return new SelectOption(tag).andThen(() => {
         player.drawCard(1, {tag: tag});
         return undefined;

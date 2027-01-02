@@ -40,6 +40,7 @@ export class PublicSponsoredGrant extends Card implements IProjectCard {
     inplaceRemove(tags, Tag.CITY);
     inplaceRemove(tags, Tag.WILD);
     inplaceRemove(tags, Tag.CLONE);
+    inplaceRemove(tags, Tag.GALACTIC);
 
     inplaceRemove(tags, Tag.EARTH);
     inplaceRemove(tags, Tag.JOVIAN);

@@ -1,4 +1,4 @@
-import {ALL_TAGS} from '../../../common/cards/Tag';
+import {SEARCHABLE_TAGS} from '../../../common/cards/Tag';
 import {CardName} from '../../../common/cards/CardName';
 import {CardRenderer} from '../render/CardRenderer';
 import {CardType} from '../../../common/cards/CardType';
@@ -23,7 +23,7 @@ export class HiddenAgendaRevealed extends Card implements IProjectCard {
       metadata: {
         cardNumber: 'E18',
         renderData: CardRenderer.builder((b) => {
-          b.text('Reveal your hand. Name a tag. Reveal the top 12 cards of the deck, buy any with that tag at the normal price, and discard the rest.', {size: Size.SMALL, isBold: false});
+          b.text('Reveal your hand. Name a tag (not galactic). Reveal the top 12 cards of the deck, buy any with that tag at the normal price, and discard the rest.', {size: Size.SMALL, isBold: false});
         }),
       },
     });
@@ -35,7 +35,7 @@ export class HiddenAgendaRevealed extends Card implements IProjectCard {
   public override bespokePlay(player: IPlayer) {
     const game = player.game;
     game.log('${0} revealed their hand: ${1}', (b) => b.player(player).cards(player.cardsInHand));
-    const options = ALL_TAGS.filter((t) => t !== Tag.EVENT && t !== Tag.CLONE && t !== Tag.WILD).map((tag) => new SelectOption(tag).andThen(() => {
+    const options = SEARCHABLE_TAGS.filter((t) => t !== Tag.EVENT).map((tag) => new SelectOption(tag).andThen(() => {
       const revealed: Array<IProjectCard> = game.projectDeck.drawN(game, 12);
       const matching = revealed.filter((c) => c.tags.includes(tag));
       const rest = revealed.filter((c) => !c.tags.includes(tag));

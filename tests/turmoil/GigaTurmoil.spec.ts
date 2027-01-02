@@ -997,6 +997,17 @@ describe('Giga Turmoil', () => {
       expect(card.tags.some((t) => t !== Tag.BUILDING && t !== Tag.EVENT && t !== Tag.WILD && t !== Tag.CLONE)).is.true;
     }));
 
+    it('Centrists 4 does not look for galactic tags', () => tilePolicyTest(PartyName.CENTRISTS, 'Cp04', (game, player) => {
+      player.megaCredits = 4;
+      player.tagsForTest = {[Tag.SPACE]: 1};
+      const plant = fakeCard({tags: [Tag.PLANT]});
+      // The top of the deck is the end of the array.
+      game.projectDeck.drawPile.push(plant, fakeCard({tags: [Tag.SPACE, Tag.GALACTIC]}));
+      policyOf(game, PartyName.CENTRISTS, 'Cp04').action!(player);
+      runAllActions(game);
+      expect(player.cardsInHand).deep.eq([plant]);
+    }));
+
     it('Empower 1: energy is worth 2 M€', () => tilePolicyTest(PartyName.EMPOWER, 'Ep01', (game, player) => {
       player.megaCredits = 1;
       player.energy = 3;

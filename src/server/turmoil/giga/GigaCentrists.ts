@@ -9,7 +9,7 @@ import {OrOptions} from '../../inputs/OrOptions';
 import {SelectOption} from '../../inputs/SelectOption';
 import {SelectPaymentDeferred} from '../../deferredActions/SelectPaymentDeferred';
 import {TITLES} from '../../inputs/titles';
-import {Tag} from '../../../common/cards/Tag';
+import {Tag, SEARCHABLE_TAGS} from '../../../common/cards/Tag';
 import {ALL_PRODUCTIONS, buyFirstCardPolicy, canUsePartyAction, kindsOfTiles, logPartyAction, MegacreditBonus, newTagsOn} from './GigaHelpers';
 
 const from = {partyName: PartyName.CENTRISTS};
@@ -80,10 +80,10 @@ const POLICY_3: IPolicy = {
 };
 
 const POLICY_4 = buyFirstCardPolicy('Cp04', PartyName.CENTRISTS,
-  'Action: spend 4 M€ to buy the first card with a tag you do not have',
+  'Action: spend 4 M€ to buy the first card with a tag (not galactic) you do not have',
   (player) => [{
-    title: 'Buy the first card with a tag you do not have',
-    include: (card) => card.tags.some((tag) => tag !== Tag.EVENT && tag !== Tag.WILD && tag !== Tag.CLONE && player.tags.count(tag, 'raw') === 0),
+    title: 'Buy the first card with a tag (not galactic) you do not have',
+    include: (card) => card.tags.some((tag) => tag !== Tag.EVENT && SEARCHABLE_TAGS.includes(tag) && player.tags.count(tag, 'raw') === 0),
   }]);
 
 export class GigaCentrists extends Party implements IParty {

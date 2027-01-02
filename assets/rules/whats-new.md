@@ -12,6 +12,7 @@ These changes don't have a page of their own.
 - **No two cards share a name.** About 30 cards were renamed (for example *Market Manipulation* in Corporate Betterments is now **Market Makers**). Old saved games still load.
 - **The Ares versions of cards are used in every game.** Capital, Commercial District, Mining Area, Deimos Down and the other cards that place a tile come with their Ares adjacency bonuses, with or without Ares.
 - **Special tiles from the card packs give adjacency bonuses in every game**, the Ares way: whoever builds next to one gets its bonus, and the tile's owner gains 1 M€.
+- **Only Galacticer can search for Galactic tags.** Every other card or policy that lets you name a tag and find a card with it leaves Galactic out.
 - **Card text in one house style:** most fan cards were reworded to read like the official ones.
 
 ### Tiles

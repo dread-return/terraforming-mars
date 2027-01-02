@@ -17,6 +17,8 @@ import {Priority} from '../../deferredActions/Priority';
 const INVALID_TAGS = [
   Tag.EVENT,
   Tag.WILD,
+  // No card but Galacticer finds galactic tags.
+  Tag.GALACTIC,
 ];
 
 export class Faraday extends CeoCard {

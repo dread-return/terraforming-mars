@@ -33,6 +33,7 @@ export class Tate extends CeoCard {
     inplaceRemove(tags, Tag.WILD);
     inplaceRemove(tags, Tag.EVENT);
     inplaceRemove(tags, Tag.CLONE);
+    inplaceRemove(tags, Tag.GALACTIC);
 
     const options = tags.map((tag) => {
       return new SelectOption(message('Search for ${0} tags', (b) => b.string(tag)), 'Search').andThen(() => {
